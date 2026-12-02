@@ -30,6 +30,7 @@ Executed autonomously by a building agent on Linux (runner-neutral, `docs/runner
 | D12 | Installs | Project-local `npm ci` (lockfile committed); Playwright Chromium. For `bench` only: a reference engine binary or npm package on the building host, not part of the shipped app. |
 | D13 | Merging | Agent merges its own PRs under the policy below. |
 | D14 | Browser only, no backend | The product is the static `dist/` folder: HTML, JS, WASM and assets that any static file host serves (GitHub Pages, Netlify, `npx serve`, a USB stick behind any plain web server). There is no application server, API, database or proxy, and no build-time or run-time dependency on one. Everything (rules, bots, inference, coach verification, tournaments, ratings, storage) runs in the page and its Web Workers. The only network use is loading the site, downloading a model file the user chose (from Hugging Face, directly into the browser), and an optional user-configured local model server (D4 d). **Threads without server headers:** multi-threaded WASM needs cross-origin isolation (COOP/COEP). Where the host can set those headers they are used; where it can't (e.g. GitHub Pages), a bundled service-worker shim adds them on the page's own responses so threads still work; if neither works (first load before the worker is active, an unsupported browser), the app runs single-threaded and says so. **Hosting is an owner step:** S5 produces `dist/` and `docs/HOSTING.md` (how to self-host or publish to a static host); the agent never deploys or publishes. |
+| D15 | Look and voice | `docs/PERSONALITY.md` + `docs/personality.json` (owner-approved; standard shape from the atina-skills `ui-build` skill). Screens use the `ui-build` kit and are checked with `ui-validate` (in-browser audit, real Chromium). Personality and polish land in the UI/UX slice, after the features and before conformance/demo. |
 
 ## Use cases
 
@@ -134,6 +135,8 @@ Selection and **ship rules** (both by measurement on the building host, numbers 
 | A29 | P0 | web | UC01, UC02, UC03, UC06, UC11 | Browser only: the production `dist/`, served by a plain static file server with no backend and no special headers, passes watch, play, guided and a small tournament with a real preset model; every request the page makes goes to the static server, the chosen model's download host, or nowhere (asserted from the network log); a source audit finds no server/API code in the product. | Playwright (plain static server) |
 | A30 | P0 | web | UC01, UC11 | Threads without server headers: served by a static server that sends no COOP/COEP, the service-worker shim makes the page cross-origin isolated after its first load and the model runs multi-threaded (thread count recorded); with the shim disabled or before it activates, the app runs single-threaded, shows that it is, and still plays legal moves. | Playwright (headerless static server) |
 | A28 | P1 | web | - | A real end-to-end demo (watch, play, guided, plug in a model, tournament, leaderboard) recorded as a ≤ 15 MB 720p video. | video manifest |
+| A31 | P0 | web | UC01, UC02, UC03, UC04, UC06, UC08, UC10 | Every screen in `docs/personality.json`, in every listed state (`?ui-state=`), at 390×844 and 1280×800 in light and dark, passes `ui-validate` with the `full` profile and zero violations (copy leaks, one primary action, kit-only colour/type/spacing, clipping, contrast, tap targets, height budget, repeats, structure); the validator's calibration self-test passes; the colour-literal scan is empty; every tab stop shows a focus ring. | Playwright JUnit (one case per cell) + `docs/evidence/<slice>/ui-audit/*.json` + `ui-selftest.log` |
+| A32 | P0 | web | UC01, UC02, UC03, UC04, UC06, UC08, UC10 | Every visible string comes from the single copy file, which passes the copy audit against `docs/personality.json` (required states, banned words, no internal detail, voice limits); internal details (model choice, paths, codes) appear only inside a "How this works" disclosure; the `?ui-state=` hook is absent from the production build. | Playwright + pytest |
 
 ## Conformance
 
@@ -144,11 +147,14 @@ Selection and **ship rules** (both by measurement on the building host, numbers 
 | O03 | S2 | UC04 | `docs/evidence/S2/owner/` "add a model" screenshots for each source + the refused-endpoint message | Plugging in a model is easy and the local-only rule is clear |
 | O04 | S3 | UC03 | `docs/evidence/S3/owner/` guided-game screenshots with hints at each level and a blunder flag | The hints are helpful and true |
 | O05 | S4 | UC06, UC08 | `docs/evidence/S4/owner/` leaderboard screenshots and an exported plain-text summary | The benchmark results are clear and honest |
-| O06 | S5 | UC01, UC03 | `docs/demo/pawnstorm-demo.mp4` and `docs/HOSTING.md` | The demo shows the real product working, and the hosting steps are clear enough to publish it yourself |
+| O06 | S7 | UC01, UC03 | `docs/demo/pawnstorm-demo.mp4` and `docs/HOSTING.md` | The demo shows the real product working, and the hosting steps are clear enough to publish it yourself |
+| O07 | S6 | UC01, UC02, UC03, UC04, UC06, UC08, UC10 | `docs/evidence/S6/owner/gallery.md`: before/after of every screen, phone and desktop, light and dark, from the passing `ui-validate` run | It reads like `docs/PERSONALITY.md`: the main action is obvious on every screen, nothing feels cramped or noisy, and the tone is right |
 
 ## Slices
 
 TDD and evidence as in `AGENTS.md`.
+
+Capability first, UI polish last (root `AGENTS.md`). Slices before S6 build screens from the `ui-build` kit plainly: tokens from `docs/personality.json`, `base.css`, the copy file, `ui-validate` profile `plain`. S6 applies `docs/PERSONALITY.md` in full; from S6 on, every screen (including ones added later) must pass profile `full`. The final slice's demo records the finished UI.
 
 ### S0 — SLMs play legal chess: rules, move protocol, ladder, pick the default by measurement
 
@@ -182,11 +188,23 @@ Observable result: in a guided game, the coach gives level 1–3 hints and flags
 
 Observable result: the user runs a small round-robin from the browser (or `npm run arena -- --tournament`), sees standings, ratings with confidence intervals, puzzle accuracy and the leaderboard, and exports PGN/JSON/text; re-running with the same seed reproduces it.
 
-### S5 — Browser-only, offline, privacy, clear data, licenses, demo
+### S5 — Browser-only, offline, privacy, clear data
 
-**Acceptance IDs:** A24, A25, A26, A27, A28, A29
+**Acceptance IDs:** A24, A25, A26, A29
 
-Observable result: the production `dist/` runs every mode from a plain static server with no backend, works with the network off, "Clear all data" leaves nothing behind, the audit, license inventory, `docs/KNOWN_LIMITS.md` and `docs/HOSTING.md` are committed, and the demo video is in the repo.
+Observable result: the production `dist/` runs every mode from a plain static server with no backend, works with the network off, "Clear all data" leaves nothing behind, and the privacy/build audit and `docs/HOSTING.md` are committed.
+
+### S6 — UI/UX: the pawnstorm personality, validated
+
+**Acceptance IDs:** A31, A32
+
+Observable result: every screen follows `docs/PERSONALITY.md` (voice, palette, type, the one primary action per screen); `ui-validate` reports zero violations across all screens × states × phone/desktop × light/dark, and the before/after gallery is committed for the owner.
+
+### S7 — Conformance, licenses, demo
+
+**Acceptance IDs:** A27, A28
+
+Observable result: the license inventory, `docs/KNOWN_LIMITS.md` and the demo video (recorded on the finished UI) are in the repo.
 
 ## Toolchain and preflight
 

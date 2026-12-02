@@ -22,6 +22,7 @@ The complete, linted specification is `docs/BUILD_PLAN.md`; follow it. This proj
 ## Hard rules
 
 - **Honesty over green.** Statuses are `PASS | PARTIAL | NOT_RUN | BLOCKED`. `PASS` only when a committed, passing JUnit testcase backs it. Never invent logs, games, ratings, metrics, hashes, versions, screenshots or videos.
+- **UI follows the personality.** Screens are built from `docs/PERSONALITY.md` + `docs/personality.json` with the UI kit and checked with the in-browser audit (root `AGENTS.md`, "UI/UX and personality"); polish waits for the plan's UI/UX slice. Never edit the personality to pass a check.
 - **The SLM must earn its place.** The default opponent and the coach are chosen **by measurement** against the plan's named baselines (ladder bots, deterministic hints), on this project's fixtures, on CPU. If no SLM meets the ship rule, the baseline ships as the default and the finding is published with numbers (a valid, valuable completion).
 - **Real components.** Game and model tests run the real pinned weights through the real runtime in real Chromium. Recorded model replies may test the parser and verifier, never stand in for model evidence.
 - **Browser only.** The product is a static `dist/` with no backend (plan D14); never add an application server, API or proxy. Dev/bench tooling (arena CLI, test servers) is not the product.

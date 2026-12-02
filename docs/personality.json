@@ -1,0 +1,186 @@
+{
+  "project": "pawnstorm",
+  "status": "DRAFT_PENDING_OWNER_APPROVAL",
+  "promise": "Small models play chess in your browser. Watch them battle, beat one, or get coached by another.",
+  "tone": {
+    "warmth": 4,
+    "cheek": 5,
+    "formality": 1
+  },
+  "voice": {
+    "person": "second",
+    "max_sentence_words": 16,
+    "max_button_words": 3,
+    "max_exclamations": 3,
+    "emoji": "playful"
+  },
+  "words": {
+    "prefer": [
+      "model",
+      "move",
+      "hint",
+      "ladder",
+      "match"
+    ],
+    "banned": [
+      "leverage",
+      "utilize",
+      "seamless",
+      "robust",
+      "please note",
+      "an error occurred",
+      "invalid",
+      "successfully",
+      "simply",
+      "just",
+      "oops",
+      "wllama",
+      "WASM",
+      "OPFS",
+      "SharedArrayBuffer",
+      "Bradley-Terry",
+      "FIDE",
+      "Elo",
+      "LLM"
+    ]
+  },
+  "leak_allow": [],
+  "palette": {
+    "light": {
+      "bg": "#f7f5fb",
+      "surface": "#ffffff",
+      "surface-2": "#eeeaf6",
+      "text": "#1e1a28",
+      "muted": "#5d566c",
+      "border": "#ddd6ea",
+      "accent": "#6d28d9",
+      "accent-text": "#ffffff",
+      "accent-soft": "#efe6fd",
+      "danger": "#b42318",
+      "danger-soft": "#fdecea",
+      "success": "#1f7a4d"
+    },
+    "dark": {
+      "bg": "#14111c",
+      "surface": "#1c1826",
+      "surface-2": "#262132",
+      "text": "#eeeaf6",
+      "muted": "#aaa2bd",
+      "border": "#352f45",
+      "accent": "#c4a5ff",
+      "accent-text": "#1a0f33",
+      "accent-soft": "#2c2147",
+      "danger": "#ff8a80",
+      "danger-soft": "#3a1d1d",
+      "success": "#6fd39b"
+    }
+  },
+  "type": {
+    "body": "humanist",
+    "display": "rounded",
+    "stacks": [
+      "\"Avenir Next\", Avenir, \"Segoe UI\", Candara, \"Trebuchet MS\", sans-serif",
+      "ui-rounded, \"SF Pro Rounded\", \"Arial Rounded MT Bold\", system-ui, sans-serif",
+      "ui-monospace, \"SF Mono\", Menlo, Consolas, monospace"
+    ],
+    "scale": [
+      12,
+      14,
+      16,
+      20,
+      24,
+      32,
+      40
+    ]
+  },
+  "radius": [
+    12,
+    20
+  ],
+  "space_unit": 4,
+  "density": "cozy",
+  "motion": "lively",
+  "limits": {
+    "primary_actions_per_screen": 1,
+    "screen_height_budget_px": {
+      "phone": 1800,
+      "desktop": 1200
+    },
+    "max_line_chars": 75
+  },
+  "screens": [
+    {
+      "id": "home",
+      "path": "/",
+      "primary": "Play",
+      "states": [
+        "default",
+        "first_run"
+      ]
+    },
+    {
+      "id": "game",
+      "path": "/game",
+      "primary": null,
+      "states": [
+        "human_turn",
+        "model_thinking",
+        "illegal_retry",
+        "checkmate",
+        "forfeit",
+        "out_of_memory"
+      ]
+    },
+    {
+      "id": "coach",
+      "path": "/coach",
+      "primary": "Get a hint",
+      "states": [
+        "hint",
+        "verified_hint",
+        "rejected_hint"
+      ]
+    },
+    {
+      "id": "models",
+      "path": "/models",
+      "primary": "Add model",
+      "states": [
+        "empty",
+        "list",
+        "downloading",
+        "error"
+      ]
+    },
+    {
+      "id": "arena",
+      "path": "/arena",
+      "primary": "Start tournament",
+      "states": [
+        "empty",
+        "running",
+        "results"
+      ]
+    },
+    {
+      "id": "leaderboard",
+      "path": "/leaderboard",
+      "primary": "Share results",
+      "states": [
+        "empty",
+        "ratings",
+        "full"
+      ]
+    }
+  ],
+  "copy_file": "src/copy.json",
+  "required_copy": [
+    "empty",
+    "loading",
+    "error",
+    "offline",
+    "not_found",
+    "success",
+    "confirm_destructive"
+  ]
+}

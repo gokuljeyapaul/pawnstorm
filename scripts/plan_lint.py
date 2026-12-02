@@ -10,6 +10,8 @@ tools/gen_issues.py can trust it:
   - owner-visual rows (O..) reference known slices and known UCs
   - model candidates table exists and every candidate row names a license-check column
   - milestone-status.json phase is a known value and PLAN_ONLY claims no PASS
+  - a plan with web/device rows has a 'UI/UX' slice second-to-last (capability
+    first, polish last) and a docs/personality.json in the standard shape
 
   python3 scripts/plan_lint.py            # lint, exit 0 on success
   python3 scripts/plan_lint.py --self-test
@@ -24,6 +26,7 @@ import sys
 PROJECT_DIR = pathlib.Path(__file__).resolve().parents[1]
 PLAN = PROJECT_DIR / "docs" / "BUILD_PLAN.md"
 MILESTONE = PROJECT_DIR / "milestone-status.json"
+PERSONALITY = PROJECT_DIR / "docs" / "personality.json"
 REQUIRED = [
     "Purpose and honesty statement",
     "Owner decisions and defaults",
@@ -40,6 +43,34 @@ REQUIRED = [
     "Risks",
 ]
 PHASES = {"PLAN_ONLY", "BUILDING", "COMPLETE"}
+PALETTE_KEYS = {"bg", "surface", "surface-2", "text", "muted", "border", "accent", "accent-text",
+                "accent-soft", "danger", "danger-soft", "success"}
+PERSONALITY_KEYS = {"project", "promise", "tone", "voice", "words", "leak_allow", "palette", "type", "radius",
+                    "space_unit", "density", "motion", "limits", "screens", "copy_file", "required_copy"}
+
+
+def personality_errors(p: dict | None) -> list[str]:
+    if p is None:
+        return ["UI project: docs/personality.json is missing (see docs/PERSONALITY.md / ui-build)"]
+    errs = [f"personality.json: missing key {k}" for k in sorted(PERSONALITY_KEYS - set(p))]
+    for theme in ("light", "dark"):
+        pal = (p.get("palette") or {}).get(theme) or {}
+        if set(pal) != PALETTE_KEYS:
+            errs.append(f"personality.json: palette.{theme} keys must be exactly {sorted(PALETTE_KEYS)}")
+        for k, v in pal.items():
+            if not re.fullmatch(r"#[0-9a-fA-F]{6}", str(v)):
+                errs.append(f"personality.json: palette.{theme}.{k} must be #rrggbb")
+    if (p.get("type") or {}).get("scale") != [12, 14, 16, 20, 24, 32, 40]:
+        errs.append("personality.json: type.scale must be [12, 14, 16, 20, 24, 32, 40]")
+    if p.get("space_unit") != 4:
+        errs.append("personality.json: space_unit must be 4")
+    screens = p.get("screens") or []
+    if not screens:
+        errs.append("personality.json: no screens")
+    for s in screens:
+        if not s.get("id") or not s.get("path") or "primary" not in s or not s.get("states"):
+            errs.append(f"personality.json: screen {s.get('id')} needs id, path, primary (or null), states")
+    return errs
 
 
 def sections(text: str) -> dict[str, str]:
@@ -66,7 +97,7 @@ def rows(body: str, prefix: str) -> list[list[str]]:
     return res
 
 
-def lint(text: str, milestone: dict | None = None) -> list[str]:
+def lint(text: str, milestone: dict | None = None, personality: dict | None = None) -> list[str]:
     errs: list[str] = []
     sec = sections(text)
     for name in REQUIRED:
@@ -92,6 +123,7 @@ def lint(text: str, milestone: dict | None = None) -> list[str]:
             errs.append(f"{r[0]}: unknown platform {r[2]}")
     owned: dict[str, str] = {}
     slice_ids = []
+    slice_titles = []
     for block in re.split(r"(?m)^### ", sec.get("Slices", ""))[1:]:
         title = block.splitlines()[0]
         m = re.match(r"(S\d+)\s*[—–-]+\s*(.+)", title)
@@ -99,6 +131,7 @@ def lint(text: str, milestone: dict | None = None) -> list[str]:
             continue
         sid = m.group(1)
         slice_ids.append(sid)
+        slice_titles.append(m.group(2))
         ids_line = re.search(r"\*\*Acceptance IDs:\*\*\s*(.+)", block)
         if not ids_line:
             errs.append(f"{sid}: missing **Acceptance IDs:** line")
@@ -125,6 +158,13 @@ def lint(text: str, milestone: dict | None = None) -> list[str]:
         for uc in re.split(r"[ ,]+", r[2]):
             if uc.startswith("UC") and uc not in ucs:
                 errs.append(f"{r[0]}: unknown use case {uc}")
+    if any(len(r) >= 6 and r[2] in {"web", "device"} for r in acc):
+        ui = [i for i, title in enumerate(slice_titles) if "UI/UX" in title]
+        if not ui:
+            errs.append("UI project: no slice titled 'UI/UX' (capability first, polish last)")
+        elif ui[-1] != len(slice_titles) - 2:
+            errs.append("UI project: the UI/UX slice must be second-to-last, right before conformance/demo")
+        errs.extend(personality_errors(personality))
     show = sec.get("The SLM showcase", "")
     if "| Candidate" not in show or "License" not in show:
         errs.append("SLM showcase needs a candidate table with a License column")
@@ -188,7 +228,18 @@ def self_test() -> int:
     assert any("O01: unknown slice" in x for x in lint(GOOD.replace("| O01 | S0 |", "| O01 | S9 |")))
     assert any("may not claim PASS" in x for x in lint(GOOD, {"phase": "PLAN_ONLY", "acceptance": {"A01": "PASS"}}))
     assert any("missing section: ## Risks" in x for x in lint(GOOD.replace("## Risks", "## Riskz")))
-    print("plan_lint self-test: 8 checks passed")
+    web = GOOD.replace("| A01 | P0 | host |", "| A01 | P0 | web |")
+    assert any("UI/UX" in x for x in lint(web, None, {})), lint(web, None, {})
+    ok_p = {k: None for k in PERSONALITY_KEYS}
+    ok_p.update(palette={t: {k: "#000000" for k in PALETTE_KEYS} for t in ("light", "dark")},
+                type={"scale": [12, 14, 16, 20, 24, 32, 40]}, space_unit=4,
+                screens=[{"id": "a", "path": "/", "primary": None, "states": ["empty"]}])
+    ui_plan = web.replace("### S0 — First", "### S0 — UI/UX: polish\n**Acceptance IDs:** \nObservable result: ok.\n### S1 — Demo")
+    assert not [x for x in lint(ui_plan, None, ok_p) if "UI" in x or "personality" in x], lint(ui_plan, None, ok_p)
+    assert any("personality.json is missing" in x for x in lint(ui_plan, None, None))
+    late = web.replace("### S0 — First", "### S0 — Demo\n**Acceptance IDs:** \nObservable result: ok.\n### S1 — UI/UX: polish")
+    assert any("second-to-last" in x for x in lint(late, None, ok_p))
+    print("plan_lint self-test: 12 checks passed")
     return 0
 
 
@@ -196,7 +247,8 @@ def main(argv: list[str]) -> int:
     if "--self-test" in argv:
         return self_test()
     milestone = json.loads(MILESTONE.read_text()) if MILESTONE.exists() else None
-    errs = lint(PLAN.read_text(encoding="utf-8"), milestone)
+    personality = json.loads(PERSONALITY.read_text()) if PERSONALITY.exists() else None
+    errs = lint(PLAN.read_text(encoding="utf-8"), milestone, personality)
     for e in errs:
         print(f"PLAN_LINT FAIL: {e}")
     if errs:
