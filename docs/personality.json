@@ -1,6 +1,6 @@
 {
   "project": "pawnstorm",
-  "status": "DRAFT_PENDING_OWNER_APPROVAL",
+  "status": "APPROVED",
   "promise": "Small models play chess in your browser. Watch them battle, beat one, or get coached by another.",
   "tone": {
     "warmth": 4,

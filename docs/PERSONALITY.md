@@ -1,7 +1,7 @@
 # pawnstorm — personality: The cheeky chess hustler
 
 > The style authority for every pawnstorm screen (root `AGENTS.md`, "UI/UX and personality"). The machine half is [personality.json](personality.json); `ui-validate` reads it, and `tokens.css` and the copy file must match it.
-> **Status: DRAFT, awaiting the owner's approval.** The agent never edits an approved personality to make a check pass.
+> **Status: APPROVED by the owner (2026-12-03).** The agent never edits an approved personality to make a check pass.
 
 ## 1. Promise
 
