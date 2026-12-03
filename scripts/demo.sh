@@ -4,4 +4,4 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 source scripts/plan_only_guard.sh
-python3 ../../tools/gen_issues.py --project "$(basename "$PWD")" | head -n 80
+python3 tools/gen_issues.py --project pawnstorm | head -n 80

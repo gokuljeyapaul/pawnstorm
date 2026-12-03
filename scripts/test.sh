@@ -7,5 +7,5 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 source scripts/plan_only_guard.sh
 python3 scripts/plan_lint.py --self-test
 python3 scripts/plan_lint.py
-python3 ../../tools/gen_issues.py --project "$(basename "$PWD")" > /dev/null
+python3 tools/gen_issues.py --project pawnstorm > /dev/null
 echo "plan-only tests OK (no product code exists yet; acceptance IDs are all NOT_RUN)"

@@ -1,0 +1,46 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    # Stable required check name: "ci / verify". Do not rename (the ruleset requires it).
+    name: verify
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        if: hashFiles('package-lock.json') != ''
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: setup
+        run: bash scripts/setup.sh
+      - name: test
+        run: bash scripts/test.sh
+      - name: demo
+        run: bash scripts/demo.sh
+      - name: verify
+        run: bash scripts/verify.sh
+      - name: Upload failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-failure-diagnostics
+          path: |
+            test-results/**
+            playwright-report/**
+            artifacts/**
+            !artifacts/video/**
+          if-no-files-found: ignore
+          retention-days: 7
