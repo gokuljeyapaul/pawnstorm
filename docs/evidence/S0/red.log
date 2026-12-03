@@ -1,0 +1,667 @@
+# S0 RED — 2026-12-03T05:26:40Z — commit base 1206211 + uncommitted tests/stubs
+# Stubs export the planned signatures with empty behaviour; every failure below is an assertion on missing behaviour.
+
+$ npx vitest run --project fast --reporter=dot
+
+ RUN  v5.1.2 /home/user/pawnstorm
+
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx·xxxxxxxxxx·xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx··················xxxxxxxxxxxxxxxxxxxxxxxxxxxx·x·xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx·xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx✗ Build failed in 28ms
+error during build:
+Build failed with 1 error:
+
+[UNRESOLVED_ENTRY] Cannot resolve entry module index.html.
+
+    at aggregateBindingErrorsIntoJsError (file:///home/user/pawnstorm/node_modules/rolldown/dist/shared/error-z4CTM_u3.mjs:110:18)
+    at unwrapBindingResult (file:///home/user/pawnstorm/node_modules/rolldown/dist/shared/error-z4CTM_u3.mjs:78:128)
+    at #build (file:///home/user/pawnstorm/node_modules/rolldown/dist/shared/rolldown-CiTwiklC.mjs:121:26)
+    at async buildEnvironment (file:///home/user/pawnstorm/node_modules/vite/dist/node/chunks/node.js:35240:66)
+    at async Object.build (file:///home/user/pawnstorm/node_modules/vite/dist/node/chunks/node.js:35680:19)
+    at async Object.buildApp (file:///home/user/pawnstorm/node_modules/vite/dist/node/chunks/node.js:35677:153)
+    at async CAC.<anonymous> (file:///home/user/pawnstorm/node_modules/vite/dist/node/cli.js:1032:3) {
+  errors: [Getter/Setter]
+}
+xx
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 589 ⎯⎯⎯⎯⎯⎯
+
+ FAIL  |fast| tests/unit/host.test.ts > A01 model manifest is pinned > config/models.json profiles reference manifest presets
+AssertionError: expected +0 to be 5 // Object.is equality
+
+- Expected
++ Received
+
+- 5
++ 0
+
+ ❯ tests/unit/host.test.ts:27:29
+     25|     const profiles = loadJson<{ profiles: { id: string; source: { type…
+     26|     const ids = new Set(manifest.map((m) => m.id));
+     27|     expect(profiles.length).toBe(manifest.length);
+       |                             ^
+     28|     for (const p of profiles) expect(p.source.type === 'preset' && ids…
+     29|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/570]⎯
+
+ FAIL  |fast| tests/unit/host.test.ts > A01 arena CLI > `npm run arena -- --help` prints usage offline (no proxy, no network)
+AssertionError: expected '' to match /--white/
+
+- Expected:
+/--white/
+
++ Received:
+""
+
+ ❯ tests/unit/host.test.ts:37:22
+     35|     const r = spawnSync('npm', ['run', '-s', 'arena', '--', '--help'],…
+     36|     expect(r.status).toBe(0);
+     37|     expect(r.stdout).toMatch(/--white/);
+       |                      ^
+     38|     expect(r.stdout).toMatch(/--black/);
+     39|     expect(r.stdout).toMatch(/--games/);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/570]⎯
+
+ FAIL  |fast| tests/unit/host.test.ts > A01 arena CLI > rejects an unknown seat with a clear message and exit code 2
+AssertionError: expected +0 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ tests/unit/host.test.ts:45:22
+     43|   it('rejects an unknown seat with a clear message and exit code 2', (…
+     44|     const r = spawnSync('npm', ['run', '-s', 'arena', '--', '--white',…
+     45|     expect(r.status).toBe(2);
+       |                      ^
+     46|     expect(r.stderr + r.stdout).toMatch(/unknown seat/i);
+     47|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/570]⎯
+
+ FAIL  |fast| tests/unit/host.test.ts > A01 arena CLI > plays ladder-only games without a browser and prints PGN, result and illegal-move count
+AssertionError: expected '' to match /\[White "ladder:L2"\]/
+
+- Expected:
+/\[White "ladder:L2"\]/
+
++ Received:
+""
+
+ ❯ tests/unit/host.test.ts:50:17
+     48|   it('plays ladder-only games without a browser and prints PGN, result…
+     49|     const out = execFileSync('npm', ['run', '-s', 'arena', '--', '--wh…
+     50|     expect(out).toMatch(/\[White "ladder:L2"\]/);
+       |                 ^
+     51|     expect(out).toMatch(/\[Black "ladder:L0"\]/);
+     52|     expect(out).toMatch(/illegal moves: 0/i);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/570]⎯
+
+ FAIL  |fast| tests/unit/host.test.ts > A01 the app builds > vite build produces index.html and assets
+Error: Command failed: npx vite build --outDir /tmp/pawnstorm-dist-SrYbQJ --emptyOutDir --logLevel error
+✗ Build failed in 28ms
+error during build:
+Build failed with 1 error:
+
+[UNRESOLVED_ENTRY] Cannot resolve entry module index.html.
+
+    at aggregateBindingErrorsIntoJsError (file:///home/user/pawnstorm/node_modules/rolldown/dist/shared/error-z4CTM_u3.mjs:110:18)
+    at unwrapBindingResult (file:///home/user/pawnstorm/node_modules/rolldown/dist/shared/error-z4CTM_u3.mjs:78:128)
+    at #build (file:///home/user/pawnstorm/node_modules/rolldown/dist/shared/rolldown-CiTwiklC.mjs:121:26)
+    at async buildEnvironment (file:///home/user/pawnstorm/node_modules/vite/dist/node/chunks/node.js:35240:66)
+    at async Object.build (file:///home/user/pawnstorm/node_modules/vite/dist/node/chunks/node.js:35680:19)
+    at async Object.buildApp (file:///home/user/pawnstorm/node_modules/vite/dist/node/chunks/node.js:35677:153)
+    at async CAC.<anonymous> (file:///home/user/pawnstorm/node_modules/vite/dist/node/cli.js:1032:3) {
+  errors: [Getter/Setter]
+}
+
+ ❯ aggregateBindingErrorsIntoJsError node_modules/rolldown/dist/shared/error-z4CTM_u3.mjs:110:18
+ ❯ unwrapBindingResult node_modules/rolldown/dist/shared/error-z4CTM_u3.mjs:78:128
+ ❯ #build node_modules/rolldown/dist/shared/rolldown-CiTwiklC.mjs:121:26
+ ❯ buildEnvironment node_modules/vite/dist/node/chunks/node.js:35240:66
+ ❯ Object.build node_modules/vite/dist/node/chunks/node.js:35680:19
+ ❯ Object.buildApp node_modules/vite/dist/node/chunks/node.js:35677:153
+ ❯ tests/unit/host.test.ts:60:5
+     58|   it('vite build produces index.html and assets', () => {
+     59|     const out = mkdtempSync(path.join(tmpdir(), 'pawnstorm-dist-'));
+     60|     execFileSync('npx', ['vite', 'build', '--outDir', out, '--emptyOut…
+       |     ^
+     61|     expect(existsSync(path.join(out, 'index.html'))).toBe(true);
+     62|     expect(readFileSync(path.join(out, 'index.html'), 'utf8')).toMatch…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/570]⎯
+
+ FAIL  |fast| tests/unit/ladder.test.ts > A06 L0 random mover > only plays legal moves on every fixture position
+AssertionError: expected [ 'Kd1', 'Kf1', 'O-O', 'O-O-O', …(21) ] to include ''
+ ❯ tests/unit/ladder.test.ts:16:55
+     14|     const rng = makeRng(42);
+     15|     for (const p of positions.filter((x) => !x.outcome.over && !x.move…
+     16|       for (let i = 0; i < 5; i++) expect(p.legal_san).toContain(ladder…
+       |                                                       ^
+     17|     }
+     18|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/570]⎯
+
+ FAIL  |fast| tests/unit/ladder.test.ts > A06 L0 random mover > chooses uniformly (chi-square, 20 moves x 1000 draws, p > 0.001)
+AssertionError: expected 1 to be 20 // Object.is equality
+
+- Expected
++ Received
+
+- 20
++ 1
+
+ ❯ tests/unit/ladder.test.ts:25:25
+     23|     const N = 20000;
+     24|     for (let i = 0; i < N; i++) { const m = ladderMove('L0', fen, rng)…
+     25|     expect(counts.size).toBe(20);
+       |                         ^
+     26|     const e = N / 20;
+     27|     const chi = [...counts.values()].reduce((s, c) => s + (c - e) ** 2…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/570]⎯
+
+ FAIL  |fast| tests/unit/ladder.test.ts > A06 L1 greedy > always takes the best immediate material (oracle set) on every fixture position
+AssertionError: castle-all : expected [ 'a1b1', 'a1c1', 'a1d1', …(22) ] to include undefined
+ ❯ tests/unit/ladder.test.ts:37:51
+     35|     for (const p of positions.filter((x) => !x.outcome.over && !x.move…
+     36|       const san = ladderMove('L1', p.fen, rng);
+     37|       expect(p.greedy_best_uci, `${p.id} ${san}`).toContain(uciOf(p.fe…
+       |                                                   ^
+     38|     }
+     39|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/570]⎯
+
+ FAIL  |fast| tests/unit/ladder.test.ts > A06 L2/L3 find mates > L2 and L3 mate in 1: m1-01
+AssertionError: expected [ 'f7c7', 'f7d7' ] to include undefined
+ ❯ tests/unit/ladder.test.ts:47:29
+     45|   it('has mate fixtures', () => { expect(m1.length).toBeGreaterThanOrE…
+     46|   it.each(m1.map((m) => [m.id, m] as const))('L2 and L3 mate in 1: %s'…
+     47|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L2', m.…
+       |                             ^
+     48|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L3', m.…
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/570]⎯
+
+ FAIL  |fast| tests/unit/ladder.test.ts > A06 L2/L3 find mates > L2 and L3 mate in 1: m1-02
+AssertionError: expected [ 'e3g5' ] to include undefined
+ ❯ tests/unit/ladder.test.ts:47:29
+     45|   it('has mate fixtures', () => { expect(m1.length).toBeGreaterThanOrE…
+     46|   it.each(m1.map((m) => [m.id, m] as const))('L2 and L3 mate in 1: %s'…
+     47|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L2', m.…
+       |                             ^
+     48|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L3', m.…
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/570]⎯
+
+ FAIL  |fast| tests/unit/ladder.test.ts > A06 L2/L3 find mates > L2 and L3 mate in 1: m1-03
+AssertionError: expected [ 'f2b6' ] to include undefined
+ ❯ tests/unit/ladder.test.ts:47:29
+     45|   it('has mate fixtures', () => { expect(m1.length).toBeGreaterThanOrE…
+     46|   it.each(m1.map((m) => [m.id, m] as const))('L2 and L3 mate in 1: %s'…
+     47|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L2', m.…
+       |                             ^
+     48|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L3', m.…
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/570]⎯
+
+ FAIL  |fast| tests/unit/ladder.test.ts > A06 L2/L3 find mates > L2 and L3 mate in 1: m1-04
+AssertionError: expected [ 'b1a2', 'b1b3', 'b1b5' ] to include undefined
+ ❯ tests/unit/ladder.test.ts:47:29
+     45|   it('has mate fixtures', () => { expect(m1.length).toBeGreaterThanOrE…
+     46|   it.each(m1.map((m) => [m.id, m] as const))('L2 and L3 mate in 1: %s'…
+     47|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L2', m.…
+       |                             ^
+     48|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L3', m.…
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/570]⎯
+
+ FAIL  |fast| tests/unit/ladder.test.ts > A06 L2/L3 find mates > L2 and L3 mate in 1: m1-05
+AssertionError: expected [ 'a7a1' ] to include undefined
+ ❯ tests/unit/ladder.test.ts:47:29
+     45|   it('has mate fixtures', () => { expect(m1.length).toBeGreaterThanOrE…
+     46|   it.each(m1.map((m) => [m.id, m] as const))('L2 and L3 mate in 1: %s'…
+     47|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L2', m.…
+       |                             ^
+     48|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L3', m.…
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/570]⎯
+
+ FAIL  |fast| tests/unit/ladder.test.ts > A06 L2/L3 find mates > L2 and L3 mate in 1: m1-06
+AssertionError: expected [ 'a3b3' ] to include undefined
+ ❯ tests/unit/ladder.test.ts:47:29
+     45|   it('has mate fixtures', () => { expect(m1.length).toBeGreaterThanOrE…
+     46|   it.each(m1.map((m) => [m.id, m] as const))('L2 and L3 mate in 1: %s'…
+     47|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L2', m.…
+       |                             ^
+     48|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L3', m.…
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/570]⎯
+
+ FAIL  |fast| tests/unit/ladder.test.ts > A06 L2/L3 find mates > L2 and L3 mate in 1: m1-07
+AssertionError: expected [ 'a2a8' ] to include undefined
+ ❯ tests/unit/ladder.test.ts:47:29
+     45|   it('has mate fixtures', () => { expect(m1.length).toBeGreaterThanOrE…
+     46|   it.each(m1.map((m) => [m.id, m] as const))('L2 and L3 mate in 1: %s'…
+     47|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L2', m.…
+       |                             ^
+     48|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L3', m.…
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/570]⎯
+
+ FAIL  |fast| tests/unit/ladder.test.ts > A06 L2/L3 find mates > L2 and L3 mate in 1: m1-08
+AssertionError: expected [ 'd7f5' ] to include undefined
+ ❯ tests/unit/ladder.test.ts:47:29
+     45|   it('has mate fixtures', () => { expect(m1.length).toBeGreaterThanOrE…
+     46|   it.each(m1.map((m) => [m.id, m] as const))('L2 and L3 mate in 1: %s'…
+     47|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L2', m.…
+       |                             ^
+     48|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L3', m.…
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/570]⎯
+
+ FAIL  |fast| tests/unit/ladder.test.ts > A06 L2/L3 find mates > L2 and L3 mate in 1: m1-09
+AssertionError: expected [ 'a6h6' ] to include undefined
+ ❯ tests/unit/ladder.test.ts:47:29
+     45|   it('has mate fixtures', () => { expect(m1.length).toBeGreaterThanOrE…
+     46|   it.each(m1.map((m) => [m.id, m] as const))('L2 and L3 mate in 1: %s'…
+     47|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L2', m.…
+       |                             ^
+     48|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L3', m.…
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/570]⎯
+
+ FAIL  |fast| tests/unit/ladder.test.ts > A06 L2/L3 find mates > L2 and L3 mate in 1: m1-10
+AssertionError: expected [ 'd4d1' ] to include undefined
+ ❯ tests/unit/ladder.test.ts:47:29
+     45|   it('has mate fixtures', () => { expect(m1.length).toBeGreaterThanOrE…
+     46|   it.each(m1.map((m) => [m.id, m] as const))('L2 and L3 mate in 1: %s'…
+     47|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L2', m.…
+       |                             ^
+     48|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L3', m.…
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/570]⎯
+
+ FAIL  |fast| tests/unit/ladder.test.ts > A06 L2/L3 find mates > L2 and L3 mate in 1: m1-11
+AssertionError: expected [ 'd8h4' ] to include undefined
+ ❯ tests/unit/ladder.test.ts:47:29
+     45|   it('has mate fixtures', () => { expect(m1.length).toBeGreaterThanOrE…
+     46|   it.each(m1.map((m) => [m.id, m] as const))('L2 and L3 mate in 1: %s'…
+     47|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L2', m.…
+       |                             ^
+     48|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L3', m.…
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/570]⎯
+
+ FAIL  |fast| tests/unit/ladder.test.ts > A06 L2/L3 find mates > L2 and L3 mate in 1: m1-12
+AssertionError: expected [ 'b1b8' ] to include undefined
+ ❯ tests/unit/ladder.test.ts:47:29
+     45|   it('has mate fixtures', () => { expect(m1.length).toBeGreaterThanOrE…
+     46|   it.each(m1.map((m) => [m.id, m] as const))('L2 and L3 mate in 1: %s'…
+     47|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L2', m.…
+       |                             ^
+     48|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L3', m.…
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/570]⎯
+
+ FAIL  |fast| tests/unit/ladder.test.ts > A06 L2/L3 find mates > L2 and L3 mate in 1: m1-13
+AssertionError: expected [ 'c2h2' ] to include undefined
+ ❯ tests/unit/ladder.test.ts:47:29
+     45|   it('has mate fixtures', () => { expect(m1.length).toBeGreaterThanOrE…
+     46|   it.each(m1.map((m) => [m.id, m] as const))('L2 and L3 mate in 1: %s'…
+     47|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L2', m.…
+       |                             ^
+     48|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L3', m.…
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/570]⎯
+
+ FAIL  |fast| tests/unit/ladder.test.ts > A06 L2/L3 find mates > L2 and L3 mate in 1: m1-14
+AssertionError: expected [ 'c3h3' ] to include undefined
+ ❯ tests/unit/ladder.test.ts:47:29
+     45|   it('has mate fixtures', () => { expect(m1.length).toBeGreaterThanOrE…
+     46|   it.each(m1.map((m) => [m.id, m] as const))('L2 and L3 mate in 1: %s'…
+     47|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L2', m.…
+       |                             ^
+     48|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L3', m.…
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/570]⎯
+
+ FAIL  |fast| tests/unit/ladder.test.ts > A06 L2/L3 find mates > L2 and L3 mate in 1: m1-15
+AssertionError: expected [ 'c1c4' ] to include undefined
+ ❯ tests/unit/ladder.test.ts:47:29
+     45|   it('has mate fixtures', () => { expect(m1.length).toBeGreaterThanOrE…
+     46|   it.each(m1.map((m) => [m.id, m] as const))('L2 and L3 mate in 1: %s'…
+     47|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L2', m.…
+       |                             ^
+     48|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L3', m.…
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/570]⎯
+
+ FAIL  |fast| tests/unit/ladder.test.ts > A06 L2/L3 find mates > L2 and L3 mate in 1: m1-16
+AssertionError: expected [ 'h6h8' ] to include undefined
+ ❯ tests/unit/ladder.test.ts:47:29
+     45|   it('has mate fixtures', () => { expect(m1.length).toBeGreaterThanOrE…
+     46|   it.each(m1.map((m) => [m.id, m] as const))('L2 and L3 mate in 1: %s'…
+     47|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L2', m.…
+       |                             ^
+     48|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L3', m.…
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/570]⎯
+
+ FAIL  |fast| tests/unit/ladder.test.ts > A06 L2/L3 find mates > L2 and L3 mate in 1: m1-17
+AssertionError: expected [ 'c2c1' ] to include undefined
+ ❯ tests/unit/ladder.test.ts:47:29
+     45|   it('has mate fixtures', () => { expect(m1.length).toBeGreaterThanOrE…
+     46|   it.each(m1.map((m) => [m.id, m] as const))('L2 and L3 mate in 1: %s'…
+     47|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L2', m.…
+       |                             ^
+     48|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L3', m.…
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/570]⎯
+
+ FAIL  |fast| tests/unit/ladder.test.ts > A06 L2/L3 find mates > L2 and L3 mate in 1: m1-18
+AssertionError: expected [ 'a1a3' ] to include undefined
+ ❯ tests/unit/ladder.test.ts:47:29
+     45|   it('has mate fixtures', () => { expect(m1.length).toBeGreaterThanOrE…
+     46|   it.each(m1.map((m) => [m.id, m] as const))('L2 and L3 mate in 1: %s'…
+     47|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L2', m.…
+       |                             ^
+     48|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L3', m.…
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/570]⎯
+
+ FAIL  |fast| tests/unit/ladder.test.ts > A06 L2/L3 find mates > L2 and L3 mate in 1: m1-19
+AssertionError: expected [ 'a8b8' ] to include undefined
+ ❯ tests/unit/ladder.test.ts:47:29
+     45|   it('has mate fixtures', () => { expect(m1.length).toBeGreaterThanOrE…
+     46|   it.each(m1.map((m) => [m.id, m] as const))('L2 and L3 mate in 1: %s'…
+     47|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L2', m.…
+       |                             ^
+     48|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L3', m.…
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/570]⎯
+
+ FAIL  |fast| tests/unit/ladder.test.ts > A06 L2/L3 find mates > L2 and L3 mate in 1: m1-20
+AssertionError: expected [ 'b2b1' ] to include undefined
+ ❯ tests/unit/ladder.test.ts:47:29
+     45|   it('has mate fixtures', () => { expect(m1.length).toBeGreaterThanOrE…
+     46|   it.each(m1.map((m) => [m.id, m] as const))('L2 and L3 mate in 1: %s'…
+     47|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L2', m.…
+       |                             ^
+     48|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L3', m.…
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/570]⎯
+
+ FAIL  |fast| tests/unit/ladder.test.ts > A06 L2/L3 find mates > L3 mate in 2: m2-01
+ FAIL  |fast| tests/unit/ladder.test.ts > A06 L2/L3 find mates > L3 mate in 2: m2-07
+AssertionError: expected [ 'f1f2' ] to include undefined
+ ❯ tests/unit/ladder.test.ts:51:29
+     49|   });
+     50|   it.each(m2.map((m) => [m.id, m] as const))('L3 mate in 2: %s', (_id,…
+     51|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L3', m.…
+       |                             ^
+     52|   });
+     53| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/570]⎯
+
+ FAIL  |fast| tests/unit/ladder.test.ts > A06 L2/L3 find mates > L3 mate in 2: m2-02
+AssertionError: expected [ 'c2c3' ] to include undefined
+ ❯ tests/unit/ladder.test.ts:51:29
+     49|   });
+     50|   it.each(m2.map((m) => [m.id, m] as const))('L3 mate in 2: %s', (_id,…
+     51|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L3', m.…
+       |                             ^
+     52|   });
+     53| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/570]⎯
+
+ FAIL  |fast| tests/unit/ladder.test.ts > A06 L2/L3 find mates > L3 mate in 2: m2-03
+AssertionError: expected [ 'c5c6', 'h5f3' ] to include undefined
+ ❯ tests/unit/ladder.test.ts:51:29
+     49|   });
+     50|   it.each(m2.map((m) => [m.id, m] as const))('L3 mate in 2: %s', (_id,…
+     51|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L3', m.…
+       |                             ^
+     52|   });
+     53| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/570]⎯
+
+ FAIL  |fast| tests/unit/ladder.test.ts > A06 L2/L3 find mates > L3 mate in 2: m2-04
+AssertionError: expected [ 'f1f4' ] to include undefined
+ ❯ tests/unit/ladder.test.ts:51:29
+     49|   });
+     50|   it.each(m2.map((m) => [m.id, m] as const))('L3 mate in 2: %s', (_id,…
+     51|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L3', m.…
+       |                             ^
+     52|   });
+     53| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/570]⎯
+
+ FAIL  |fast| tests/unit/ladder.test.ts > A06 L2/L3 find mates > L3 mate in 2: m2-05
+AssertionError: expected [ 'c7c8q' ] to include undefined
+ ❯ tests/unit/ladder.test.ts:51:29
+     49|   });
+     50|   it.each(m2.map((m) => [m.id, m] as const))('L3 mate in 2: %s', (_id,…
+     51|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L3', m.…
+       |                             ^
+     52|   });
+     53| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/570]⎯
+
+ FAIL  |fast| tests/unit/ladder.test.ts > A06 L2/L3 find mates > L3 mate in 2: m2-06
+AssertionError: expected [ 'd8b8' ] to include undefined
+ ❯ tests/unit/ladder.test.ts:51:29
+     49|   });
+     50|   it.each(m2.map((m) => [m.id, m] as const))('L3 mate in 2: %s', (_id,…
+     51|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L3', m.…
+       |                             ^
+     52|   });
+     53| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/570]⎯
+
+ FAIL  |fast| tests/unit/ladder.test.ts > A06 L2/L3 find mates > L3 mate in 2: m2-08
+AssertionError: expected [ 'd8f8' ] to include undefined
+ ❯ tests/unit/ladder.test.ts:51:29
+     49|   });
+     50|   it.each(m2.map((m) => [m.id, m] as const))('L3 mate in 2: %s', (_id,…
+     51|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L3', m.…
+       |                             ^
+     52|   });
+     53| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/570]⎯
+
+ FAIL  |fast| tests/unit/ladder.test.ts > A06 L2/L3 find mates > L3 mate in 2: m2-09
+AssertionError: expected [ 'g8d8' ] to include undefined
+ ❯ tests/unit/ladder.test.ts:51:29
+     49|   });
+     50|   it.each(m2.map((m) => [m.id, m] as const))('L3 mate in 2: %s', (_id,…
+     51|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L3', m.…
+       |                             ^
+     52|   });
+     53| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/570]⎯
+
+ FAIL  |fast| tests/unit/ladder.test.ts > A06 L2/L3 find mates > L3 mate in 2: m2-10
+AssertionError: expected [ 'c5c6', 'f8f7' ] to include undefined
+ ❯ tests/unit/ladder.test.ts:51:29
+     49|   });
+     50|   it.each(m2.map((m) => [m.id, m] as const))('L3 mate in 2: %s', (_id,…
+     51|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L3', m.…
+       |                             ^
+     52|   });
+     53| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/570]⎯
+
+ FAIL  |fast| tests/unit/ladder.test.ts > A06 L2/L3 find mates > L3 mate in 2: m2-11
+AssertionError: expected [ 'f2g2' ] to include undefined
+ ❯ tests/unit/ladder.test.ts:51:29
+     49|   });
+     50|   it.each(m2.map((m) => [m.id, m] as const))('L3 mate in 2: %s', (_id,…
+     51|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L3', m.…
+       |                             ^
+     52|   });
+     53| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/570]⎯
+
+ FAIL  |fast| tests/unit/ladder.test.ts > A06 L2/L3 find mates > L3 mate in 2: m2-12
+AssertionError: expected [ 'd4c5' ] to include undefined
+ ❯ tests/unit/ladder.test.ts:51:29
+     49|   });
+     50|   it.each(m2.map((m) => [m.id, m] as const))('L3 mate in 2: %s', (_id,…
+     51|     expect(m.solutions_uci).toContain(uciOf(m.fen, ladderMove('L3', m.…
+       |                             ^
+     52|   });
+     53| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/570]⎯
+
+ FAIL  |fast| tests/unit/ladder.test.ts > A06 L3 vs L1 over 40 games (20 openings, colours swapped) > L3 scores at least 70%
+AssertionError: expected 0.5 to be greater than or equal to 0.7
+ ❯ tests/unit/ladder.test.ts:67:24
+     65|       }
+     66|     }
+     67|     expect(score / 40).toBeGreaterThanOrEqual(0.7);
+       |                        ^
+     68|   }, 1_200_000);
+     69| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/570]⎯
+
+ FAIL  |fast| tests/unit/parser.test.ts > A03 move parser: fixture replies > r001 clean_san
+ FAIL  |fast| tests/unit/parser.test.ts > A03 move parser: fixture replies > r307 special
+AssertionError: "Rg1": expected { ok: false, error: 'no_move', …(1) } to match object { ok: true, san: 'Rg1' }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "ok": true,
+-   "san": "Rg1",
++   "ok": false,
+  }
+
+ ❯ tests/unit/parser.test.ts:16:44
+     14|     const got = parseReply(r.reply, r.fen);
+     15|     if (r.expect.ok) {
+     16|       expect(got, JSON.stringify(r.reply)).toMatchObject({ ok: true, s…
+       |                                            ^
+     17|       if (r.reason_contains && got.ok) expect(got.reason).toContain(r.…
+     18|     } else {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/570]⎯
+
+ FAIL  |fast| tests/unit/parser.test.ts > A03 move parser: fixture replies > r002 uci
+AssertionError: "h1g1": expected { ok: false, error: 'no_move', …(1) } to match object { ok: true, san: 'Rg1' }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "ok": true,
+-   "san": "Rg1",
++   "ok": false,
+  }
+
+... [10943 lines of further assertion failures trimmed for size; the summary follows] ...
+
+
+
+ Test Files  6 failed (6)
+      Tests  589 failed | 23 passed (612)
+   Start at  05:26:41
+   Duration  1.43s (tests 90%, import 6%, transform 3%, worker 1%)
+
+exit_code=1
+
+$ npx vitest run --project slow --reporter=dot
+
+ RUN  v5.1.2 /home/user/pawnstorm
+
+x
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |slow| tests/slow/tokenizer.test.ts > A07 prompt fits each preset context (real tokenizer) > has presets to check
+AssertionError: expected 0 to be greater than or equal to 1
+ ❯ tests/slow/tokenizer.test.ts:23:62
+     21|
+     22| describe('A07 prompt fits each preset context (real tokenizer)', () =>…
+     23|   it('has presets to check', () => { expect(profiles.length).toBeGreat…
+       |                                                              ^
+     24|   for (const prof of profiles) {
+     25|     it(`${prof.id}: every fixture position fits n_ctx ${prof.contextLe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  05:26:43
+   Duration  881ms (import 62%, tests 29%, transform 8%, worker 1%)
+
+exit_code=1
+
+$ npx playwright test tests/e2e/arena.spec.ts
+
+Running 1 test using 1 worker
+
+
+
+  ✘  1 [chromium] › tests/e2e/arena.spec.ts:15:1 › A04 arena: preset:qwen2.5-0.5b vs ladder:L1, capped at 20 plies, every move legal, D10 metadata (253ms)
+
+
+  1) [chromium] › tests/e2e/arena.spec.ts:15:1 › A04 arena: preset:qwen2.5-0.5b vs ladder:L1, capped at 20 plies, every move legal, D10 metadata 
+
+    Error: ENOENT: no such file or directory, open '/tmp/arena-FatvH7/games.json'
+
+      19 |   console.log(r.stderr.slice(-2000));
+      20 |   expect(r.status).toBe(0);
+    > 21 |   const games = JSON.parse(readFileSync(out, 'utf8')) as GameRecord[];
+         |                            ^
+      22 |   expect(games).toHaveLength(1);
+      23 |   const g = games[0];
+      24 |   expect(g.moves.length).toBeGreaterThan(0);
+        at /home/user/pawnstorm/tests/e2e/arena.spec.ts:21:28
+
+    Error Context: test-results/arena-A04-arena-preset-qwe-f2a68-ery-move-legal-D10-metadata-chromium/error-context.md
+
+  1 failed
+    [chromium] › tests/e2e/arena.spec.ts:15:1 › A04 arena: preset:qwen2.5-0.5b vs ladder:L1, capped at 20 plies, every move legal, D10 metadata 
+exit_code=1

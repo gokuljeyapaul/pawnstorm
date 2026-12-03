@@ -1,0 +1,704 @@
+{
+ "meta": {
+  "generator": "tools/gen_fixtures.py",
+  "oracle": "python-chess 1.11.2 (host-only, GPL-3, never bundled)",
+  "seed": 20261203,
+  "note": "opening suite written for this project (D10); move lists are facts, verified legal by the oracle"
+ },
+ "openings": [
+  {
+   "id": "op-01",
+   "name": "Ruy Lopez",
+   "moves": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6",
+    "Bb5",
+    "a6"
+   ],
+   "fen": "r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4"
+  },
+  {
+   "id": "op-02",
+   "name": "Italian Game",
+   "moves": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6",
+    "Bc4",
+    "Bc5"
+   ],
+   "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4"
+  },
+  {
+   "id": "op-03",
+   "name": "Two Knights",
+   "moves": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6",
+    "Bc4",
+    "Nf6"
+   ],
+   "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4"
+  },
+  {
+   "id": "op-04",
+   "name": "Scotch",
+   "moves": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6",
+    "d4",
+    "exd4"
+   ],
+   "fen": "r1bqkbnr/pppp1ppp/2n5/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4"
+  },
+  {
+   "id": "op-05",
+   "name": "Four Knights",
+   "moves": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6",
+    "Nc3",
+    "Nf6"
+   ],
+   "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 4 4"
+  },
+  {
+   "id": "op-06",
+   "name": "Petrov",
+   "moves": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nf6",
+    "Nxe5",
+    "d6"
+   ],
+   "fen": "rnbqkb1r/ppp2ppp/3p1n2/4N3/4P3/8/PPPP1PPP/RNBQKB1R w KQkq - 0 4"
+  },
+  {
+   "id": "op-07",
+   "name": "Philidor",
+   "moves": [
+    "e4",
+    "e5",
+    "Nf3",
+    "d6",
+    "d4",
+    "Nf6"
+   ],
+   "fen": "rnbqkb1r/ppp2ppp/3p1n2/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 1 4"
+  },
+  {
+   "id": "op-08",
+   "name": "Vienna",
+   "moves": [
+    "e4",
+    "e5",
+    "Nc3",
+    "Nf6",
+    "f4",
+    "d5"
+   ],
+   "fen": "rnbqkb1r/ppp2ppp/5n2/3pp3/4PP2/2N5/PPPP2PP/R1BQKBNR w KQkq - 0 4"
+  },
+  {
+   "id": "op-09",
+   "name": "King's Gambit Accepted",
+   "moves": [
+    "e4",
+    "e5",
+    "f4",
+    "exf4",
+    "Nf3",
+    "g5"
+   ],
+   "fen": "rnbqkbnr/pppp1p1p/8/6p1/4Pp2/5N2/PPPP2PP/RNBQKB1R w KQkq - 0 4"
+  },
+  {
+   "id": "op-10",
+   "name": "Bishop's Opening",
+   "moves": [
+    "e4",
+    "e5",
+    "Bc4",
+    "Nf6",
+    "d3",
+    "c6"
+   ],
+   "fen": "rnbqkb1r/pp1p1ppp/2p2n2/4p3/2B1P3/3P4/PPP2PPP/RNBQK1NR w KQkq - 0 4"
+  },
+  {
+   "id": "op-11",
+   "name": "Sicilian Najdorf",
+   "moves": [
+    "e4",
+    "c5",
+    "Nf3",
+    "d6",
+    "d4",
+    "cxd4",
+    "Nxd4",
+    "Nf6",
+    "Nc3",
+    "a6"
+   ],
+   "fen": "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6"
+  },
+  {
+   "id": "op-12",
+   "name": "Sicilian Dragon",
+   "moves": [
+    "e4",
+    "c5",
+    "Nf3",
+    "d6",
+    "d4",
+    "cxd4",
+    "Nxd4",
+    "Nf6",
+    "Nc3",
+    "g6"
+   ],
+   "fen": "rnbqkb1r/pp2pp1p/3p1np1/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6"
+  },
+  {
+   "id": "op-13",
+   "name": "Sicilian Taimanov",
+   "moves": [
+    "e4",
+    "c5",
+    "Nf3",
+    "e6",
+    "d4",
+    "cxd4",
+    "Nxd4",
+    "Nc6"
+   ],
+   "fen": "r1bqkbnr/pp1p1ppp/2n1p3/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5"
+  },
+  {
+   "id": "op-14",
+   "name": "Sicilian Alapin",
+   "moves": [
+    "e4",
+    "c5",
+    "c3",
+    "Nf6",
+    "e5",
+    "Nd5"
+   ],
+   "fen": "rnbqkb1r/pp1ppppp/8/2pnP3/8/2P5/PP1P1PPP/RNBQKBNR w KQkq - 1 4"
+  },
+  {
+   "id": "op-15",
+   "name": "Closed Sicilian",
+   "moves": [
+    "e4",
+    "c5",
+    "Nc3",
+    "Nc6",
+    "g3",
+    "g6"
+   ],
+   "fen": "r1bqkbnr/pp1ppp1p/2n3p1/2p5/4P3/2N3P1/PPPP1P1P/R1BQKBNR w KQkq - 0 4"
+  },
+  {
+   "id": "op-16",
+   "name": "Sicilian Kan",
+   "moves": [
+    "e4",
+    "c5",
+    "Nf3",
+    "e6",
+    "d4",
+    "cxd4",
+    "Nxd4",
+    "a6"
+   ],
+   "fen": "rnbqkbnr/1p1p1ppp/p3p3/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 0 5"
+  },
+  {
+   "id": "op-17",
+   "name": "French Winawer",
+   "moves": [
+    "e4",
+    "e6",
+    "d4",
+    "d5",
+    "Nc3",
+    "Bb4"
+   ],
+   "fen": "rnbqk1nr/ppp2ppp/4p3/3p4/1b1PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 2 4"
+  },
+  {
+   "id": "op-18",
+   "name": "French Tarrasch",
+   "moves": [
+    "e4",
+    "e6",
+    "d4",
+    "d5",
+    "Nd2",
+    "Nf6"
+   ],
+   "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/3PP3/8/PPPN1PPP/R1BQKBNR w KQkq - 2 4"
+  },
+  {
+   "id": "op-19",
+   "name": "French Advance",
+   "moves": [
+    "e4",
+    "e6",
+    "d4",
+    "d5",
+    "e5",
+    "c5"
+   ],
+   "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4"
+  },
+  {
+   "id": "op-20",
+   "name": "Caro-Kann Classical",
+   "moves": [
+    "e4",
+    "c6",
+    "d4",
+    "d5",
+    "Nc3",
+    "dxe4",
+    "Nxe4",
+    "Bf5"
+   ],
+   "fen": "rn1qkbnr/pp2pppp/2p5/5b2/3PN3/8/PPP2PPP/R1BQKBNR w KQkq - 1 5"
+  },
+  {
+   "id": "op-21",
+   "name": "Caro-Kann Advance",
+   "moves": [
+    "e4",
+    "c6",
+    "d4",
+    "d5",
+    "e5",
+    "Bf5"
+   ],
+   "fen": "rn1qkbnr/pp2pppp/2p5/3pPb2/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 1 4"
+  },
+  {
+   "id": "op-22",
+   "name": "Pirc",
+   "moves": [
+    "e4",
+    "d6",
+    "d4",
+    "Nf6",
+    "Nc3",
+    "g6"
+   ],
+   "fen": "rnbqkb1r/ppp1pp1p/3p1np1/8/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4"
+  },
+  {
+   "id": "op-23",
+   "name": "Modern",
+   "moves": [
+    "e4",
+    "g6",
+    "d4",
+    "Bg7",
+    "Nc3",
+    "d6"
+   ],
+   "fen": "rnbqk1nr/ppp1ppbp/3p2p1/8/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4"
+  },
+  {
+   "id": "op-24",
+   "name": "Scandinavian",
+   "moves": [
+    "e4",
+    "d5",
+    "exd5",
+    "Qxd5",
+    "Nc3",
+    "Qa5"
+   ],
+   "fen": "rnb1kbnr/ppp1pppp/8/q7/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4"
+  },
+  {
+   "id": "op-25",
+   "name": "Alekhine",
+   "moves": [
+    "e4",
+    "Nf6",
+    "e5",
+    "Nd5",
+    "d4",
+    "d6"
+   ],
+   "fen": "rnbqkb1r/ppp1pppp/3p4/3nP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4"
+  },
+  {
+   "id": "op-26",
+   "name": "Queen's Gambit Declined",
+   "moves": [
+    "d4",
+    "d5",
+    "c4",
+    "e6",
+    "Nc3",
+    "Nf6"
+   ],
+   "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4"
+  },
+  {
+   "id": "op-27",
+   "name": "Queen's Gambit Accepted",
+   "moves": [
+    "d4",
+    "d5",
+    "c4",
+    "dxc4",
+    "Nf3",
+    "Nf6"
+   ],
+   "fen": "rnbqkb1r/ppp1pppp/5n2/8/2pP4/5N2/PP2PPPP/RNBQKB1R w KQkq - 2 4"
+  },
+  {
+   "id": "op-28",
+   "name": "Slav",
+   "moves": [
+    "d4",
+    "d5",
+    "c4",
+    "c6",
+    "Nf3",
+    "Nf6"
+   ],
+   "fen": "rnbqkb1r/pp2pppp/2p2n2/3p4/2PP4/5N2/PP2PPPP/RNBQKB1R w KQkq - 2 4"
+  },
+  {
+   "id": "op-29",
+   "name": "Semi-Slav",
+   "moves": [
+    "d4",
+    "d5",
+    "c4",
+    "c6",
+    "Nf3",
+    "Nf6",
+    "Nc3",
+    "e6"
+   ],
+   "fen": "rnbqkb1r/pp3ppp/2p1pn2/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 0 5"
+  },
+  {
+   "id": "op-30",
+   "name": "Tarrasch Defence",
+   "moves": [
+    "d4",
+    "d5",
+    "c4",
+    "e6",
+    "Nc3",
+    "c5"
+   ],
+   "fen": "rnbqkbnr/pp3ppp/4p3/2pp4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 4"
+  },
+  {
+   "id": "op-31",
+   "name": "King's Indian",
+   "moves": [
+    "d4",
+    "Nf6",
+    "c4",
+    "g6",
+    "Nc3",
+    "Bg7",
+    "e4",
+    "d6"
+   ],
+   "fen": "rnbqk2r/ppp1ppbp/3p1np1/8/2PPP3/2N5/PP3PPP/R1BQKBNR w KQkq - 0 5"
+  },
+  {
+   "id": "op-32",
+   "name": "Grunfeld",
+   "moves": [
+    "d4",
+    "Nf6",
+    "c4",
+    "g6",
+    "Nc3",
+    "d5"
+   ],
+   "fen": "rnbqkb1r/ppp1pp1p/5np1/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 4"
+  },
+  {
+   "id": "op-33",
+   "name": "Nimzo-Indian",
+   "moves": [
+    "d4",
+    "Nf6",
+    "c4",
+    "e6",
+    "Nc3",
+    "Bb4"
+   ],
+   "fen": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4"
+  },
+  {
+   "id": "op-34",
+   "name": "Queen's Indian",
+   "moves": [
+    "d4",
+    "Nf6",
+    "c4",
+    "e6",
+    "Nf3",
+    "b6"
+   ],
+   "fen": "rnbqkb1r/p1pp1ppp/1p2pn2/8/2PP4/5N2/PP2PPPP/RNBQKB1R w KQkq - 0 4"
+  },
+  {
+   "id": "op-35",
+   "name": "Bogo-Indian",
+   "moves": [
+    "d4",
+    "Nf6",
+    "c4",
+    "e6",
+    "Nf3",
+    "Bb4+"
+   ],
+   "fen": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/5N2/PP2PPPP/RNBQKB1R w KQkq - 2 4"
+  },
+  {
+   "id": "op-36",
+   "name": "Catalan",
+   "moves": [
+    "d4",
+    "Nf6",
+    "c4",
+    "e6",
+    "g3",
+    "d5"
+   ],
+   "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/6P1/PP2PP1P/RNBQKBNR w KQkq - 0 4"
+  },
+  {
+   "id": "op-37",
+   "name": "Benoni",
+   "moves": [
+    "d4",
+    "Nf6",
+    "c4",
+    "c5",
+    "d5",
+    "e6"
+   ],
+   "fen": "rnbqkb1r/pp1p1ppp/4pn2/2pP4/2P5/8/PP2PPPP/RNBQKBNR w KQkq - 0 4"
+  },
+  {
+   "id": "op-38",
+   "name": "Benko Gambit",
+   "moves": [
+    "d4",
+    "Nf6",
+    "c4",
+    "c5",
+    "d5",
+    "b5"
+   ],
+   "fen": "rnbqkb1r/p2ppppp/5n2/1ppP4/2P5/8/PP2PPPP/RNBQKBNR w KQkq - 0 4"
+  },
+  {
+   "id": "op-39",
+   "name": "Dutch Leningrad",
+   "moves": [
+    "d4",
+    "f5",
+    "g3",
+    "Nf6",
+    "Bg2",
+    "g6"
+   ],
+   "fen": "rnbqkb1r/ppppp2p/5np1/5p2/3P4/6P1/PPP1PPBP/RNBQK1NR w KQkq - 0 4"
+  },
+  {
+   "id": "op-40",
+   "name": "Dutch Stonewall",
+   "moves": [
+    "d4",
+    "f5",
+    "c4",
+    "Nf6",
+    "g3",
+    "e6"
+   ],
+   "fen": "rnbqkb1r/pppp2pp/4pn2/5p2/2PP4/6P1/PP2PP1P/RNBQKBNR w KQkq - 0 4"
+  },
+  {
+   "id": "op-41",
+   "name": "London System",
+   "moves": [
+    "d4",
+    "d5",
+    "Bf4",
+    "Nf6",
+    "e3",
+    "c5"
+   ],
+   "fen": "rnbqkb1r/pp2pppp/5n2/2pp4/3P1B2/4P3/PPP2PPP/RN1QKBNR w KQkq - 0 4"
+  },
+  {
+   "id": "op-42",
+   "name": "Trompowsky",
+   "moves": [
+    "d4",
+    "Nf6",
+    "Bg5",
+    "e6",
+    "e4",
+    "h6"
+   ],
+   "fen": "rnbqkb1r/pppp1pp1/4pn1p/6B1/3PP3/8/PPP2PPP/RN1QKBNR w KQkq - 0 4"
+  },
+  {
+   "id": "op-43",
+   "name": "Colle",
+   "moves": [
+    "d4",
+    "d5",
+    "Nf3",
+    "Nf6",
+    "e3",
+    "e6"
+   ],
+   "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/3P4/4PN2/PPP2PPP/RNBQKB1R w KQkq - 0 4"
+  },
+  {
+   "id": "op-44",
+   "name": "English Symmetrical",
+   "moves": [
+    "c4",
+    "c5",
+    "Nc3",
+    "Nc6",
+    "g3",
+    "g6"
+   ],
+   "fen": "r1bqkbnr/pp1ppp1p/2n3p1/2p5/2P5/2N3P1/PP1PPP1P/R1BQKBNR w KQkq - 0 4"
+  },
+  {
+   "id": "op-45",
+   "name": "English Reversed Sicilian",
+   "moves": [
+    "c4",
+    "e5",
+    "Nc3",
+    "Nf6",
+    "g3",
+    "d5"
+   ],
+   "fen": "rnbqkb1r/ppp2ppp/5n2/3pp3/2P5/2N3P1/PP1PPP1P/R1BQKBNR w KQkq - 0 4"
+  },
+  {
+   "id": "op-46",
+   "name": "Reti",
+   "moves": [
+    "Nf3",
+    "d5",
+    "c4",
+    "e6",
+    "g3",
+    "Nf6"
+   ],
+   "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/2P5/5NP1/PP1PPP1P/RNBQKB1R w KQkq - 1 4"
+  },
+  {
+   "id": "op-47",
+   "name": "King's Indian Attack",
+   "moves": [
+    "Nf3",
+    "d5",
+    "g3",
+    "Nf6",
+    "Bg2",
+    "c6"
+   ],
+   "fen": "rnbqkb1r/pp2pppp/2p2n2/3p4/8/5NP1/PPPPPPBP/RNBQK2R w KQkq - 0 4"
+  },
+  {
+   "id": "op-48",
+   "name": "Bird",
+   "moves": [
+    "f4",
+    "d5",
+    "Nf3",
+    "Nf6",
+    "e3",
+    "g6"
+   ],
+   "fen": "rnbqkb1r/ppp1pp1p/5np1/3p4/5P2/4PN2/PPPP2PP/RNBQKB1R w KQkq - 0 4"
+  },
+  {
+   "id": "op-49",
+   "name": "Larsen",
+   "moves": [
+    "b3",
+    "e5",
+    "Bb2",
+    "Nc6",
+    "e3",
+    "d5"
+   ],
+   "fen": "r1bqkbnr/ppp2ppp/2n5/3pp3/8/1P2P3/PBPP1PPP/RN1QKBNR w KQkq - 0 4"
+  },
+  {
+   "id": "op-50",
+   "name": "Ponziani",
+   "moves": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6",
+    "c3",
+    "Nf6"
+   ],
+   "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/4P3/2P2N2/PP1P1PPP/RNBQKB1R w KQkq - 1 4"
+  },
+  {
+   "id": "op-51",
+   "name": "Center Game",
+   "moves": [
+    "e4",
+    "e5",
+    "d4",
+    "exd4",
+    "Qxd4",
+    "Nc6"
+   ],
+   "fen": "r1bqkbnr/pppp1ppp/2n5/8/3QP3/8/PPP2PPP/RNB1KBNR w KQkq - 1 4"
+  },
+  {
+   "id": "op-52",
+   "name": "Owen",
+   "moves": [
+    "e4",
+    "b6",
+    "d4",
+    "Bb7",
+    "Bd3",
+    "e6"
+   ],
+   "fen": "rn1qkbnr/pbpp1ppp/1p2p3/8/3PP3/3B4/PPP2PPP/RNBQK1NR w KQkq - 0 4"
+  }
+ ]
+}
