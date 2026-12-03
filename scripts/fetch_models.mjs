@@ -4,6 +4,9 @@
 //   node scripts/fetch_models.mjs            # every model
 //   node scripts/fetch_models.mjs --ci       # only models marked "ci": true
 //   node scripts/fetch_models.mjs --id qwen2.5-0.5b
+// Test overrides (hermetic tests only): PAWNSTORM_MODEL_MANIFEST, PAWNSTORM_MODEL_DIR,
+// PAWNSTORM_MODEL_BASE_URL (instead of https://huggingface.co), PAWNSTORM_FETCH_ATTEMPTS,
+// PAWNSTORM_FETCH_BACKOFF_MS.
 import { createHash } from 'node:crypto';
 import { createReadStream, createWriteStream, existsSync, mkdirSync, renameSync, statSync, unlinkSync, readFileSync } from 'node:fs';
 import { pipeline } from 'node:stream/promises';
@@ -12,8 +15,12 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const manifest = JSON.parse(readFileSync(path.join(ROOT, 'scripts/model_manifest.json'), 'utf8'));
-const dir = path.join(ROOT, '.cache/models');
+const env = process.env;
+const manifest = JSON.parse(readFileSync(path.resolve(ROOT, env.PAWNSTORM_MODEL_MANIFEST ?? 'scripts/model_manifest.json'), 'utf8'));
+const dir = path.resolve(ROOT, env.PAWNSTORM_MODEL_DIR ?? '.cache/models');
+const baseUrl = env.PAWNSTORM_MODEL_BASE_URL ?? 'https://huggingface.co';
+const attempts = Number(env.PAWNSTORM_FETCH_ATTEMPTS ?? 6);
+const backoffMs = Number(env.PAWNSTORM_FETCH_BACKOFF_MS ?? 2000);
 mkdirSync(dir, { recursive: true });
 const args = process.argv.slice(2);
 let models = manifest.models;
@@ -42,9 +49,9 @@ for (const m of models) {
   const file = path.join(dir, m.file);
   const state = await verify(m, file);
   if (state === 'ok') { console.log(`[cached] ${m.id} ${m.file} sha256 ok`); continue; }
-  const url = `https://huggingface.co/${m.repo}/resolve/${m.revision}/${m.file}`;
+  const url = `${baseUrl}/${m.repo}/resolve/${m.revision}/${m.file}`;
   let ok = false;
-  for (let attempt = 1; attempt <= 6 && !ok; attempt++) {
+  for (let attempt = 1; attempt <= attempts && !ok; attempt++) {
     const t0 = Date.now();
     try {
       console.log(`[download] ${m.id} attempt ${attempt}: ${url}`);
@@ -59,7 +66,7 @@ for (const m of models) {
       ok = true;
     } catch (e) {
       console.log(`[retry] ${m.id}: ${e.message}`);
-      await sleep(Math.min(30000, 2000 * 2 ** attempt));
+      if (attempt < attempts) await sleep(Math.min(30000, backoffMs * 2 ** attempt));
     }
   }
   if (!ok) { console.log(`[FAIL] ${m.id} could not be downloaded and verified`); failed++; }

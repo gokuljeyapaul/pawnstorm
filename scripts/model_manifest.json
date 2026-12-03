@@ -18,7 +18,7 @@
         "player",
         "coach"
       ],
-      "ci": true
+      "ci": false
     },
     {
       "id": "qwen3-0.6b",
@@ -36,7 +36,7 @@
         "player",
         "coach"
       ],
-      "ci": false
+      "ci": true
     },
     {
       "id": "smollm2-360m",
@@ -93,5 +93,6 @@
       "ci": false
     }
   ],
-  "quant_decision": "Q4_0 for every preset: measured 109 vs 71 prompt tokens/s (Q4_0 vs Q4_K_M, Qwen2.5 0.5B, 4 threads, wllama 4.0.0 in headless Chromium, 2026-12-03); prompt processing dominates move latency in the browser. Q8_0 was only 8% faster and is outside D1 (<= Q4/Q5)."
+  "quant_decision": "Q4_0 for every preset: measured 109 vs 71 prompt tokens/s (Q4_0 vs Q4_K_M, Qwen2.5 0.5B, 4 threads, wllama 4.0.0 in headless Chromium, 2026-12-03); prompt processing dominates move latency in the browser. Q8_0 was only 8% faster and is outside D1 (<= Q4/Q5).",
+  "ci_note": "CI runs the real-model smoke with the best-scoring SLM of the S0 selection bench (docs/evidence/S0/model_selection.md); the default opponent is ladder:L1 because no SLM met the ship rule."
 }

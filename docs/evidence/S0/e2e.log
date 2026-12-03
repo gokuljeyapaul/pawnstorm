@@ -1,0 +1,376 @@
+# E2E/DEMO: uncapped observable result + scripts/demo.sh — 2026-12-03T09:08:29Z — 9be8a7b (+ working tree), source digest cb25247fb3886959635f12bce5592c80c69ba08aa0cfe2963e96f75cddd23e65
+$ npm run arena -- --white preset:qwen3-0.6b --black ladder:L1 --games 2 --quiet
+[arena] loaded qwen3-0.6b in 3225 ms
+[arena] game 1/2 model:qwen3-0.6b vs ladder:L1: 0-1 (forfeit_illegal, 12 plies)
+[arena] game 2/2 ladder:L1 vs model:qwen3-0.6b: 1-0 (forfeit_illegal, 115 plies)
+
+=== Game 1/2: model:qwen3-0.6b vs ladder:L1 — op-01 Ruy Lopez
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.03"]
+[Round "-"]
+[White "model:qwen3-0.6b"]
+[Black "ladder:L1"]
+[Result "0-1"]
+[Termination "forfeit_illegal"]
+[Opening "op-01 Ruy Lopez"]
+[WhiteModelId "qwen3-0.6b"]
+[WhiteModelName "Qwen3 0.6B"]
+[WhiteFile "Qwen3-0.6B-Q4_0.gguf"]
+[WhiteSha256 "33bcc57074ec7b6eada5a90651ee546ec0c2b271002c22baf9f1b2dd1e8f75cb"]
+[WhiteQuant "Q4_0"]
+[WhiteVerified "true"]
+[WhiteRuntime "wllama"]
+[WhiteRuntimeVersion "4.0.0"]
+[WhiteThreads "2"]
+[WhiteMultithread "true"]
+[WhiteNCtx "2048"]
+[WhiteTemperature "0"]
+[WhiteTopP "1"]
+[WhiteSeed "1"]
+[WhiteMaxTokens "48"]
+[WhiteMoveMode "listed"]
+[WhiteIllegalPolicy "benchmark"]
+[WhitePromptProfile "v1"]
+[WhiteAppVersion "0.1.0"]
+[WhiteDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[BlackBot "L1"]
+[BlackBotDescription "greedy: best immediate material, random tie-break"]
+[BlackSeed "1500"]
+[PawnstormGameIndex "0"]
+[PawnstormSeed "1000"]
+[PawnstormAppVersion "0.1.0"]
+[PawnstormMoveMode "listed"]
+[PawnstormIllegalPolicy "benchmark"]
+[PawnstormDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-01"]
+[PawnstormWallMs "58810"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxa6
+{I need to develop the board to support the Black king and provide a solid position for the remaining moves.}
+bxa6 5. Nxe5
+{I need to place my knight on e5 to attack the black king and disrupt his position.}
+Nxe5 6. Nc3
+{Nc3 is a legal move that provides a knight's move to the king, which is a common and effective move in the current position.}
+h5 0-1
+
+Result: 0-1 (forfeit_illegal, 12 plies)
+Illegal moves: 3 — model:qwen3-0.6b: 3 illegal/unparseable replies over 4 turns (first-try failures 1, flagged moves 0, forfeited)
+
+=== Game 2/2: ladder:L1 vs model:qwen3-0.6b — op-01 Ruy Lopez
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.03"]
+[Round "-"]
+[White "ladder:L1"]
+[Black "model:qwen3-0.6b"]
+[Result "1-0"]
+[Termination "forfeit_illegal"]
+[Opening "op-01 Ruy Lopez"]
+[WhiteBot "L1"]
+[WhiteBotDescription "greedy: best immediate material, random tie-break"]
+[WhiteSeed "1001"]
+[BlackModelId "qwen3-0.6b"]
+[BlackModelName "Qwen3 0.6B"]
+[BlackFile "Qwen3-0.6B-Q4_0.gguf"]
+[BlackSha256 "33bcc57074ec7b6eada5a90651ee546ec0c2b271002c22baf9f1b2dd1e8f75cb"]
+[BlackQuant "Q4_0"]
+[BlackVerified "true"]
+[BlackRuntime "wllama"]
+[BlackRuntimeVersion "4.0.0"]
+[BlackThreads "2"]
+[BlackMultithread "true"]
+[BlackNCtx "2048"]
+[BlackTemperature "0"]
+[BlackTopP "1"]
+[BlackSeed "1"]
+[BlackMaxTokens "48"]
+[BlackMoveMode "listed"]
+[BlackIllegalPolicy "benchmark"]
+[BlackPromptProfile "v1"]
+[BlackAppVersion "0.1.0"]
+[BlackDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[PawnstormGameIndex "1"]
+[PawnstormSeed "1001"]
+[PawnstormAppVersion "0.1.0"]
+[PawnstormMoveMode "listed"]
+[PawnstormIllegalPolicy "benchmark"]
+[PawnstormDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-01"]
+[PawnstormWallMs "939082"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6 Qh4
+{This move threatens to cut off White's king and provides a solid defense against Black's king.}
+5. Nxh4 Ra7
+{This move provides a solid defense and opens up potential for White to respond effectively.}
+6. Bxb7 Bxb7
+{Black can now play a move that threatens to end the game by placing the king on the b7 square, which is the last available position for the king.}
+7. c4 Bc5
+{This move provides a solid counter to White's potential to dominate the center, while also securing a flexible pawn structure for Black.}
+8. Qa4 Kd8
+{This move provides a solid defense and opens up potential for a powerful counterattack.}
+9. Qxd7+ Kxd7
+{The knight is in a position to attack the king, and the bishop is in a vulnerable position to support the king. This move allows Black to take advantage of the king's weakness and end the game}
+10. h3 Nf6
+{This move provides a solid defense and a potential pawn to move to, which is a strategic move to protect the king and prepare for future threats.}
+11. Rh2 Rg8
+{This move provides a solid defense and opens up potential for a powerful counterattack.}
+12. g4 Rf8
+{This move provides a solid defense and opens up potential for a powerful counterattack.}
+13. b3 Rg8
+{The position is in a position to maximize the chances of a winning move, especially with the opponent's pieces already in the center.}
+14. Ng2 Rb8
+{The position is in a position where a knight's move to Rb8 is optimal to continue the game and maintain a strong position.}
+15. b4 Rf8
+{The position is in a position where the opponent has a strong central control, and playing Rf8 will provide a solid defense and a potential for a quick win.}
+16. bxc5 Rg8
+{The position is in a position to develop a knight and attack the white king, which is a strong position for Black.}
+17. Nf4 Rf8
+{The position is in a position where a knight's move to Rf8 is optimal to continue the game and maintain a dynamic balance of pieces.}
+18. Ba3 Rg8
+{The position is in a position where a knight is already on the edge, and playing Rg8 provides a way to control the center and potentially develop a pawn.}
+19. d4 Rf8
+{The position is in a critical position to maximize the chances of a winning move, as Black has already made several moves that threaten to end the game.}
+20. dxe5 Rg8
+{The position is in a critical position to develop a knight and threaten to capture the king.}
+21. exf6 Rf8
+{The position is in a critical position to maximize the chances of a winning move, as the opponent has already made several moves that threaten to end the game.}
+22. fxg7 Rg8
+{The position is in a position where a knight's move to Rg8 is optimal to continue the game and maintain a dynamic flow.}
+23. Kd1 Rf8
+{Rf8 is a legal move that provides a pawn to the king and helps maintain the game's flow.}
+24. gxf8=Q Ra8
+{Ra8 is a legal move that provides a pawn to the king and can be used to develop the king into a more active position.}
+25. Qxa8 Bc6
+{Black can now play a move that leads to a forced win by playing Bc6, which is a legal move and results in a forced win.}
+26. Qxc6+ Kc8
+{This move provides a solid defense and opens up potential for a powerful counterattack.}
+27. Qxa6+ Kd8
+{The position is in a critical position to develop a knight and threaten a pawn break.}
+28. Nh5 Kd7
+{The position is in a critical position to develop a knight and control the center, which is a key move for Black.}
+29. Qb7 Kd8
+{The position is in a critical position to develop a knight and threaten to take the king's rook.}
+30. Qxc7+ Kxc7
+{This move threatens to end the game by forcing a forced win for Black, as it is the last legal move available.}
+31. Kc2 Kb8
+{Black can now play Kb8 to continue the game and challenge White's king.} 32.
+Kc3 Kc8
+{The position is in a critical position to prevent White from gaining control, and the Black king is in a vulnerable position to defend against White's aggressive moves.}
+33. Kd2 Kd8
+{The position is in a critical position to force a win, and the opponent is forced to respond to a potential threat.}
+34. Kd3 Kd7
+{The position is in a critical position to maximize the chances of a winning move, and the current state of the game is such that a direct and effective response is needed.}
+35. f4 Kc8
+{The position is in a critical position to develop a strong counterattack, and Kc8 is the most effective move to initiate a decisive counterattack.}
+36. Rd2 Kd8
+{The position is in a critical position to force a win, and the opponent is forced to respond to a potential threat.}
+37. Kd4 Kd7
+{The position is in a critical position to force a win, and the opponent has already made several moves that have already taken control of the board.}
+38. Rf2 Kc8
+{The position is in a critical position to force a win, and the opponent has a strong chance to respond.}
+39. Nf6 Kd8
+{The position is in a critical position to force a win, and the opponent has a strong chance to respond.}
+40. Nxh7 Kd7
+{The position is in a critical position to force a win, and the opponent has limited liberties.}
+41. f5 Kc8
+{The position is in a critical position to continue the game, and the opponent has a strong chance to respond.}
+42. Ng5 Kd8
+{The position is in a critical position to maximize the chances of a winning move, and Kd8 is the best immediate move to achieve this.}
+43. Nxf7+ Kc7
+{The position is in a critical position to continue the game, and the Black king is in a position to attack the white king.}
+44. Ke5 Kb8
+{The position is in a critical position to continue the game, and the opponent has a strong chance to respond.}
+45. Rf4 Kc8
+{The position is in a critical position to continue the game, and the opponent has a strong chance to respond.}
+46. Nd8 Kd7
+{The position is in a critical position to force a win, and the opponent is forced to respond to a potential threat.}
+47. Nd2 Kc8
+{Kc8 is a legal move that allows Black to continue the game in a position where White is trying to dominate the board.}
+48. f6 Kd7
+{The position is in a critical position where a knight's move to d7 is the most effective way to continue the game and prevent a white threat.}
+49. h4 Kc8
+{The position is in a critical position where a knight's move to Kc8 is the best immediate response to prevent further threats and maintain control.}
+50. Rg1 Kc7
+{The position is in a critical position where a knight's move to Kc7 is the most effective way to continue the game and force a win.}
+51. Nf3 Kxd8
+{The position is in a critical position where a knight's move to Kd8 is the best immediate response to prevent further loss and maintain control.}
+52. Rb1 Kd7
+{The position is in a critical position where a knight's move to Kd7 is the best immediate response to prevent further loss and maintain control.}
+53. Rf5 Kc8
+{The position is in a critical position where Black can respond to White's threats to continue the game, and Kc8 is a valid legal move to maintain control.}
+54. Ng1 Kd8
+{The position is in a critical position where Black can respond to White's threats with a strong and decisive move to maintain control.}
+55. g5 Kd7
+{The position is in a critical position where Black can respond to White's threats with a strong and decisive move to maintain control.}
+56. Rb2 Kc8
+{The position is in a critical position where Black can respond to White's threats with a strong and decisive move to maintain control.}
+57. g6 Kd8
+{The position is in a critical position where Black can respond to White's threats with a strong and decisive move to maintain control.}
+58. Ne2 1-0
+
+Result: 1-0 (forfeit_illegal, 115 plies)
+Illegal moves: 3 — model:qwen3-0.6b: 3 illegal/unparseable replies over 55 turns (first-try failures 1, flagged moves 0, forfeited)
+
+Total illegal moves: 6
+exit_code=0
+
+$ bash scripts/demo.sh
+[arena] loaded qwen3-0.6b in 2835 ms
+[arena] game 1/2 model:qwen3-0.6b vs ladder:L1: 1/2-1/2 (adjudication_max_plies, 20 plies)
+[arena] game 2/2 ladder:L1 vs model:qwen3-0.6b: 1/2-1/2 (adjudication_max_plies, 20 plies)
+
+=== Game 1/2: model:qwen3-0.6b vs ladder:L1 — op-01 Ruy Lopez
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.03"]
+[Round "-"]
+[White "model:qwen3-0.6b"]
+[Black "ladder:L1"]
+[Result "1/2-1/2"]
+[Termination "adjudication_max_plies"]
+[Opening "op-01 Ruy Lopez"]
+[WhiteModelId "qwen3-0.6b"]
+[WhiteModelName "Qwen3 0.6B"]
+[WhiteFile "Qwen3-0.6B-Q4_0.gguf"]
+[WhiteSha256 "33bcc57074ec7b6eada5a90651ee546ec0c2b271002c22baf9f1b2dd1e8f75cb"]
+[WhiteQuant "Q4_0"]
+[WhiteVerified "true"]
+[WhiteRuntime "wllama"]
+[WhiteRuntimeVersion "4.0.0"]
+[WhiteThreads "2"]
+[WhiteMultithread "true"]
+[WhiteNCtx "2048"]
+[WhiteTemperature "0"]
+[WhiteTopP "1"]
+[WhiteSeed "1"]
+[WhiteMaxTokens "48"]
+[WhiteMoveMode "listed"]
+[WhiteIllegalPolicy "casual"]
+[WhitePromptProfile "v1"]
+[WhiteAppVersion "0.1.0"]
+[WhiteDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[BlackBot "L1"]
+[BlackBotDescription "greedy: best immediate material, random tie-break"]
+[BlackSeed "1500"]
+[PawnstormGameIndex "0"]
+[PawnstormSeed "1000"]
+[PawnstormAppVersion "0.1.0"]
+[PawnstormMoveMode "listed"]
+[PawnstormIllegalPolicy "casual"]
+[PawnstormDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[PawnstormMaxPlies "20"]
+[PawnstormOpening "op-01"]
+[PawnstormWallMs "106072"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxa6
+{I need to develop the board to support the Black king and provide a solid position for the remaining moves.}
+bxa6 5. Nxe5
+{I need to place my knight on e5 to attack the black king and disrupt his position.}
+Nxe5 6. Nc3
+{Nc3 is a legal move that provides a knight's move to the king, which is a common and effective move in the current position.}
+h5 7. Qxh5 {pawnstorm moved for the model} Rxh5 8. Kf1
+{pawnstorm moved for the model} Rxh2 9. g4 {pawnstorm moved for the model}
+Rxh1+ 10. Kg2 {pawnstorm moved for the model} Rxc1 1/2-1/2
+
+Result: 1/2-1/2 (adjudication_max_plies, 20 plies)
+Illegal moves: 12 — model:qwen3-0.6b: 12 illegal/unparseable replies over 7 turns (first-try failures 4, flagged moves 4)
+
+=== Game 2/2: ladder:L1 vs model:qwen3-0.6b — op-01 Ruy Lopez
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.03"]
+[Round "-"]
+[White "ladder:L1"]
+[Black "model:qwen3-0.6b"]
+[Result "1/2-1/2"]
+[Termination "adjudication_max_plies"]
+[Opening "op-01 Ruy Lopez"]
+[WhiteBot "L1"]
+[WhiteBotDescription "greedy: best immediate material, random tie-break"]
+[WhiteSeed "1001"]
+[BlackModelId "qwen3-0.6b"]
+[BlackModelName "Qwen3 0.6B"]
+[BlackFile "Qwen3-0.6B-Q4_0.gguf"]
+[BlackSha256 "33bcc57074ec7b6eada5a90651ee546ec0c2b271002c22baf9f1b2dd1e8f75cb"]
+[BlackQuant "Q4_0"]
+[BlackVerified "true"]
+[BlackRuntime "wllama"]
+[BlackRuntimeVersion "4.0.0"]
+[BlackThreads "2"]
+[BlackMultithread "true"]
+[BlackNCtx "2048"]
+[BlackTemperature "0"]
+[BlackTopP "1"]
+[BlackSeed "1"]
+[BlackMaxTokens "48"]
+[BlackMoveMode "listed"]
+[BlackIllegalPolicy "casual"]
+[BlackPromptProfile "v1"]
+[BlackAppVersion "0.1.0"]
+[BlackDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[PawnstormGameIndex "1"]
+[PawnstormSeed "1001"]
+[PawnstormAppVersion "0.1.0"]
+[PawnstormMoveMode "listed"]
+[PawnstormIllegalPolicy "casual"]
+[PawnstormDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[PawnstormMaxPlies "20"]
+[PawnstormOpening "op-01"]
+[PawnstormWallMs "72997"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6 Qh4
+{This move threatens to cut off White's king and provides a solid defense against Black's king.}
+5. Nxh4 Ra7
+{This move provides a solid defense and opens up potential for White to respond effectively.}
+6. Bxb7 Bxb7
+{Black can now play a move that threatens to end the game by placing the king on the b7 square, which is the last available position for the king.}
+7. c4 Bc5
+{This move provides a solid counter to White's potential to dominate the center, while also securing a flexible pawn structure for Black.}
+8. Qa4 Kd8
+{This move provides a solid defense and opens up potential for a powerful counterattack.}
+9. Qxd7+ Kxd7
+{The knight is in a position to attack the king, and the bishop is in a vulnerable position to support the king. This move allows Black to take advantage of the king's weakness and end the game}
+10. h3 Nf6
+{This move provides a solid defense and a potential pawn to move to, which is a strategic move to protect the king and prepare for future threats.}
+1/2-1/2
+
+Result: 1/2-1/2 (adjudication_max_plies, 20 plies)
+Illegal moves: 0 — model:qwen3-0.6b: 0 illegal/unparseable replies over 7 turns (first-try failures 0, flagged moves 0)
+
+Total illegal moves: 12
+
+=== Game 1/1: ladder:L3 vs ladder:L1 — op-01 Ruy Lopez
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.03"]
+[Round "-"]
+[White "ladder:L3"]
+[Black "ladder:L1"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Opening "op-01 Ruy Lopez"]
+[WhiteBot "L3"]
+[WhiteBotDescription "alpha-beta depth 3, material + simple mobility"]
+[WhiteSeed "1000"]
+[BlackBot "L1"]
+[BlackBotDescription "greedy: best immediate material, random tie-break"]
+[BlackSeed "1500"]
+[PawnstormGameIndex "0"]
+[PawnstormSeed "1000"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-01"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 a5 5. Bb5 Ra6 6. b4 axb4 7. Bxa6 bxa6 8.
+Qe2 Qe7 9. Qc4 d6 10. Qxc6+ Qd7 11. Qa8 f5 12. exf5 Qxf5 13. Nh4 Qxf2+ 14. Kxf2
+e4 15. Qxc8+ Ke7 16. Ke3 g5 17. Nf5+ Kf7 18. Bb2 g4 19. Bxh8 g3 20. hxg3 h6 21.
+Nh4 Be7 22. Qxc7 Kf8 23. Qb8+ Bd8 24. Qxd8+ Kf7 25. Qd7+ Kf8 26. Ng6# 1-0
+
+Result: 1-0 (checkmate, 51 plies)
+Illegal moves: 0
+
+Total illegal moves: 0
+demo OK
+exit_code=0

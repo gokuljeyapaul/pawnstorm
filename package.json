@@ -8,12 +8,14 @@
     "dev": "vite",
     "build": "tsc --noEmit -p tsconfig.json && vite build",
     "build:test": "vite build --mode test --outDir dist-test",
+    "build:pages": "tsc --noEmit -p tsconfig.json && vite build --mode pages",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "lint": "eslint .",
     "test:fast": "vitest run --project fast",
     "test:slow": "vitest run --project slow",
     "arena": "tsx tools/arena.ts",
-    "fetch-models": "NODE_USE_ENV_PROXY=1 node --no-warnings scripts/fetch_models.mjs"
+    "fetch-models": "NODE_USE_ENV_PROXY=1 node --no-warnings scripts/fetch_models.mjs",
+    "smoke:pages": "tsx tools/smoke_pages.ts"
   },
   "dependencies": {
     "@wllama/wllama": "4.0.0",

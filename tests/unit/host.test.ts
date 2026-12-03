@@ -29,6 +29,46 @@ describe('A01 model manifest is pinned', () => {
   });
 });
 
+describe('A01 setup downloads and verifies pinned models', () => {
+  it('fetch_models accepts a download whose sha256 matches and refuses (exit 1, file removed) one that does not', async () => {
+    const { createServer } = await import('node:http');
+    const { createHash } = await import('node:crypto');
+    const { execFile } = await import('node:child_process');
+    const { writeFileSync, rmSync } = await import('node:fs');
+    const good = Buffer.from('GGUF pinned bytes '.repeat(64));
+    const served = new Map([
+      ['/org/good/resolve/' + 'a'.repeat(40) + '/good.gguf', good],
+      ['/org/bad/resolve/' + 'b'.repeat(40) + '/bad.gguf', Buffer.from(good.toString().replace('pinned', 'TAMPER'))],
+    ]);
+    const server = createServer((req, res) => { const b = served.get(req.url ?? ''); res.statusCode = b ? 200 : 404; res.end(b ?? 'not found'); });
+    await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
+    const port = (server.address() as { port: number }).port;
+    const tmp = mkdtempSync(path.join(tmpdir(), 'pawnstorm-fetch-'));
+    const sha = createHash('sha256').update(good).digest('hex');
+    const entry = (id: string, rev: string) => ({ id, repo: `org/${id}`, revision: rev.repeat(40), file: `${id}.gguf`, size: good.length, sha256: sha });
+    writeFileSync(path.join(tmp, 'manifest.json'), JSON.stringify({ models: [entry('good', 'a'), entry('bad', 'b')] }));
+    const run = (args: string[]) => new Promise<{ code: number; out: string }>((resolve) => {
+      const env: NodeJS.ProcessEnv = { ...process.env, PAWNSTORM_MODEL_MANIFEST: path.join(tmp, 'manifest.json'), PAWNSTORM_MODEL_DIR: path.join(tmp, 'models'), PAWNSTORM_MODEL_BASE_URL: `http://127.0.0.1:${port}`, PAWNSTORM_FETCH_ATTEMPTS: '2', PAWNSTORM_FETCH_BACKOFF_MS: '1' };
+      delete env.NODE_USE_ENV_PROXY;
+      execFile('node', ['scripts/fetch_models.mjs', ...args], { cwd: ROOT, env }, (err, stdout) => resolve({ code: err ? (err.code as number) : 0, out: stdout }));
+    });
+    try {
+      const ok = await run(['--id', 'good']);
+      expect(ok.code).toBe(0);
+      expect(ok.out).toMatch(/\[ok\] good .*sha256 ok/);
+      expect((await run(['--id', 'good'])).out).toMatch(/\[cached\] good .*sha256 ok/);
+      const bad = await run(['--id', 'bad']);
+      expect(bad.code).toBe(1);
+      expect(bad.out).toMatch(/verify failed: sha256/);
+      expect(bad.out).toMatch(/\[FAIL\] bad/);
+      expect(existsSync(path.join(tmp, 'models', 'bad.gguf'))).toBe(false);
+    } finally {
+      server.close();
+      rmSync(tmp, { recursive: true, force: true });
+    }
+  }, 60_000);
+});
+
 describe('A01 arena CLI', () => {
   it('`npm run arena -- --help` prints usage offline (no proxy, no network)', () => {
     const env = { ...process.env, HTTPS_PROXY: 'http://127.0.0.1:9', HTTP_PROXY: 'http://127.0.0.1:9', https_proxy: 'http://127.0.0.1:9', NO_PROXY: '' };
@@ -60,5 +100,21 @@ describe('A01 the app builds', () => {
     execFileSync('npx', ['vite', 'build', '--outDir', out, '--emptyOutDir', '--logLevel', 'error'], { cwd: ROOT, encoding: 'utf8', timeout: 300_000 });
     expect(existsSync(path.join(out, 'index.html'))).toBe(true);
     expect(readFileSync(path.join(out, 'index.html'), 'utf8')).toMatch(/<script type="module"/);
+  }, 300_000);
+
+  it('Pages build (base /pawnstorm/) serves under the subpath with no test hooks and passes the live smoke checks', async () => {
+    const out = mkdtempSync(path.join(tmpdir(), 'pawnstorm-pages-'));
+    execFileSync('npx', ['vite', 'build', '--mode', 'pages', '--outDir', out, '--emptyOutDir', '--logLevel', 'error'], { cwd: ROOT, encoding: 'utf8', timeout: 300_000 });
+    const html = readFileSync(path.join(out, 'index.html'), 'utf8');
+    expect(html).toMatch(/src="\/pawnstorm\/assets\//);
+    expect(existsSync(path.join(out, 'arena.html'))).toBe(false);
+    const { serve } = await import('../../tools/harness');
+    const { smoke } = await import('../../tools/smoke_pages');
+    const served = await serve({ root: out, headers: 'none', base: '/pawnstorm/' });
+    try {
+      expect(await smoke(served.url)).toEqual([]);
+    } finally {
+      await served.close();
+    }
   }, 300_000);
 });

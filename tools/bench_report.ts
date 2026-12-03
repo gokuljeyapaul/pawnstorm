@@ -58,7 +58,8 @@ export function report() {
       attempt_latency_ms_p50: q(attempts.map((a) => a.latencyMs), 0.5),
       completion_tokens_avg: mean(attempts.map((a) => a.completionTokens ?? NaN).filter(Number.isFinite)),
       prompt_tokens_avg: mean(attempts.map((a) => a.promptTokens ?? NaN).filter(Number.isFinite)),
-      meets_ship_rule: vsL0.games >= 40 && (vsL0.score ?? 0) >= 0.6 && turns > 0 && firstFails / turns <= 0.1,
+      within_d1: m.params_b <= 1.0 && m.size <= 1e9,
+      meets_ship_rule: m.params_b <= 1.0 && m.size <= 1e9 && vsL0.games >= 40 && (vsL0.score ?? 0) >= 0.6 && turns > 0 && firstFails / turns <= 0.1,
     });
     const won = games.filter((r) => modelScore(r, m.id) === 1);
     samples[m.id] = [by('ladder:L0')[0], ...(won.length ? [won[0]] : []), by('ladder:L1')[0]].filter(Boolean);
@@ -71,7 +72,7 @@ export function report() {
     generated: new Date().toISOString(),
     host: { os: `${os.type()} ${os.release()}`, cpus: os.cpus().length, cpu: os.cpus()[0]?.model, ram_gb: Math.round(os.totalmem() / 2 ** 30) },
     rules: { opponents: { 'ladder:L0': 40, 'ladder:L1': 10 }, openings: 'fixtures/openings.json (colours swapped per opening)', max_plies: 200, move_mode: 'listed', illegal_policy: 'benchmark (forfeit after 2 retries)', temperature: 0, seeds: 'L0 batch i: seed 1+i; L1 batch i: seed 101+i' },
-    ship_rule: '>= 40 games vs L0, score vs L0 >= 60% and illegal-move rate before retries <= 10%; best score among eligible ships as the default opponent, else L1',
+    ship_rule: 'within D1 (<= 1B parameters, <= 1 GB file), >= 40 games vs L0, score vs L0 >= 60% and illegal-move rate before retries <= 10%; best score among eligible ships as the default opponent, else L1',
     candidates: cands, ratings, default_opponent, best_slm: (bestSlm?.id as string | undefined) ?? null,
   };
   mkdirSync(path.join(EV, 'eval'), { recursive: true });
@@ -98,8 +99,9 @@ function markdown(o: { generated: string; host: Record<string, unknown>; candida
   L.push('|---|---|---|---|---|---|---|---|---|---|---|');
   for (const x of c) {
     const s = (v: any) => (v.games ? `${v.wins}-${v.draws}-${v.losses}, ${pct(v.score)}` : '–'); // eslint-disable-line @typescript-eslint/no-explicit-any
-    L.push(`| ${x.name} | ${x.params_b}B / ${x.file_mb} MB ${x.quant} | ${s(x.vs_L0)} | ${s(x.vs_L1)} | ${x.illegal_before_retries === null ? '–' : pct(x.illegal_before_retries)} (${x.model_turns} turns) | ${x.forfeits} / ${x.overall.games} games | ${x.avg_plies.toFixed(0)} | ${(x.latency_ms_p50 / 1000).toFixed(1)} s / ${(x.latency_ms_p95 / 1000).toFixed(1)} s | ${x.completion_tokens_avg.toFixed(0)} | ${x.peak_rss_mb} MB | ${x.meets_ship_rule ? '**meets**' : 'fails'} |`);
+    L.push(`| ${x.name} | ${x.params_b}B / ${x.file_mb} MB ${x.quant} | ${s(x.vs_L0)} | ${s(x.vs_L1)} | ${x.illegal_before_retries === null ? '–' : pct(x.illegal_before_retries)} (${x.model_turns} turns) | ${x.forfeits} / ${x.overall.games} games | ${x.avg_plies.toFixed(0)} | ${(x.latency_ms_p50 / 1000).toFixed(1)} s / ${(x.latency_ms_p95 / 1000).toFixed(1)} s | ${x.completion_tokens_avg.toFixed(0)} | ${x.peak_rss_mb} MB | ${x.within_d1 ? (x.meets_ship_rule ? '**meets**' : 'fails') : 'outside D1 (host bench only)'} |`);
   }
+  if (c.some((x) => !x.within_d1)) L.push('', `**Outside D1:** ${c.filter((x) => !x.within_d1).map((x) => `${x.name} (${x.params_b}B parameters)`).join(', ')} exceeds D1's 1B-parameter cap for a shipped default, so it is a host-bench candidate and not eligible to ship by default. Its games are long (it plays legal moves for 100+ plies before forfeiting), about 30 minutes per pair on this host, so its selection run was stopped after ${c.filter((x) => !x.within_d1).map((x) => x.overall.games).join(', ')} games; the full run is part of the S4 tournament bench. Its row is partial and shown for information only.`);
   L.push('', '### Illegal-move table (every rejected reply, by kind)', '');
   const kinds = [...new Set(c.flatMap((x) => Object.keys(x.error_kinds)))].sort();
   L.push(`| Model | ${kinds.join(' | ')} | total rejected | model turns |`, `|---|${kinds.map(() => '---|').join('')}---|---|`);

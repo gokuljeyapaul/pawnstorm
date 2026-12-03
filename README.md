@@ -28,7 +28,7 @@ Play games from the command line (offline once models are cached):
 
 ```bash
 npm run arena -- --help
-npm run arena -- --white preset:qwen2.5-0.5b --black ladder:L1 --games 2
+npm run arena -- --white preset:qwen3-0.6b --black ladder:L1 --games 2
 npm run arena -- --white ladder:L3 --black ladder:L0 --games 4
 ```
 
