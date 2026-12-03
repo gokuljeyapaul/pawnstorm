@@ -7,14 +7,17 @@
       "name": "Qwen2.5 0.5B Instruct",
       "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
       "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
-      "file": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
-      "size": 491400032,
-      "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
-      "quant": "Q4_K_M",
+      "file": "qwen2.5-0.5b-instruct-q4_0.gguf",
+      "size": 428730208,
+      "sha256": "7671c0c304e6ce5a7fc577bcb12aba01e2c155cc2efd29b2213c95b18edaf6ed",
+      "quant": "Q4_0",
       "params_b": 0.49,
       "license": "Apache-2.0",
       "license_check": "HF model card tag license:apache-2.0, checked 2026-12-03",
-      "roles": ["player", "coach"],
+      "roles": [
+        "player",
+        "coach"
+      ],
       "ci": true
     },
     {
@@ -22,14 +25,17 @@
       "name": "Qwen3 0.6B",
       "repo": "unsloth/Qwen3-0.6B-GGUF",
       "revision": "50968a4468ef4233ed78cd7c3de230dd1d61a56b",
-      "file": "Qwen3-0.6B-Q4_K_M.gguf",
-      "size": 396705472,
-      "sha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a",
-      "quant": "Q4_K_M",
+      "file": "Qwen3-0.6B-Q4_0.gguf",
+      "size": 382156480,
+      "sha256": "33bcc57074ec7b6eada5a90651ee546ec0c2b271002c22baf9f1b2dd1e8f75cb",
+      "quant": "Q4_0",
       "params_b": 0.6,
       "license": "Apache-2.0",
       "license_check": "HF model card tag license:apache-2.0 (upstream Qwen/Qwen3-0.6B Apache-2.0), checked 2026-12-03",
-      "roles": ["player", "coach"],
+      "roles": [
+        "player",
+        "coach"
+      ],
       "ci": false
     },
     {
@@ -37,29 +43,35 @@
       "name": "SmolLM2 360M Instruct",
       "repo": "bartowski/SmolLM2-360M-Instruct-GGUF",
       "revision": "7be6f65f1db715fe5dc5a4634c0d459b4eed42ec",
-      "file": "SmolLM2-360M-Instruct-Q4_K_M.gguf",
-      "size": 270590880,
-      "sha256": "2fa3f013dcdd7b99f9b237717fa0b12d75bbb89984cc1274be1471a465bac9c2",
-      "quant": "Q4_K_M",
+      "file": "SmolLM2-360M-Instruct-Q4_0.gguf",
+      "size": 229733280,
+      "sha256": "c3608933eb6e5763b87f769bda40c204dc158333668c7af214644fe39da58627",
+      "quant": "Q4_0",
       "params_b": 0.36,
       "license": "Apache-2.0",
       "license_check": "HF model card tag license:apache-2.0 (upstream HuggingFaceTB/SmolLM2-360M-Instruct Apache-2.0), checked 2026-12-03",
-      "roles": ["player", "coach"],
+      "roles": [
+        "player",
+        "coach"
+      ],
       "ci": false
     },
     {
       "id": "gemma3-1b",
       "name": "Gemma 3 1B instruct",
-      "repo": "ggml-org/gemma-3-1b-it-GGUF",
-      "revision": "f9c28bcd85737ffc5aef028638d3341d49869c27",
-      "file": "gemma-3-1b-it-Q4_K_M.gguf",
-      "size": 806058240,
-      "sha256": "8ccc5cd1f1b3602548715ae25a66ed73fd5dc68a210412eea643eb20eb75a135",
-      "quant": "Q4_K_M",
+      "repo": "bartowski/google_gemma-3-1b-it-GGUF",
+      "revision": "116f76234503685a98f572982177b11d44ec8ff1",
+      "file": "google_gemma-3-1b-it-Q4_0.gguf",
+      "size": 721918720,
+      "sha256": "4c62ce8950bc6d5ba5124a70fc13ece971fabd4dc5705477f305a6c3eb6294cd",
+      "quant": "Q4_0",
       "params_b": 1.0,
       "license": "Gemma Terms of Use",
-      "license_check": "HF tag license:gemma; Gemma Terms of Use permit redistribution/use with the prohibited-use policy passed on. Not OSI. Listed for owner review in A27.",
-      "roles": ["player", "coach"],
+      "license_check": "HF tag license:gemma (bartowski quant of google/gemma-3-1b-it); Gemma Terms of Use permit use and redistribution with the prohibited-use policy passed on. Not OSI. Listed for owner review in A27.",
+      "roles": [
+        "player",
+        "coach"
+      ],
       "ci": false
     },
     {
@@ -67,15 +79,19 @@
       "name": "Llama 3.2 1B Instruct",
       "repo": "bartowski/Llama-3.2-1B-Instruct-GGUF",
       "revision": "067b946cf014b7c697f3654f621d577a3e3afd1c",
-      "file": "Llama-3.2-1B-Instruct-Q4_K_M.gguf",
-      "size": 807694464,
-      "sha256": "6f85a640a97cf2bf5b8e764087b1e83da0fdb51d7c9fab7d0fece9385611df83",
-      "quant": "Q4_K_M",
+      "file": "Llama-3.2-1B-Instruct-Q4_0.gguf",
+      "size": 773025920,
+      "sha256": "fa0390e7c043f89ae1847bd6682d748041a99d4ef3de0e0b27d33b6af97a8be8",
+      "quant": "Q4_0",
       "params_b": 1.24,
       "license": "Llama 3.2 Community License",
       "license_check": "HF tag license:llama3.2; requires 'Built with Llama' attribution and the AUP. Not OSI. 1.24B params incl. embeddings (marketed 1B); file 0.81 GB within D1. Listed for owner review in A27.",
-      "roles": ["player", "coach"],
+      "roles": [
+        "player",
+        "coach"
+      ],
       "ci": false
     }
-  ]
+  ],
+  "quant_decision": "Q4_0 for every preset: measured 109 vs 71 prompt tokens/s (Q4_0 vs Q4_K_M, Qwen2.5 0.5B, 4 threads, wllama 4.0.0 in headless Chromium, 2026-12-03); prompt processing dominates move latency in the browser. Q8_0 was only 8% faster and is outside D1 (<= Q4/Q5)."
 }

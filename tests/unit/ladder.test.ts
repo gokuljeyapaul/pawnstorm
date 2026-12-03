@@ -5,7 +5,8 @@ import { makeLadderPlayer } from '../../src/players/ladder-player';
 import { playGame } from '../../src/game/controller';
 import { Board } from '../../src/game/rules';
 import { makeRng } from '../../src/util/rng';
-import { mates, openings, positions } from './fixtures';
+import { mates, openings, perft, positions } from './fixtures';
+import { FastBoard } from '../../src/players/engine';
 
 const uciOf = (fen: string, san: string) => new Board(fen).legal().find((m) => m.san === san)?.uci;
 
@@ -66,4 +67,14 @@ describe('A06 L3 vs L1 over 40 games (20 openings, colours swapped)', () => {
     }
     expect(score / 40).toBeGreaterThanOrEqual(0.7);
   }, 1_200_000);
+});
+
+describe('A06 the bots\' internal move generator matches perft', () => {
+  it.each(perft.map((p) => [p.id, p] as const))('%s', (_id, p) => {
+    const fb = new FastBoard(p.fen);
+    for (const [d, n] of Object.entries(p.counts)) if (Number(d) <= 3) expect(fb.perft(Number(d)), `depth ${d}`).toBe(n);
+  });
+  it('legal moves match the oracle on every fixture position', () => {
+    for (const p of positions.filter((x) => !x.moves)) expect(new FastBoard(p.fen).legal().map((m) => new FastBoard(p.fen).uci(m)).sort()).toEqual(p.legal_uci);
+  });
 });

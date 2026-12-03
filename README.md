@@ -6,7 +6,7 @@ Pick a bundled model, paste a Hugging Face GGUF link, load a local file or point
 
 **Play it:** https://gokuljeyapaul.github.io/pawnstorm/ (live from the first playable slice, S1; published from `main` by GitHub Pages).
 
-**Status:** `PLAN_ONLY` — see [`docs/status.md`](docs/status.md).
+**Status:** `BUILDING` — see [`docs/status.md`](docs/status.md).
 
 | What | Where |
 |---|---|
@@ -15,16 +15,26 @@ Pick a bundled model, paste a Hugging Face GGUF link, load a local file or point
 | Ledger | [docs/status.md](docs/status.md) |
 | Runner mechanics | [docs/runners/](docs/runners/) |
 
-## Commands (plan phase)
+## Commands
 
 ```bash
-bash scripts/preflight.sh   # prerequisites (ci mode while PLAN_ONLY)
-bash scripts/test.sh        # plan linter self-test + plan lint + work-queue parse
-bash scripts/demo.sh        # preview of the slice issues the agent will work through
-bash scripts/verify.sh      # plan lint + ledger honesty
+bash scripts/setup.sh     # npm ci, Playwright Chromium, pinned preset models (sha256-verified) into .cache/models/, test bundle
+bash scripts/test.sh      # typecheck, lint, plan lint, Vitest fast + slow (real models in Chromium), Playwright e2e
+bash scripts/demo.sh      # a real model plays the L1 ladder bot in headless Chromium (capped), then two bots play
+bash scripts/verify.sh    # plan lint + evidence integrity (every PASS backed by a passing JUnit testcase)
 ```
 
-S0 replaces these with the real setup/test/demo/verify (the plan-only scripts refuse to run once the phase is `BUILDING`). CI (`ci / verify`) runs all four on every pull request.
+Play games from the command line (offline once models are cached):
+
+```bash
+npm run arena -- --help
+npm run arena -- --white preset:qwen2.5-0.5b --black ladder:L1 --games 2
+npm run arena -- --white ladder:L3 --black ladder:L0 --games 4
+```
+
+Seats are `preset:<id>` (pinned models in `scripts/model_manifest.json`) or `ladder:L0`..`L3` (built-in bots: random, greedy, minimax depth 2, alpha-beta depth 3). Each game prints its PGN (with the model, file sha256, runtime, threads, sampling, seed, move mode and prompt profile as headers), the result and every illegal reply. How the default opponent was chosen: [`docs/evidence/S0/model_selection.md`](docs/evidence/S0/model_selection.md).
+
+Under the hood (kept out of the app's screens): models run with wllama (llama.cpp compiled to WebAssembly) on the CPU, multi-threaded when the page is cross-origin isolated.
 
 ## License
 

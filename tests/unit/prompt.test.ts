@@ -39,9 +39,9 @@ describe('A07 fitting the context', () => {
   const longHistory = Array.from({ length: 300 }, (_, i) => (i % 2 ? 'Nf6' : 'Nf3'));
   it('shortens history to fit and never cuts FEN or the legal list', async () => {
     for (const p of live.slice(0, 40)) {
-      const r = await fitPrompt({ fen: p.fen, history: longHistory, mode: 'listed', legalSan: p.legal_san }, 1024, 64, approx);
+      const r = await fitPrompt({ fen: p.fen, history: longHistory, mode: 'listed', legalSan: p.legal_san }, 700, 64, approx);
       expect(r.fits).toBe(true);
-      expect(r.tokens + 64).toBeLessThanOrEqual(1024);
+      expect(r.tokens + 64).toBeLessThanOrEqual(700);
       expect(r.historyKept).toBeLessThan(300);
       const t = text(r.messages);
       expect(t).toContain(p.fen);
@@ -75,7 +75,8 @@ describe('A07 limits.json', () => {
   });
   it('refuses missing and unknown keys', () => {
     const base = loadJson<Record<string, unknown>>('config/limits.json');
-    const { maxPlies: _drop, ...missing } = base;
+    const missing = { ...base };
+    delete missing.maxPlies;
     expect(validateLimits(missing).ok).toBe(false);
     expect(validateLimits({ ...base, surprise: 1 }).ok).toBe(false);
   });

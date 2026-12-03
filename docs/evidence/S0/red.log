@@ -665,3 +665,47 @@ Running 1 test using 1 worker
   1 failed
     [chromium] › tests/e2e/arena.spec.ts:15:1 › A04 arena: preset:qwen2.5-0.5b vs ladder:L1, capped at 20 plies, every move legal, D10 metadata 
 exit_code=1
+
+# --- RED addendum (2026-12-03T06:10:03Z): A05 selection-evidence test, written before the bench evidence exists
+$ npx vitest run tests/unit/selection.test.ts --reporter=dot
+ RUN  v5.1.2 /home/user/pawnstorm
+xxxxxx
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |fast| tests/unit/selection.test.ts > A05 player selection by measurement > the bench evaluation is committed
+AssertionError: docs/evidence/S0/eval/model_selection.json: expected false to be true // Object.is equality
+- Expected
++ Received
+- true
++ false
+ ❯ tests/unit/selection.test.ts:17:107
+     15|
+     16| describe('A05 player selection by measurement', () => {
+     17|   it('the bench evaluation is committed', () => { expect(existsSync(pa…
+       |                                                                                                           ^
+     18|   const sel = existsSync(path.join(ROOT, evalPath)) ? loadJson<Sel>(ev…
+     19|   it('every manifest candidate within D1 played >= 40 games vs L0 and …
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+ FAIL  |fast| tests/unit/selection.test.ts > A05 player selection by measurement > every manifest candidate within D1 played >= 40 games vs L0 and some vs L1 under D10 rules
+AssertionError: expected null not to be null
+ ❯ tests/unit/selection.test.ts:20:21
+     18|   const sel = existsSync(path.join(ROOT, evalPath)) ? loadJson<Sel>(ev…
+     19|   it('every manifest candidate within D1 played >= 40 games vs L0 and …
+     20|     expect(sel).not.toBeNull();
+       |                     ^
+     21|     expect(sel!.rules).toMatchObject({ max_plies: 200, move_mode: 'lis…
+     22|     for (const m of manifest.filter((x) => x.size <= 1e9)) {
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+ FAIL  |fast| tests/unit/selection.test.ts > A05 player selection by measurement > illegal-move rate, latency, memory and threads are recorded for every candidate
+TypeError: Cannot read properties of null (reading 'candidates')
+ ❯ tests/unit/selection.test.ts:31:26
+     29|   });
+     30|   it('illegal-move rate, latency, memory and threads are recorded for …
+     31|     for (const c of sel!.candidates) {
+       |                          ^
+     32|       expect(c.model_turns).toBeGreaterThan(0);
+     33|       expect(c.illegal_before_retries).toBeGreaterThanOrEqual(0);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+ FAIL  |fast| tests/unit/selection.test.ts > A05 player selection by measurement > ratings carry 95% CIs and the L0 anchor; shown only with >= 40 games
+TypeError: Cannot read properties of null (reading 'ratings')
+ ❯ tests/unit/selection.test.ts:41:21
+exit_code=1

@@ -1,0 +1,13 @@
+{
+  "app": { "name": "pawnstorm", "promise": "Small models play chess in your browser. Watch them battle, beat one, or get coached by another." },
+  "states": {
+    "empty": { "title": "No models yet", "body": "Pick a bundled one or paste a link. They're hungry.", "action": "Add model" },
+    "loading": { "title": "Thinking… dramatically." },
+    "error": { "title": "That model tripped", "body": "Two illegal moves, so it forfeits. Harsh but fair.", "action": "New game" },
+    "offline": { "title": "You're offline", "body": "Downloaded models still play. New downloads wait." },
+    "not_found": { "title": "No model at that link", "body": "Check that the link points to a GGUF file." },
+    "success": { "title": "Checkmate! You beat a robot. 🏆" },
+    "confirm_destructive": { "title": "Delete this model?", "body": "It leaves this browser. You can download it again later.", "action": "Delete", "cancel": "Keep it" }
+  },
+  "home": { "soon": "The board arrives in the next slice. The models are warming up." }
+}

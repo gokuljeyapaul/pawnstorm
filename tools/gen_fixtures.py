@@ -380,13 +380,16 @@ def reply_cases(rng: random.Random) -> list[dict]:
         ("rnbqkbnr/ppp1p1pp/8/3pPp2/8/8/PPPP1PPP/RNBQKBNR w KQkq f6 0 3", [("exf6", "exf6"), ("e5f6", "exf6"), ("exf6 e.p.", "exf6")]),
         ("4k3/8/8/8/8/8/8/1N2KN2 w - - 0 1", [("Nd2", "ambiguous"), ("Nbd2", "Nbd2"), ("Nfd2", "Nfd2"), ("b1d2", "Nbd2")]),
         ("4k3/8/8/8/8/8/8/R3K2R w - - 0 1", [("Rd1", "Rd1"), ("Rf1", "Rf1"), ("Rg1", "Rg1")]),
-        ("4k3/8/8/8/8/8/R7/R3K3 w - - 0 1", [("Ra3", "ambiguous"), ("R2a3", "R2a3"), ("R1a3", "ambiguous_or_illegal")]),
+        ("4k3/8/8/R7/8/8/8/R3K3 w - - 0 1", [("Ra3", "ambiguous"), ("R5a3", "R5a3"), ("R1a3", "R1a3"), ("a5a3", "R5a3")]),
         ("rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R b KQkq - 1 1", [("Nf6", "Nf6"), ("g8f6", "Nf6"), ("Nf3", "wrong_side_or_illegal")]),
     ]
     for fen, items in specials:
         b = chess.Board(fen)
         for text, exp in items:
             if exp == "ambiguous":
+                pt = chess.Piece.from_symbol(text[0]).piece_type
+                hits = [m for m in b.legal_moves if b.piece_type_at(m.from_square) == pt and chess.square_name(m.to_square) == text[-2:]]
+                assert len(hits) >= 2, f"oracle: {text} is not ambiguous in {fen}"
                 add(b, text, {"ok": False, "error": "ambiguous"}, "ambiguous")
             elif exp in ("ambiguous_or_illegal", "wrong_side_or_illegal"):
                 continue  # deliberately not asserted: depends on interpretation

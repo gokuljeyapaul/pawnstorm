@@ -3127,7 +3127,7 @@
   {
    "id": "r308",
    "kind": "ambiguous",
-   "fen": "4k3/8/8/8/8/8/R7/R3K3 w - - 0 1",
+   "fen": "4k3/8/8/R7/8/8/8/R3K3 w - - 0 1",
    "reply": "Ra3",
    "expect": {
     "ok": false,
@@ -3137,15 +3137,35 @@
   {
    "id": "r309",
    "kind": "special",
-   "fen": "4k3/8/8/8/8/8/R7/R3K3 w - - 0 1",
-   "reply": "R2a3",
+   "fen": "4k3/8/8/R7/8/8/8/R3K3 w - - 0 1",
+   "reply": "R5a3",
    "expect": {
     "ok": true,
-    "san": "Ra3"
+    "san": "R5a3"
    }
   },
   {
    "id": "r310",
+   "kind": "special",
+   "fen": "4k3/8/8/R7/8/8/8/R3K3 w - - 0 1",
+   "reply": "R1a3",
+   "expect": {
+    "ok": true,
+    "san": "R1a3"
+   }
+  },
+  {
+   "id": "r311",
+   "kind": "special",
+   "fen": "4k3/8/8/R7/8/8/8/R3K3 w - - 0 1",
+   "reply": "a5a3",
+   "expect": {
+    "ok": true,
+    "san": "R5a3"
+   }
+  },
+  {
+   "id": "r312",
    "kind": "special",
    "fen": "rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R b KQkq - 1 1",
    "reply": "Nf6",
@@ -3155,7 +3175,7 @@
    }
   },
   {
-   "id": "r311",
+   "id": "r313",
    "kind": "special",
    "fen": "rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R b KQkq - 1 1",
    "reply": "g8f6",
