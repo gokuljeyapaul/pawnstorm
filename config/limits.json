@@ -1,0 +1,9 @@
+{
+  "maxModelFileBytes": 4294967296,
+  "phoneWarnBytes": 1610612736,
+  "answerTokenBudget": 64,
+  "answerTimeoutMs": 90000,
+  "maxRetries": 2,
+  "maxPlies": 200,
+  "historyMinMoves": 0
+}

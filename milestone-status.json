@@ -1,12 +1,78 @@
 {
   "schema_version": "1.0",
   "project": "pawnstorm",
-  "phase": "PLAN_ONLY",
-  "current_slice": null,
+  "phase": "BUILDING",
+  "current_slice": "S0",
   "owner_decisions": {
     "product_inference": "local CPU only: in-browser or loopback/LAN model server; open-weight presets pinned per project",
-    "builder": "Hermes via Ollama Cloud (build-time only)"
+    "builder": "Claude in a Claude Code cloud session (build-time only; docs/runners/claude-cloud.md). Hermes via Ollama Cloud remains an alternative runner.",
+    "default_opponent": "ladder:L1 (S0 selection bench: no SLM within D1 met the ship rule); qwen3-0.6b is the default model seat and CI smoke model"
   },
-  "slices": {},
-  "acceptance": {}
+  "slices": {
+    "S0": {
+      "feature": "Legal chess core, ladder bots, real-model arena CLI, measured default opponent",
+      "issue": 2,
+      "branch": "feature/pawnstorm/S0-legal-chess",
+      "state": "READY_FOR_MERGE",
+      "pr": null,
+      "merge_sha": null,
+      "acceptance": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07"
+      ],
+      "evidence": "docs/evidence/S0/",
+      "owner_visual": {
+        "O01": "PENDING_OWNER"
+      },
+      "limitations": [
+        "No SLM within D1 met the ship rule (best: qwen3-0.6b, 0.5/40 vs L0); the default opponent is ladder:L1 and every SLM is labelled experimental.",
+        "Llama-3.2-1B is outside D1 (1.24B params) and was benched for 4 games only; a full run is deferred to the S4 tournament.",
+        "Bench latency was measured on a shared 4-thread cloud CPU and may be affected by concurrent load.",
+        "Model latency on phones is not measured until the owner's device runs.",
+        "ui-build / ui-validate skills are not installed; UI checks per A31/A32 will be implemented in-repo (S6)."
+      ]
+    }
+  },
+  "acceptance": {
+    "A01": {
+      "status": "PASS",
+      "slice": "S0",
+      "tests": 8
+    },
+    "A02": {
+      "status": "PASS",
+      "slice": "S0",
+      "tests": 171
+    },
+    "A03": {
+      "status": "PASS",
+      "slice": "S0",
+      "tests": 323
+    },
+    "A04": {
+      "status": "PASS",
+      "slice": "S0",
+      "tests": 1
+    },
+    "A05": {
+      "status": "PASS",
+      "slice": "S0",
+      "tests": 6
+    },
+    "A06": {
+      "status": "PASS",
+      "slice": "S0",
+      "tests": 44
+    },
+    "A07": {
+      "status": "PASS",
+      "slice": "S0",
+      "tests": 83
+    }
+  }
 }

@@ -1,0 +1,141 @@
+# GREEN: bash scripts/test.sh (JUnit -> docs/evidence/S0/junit) — 2026-12-03T08:49:33Z — 9be8a7b (+ working tree), source digest cb25247fb3886959635f12bce5592c80c69ba08aa0cfe2963e96f75cddd23e65
+plan_lint self-test: 12 checks passed
+plan_lint OK: 12 use cases, 33 acceptance IDs, 8 slices, 7 owner-visual items
+verify_evidence self-test: 10 seeded violations caught
+
+ RUN  v5.1.2 /home/user/pawnstorm
+
+ ✓ |fast| tests/unit/host.test.ts (8 tests) 4807ms
+   ✓ A01 arena CLI (3)
+     ✓ `npm run arena -- --help` prints usage offline (no proxy, no network) 394ms
+     ✓ rejects an unknown seat with a clear message and exit code 2 380ms
+     ✓ plays ladder-only games without a browser and prints PGN, result and illegal-move count 1476ms
+   ✓ A01 the app builds (2)
+     ✓ vite build produces index.html and assets 534ms
+     ✓ Pages build (base /pawnstorm/) serves under the subpath with no test hooks and passes the live smoke checks 1751ms
+ ✓ |fast| tests/unit/parser.test.ts (316 tests) 856ms
+ ✓ |fast| tests/unit/turn.test.ts (7 tests) 121ms
+ ✓ |fast| tests/unit/prompt.test.ts (77 tests) 60ms
+ ✓ |fast| tests/unit/selection.test.ts (6 tests) 6ms
+ ✓ |fast| tests/unit/rules.test.ts (171 tests) 23039ms
+   ✓ A02 rules: perft (6)
+     ✓ perft-start 491ms
+   ✓ A02 PGN export/import round-trips (2)
+     ✓ round-trips 20 seeded random games with headers and result 20990ms
+ ✓ |fast| tests/unit/ladder.test.ts (44 tests) 44539ms
+   ✓ A06 L0 random mover (2)
+     ✓ only plays legal moves on every fixture position 1207ms
+     ✓ chooses uniformly (chi-square, 20 moves x 1000 draws, p > 0.001) 20499ms
+   ✓ A06 L1 greedy (1)
+     ✓ always takes the best immediate material (oracle set) on every fixture position 423ms
+   ✓ A06 L3 vs L1 over 40 games (20 openings, colours swapped) (1)
+     ✓ L3 scores at least 70% 21612ms
+
+ Test Files  7 passed (7)
+      Tests  629 passed (629)
+   Start at  08:49:38
+   Duration  44.79s (tests 99%)
+
+JUNIT report written to /home/user/pawnstorm/docs/evidence/S0/junit/host.xml
+
+ RUN  v5.1.2 /home/user/pawnstorm
+
+ ✓ |slow| tests/slow/tokenizer.test.ts (6 tests) 961498ms
+   ✓ A07 prompt fits each preset context (real tokenizer) (6)
+     ✓ qwen2.5-0.5b: every fixture position fits n_ctx 2048 minus answer budget 121958ms
+     ✓ qwen3-0.6b: every fixture position fits n_ctx 2048 minus answer budget 204817ms
+     ✓ smollm2-360m: every fixture position fits n_ctx 2048 minus answer budget 134139ms
+     ✓ gemma3-1b: every fixture position fits n_ctx 2048 minus answer budget 217531ms
+     ✓ llama3.2-1b: every fixture position fits n_ctx 2048 minus answer budget 282734ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  08:50:23
+   Duration  962.06s (tests 100%)
+
+JUNIT report written to /home/user/pawnstorm/docs/evidence/S0/junit/host-slow.xml
+
+Running 1 test using 1 worker
+
+
+=== Game 1/1: model:qwen3-0.6b vs ladder:L1 — op-01 Ruy Lopez
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.03"]
+[Round "-"]
+[White "model:qwen3-0.6b"]
+[Black "ladder:L1"]
+[Result "1/2-1/2"]
+[Termination "adjudication_max_plies"]
+[Opening "op-01 Ruy Lopez"]
+[WhiteModelId "qwen3-0.6b"]
+[WhiteModelName "Qwen3 0.6B"]
+[WhiteFile "Qwen3-0.6B-Q4_0.gguf"]
+[WhiteSha256 "33bcc57074ec7b6eada5a90651ee546ec0c2b271002c22baf9f1b2dd1e8f75cb"]
+[WhiteQuant "Q4_0"]
+[WhiteVerified "true"]
+[WhiteRuntime "wllama"]
+[WhiteRuntimeVersion "4.0.0"]
+[WhiteThreads "2"]
+[WhiteMultithread "true"]
+[WhiteNCtx "2048"]
+[WhiteTemperature "0"]
+[WhiteTopP "1"]
+[WhiteSeed "1"]
+[WhiteMaxTokens "48"]
+[WhiteMoveMode "listed"]
+[WhiteIllegalPolicy "casual"]
+[WhitePromptProfile "v1"]
+[WhiteAppVersion "0.1.0"]
+[WhiteDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[BlackBot "L1"]
+[BlackBotDescription "greedy: best immediate material, random tie-break"]
+[BlackSeed "1500"]
+[PawnstormGameIndex "0"]
+[PawnstormSeed "1000"]
+[PawnstormAppVersion "0.1.0"]
+[PawnstormMoveMode "listed"]
+[PawnstormIllegalPolicy "casual"]
+[PawnstormDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[PawnstormMaxPlies "20"]
+[PawnstormOpening "op-01"]
+[PawnstormWallMs "117819"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxa6
+{I need to develop the board to support the Black king and provide a solid position for the remaining moves.}
+bxa6 5. Nxe5
+{I need to place my knight on e5 to attack the black king and disrupt his position.}
+Nxe5 6. Nc3
+{Nc3 is a legal move that provides a knight's move to the king, which is a common and effective move in the current position.}
+h5 7. Qxh5 {pawnstorm moved for the model} Rxh5 8. Kf1
+{pawnstorm moved for the model} Rxh2 9. g4 {pawnstorm moved for the model}
+Rxh1+ 10. Kg2 {pawnstorm moved for the model} Rxc1 1/2-1/2
+
+Result: 1/2-1/2 (adjudication_max_plies, 20 plies)
+Illegal moves: 12 — model:qwen3-0.6b: 12 illegal/unparseable replies over 7 turns (first-try failures 4, flagged moves 4)
+
+Total illegal moves: 12
+
+[arena] loaded qwen3-0.6b in 3386 ms
+[arena] g0 ply 7 white Bxa6 24964ms tries=1
+[arena] g0 ply 8 black bxa6 3ms tries=0
+[arena] g0 ply 9 white Nxe5 10215ms tries=1
+[arena] g0 ply 10 black Nxe5 1ms tries=0
+[arena] g0 ply 11 white Nc3 11132ms tries=1
+[arena] g0 ply 12 black h5 2ms tries=0
+[arena] g0 ply 13 white Qxh5 (flagged) 16269ms tries=3
+[arena] g0 ply 14 black Rxh5 6ms tries=0
+[arena] g0 ply 15 white Kf1 (flagged) 19726ms tries=3
+[arena] g0 ply 16 black Rxh2 3ms tries=0
+[arena] g0 ply 17 white g4 (flagged) 19020ms tries=3
+[arena] g0 ply 18 black Rxh1+ 2ms tries=0
+[arena] g0 ply 19 white Kg2 (flagged) 16331ms tries=3
+[arena] g0 ply 20 black Rxc1 2ms tries=0
+[arena] g0 ply 20 black Rxc1 2ms tries=0
+[arena] game 1/1 model:qwen3-0.6b vs ladder:L1: 1/2-1/2 (adjudication_max_plies, 20 plies)
+
+  ✓  1 [chromium] › tests/e2e/arena.spec.ts:15:1 › A04 arena: preset:qwen3-0.6b vs ladder:L1, capped at 20 plies, every move legal, D10 metadata (2.0m)
+
+  1 passed (2.0m)
+test OK (JUnit in docs/evidence/S0/junit)
+exit_code=0

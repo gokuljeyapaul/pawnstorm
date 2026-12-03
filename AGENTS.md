@@ -8,9 +8,9 @@ The complete, linted specification is `docs/BUILD_PLAN.md`; follow it. This is a
 
 **Autonomy.** Run without asking the owner questions. Decide, record the decision in the ledger or the slice issue, and continue. Stop only under the stop conditions in the plan ("Autonomy and merge policy"). "continue pawnstorm" is the whole launch message.
 
-**Runners.** This file and the plan are runner-neutral. Mechanics that differ per environment live in `docs/runners/` (`hermes.md`). A runner doc never relaxes a rule here.
+**Runners.** This file and the plan are runner-neutral. Mechanics that differ per environment live in `docs/runners/`: `claude-cloud.md` (the current builder, Claude in a Claude Code cloud session) and `hermes.md` (an alternative runner). A runner doc never relaxes a rule here.
 
-**Builder vs product model.** The building agent may use any approved coding model (e.g. Hermes on Ollama Cloud). The **product** must never call a cloud model: every inference the shipped app performs runs locally on CPU, in the browser or on a local/LAN model server (plan D4), and the bundled presets are pinned in `scripts/model_manifest.json`.
+**Builder vs product model.** The building agent may use any approved coding model (the owner chose Claude, in the cloud; Hermes on Ollama Cloud remains an alternative). The **product** must never call a cloud model: every inference the shipped app performs runs locally on CPU, in the browser or on a local/LAN model server (plan D4), and the bundled presets are pinned in `scripts/model_manifest.json`.
 
 ## Read first (in this order)
 

@@ -1,0 +1,3188 @@
+{
+ "meta": {
+  "generator": "tools/gen_fixtures.py",
+  "oracle": "python-chess 1.11.2 (host-only, GPL-3, never bundled)",
+  "seed": 20261203,
+  "spec": "fixtures/replies/README.md"
+ },
+ "cases": [
+  {
+   "id": "r001",
+   "kind": "clean_san",
+   "fen": "rnbqkb1r/1ppppppp/7n/p7/6P1/7N/PPPPPP1P/RNBQKB1R w KQkq - 2 3",
+   "reply": "Rg1",
+   "expect": {
+    "ok": true,
+    "san": "Rg1"
+   }
+  },
+  {
+   "id": "r002",
+   "kind": "uci",
+   "fen": "rnbqkb1r/1ppppppp/7n/p7/6P1/7N/PPPPPP1P/RNBQKB1R w KQkq - 2 3",
+   "reply": "h1g1",
+   "expect": {
+    "ok": true,
+    "san": "Rg1"
+   }
+  },
+  {
+   "id": "r003",
+   "kind": "uci_upper",
+   "fen": "rnbqkb1r/1ppppppp/7n/p7/6P1/7N/PPPPPP1P/RNBQKB1R w KQkq - 2 3",
+   "reply": "H1G1",
+   "expect": {
+    "ok": true,
+    "san": "Rg1"
+   }
+  },
+  {
+   "id": "r004",
+   "kind": "labelled",
+   "fen": "rnbqkb1r/1ppppppp/7n/p7/6P1/7N/PPPPPP1P/RNBQKB1R w KQkq - 2 3",
+   "reply": "Move: Rg1\nReason: it improves my position.",
+   "expect": {
+    "ok": true,
+    "san": "Rg1"
+   },
+   "reason_contains": "improves my position"
+  },
+  {
+   "id": "r005",
+   "kind": "san_with_chatter",
+   "fen": "rnbqkb1r/1ppppppp/7n/p7/6P1/7N/PPPPPP1P/RNBQKB1R w KQkq - 2 3",
+   "reply": "I will play Rg1 because it puts pressure on the centre.",
+   "expect": {
+    "ok": true,
+    "san": "Rg1"
+   }
+  },
+  {
+   "id": "r006",
+   "kind": "json",
+   "fen": "rnbqkb1r/1ppppppp/7n/p7/6P1/7N/PPPPPP1P/RNBQKB1R w KQkq - 2 3",
+   "reply": "{\"move\": \"Rg1\", \"reason\": \"keeps the king safe\"}",
+   "expect": {
+    "ok": true,
+    "san": "Rg1"
+   },
+   "reason_contains": "keeps the king safe"
+  },
+  {
+   "id": "r007",
+   "kind": "markdown",
+   "fen": "rnbqkb1r/1ppppppp/7n/p7/6P1/7N/PPPPPP1P/RNBQKB1R w KQkq - 2 3",
+   "reply": "**Rg1** - develops with tempo.",
+   "expect": {
+    "ok": true,
+    "san": "Rg1"
+   }
+  },
+  {
+   "id": "r008",
+   "kind": "move_number_annotated",
+   "fen": "rnbqkb1r/1ppppppp/7n/p7/6P1/7N/PPPPPP1P/RNBQKB1R w KQkq - 2 3",
+   "reply": "3. Rg1!",
+   "expect": {
+    "ok": true,
+    "san": "Rg1"
+   }
+  },
+  {
+   "id": "r009",
+   "kind": "two_moves",
+   "fen": "rnbqkb1r/1ppppppp/7n/p7/6P1/7N/PPPPPP1P/RNBQKB1R w KQkq - 2 3",
+   "reply": "Rg1 or Ng5",
+   "expect": {
+    "ok": false,
+    "error": "multiple_moves"
+   }
+  },
+  {
+   "id": "r010",
+   "kind": "illegal",
+   "fen": "rnbqkb1r/1ppppppp/7n/p7/6P1/7N/PPPPPP1P/RNBQKB1R w KQkq - 2 3",
+   "reply": "Bd4",
+   "expect": {
+    "ok": false,
+    "error": "illegal"
+   }
+  },
+  {
+   "id": "r011",
+   "kind": "wrong_side",
+   "fen": "rnbqkb1r/1ppppppp/7n/p7/6P1/7N/PPPPPP1P/RNBQKB1R w KQkq - 2 3",
+   "reply": "Ra6",
+   "expect": {
+    "ok": false,
+    "error": "wrong_side"
+   }
+  },
+  {
+   "id": "r012",
+   "kind": "clean_san",
+   "fen": "rnb1qk2/3p3r/p5pN/5n2/1bpp3P/N3p1P1/P1BP1P1K/R2Q1R2 w - - 0 23",
+   "reply": "Rb1",
+   "expect": {
+    "ok": true,
+    "san": "Rb1"
+   }
+  },
+  {
+   "id": "r013",
+   "kind": "uci",
+   "fen": "rnb1qk2/3p3r/p5pN/5n2/1bpp3P/N3p1P1/P1BP1P1K/R2Q1R2 w - - 0 23",
+   "reply": "a1b1",
+   "expect": {
+    "ok": true,
+    "san": "Rb1"
+   }
+  },
+  {
+   "id": "r014",
+   "kind": "uci_upper",
+   "fen": "rnb1qk2/3p3r/p5pN/5n2/1bpp3P/N3p1P1/P1BP1P1K/R2Q1R2 w - - 0 23",
+   "reply": "A1B1",
+   "expect": {
+    "ok": true,
+    "san": "Rb1"
+   }
+  },
+  {
+   "id": "r015",
+   "kind": "labelled",
+   "fen": "rnb1qk2/3p3r/p5pN/5n2/1bpp3P/N3p1P1/P1BP1P1K/R2Q1R2 w - - 0 23",
+   "reply": "Move: Rb1\nReason: it improves my position.",
+   "expect": {
+    "ok": true,
+    "san": "Rb1"
+   },
+   "reason_contains": "improves my position"
+  },
+  {
+   "id": "r016",
+   "kind": "san_with_chatter",
+   "fen": "rnb1qk2/3p3r/p5pN/5n2/1bpp3P/N3p1P1/P1BP1P1K/R2Q1R2 w - - 0 23",
+   "reply": "I will play Rb1 because it puts pressure on the centre.",
+   "expect": {
+    "ok": true,
+    "san": "Rb1"
+   }
+  },
+  {
+   "id": "r017",
+   "kind": "json",
+   "fen": "rnb1qk2/3p3r/p5pN/5n2/1bpp3P/N3p1P1/P1BP1P1K/R2Q1R2 w - - 0 23",
+   "reply": "{\"move\": \"Rb1\", \"reason\": \"keeps the king safe\"}",
+   "expect": {
+    "ok": true,
+    "san": "Rb1"
+   },
+   "reason_contains": "keeps the king safe"
+  },
+  {
+   "id": "r018",
+   "kind": "markdown",
+   "fen": "rnb1qk2/3p3r/p5pN/5n2/1bpp3P/N3p1P1/P1BP1P1K/R2Q1R2 w - - 0 23",
+   "reply": "**Rb1** - develops with tempo.",
+   "expect": {
+    "ok": true,
+    "san": "Rb1"
+   }
+  },
+  {
+   "id": "r019",
+   "kind": "move_number_annotated",
+   "fen": "rnb1qk2/3p3r/p5pN/5n2/1bpp3P/N3p1P1/P1BP1P1K/R2Q1R2 w - - 0 23",
+   "reply": "23. Rb1!",
+   "expect": {
+    "ok": true,
+    "san": "Rb1"
+   }
+  },
+  {
+   "id": "r020",
+   "kind": "two_moves",
+   "fen": "rnb1qk2/3p3r/p5pN/5n2/1bpp3P/N3p1P1/P1BP1P1K/R2Q1R2 w - - 0 23",
+   "reply": "Rb1 or Qe1",
+   "expect": {
+    "ok": false,
+    "error": "multiple_moves"
+   }
+  },
+  {
+   "id": "r021",
+   "kind": "illegal",
+   "fen": "rnb1qk2/3p3r/p5pN/5n2/1bpp3P/N3p1P1/P1BP1P1K/R2Q1R2 w - - 0 23",
+   "reply": "Kc4",
+   "expect": {
+    "ok": false,
+    "error": "illegal"
+   }
+  },
+  {
+   "id": "r022",
+   "kind": "wrong_side",
+   "fen": "rnb1qk2/3p3r/p5pN/5n2/1bpp3P/N3p1P1/P1BP1P1K/R2Q1R2 w - - 0 23",
+   "reply": "Bxd2",
+   "expect": {
+    "ok": false,
+    "error": "wrong_side"
+   }
+  },
+  {
+   "id": "r023",
+   "kind": "clean_san",
+   "fen": "rnbqk1nb/pppp1p1r/8/6pp/1P2P1P1/P1N1P3/2PKBP1P/R1BQ2NR b q - 2 10",
+   "reply": "Nc6",
+   "expect": {
+    "ok": true,
+    "san": "Nc6"
+   }
+  },
+  {
+   "id": "r024",
+   "kind": "uci",
+   "fen": "rnbqk1nb/pppp1p1r/8/6pp/1P2P1P1/P1N1P3/2PKBP1P/R1BQ2NR b q - 2 10",
+   "reply": "b8c6",
+   "expect": {
+    "ok": true,
+    "san": "Nc6"
+   }
+  },
+  {
+   "id": "r025",
+   "kind": "uci_upper",
+   "fen": "rnbqk1nb/pppp1p1r/8/6pp/1P2P1P1/P1N1P3/2PKBP1P/R1BQ2NR b q - 2 10",
+   "reply": "B8C6",
+   "expect": {
+    "ok": true,
+    "san": "Nc6"
+   }
+  },
+  {
+   "id": "r026",
+   "kind": "labelled",
+   "fen": "rnbqk1nb/pppp1p1r/8/6pp/1P2P1P1/P1N1P3/2PKBP1P/R1BQ2NR b q - 2 10",
+   "reply": "Move: Nc6\nReason: it improves my position.",
+   "expect": {
+    "ok": true,
+    "san": "Nc6"
+   },
+   "reason_contains": "improves my position"
+  },
+  {
+   "id": "r027",
+   "kind": "san_with_chatter",
+   "fen": "rnbqk1nb/pppp1p1r/8/6pp/1P2P1P1/P1N1P3/2PKBP1P/R1BQ2NR b q - 2 10",
+   "reply": "I will play Nc6 because it puts pressure on the centre.",
+   "expect": {
+    "ok": true,
+    "san": "Nc6"
+   }
+  },
+  {
+   "id": "r028",
+   "kind": "json",
+   "fen": "rnbqk1nb/pppp1p1r/8/6pp/1P2P1P1/P1N1P3/2PKBP1P/R1BQ2NR b q - 2 10",
+   "reply": "{\"move\": \"Nc6\", \"reason\": \"keeps the king safe\"}",
+   "expect": {
+    "ok": true,
+    "san": "Nc6"
+   },
+   "reason_contains": "keeps the king safe"
+  },
+  {
+   "id": "r029",
+   "kind": "markdown",
+   "fen": "rnbqk1nb/pppp1p1r/8/6pp/1P2P1P1/P1N1P3/2PKBP1P/R1BQ2NR b q - 2 10",
+   "reply": "**Nc6** - develops with tempo.",
+   "expect": {
+    "ok": true,
+    "san": "Nc6"
+   }
+  },
+  {
+   "id": "r030",
+   "kind": "move_number_annotated",
+   "fen": "rnbqk1nb/pppp1p1r/8/6pp/1P2P1P1/P1N1P3/2PKBP1P/R1BQ2NR b q - 2 10",
+   "reply": "10... Nc6!",
+   "expect": {
+    "ok": true,
+    "san": "Nc6"
+   }
+  },
+  {
+   "id": "r031",
+   "kind": "two_moves",
+   "fen": "rnbqk1nb/pppp1p1r/8/6pp/1P2P1P1/P1N1P3/2PKBP1P/R1BQ2NR b q - 2 10",
+   "reply": "Nc6 or a5",
+   "expect": {
+    "ok": false,
+    "error": "multiple_moves"
+   }
+  },
+  {
+   "id": "r032",
+   "kind": "illegal",
+   "fen": "rnbqk1nb/pppp1p1r/8/6pp/1P2P1P1/P1N1P3/2PKBP1P/R1BQ2NR b q - 2 10",
+   "reply": "Kh5",
+   "expect": {
+    "ok": false,
+    "error": "illegal"
+   }
+  },
+  {
+   "id": "r033",
+   "kind": "wrong_side",
+   "fen": "rnbqk1nb/pppp1p1r/8/6pp/1P2P1P1/P1N1P3/2PKBP1P/R1BQ2NR b q - 2 10",
+   "reply": "Bf1",
+   "expect": {
+    "ok": false,
+    "error": "wrong_side"
+   }
+  },
+  {
+   "id": "r034",
+   "kind": "clean_san",
+   "fen": "2b1kbnr/1pqp1p1p/n1p2rp1/P3p3/Q1P2PP1/2NP4/P3P2P/R1B1KBNR w KQk - 0 9",
+   "reply": "Nb1",
+   "expect": {
+    "ok": true,
+    "san": "Nb1"
+   }
+  },
+  {
+   "id": "r035",
+   "kind": "uci",
+   "fen": "2b1kbnr/1pqp1p1p/n1p2rp1/P3p3/Q1P2PP1/2NP4/P3P2P/R1B1KBNR w KQk - 0 9",
+   "reply": "c3b1",
+   "expect": {
+    "ok": true,
+    "san": "Nb1"
+   }
+  },
+  {
+   "id": "r036",
+   "kind": "uci_upper",
+   "fen": "2b1kbnr/1pqp1p1p/n1p2rp1/P3p3/Q1P2PP1/2NP4/P3P2P/R1B1KBNR w KQk - 0 9",
+   "reply": "C3B1",
+   "expect": {
+    "ok": true,
+    "san": "Nb1"
+   }
+  },
+  {
+   "id": "r037",
+   "kind": "labelled",
+   "fen": "2b1kbnr/1pqp1p1p/n1p2rp1/P3p3/Q1P2PP1/2NP4/P3P2P/R1B1KBNR w KQk - 0 9",
+   "reply": "Move: Nb1\nReason: it improves my position.",
+   "expect": {
+    "ok": true,
+    "san": "Nb1"
+   },
+   "reason_contains": "improves my position"
+  },
+  {
+   "id": "r038",
+   "kind": "san_with_chatter",
+   "fen": "2b1kbnr/1pqp1p1p/n1p2rp1/P3p3/Q1P2PP1/2NP4/P3P2P/R1B1KBNR w KQk - 0 9",
+   "reply": "I will play Nb1 because it puts pressure on the centre.",
+   "expect": {
+    "ok": true,
+    "san": "Nb1"
+   }
+  },
+  {
+   "id": "r039",
+   "kind": "json",
+   "fen": "2b1kbnr/1pqp1p1p/n1p2rp1/P3p3/Q1P2PP1/2NP4/P3P2P/R1B1KBNR w KQk - 0 9",
+   "reply": "{\"move\": \"Nb1\", \"reason\": \"keeps the king safe\"}",
+   "expect": {
+    "ok": true,
+    "san": "Nb1"
+   },
+   "reason_contains": "keeps the king safe"
+  },
+  {
+   "id": "r040",
+   "kind": "markdown",
+   "fen": "2b1kbnr/1pqp1p1p/n1p2rp1/P3p3/Q1P2PP1/2NP4/P3P2P/R1B1KBNR w KQk - 0 9",
+   "reply": "**Nb1** - develops with tempo.",
+   "expect": {
+    "ok": true,
+    "san": "Nb1"
+   }
+  },
+  {
+   "id": "r041",
+   "kind": "move_number_annotated",
+   "fen": "2b1kbnr/1pqp1p1p/n1p2rp1/P3p3/Q1P2PP1/2NP4/P3P2P/R1B1KBNR w KQk - 0 9",
+   "reply": "9. Nb1!",
+   "expect": {
+    "ok": true,
+    "san": "Nb1"
+   }
+  },
+  {
+   "id": "r042",
+   "kind": "two_moves",
+   "fen": "2b1kbnr/1pqp1p1p/n1p2rp1/P3p3/Q1P2PP1/2NP4/P3P2P/R1B1KBNR w KQk - 0 9",
+   "reply": "Nb1 or a3",
+   "expect": {
+    "ok": false,
+    "error": "multiple_moves"
+   }
+  },
+  {
+   "id": "r043",
+   "kind": "illegal",
+   "fen": "2b1kbnr/1pqp1p1p/n1p2rp1/P3p3/Q1P2PP1/2NP4/P3P2P/R1B1KBNR w KQk - 0 9",
+   "reply": "Qd4",
+   "expect": {
+    "ok": false,
+    "error": "illegal"
+   }
+  },
+  {
+   "id": "r044",
+   "kind": "wrong_side",
+   "fen": "2b1kbnr/1pqp1p1p/n1p2rp1/P3p3/Q1P2PP1/2NP4/P3P2P/R1B1KBNR w KQk - 0 9",
+   "reply": "Bg7",
+   "expect": {
+    "ok": false,
+    "error": "wrong_side"
+   }
+  },
+  {
+   "id": "r045",
+   "kind": "clean_san",
+   "fen": "r1bqk3/p2p1p1p/1pp1p3/6pB/1bP1PP1P/PP1n1Q2/5P2/RN3K1R w - - 1 23",
+   "reply": "Nd2",
+   "expect": {
+    "ok": true,
+    "san": "Nd2"
+   }
+  },
+  {
+   "id": "r046",
+   "kind": "uci",
+   "fen": "r1bqk3/p2p1p1p/1pp1p3/6pB/1bP1PP1P/PP1n1Q2/5P2/RN3K1R w - - 1 23",
+   "reply": "b1d2",
+   "expect": {
+    "ok": true,
+    "san": "Nd2"
+   }
+  },
+  {
+   "id": "r047",
+   "kind": "uci_upper",
+   "fen": "r1bqk3/p2p1p1p/1pp1p3/6pB/1bP1PP1P/PP1n1Q2/5P2/RN3K1R w - - 1 23",
+   "reply": "B1D2",
+   "expect": {
+    "ok": true,
+    "san": "Nd2"
+   }
+  },
+  {
+   "id": "r048",
+   "kind": "labelled",
+   "fen": "r1bqk3/p2p1p1p/1pp1p3/6pB/1bP1PP1P/PP1n1Q2/5P2/RN3K1R w - - 1 23",
+   "reply": "Move: Nd2\nReason: it improves my position.",
+   "expect": {
+    "ok": true,
+    "san": "Nd2"
+   },
+   "reason_contains": "improves my position"
+  },
+  {
+   "id": "r049",
+   "kind": "san_with_chatter",
+   "fen": "r1bqk3/p2p1p1p/1pp1p3/6pB/1bP1PP1P/PP1n1Q2/5P2/RN3K1R w - - 1 23",
+   "reply": "I will play Nd2 because it puts pressure on the centre.",
+   "expect": {
+    "ok": true,
+    "san": "Nd2"
+   }
+  },
+  {
+   "id": "r050",
+   "kind": "json",
+   "fen": "r1bqk3/p2p1p1p/1pp1p3/6pB/1bP1PP1P/PP1n1Q2/5P2/RN3K1R w - - 1 23",
+   "reply": "{\"move\": \"Nd2\", \"reason\": \"keeps the king safe\"}",
+   "expect": {
+    "ok": true,
+    "san": "Nd2"
+   },
+   "reason_contains": "keeps the king safe"
+  },
+  {
+   "id": "r051",
+   "kind": "markdown",
+   "fen": "r1bqk3/p2p1p1p/1pp1p3/6pB/1bP1PP1P/PP1n1Q2/5P2/RN3K1R w - - 1 23",
+   "reply": "**Nd2** - develops with tempo.",
+   "expect": {
+    "ok": true,
+    "san": "Nd2"
+   }
+  },
+  {
+   "id": "r052",
+   "kind": "move_number_annotated",
+   "fen": "r1bqk3/p2p1p1p/1pp1p3/6pB/1bP1PP1P/PP1n1Q2/5P2/RN3K1R w - - 1 23",
+   "reply": "23. Nd2!",
+   "expect": {
+    "ok": true,
+    "san": "Nd2"
+   }
+  },
+  {
+   "id": "r053",
+   "kind": "two_moves",
+   "fen": "r1bqk3/p2p1p1p/1pp1p3/6pB/1bP1PP1P/PP1n1Q2/5P2/RN3K1R w - - 1 23",
+   "reply": "Nd2 or Bg4",
+   "expect": {
+    "ok": false,
+    "error": "multiple_moves"
+   }
+  },
+  {
+   "id": "r054",
+   "kind": "illegal",
+   "fen": "r1bqk3/p2p1p1p/1pp1p3/6pB/1bP1PP1P/PP1n1Q2/5P2/RN3K1R w - - 1 23",
+   "reply": "Kg3",
+   "expect": {
+    "ok": false,
+    "error": "illegal"
+   }
+  },
+  {
+   "id": "r055",
+   "kind": "wrong_side",
+   "fen": "r1bqk3/p2p1p1p/1pp1p3/6pB/1bP1PP1P/PP1n1Q2/5P2/RN3K1R w - - 1 23",
+   "reply": "Nxf4",
+   "expect": {
+    "ok": false,
+    "error": "wrong_side"
+   }
+  },
+  {
+   "id": "r056",
+   "kind": "clean_san",
+   "fen": "rnb1kb1B/1pqppp2/p1p5/7p/2PPP1Pp/PP2n3/3NBP2/2RQK1NR w Kq - 0 15",
+   "reply": "Bg7",
+   "expect": {
+    "ok": true,
+    "san": "Bg7"
+   }
+  },
+  {
+   "id": "r057",
+   "kind": "uci",
+   "fen": "rnb1kb1B/1pqppp2/p1p5/7p/2PPP1Pp/PP2n3/3NBP2/2RQK1NR w Kq - 0 15",
+   "reply": "h8g7",
+   "expect": {
+    "ok": true,
+    "san": "Bg7"
+   }
+  },
+  {
+   "id": "r058",
+   "kind": "uci_upper",
+   "fen": "rnb1kb1B/1pqppp2/p1p5/7p/2PPP1Pp/PP2n3/3NBP2/2RQK1NR w Kq - 0 15",
+   "reply": "H8G7",
+   "expect": {
+    "ok": true,
+    "san": "Bg7"
+   }
+  },
+  {
+   "id": "r059",
+   "kind": "labelled",
+   "fen": "rnb1kb1B/1pqppp2/p1p5/7p/2PPP1Pp/PP2n3/3NBP2/2RQK1NR w Kq - 0 15",
+   "reply": "Move: Bg7\nReason: it improves my position.",
+   "expect": {
+    "ok": true,
+    "san": "Bg7"
+   },
+   "reason_contains": "improves my position"
+  },
+  {
+   "id": "r060",
+   "kind": "san_with_chatter",
+   "fen": "rnb1kb1B/1pqppp2/p1p5/7p/2PPP1Pp/PP2n3/3NBP2/2RQK1NR w Kq - 0 15",
+   "reply": "I will play Bg7 because it puts pressure on the centre.",
+   "expect": {
+    "ok": true,
+    "san": "Bg7"
+   }
+  },
+  {
+   "id": "r061",
+   "kind": "json",
+   "fen": "rnb1kb1B/1pqppp2/p1p5/7p/2PPP1Pp/PP2n3/3NBP2/2RQK1NR w Kq - 0 15",
+   "reply": "{\"move\": \"Bg7\", \"reason\": \"keeps the king safe\"}",
+   "expect": {
+    "ok": true,
+    "san": "Bg7"
+   },
+   "reason_contains": "keeps the king safe"
+  },
+  {
+   "id": "r062",
+   "kind": "markdown",
+   "fen": "rnb1kb1B/1pqppp2/p1p5/7p/2PPP1Pp/PP2n3/3NBP2/2RQK1NR w Kq - 0 15",
+   "reply": "**Bg7** - develops with tempo.",
+   "expect": {
+    "ok": true,
+    "san": "Bg7"
+   }
+  },
+  {
+   "id": "r063",
+   "kind": "move_number_annotated",
+   "fen": "rnb1kb1B/1pqppp2/p1p5/7p/2PPP1Pp/PP2n3/3NBP2/2RQK1NR w Kq - 0 15",
+   "reply": "15. Bg7!",
+   "expect": {
+    "ok": true,
+    "san": "Bg7"
+   }
+  },
+  {
+   "id": "r064",
+   "kind": "two_moves",
+   "fen": "rnb1kb1B/1pqppp2/p1p5/7p/2PPP1Pp/PP2n3/3NBP2/2RQK1NR w Kq - 0 15",
+   "reply": "Bg7 or Bf3",
+   "expect": {
+    "ok": false,
+    "error": "multiple_moves"
+   }
+  },
+  {
+   "id": "r065",
+   "kind": "illegal",
+   "fen": "rnb1kb1B/1pqppp2/p1p5/7p/2PPP1Pp/PP2n3/3NBP2/2RQK1NR w Kq - 0 15",
+   "reply": "Qh6",
+   "expect": {
+    "ok": false,
+    "error": "illegal"
+   }
+  },
+  {
+   "id": "r066",
+   "kind": "wrong_side",
+   "fen": "rnb1kb1B/1pqppp2/p1p5/7p/2PPP1Pp/PP2n3/3NBP2/2RQK1NR w Kq - 0 15",
+   "reply": "Kd8",
+   "expect": {
+    "ok": false,
+    "error": "wrong_side"
+   }
+  },
+  {
+   "id": "r067",
+   "kind": "clean_san",
+   "fen": "2bq1br1/1ppk1ppp/1rn1pn2/pBP5/1P1p1P2/P2QP3/3PN1PP/RNB2K1R b - - 0 13",
+   "reply": "Ng4",
+   "expect": {
+    "ok": true,
+    "san": "Ng4"
+   }
+  },
+  {
+   "id": "r068",
+   "kind": "uci",
+   "fen": "2bq1br1/1ppk1ppp/1rn1pn2/pBP5/1P1p1P2/P2QP3/3PN1PP/RNB2K1R b - - 0 13",
+   "reply": "f6g4",
+   "expect": {
+    "ok": true,
+    "san": "Ng4"
+   }
+  },
+  {
+   "id": "r069",
+   "kind": "uci_upper",
+   "fen": "2bq1br1/1ppk1ppp/1rn1pn2/pBP5/1P1p1P2/P2QP3/3PN1PP/RNB2K1R b - - 0 13",
+   "reply": "F6G4",
+   "expect": {
+    "ok": true,
+    "san": "Ng4"
+   }
+  },
+  {
+   "id": "r070",
+   "kind": "labelled",
+   "fen": "2bq1br1/1ppk1ppp/1rn1pn2/pBP5/1P1p1P2/P2QP3/3PN1PP/RNB2K1R b - - 0 13",
+   "reply": "Move: Ng4\nReason: it improves my position.",
+   "expect": {
+    "ok": true,
+    "san": "Ng4"
+   },
+   "reason_contains": "improves my position"
+  },
+  {
+   "id": "r071",
+   "kind": "san_with_chatter",
+   "fen": "2bq1br1/1ppk1ppp/1rn1pn2/pBP5/1P1p1P2/P2QP3/3PN1PP/RNB2K1R b - - 0 13",
+   "reply": "I will play Ng4 because it puts pressure on the centre.",
+   "expect": {
+    "ok": true,
+    "san": "Ng4"
+   }
+  },
+  {
+   "id": "r072",
+   "kind": "json",
+   "fen": "2bq1br1/1ppk1ppp/1rn1pn2/pBP5/1P1p1P2/P2QP3/3PN1PP/RNB2K1R b - - 0 13",
+   "reply": "{\"move\": \"Ng4\", \"reason\": \"keeps the king safe\"}",
+   "expect": {
+    "ok": true,
+    "san": "Ng4"
+   },
+   "reason_contains": "keeps the king safe"
+  },
+  {
+   "id": "r073",
+   "kind": "markdown",
+   "fen": "2bq1br1/1ppk1ppp/1rn1pn2/pBP5/1P1p1P2/P2QP3/3PN1PP/RNB2K1R b - - 0 13",
+   "reply": "**Ng4** - develops with tempo.",
+   "expect": {
+    "ok": true,
+    "san": "Ng4"
+   }
+  },
+  {
+   "id": "r074",
+   "kind": "move_number_annotated",
+   "fen": "2bq1br1/1ppk1ppp/1rn1pn2/pBP5/1P1p1P2/P2QP3/3PN1PP/RNB2K1R b - - 0 13",
+   "reply": "13... Ng4!",
+   "expect": {
+    "ok": true,
+    "san": "Ng4"
+   }
+  },
+  {
+   "id": "r075",
+   "kind": "two_moves",
+   "fen": "2bq1br1/1ppk1ppp/1rn1pn2/pBP5/1P1p1P2/P2QP3/3PN1PP/RNB2K1R b - - 0 13",
+   "reply": "Ng4 or Rxb5",
+   "expect": {
+    "ok": false,
+    "error": "multiple_moves"
+   }
+  },
+  {
+   "id": "r076",
+   "kind": "illegal",
+   "fen": "2bq1br1/1ppk1ppp/1rn1pn2/pBP5/1P1p1P2/P2QP3/3PN1PP/RNB2K1R b - - 0 13",
+   "reply": "Nb8",
+   "expect": {
+    "ok": false,
+    "error": "illegal"
+   }
+  },
+  {
+   "id": "r077",
+   "kind": "wrong_side",
+   "fen": "2bq1br1/1ppk1ppp/1rn1pn2/pBP5/1P1p1P2/P2QP3/3PN1PP/RNB2K1R b - - 0 13",
+   "reply": "Rg1",
+   "expect": {
+    "ok": false,
+    "error": "wrong_side"
+   }
+  },
+  {
+   "id": "r078",
+   "kind": "clean_san",
+   "fen": "rn1N2nr/p2k3p/1p6/5pbP/2Pp4/3QP1P1/P1bNBPq1/R3K1R1 w Q - 8 25",
+   "reply": "Rxg2",
+   "expect": {
+    "ok": true,
+    "san": "Rxg2"
+   }
+  },
+  {
+   "id": "r079",
+   "kind": "uci",
+   "fen": "rn1N2nr/p2k3p/1p6/5pbP/2Pp4/3QP1P1/P1bNBPq1/R3K1R1 w Q - 8 25",
+   "reply": "g1g2",
+   "expect": {
+    "ok": true,
+    "san": "Rxg2"
+   }
+  },
+  {
+   "id": "r080",
+   "kind": "uci_upper",
+   "fen": "rn1N2nr/p2k3p/1p6/5pbP/2Pp4/3QP1P1/P1bNBPq1/R3K1R1 w Q - 8 25",
+   "reply": "G1G2",
+   "expect": {
+    "ok": true,
+    "san": "Rxg2"
+   }
+  },
+  {
+   "id": "r081",
+   "kind": "labelled",
+   "fen": "rn1N2nr/p2k3p/1p6/5pbP/2Pp4/3QP1P1/P1bNBPq1/R3K1R1 w Q - 8 25",
+   "reply": "Move: Rxg2\nReason: it improves my position.",
+   "expect": {
+    "ok": true,
+    "san": "Rxg2"
+   },
+   "reason_contains": "improves my position"
+  },
+  {
+   "id": "r082",
+   "kind": "san_with_chatter",
+   "fen": "rn1N2nr/p2k3p/1p6/5pbP/2Pp4/3QP1P1/P1bNBPq1/R3K1R1 w Q - 8 25",
+   "reply": "I will play Rxg2 because it puts pressure on the centre.",
+   "expect": {
+    "ok": true,
+    "san": "Rxg2"
+   }
+  },
+  {
+   "id": "r083",
+   "kind": "json",
+   "fen": "rn1N2nr/p2k3p/1p6/5pbP/2Pp4/3QP1P1/P1bNBPq1/R3K1R1 w Q - 8 25",
+   "reply": "{\"move\": \"Rxg2\", \"reason\": \"keeps the king safe\"}",
+   "expect": {
+    "ok": true,
+    "san": "Rxg2"
+   },
+   "reason_contains": "keeps the king safe"
+  },
+  {
+   "id": "r084",
+   "kind": "markdown",
+   "fen": "rn1N2nr/p2k3p/1p6/5pbP/2Pp4/3QP1P1/P1bNBPq1/R3K1R1 w Q - 8 25",
+   "reply": "**Rxg2** - develops with tempo.",
+   "expect": {
+    "ok": true,
+    "san": "Rxg2"
+   }
+  },
+  {
+   "id": "r085",
+   "kind": "move_number_annotated",
+   "fen": "rn1N2nr/p2k3p/1p6/5pbP/2Pp4/3QP1P1/P1bNBPq1/R3K1R1 w Q - 8 25",
+   "reply": "25. Rxg2!",
+   "expect": {
+    "ok": true,
+    "san": "Rxg2"
+   }
+  },
+  {
+   "id": "r086",
+   "kind": "two_moves",
+   "fen": "rn1N2nr/p2k3p/1p6/5pbP/2Pp4/3QP1P1/P1bNBPq1/R3K1R1 w Q - 8 25",
+   "reply": "Rxg2 or Nb7",
+   "expect": {
+    "ok": false,
+    "error": "multiple_moves"
+   }
+  },
+  {
+   "id": "r087",
+   "kind": "illegal",
+   "fen": "rn1N2nr/p2k3p/1p6/5pbP/2Pp4/3QP1P1/P1bNBPq1/R3K1R1 w Q - 8 25",
+   "reply": "Kc6",
+   "expect": {
+    "ok": false,
+    "error": "illegal"
+   }
+  },
+  {
+   "id": "r088",
+   "kind": "wrong_side",
+   "fen": "rn1N2nr/p2k3p/1p6/5pbP/2Pp4/3QP1P1/P1bNBPq1/R3K1R1 w Q - 8 25",
+   "reply": "Ke8",
+   "expect": {
+    "ok": false,
+    "error": "wrong_side"
+   }
+  },
+  {
+   "id": "r089",
+   "kind": "clean_san",
+   "fen": "rn2k1nr/1pp1b1p1/7p/pqPpNp2/4PQb1/N2P4/P6P/R1BBK2R w KQ - 0 16",
+   "reply": "Qxh6",
+   "expect": {
+    "ok": true,
+    "san": "Qxh6"
+   }
+  },
+  {
+   "id": "r090",
+   "kind": "uci",
+   "fen": "rn2k1nr/1pp1b1p1/7p/pqPpNp2/4PQb1/N2P4/P6P/R1BBK2R w KQ - 0 16",
+   "reply": "f4h6",
+   "expect": {
+    "ok": true,
+    "san": "Qxh6"
+   }
+  },
+  {
+   "id": "r091",
+   "kind": "uci_upper",
+   "fen": "rn2k1nr/1pp1b1p1/7p/pqPpNp2/4PQb1/N2P4/P6P/R1BBK2R w KQ - 0 16",
+   "reply": "F4H6",
+   "expect": {
+    "ok": true,
+    "san": "Qxh6"
+   }
+  },
+  {
+   "id": "r092",
+   "kind": "labelled",
+   "fen": "rn2k1nr/1pp1b1p1/7p/pqPpNp2/4PQb1/N2P4/P6P/R1BBK2R w KQ - 0 16",
+   "reply": "Move: Qxh6\nReason: it improves my position.",
+   "expect": {
+    "ok": true,
+    "san": "Qxh6"
+   },
+   "reason_contains": "improves my position"
+  },
+  {
+   "id": "r093",
+   "kind": "san_with_chatter",
+   "fen": "rn2k1nr/1pp1b1p1/7p/pqPpNp2/4PQb1/N2P4/P6P/R1BBK2R w KQ - 0 16",
+   "reply": "I will play Qxh6 because it puts pressure on the centre.",
+   "expect": {
+    "ok": true,
+    "san": "Qxh6"
+   }
+  },
+  {
+   "id": "r094",
+   "kind": "json",
+   "fen": "rn2k1nr/1pp1b1p1/7p/pqPpNp2/4PQb1/N2P4/P6P/R1BBK2R w KQ - 0 16",
+   "reply": "{\"move\": \"Qxh6\", \"reason\": \"keeps the king safe\"}",
+   "expect": {
+    "ok": true,
+    "san": "Qxh6"
+   },
+   "reason_contains": "keeps the king safe"
+  },
+  {
+   "id": "r095",
+   "kind": "markdown",
+   "fen": "rn2k1nr/1pp1b1p1/7p/pqPpNp2/4PQb1/N2P4/P6P/R1BBK2R w KQ - 0 16",
+   "reply": "**Qxh6** - develops with tempo.",
+   "expect": {
+    "ok": true,
+    "san": "Qxh6"
+   }
+  },
+  {
+   "id": "r096",
+   "kind": "move_number_annotated",
+   "fen": "rn2k1nr/1pp1b1p1/7p/pqPpNp2/4PQb1/N2P4/P6P/R1BBK2R w KQ - 0 16",
+   "reply": "16. Qxh6!",
+   "expect": {
+    "ok": true,
+    "san": "Qxh6"
+   }
+  },
+  {
+   "id": "r097",
+   "kind": "two_moves",
+   "fen": "rn2k1nr/1pp1b1p1/7p/pqPpNp2/4PQb1/N2P4/P6P/R1BBK2R w KQ - 0 16",
+   "reply": "Qxh6 or exd5",
+   "expect": {
+    "ok": false,
+    "error": "multiple_moves"
+   }
+  },
+  {
+   "id": "r098",
+   "kind": "illegal",
+   "fen": "rn2k1nr/1pp1b1p1/7p/pqPpNp2/4PQb1/N2P4/P6P/R1BBK2R w KQ - 0 16",
+   "reply": "Rc8",
+   "expect": {
+    "ok": false,
+    "error": "illegal"
+   }
+  },
+  {
+   "id": "r099",
+   "kind": "wrong_side",
+   "fen": "rn2k1nr/1pp1b1p1/7p/pqPpNp2/4PQb1/N2P4/P6P/R1BBK2R w KQ - 0 16",
+   "reply": "Qxc5",
+   "expect": {
+    "ok": false,
+    "error": "wrong_side"
+   }
+  },
+  {
+   "id": "r100",
+   "kind": "clean_san",
+   "fen": "1nbqk1nr/1ppppp1p/r5pb/8/N3P1Q1/P5N1/RPPP1PPP/2B1KB1R b K - 0 8",
+   "reply": "Bxd2",
+   "expect": {
+    "ok": true,
+    "san": "Bxd2+"
+   }
+  },
+  {
+   "id": "r101",
+   "kind": "uci",
+   "fen": "1nbqk1nr/1ppppp1p/r5pb/8/N3P1Q1/P5N1/RPPP1PPP/2B1KB1R b K - 0 8",
+   "reply": "h6d2",
+   "expect": {
+    "ok": true,
+    "san": "Bxd2+"
+   }
+  },
+  {
+   "id": "r102",
+   "kind": "uci_upper",
+   "fen": "1nbqk1nr/1ppppp1p/r5pb/8/N3P1Q1/P5N1/RPPP1PPP/2B1KB1R b K - 0 8",
+   "reply": "H6D2",
+   "expect": {
+    "ok": true,
+    "san": "Bxd2+"
+   }
+  },
+  {
+   "id": "r103",
+   "kind": "labelled",
+   "fen": "1nbqk1nr/1ppppp1p/r5pb/8/N3P1Q1/P5N1/RPPP1PPP/2B1KB1R b K - 0 8",
+   "reply": "Move: Bxd2\nReason: it improves my position.",
+   "expect": {
+    "ok": true,
+    "san": "Bxd2+"
+   },
+   "reason_contains": "improves my position"
+  },
+  {
+   "id": "r104",
+   "kind": "san_with_chatter",
+   "fen": "1nbqk1nr/1ppppp1p/r5pb/8/N3P1Q1/P5N1/RPPP1PPP/2B1KB1R b K - 0 8",
+   "reply": "I will play Bxd2 because it puts pressure on the centre.",
+   "expect": {
+    "ok": true,
+    "san": "Bxd2+"
+   }
+  },
+  {
+   "id": "r105",
+   "kind": "json",
+   "fen": "1nbqk1nr/1ppppp1p/r5pb/8/N3P1Q1/P5N1/RPPP1PPP/2B1KB1R b K - 0 8",
+   "reply": "{\"move\": \"Bxd2\", \"reason\": \"keeps the king safe\"}",
+   "expect": {
+    "ok": true,
+    "san": "Bxd2+"
+   },
+   "reason_contains": "keeps the king safe"
+  },
+  {
+   "id": "r106",
+   "kind": "markdown",
+   "fen": "1nbqk1nr/1ppppp1p/r5pb/8/N3P1Q1/P5N1/RPPP1PPP/2B1KB1R b K - 0 8",
+   "reply": "**Bxd2** - develops with tempo.",
+   "expect": {
+    "ok": true,
+    "san": "Bxd2+"
+   }
+  },
+  {
+   "id": "r107",
+   "kind": "move_number_annotated",
+   "fen": "1nbqk1nr/1ppppp1p/r5pb/8/N3P1Q1/P5N1/RPPP1PPP/2B1KB1R b K - 0 8",
+   "reply": "8... Bxd2!",
+   "expect": {
+    "ok": true,
+    "san": "Bxd2+"
+   }
+  },
+  {
+   "id": "r108",
+   "kind": "two_moves",
+   "fen": "1nbqk1nr/1ppppp1p/r5pb/8/N3P1Q1/P5N1/RPPP1PPP/2B1KB1R b K - 0 8",
+   "reply": "Bxd2 or Bg5",
+   "expect": {
+    "ok": false,
+    "error": "multiple_moves"
+   }
+  },
+  {
+   "id": "r109",
+   "kind": "illegal",
+   "fen": "1nbqk1nr/1ppppp1p/r5pb/8/N3P1Q1/P5N1/RPPP1PPP/2B1KB1R b K - 0 8",
+   "reply": "Ka3",
+   "expect": {
+    "ok": false,
+    "error": "illegal"
+   }
+  },
+  {
+   "id": "r110",
+   "kind": "wrong_side",
+   "fen": "1nbqk1nr/1ppppp1p/r5pb/8/N3P1Q1/P5N1/RPPP1PPP/2B1KB1R b K - 0 8",
+   "reply": "Qd1",
+   "expect": {
+    "ok": false,
+    "error": "wrong_side"
+   }
+  },
+  {
+   "id": "r111",
+   "kind": "clean_san",
+   "fen": "r1q2b1r/p1p1pkBp/b1n2p1n/1p1p3P/1PPP2P1/P4P2/4P3/RN1QKBNR w KQ - 1 12",
+   "reply": "Rh3",
+   "expect": {
+    "ok": true,
+    "san": "Rh3"
+   }
+  },
+  {
+   "id": "r112",
+   "kind": "uci",
+   "fen": "r1q2b1r/p1p1pkBp/b1n2p1n/1p1p3P/1PPP2P1/P4P2/4P3/RN1QKBNR w KQ - 1 12",
+   "reply": "h1h3",
+   "expect": {
+    "ok": true,
+    "san": "Rh3"
+   }
+  },
+  {
+   "id": "r113",
+   "kind": "uci_upper",
+   "fen": "r1q2b1r/p1p1pkBp/b1n2p1n/1p1p3P/1PPP2P1/P4P2/4P3/RN1QKBNR w KQ - 1 12",
+   "reply": "H1H3",
+   "expect": {
+    "ok": true,
+    "san": "Rh3"
+   }
+  },
+  {
+   "id": "r114",
+   "kind": "labelled",
+   "fen": "r1q2b1r/p1p1pkBp/b1n2p1n/1p1p3P/1PPP2P1/P4P2/4P3/RN1QKBNR w KQ - 1 12",
+   "reply": "Move: Rh3\nReason: it improves my position.",
+   "expect": {
+    "ok": true,
+    "san": "Rh3"
+   },
+   "reason_contains": "improves my position"
+  },
+  {
+   "id": "r115",
+   "kind": "san_with_chatter",
+   "fen": "r1q2b1r/p1p1pkBp/b1n2p1n/1p1p3P/1PPP2P1/P4P2/4P3/RN1QKBNR w KQ - 1 12",
+   "reply": "I will play Rh3 because it puts pressure on the centre.",
+   "expect": {
+    "ok": true,
+    "san": "Rh3"
+   }
+  },
+  {
+   "id": "r116",
+   "kind": "json",
+   "fen": "r1q2b1r/p1p1pkBp/b1n2p1n/1p1p3P/1PPP2P1/P4P2/4P3/RN1QKBNR w KQ - 1 12",
+   "reply": "{\"move\": \"Rh3\", \"reason\": \"keeps the king safe\"}",
+   "expect": {
+    "ok": true,
+    "san": "Rh3"
+   },
+   "reason_contains": "keeps the king safe"
+  },
+  {
+   "id": "r117",
+   "kind": "markdown",
+   "fen": "r1q2b1r/p1p1pkBp/b1n2p1n/1p1p3P/1PPP2P1/P4P2/4P3/RN1QKBNR w KQ - 1 12",
+   "reply": "**Rh3** - develops with tempo.",
+   "expect": {
+    "ok": true,
+    "san": "Rh3"
+   }
+  },
+  {
+   "id": "r118",
+   "kind": "move_number_annotated",
+   "fen": "r1q2b1r/p1p1pkBp/b1n2p1n/1p1p3P/1PPP2P1/P4P2/4P3/RN1QKBNR w KQ - 1 12",
+   "reply": "12. Rh3!",
+   "expect": {
+    "ok": true,
+    "san": "Rh3"
+   }
+  },
+  {
+   "id": "r119",
+   "kind": "two_moves",
+   "fen": "r1q2b1r/p1p1pkBp/b1n2p1n/1p1p3P/1PPP2P1/P4P2/4P3/RN1QKBNR w KQ - 1 12",
+   "reply": "Rh3 or e3",
+   "expect": {
+    "ok": false,
+    "error": "multiple_moves"
+   }
+  },
+  {
+   "id": "r120",
+   "kind": "illegal",
+   "fen": "r1q2b1r/p1p1pkBp/b1n2p1n/1p1p3P/1PPP2P1/P4P2/4P3/RN1QKBNR w KQ - 1 12",
+   "reply": "Nf6",
+   "expect": {
+    "ok": false,
+    "error": "illegal"
+   }
+  },
+  {
+   "id": "r121",
+   "kind": "wrong_side",
+   "fen": "r1q2b1r/p1p1pkBp/b1n2p1n/1p1p3P/1PPP2P1/P4P2/4P3/RN1QKBNR w KQ - 1 12",
+   "reply": "Ng8",
+   "expect": {
+    "ok": false,
+    "error": "wrong_side"
+   }
+  },
+  {
+   "id": "r122",
+   "kind": "clean_san",
+   "fen": "rn1qkbr1/1pp1pn1p/4b3/p5p1/P1pNPp2/R2P3P/1P1N1PP1/2BQKB1R w q - 0 15",
+   "reply": "Qh5",
+   "expect": {
+    "ok": true,
+    "san": "Qh5"
+   }
+  },
+  {
+   "id": "r123",
+   "kind": "uci",
+   "fen": "rn1qkbr1/1pp1pn1p/4b3/p5p1/P1pNPp2/R2P3P/1P1N1PP1/2BQKB1R w q - 0 15",
+   "reply": "d1h5",
+   "expect": {
+    "ok": true,
+    "san": "Qh5"
+   }
+  },
+  {
+   "id": "r124",
+   "kind": "uci_upper",
+   "fen": "rn1qkbr1/1pp1pn1p/4b3/p5p1/P1pNPp2/R2P3P/1P1N1PP1/2BQKB1R w q - 0 15",
+   "reply": "D1H5",
+   "expect": {
+    "ok": true,
+    "san": "Qh5"
+   }
+  },
+  {
+   "id": "r125",
+   "kind": "labelled",
+   "fen": "rn1qkbr1/1pp1pn1p/4b3/p5p1/P1pNPp2/R2P3P/1P1N1PP1/2BQKB1R w q - 0 15",
+   "reply": "Move: Qh5\nReason: it improves my position.",
+   "expect": {
+    "ok": true,
+    "san": "Qh5"
+   },
+   "reason_contains": "improves my position"
+  },
+  {
+   "id": "r126",
+   "kind": "san_with_chatter",
+   "fen": "rn1qkbr1/1pp1pn1p/4b3/p5p1/P1pNPp2/R2P3P/1P1N1PP1/2BQKB1R w q - 0 15",
+   "reply": "I will play Qh5 because it puts pressure on the centre.",
+   "expect": {
+    "ok": true,
+    "san": "Qh5"
+   }
+  },
+  {
+   "id": "r127",
+   "kind": "json",
+   "fen": "rn1qkbr1/1pp1pn1p/4b3/p5p1/P1pNPp2/R2P3P/1P1N1PP1/2BQKB1R w q - 0 15",
+   "reply": "{\"move\": \"Qh5\", \"reason\": \"keeps the king safe\"}",
+   "expect": {
+    "ok": true,
+    "san": "Qh5"
+   },
+   "reason_contains": "keeps the king safe"
+  },
+  {
+   "id": "r128",
+   "kind": "markdown",
+   "fen": "rn1qkbr1/1pp1pn1p/4b3/p5p1/P1pNPp2/R2P3P/1P1N1PP1/2BQKB1R w q - 0 15",
+   "reply": "**Qh5** - develops with tempo.",
+   "expect": {
+    "ok": true,
+    "san": "Qh5"
+   }
+  },
+  {
+   "id": "r129",
+   "kind": "move_number_annotated",
+   "fen": "rn1qkbr1/1pp1pn1p/4b3/p5p1/P1pNPp2/R2P3P/1P1N1PP1/2BQKB1R w q - 0 15",
+   "reply": "15. Qh5!",
+   "expect": {
+    "ok": true,
+    "san": "Qh5"
+   }
+  },
+  {
+   "id": "r130",
+   "kind": "two_moves",
+   "fen": "rn1qkbr1/1pp1pn1p/4b3/p5p1/P1pNPp2/R2P3P/1P1N1PP1/2BQKB1R w q - 0 15",
+   "reply": "Qh5 or Nc6",
+   "expect": {
+    "ok": false,
+    "error": "multiple_moves"
+   }
+  },
+  {
+   "id": "r131",
+   "kind": "illegal",
+   "fen": "rn1qkbr1/1pp1pn1p/4b3/p5p1/P1pNPp2/R2P3P/1P1N1PP1/2BQKB1R w q - 0 15",
+   "reply": "Ng1",
+   "expect": {
+    "ok": false,
+    "error": "illegal"
+   }
+  },
+  {
+   "id": "r132",
+   "kind": "wrong_side",
+   "fen": "rn1qkbr1/1pp1pn1p/4b3/p5p1/P1pNPp2/R2P3P/1P1N1PP1/2BQKB1R w q - 0 15",
+   "reply": "Qd5",
+   "expect": {
+    "ok": false,
+    "error": "wrong_side"
+   }
+  },
+  {
+   "id": "r133",
+   "kind": "clean_san",
+   "fen": "r1bnk2r/ppp2p1p/4q3/3ppPp1/1bP1P1nP/P1RP4/6PN/1NBQKB1R w Kkq - 2 17",
+   "reply": "Bf4",
+   "expect": {
+    "ok": true,
+    "san": "Bf4"
+   }
+  },
+  {
+   "id": "r134",
+   "kind": "uci",
+   "fen": "r1bnk2r/ppp2p1p/4q3/3ppPp1/1bP1P1nP/P1RP4/6PN/1NBQKB1R w Kkq - 2 17",
+   "reply": "c1f4",
+   "expect": {
+    "ok": true,
+    "san": "Bf4"
+   }
+  },
+  {
+   "id": "r135",
+   "kind": "uci_upper",
+   "fen": "r1bnk2r/ppp2p1p/4q3/3ppPp1/1bP1P1nP/P1RP4/6PN/1NBQKB1R w Kkq - 2 17",
+   "reply": "C1F4",
+   "expect": {
+    "ok": true,
+    "san": "Bf4"
+   }
+  },
+  {
+   "id": "r136",
+   "kind": "labelled",
+   "fen": "r1bnk2r/ppp2p1p/4q3/3ppPp1/1bP1P1nP/P1RP4/6PN/1NBQKB1R w Kkq - 2 17",
+   "reply": "Move: Bf4\nReason: it improves my position.",
+   "expect": {
+    "ok": true,
+    "san": "Bf4"
+   },
+   "reason_contains": "improves my position"
+  },
+  {
+   "id": "r137",
+   "kind": "san_with_chatter",
+   "fen": "r1bnk2r/ppp2p1p/4q3/3ppPp1/1bP1P1nP/P1RP4/6PN/1NBQKB1R w Kkq - 2 17",
+   "reply": "I will play Bf4 because it puts pressure on the centre.",
+   "expect": {
+    "ok": true,
+    "san": "Bf4"
+   }
+  },
+  {
+   "id": "r138",
+   "kind": "json",
+   "fen": "r1bnk2r/ppp2p1p/4q3/3ppPp1/1bP1P1nP/P1RP4/6PN/1NBQKB1R w Kkq - 2 17",
+   "reply": "{\"move\": \"Bf4\", \"reason\": \"keeps the king safe\"}",
+   "expect": {
+    "ok": true,
+    "san": "Bf4"
+   },
+   "reason_contains": "keeps the king safe"
+  },
+  {
+   "id": "r139",
+   "kind": "markdown",
+   "fen": "r1bnk2r/ppp2p1p/4q3/3ppPp1/1bP1P1nP/P1RP4/6PN/1NBQKB1R w Kkq - 2 17",
+   "reply": "**Bf4** - develops with tempo.",
+   "expect": {
+    "ok": true,
+    "san": "Bf4"
+   }
+  },
+  {
+   "id": "r140",
+   "kind": "move_number_annotated",
+   "fen": "r1bnk2r/ppp2p1p/4q3/3ppPp1/1bP1P1nP/P1RP4/6PN/1NBQKB1R w Kkq - 2 17",
+   "reply": "17. Bf4!",
+   "expect": {
+    "ok": true,
+    "san": "Bf4"
+   }
+  },
+  {
+   "id": "r141",
+   "kind": "two_moves",
+   "fen": "r1bnk2r/ppp2p1p/4q3/3ppPp1/1bP1P1nP/P1RP4/6PN/1NBQKB1R w Kkq - 2 17",
+   "reply": "Bf4 or Ke2",
+   "expect": {
+    "ok": false,
+    "error": "multiple_moves"
+   }
+  },
+  {
+   "id": "r142",
+   "kind": "illegal",
+   "fen": "r1bnk2r/ppp2p1p/4q3/3ppPp1/1bP1P1nP/P1RP4/6PN/1NBQKB1R w Kkq - 2 17",
+   "reply": "Bf3",
+   "expect": {
+    "ok": false,
+    "error": "illegal"
+   }
+  },
+  {
+   "id": "r143",
+   "kind": "wrong_side",
+   "fen": "r1bnk2r/ppp2p1p/4q3/3ppPp1/1bP1P1nP/P1RP4/6PN/1NBQKB1R w Kkq - 2 17",
+   "reply": "Nxh2",
+   "expect": {
+    "ok": false,
+    "error": "wrong_side"
+   }
+  },
+  {
+   "id": "r144",
+   "kind": "clean_san",
+   "fen": "rnb1k2r/1p3p1p/2p3p1/p2ppnq1/1P1P4/4PQPP/1BP1KP1R/3R2NB b kq - 0 22",
+   "reply": "Kd8",
+   "expect": {
+    "ok": true,
+    "san": "Kd8"
+   }
+  },
+  {
+   "id": "r145",
+   "kind": "uci",
+   "fen": "rnb1k2r/1p3p1p/2p3p1/p2ppnq1/1P1P4/4PQPP/1BP1KP1R/3R2NB b kq - 0 22",
+   "reply": "e8d8",
+   "expect": {
+    "ok": true,
+    "san": "Kd8"
+   }
+  },
+  {
+   "id": "r146",
+   "kind": "uci_upper",
+   "fen": "rnb1k2r/1p3p1p/2p3p1/p2ppnq1/1P1P4/4PQPP/1BP1KP1R/3R2NB b kq - 0 22",
+   "reply": "E8D8",
+   "expect": {
+    "ok": true,
+    "san": "Kd8"
+   }
+  },
+  {
+   "id": "r147",
+   "kind": "labelled",
+   "fen": "rnb1k2r/1p3p1p/2p3p1/p2ppnq1/1P1P4/4PQPP/1BP1KP1R/3R2NB b kq - 0 22",
+   "reply": "Move: Kd8\nReason: it improves my position.",
+   "expect": {
+    "ok": true,
+    "san": "Kd8"
+   },
+   "reason_contains": "improves my position"
+  },
+  {
+   "id": "r148",
+   "kind": "san_with_chatter",
+   "fen": "rnb1k2r/1p3p1p/2p3p1/p2ppnq1/1P1P4/4PQPP/1BP1KP1R/3R2NB b kq - 0 22",
+   "reply": "I will play Kd8 because it puts pressure on the centre.",
+   "expect": {
+    "ok": true,
+    "san": "Kd8"
+   }
+  },
+  {
+   "id": "r149",
+   "kind": "json",
+   "fen": "rnb1k2r/1p3p1p/2p3p1/p2ppnq1/1P1P4/4PQPP/1BP1KP1R/3R2NB b kq - 0 22",
+   "reply": "{\"move\": \"Kd8\", \"reason\": \"keeps the king safe\"}",
+   "expect": {
+    "ok": true,
+    "san": "Kd8"
+   },
+   "reason_contains": "keeps the king safe"
+  },
+  {
+   "id": "r150",
+   "kind": "markdown",
+   "fen": "rnb1k2r/1p3p1p/2p3p1/p2ppnq1/1P1P4/4PQPP/1BP1KP1R/3R2NB b kq - 0 22",
+   "reply": "**Kd8** - develops with tempo.",
+   "expect": {
+    "ok": true,
+    "san": "Kd8"
+   }
+  },
+  {
+   "id": "r151",
+   "kind": "move_number_annotated",
+   "fen": "rnb1k2r/1p3p1p/2p3p1/p2ppnq1/1P1P4/4PQPP/1BP1KP1R/3R2NB b kq - 0 22",
+   "reply": "22... Kd8!",
+   "expect": {
+    "ok": true,
+    "san": "Kd8"
+   }
+  },
+  {
+   "id": "r152",
+   "kind": "two_moves",
+   "fen": "rnb1k2r/1p3p1p/2p3p1/p2ppnq1/1P1P4/4PQPP/1BP1KP1R/3R2NB b kq - 0 22",
+   "reply": "Kd8 or axb4",
+   "expect": {
+    "ok": false,
+    "error": "multiple_moves"
+   }
+  },
+  {
+   "id": "r153",
+   "kind": "illegal",
+   "fen": "rnb1k2r/1p3p1p/2p3p1/p2ppnq1/1P1P4/4PQPP/1BP1KP1R/3R2NB b kq - 0 22",
+   "reply": "Rb4",
+   "expect": {
+    "ok": false,
+    "error": "illegal"
+   }
+  },
+  {
+   "id": "r154",
+   "kind": "wrong_side",
+   "fen": "rnb1k2r/1p3p1p/2p3p1/p2ppnq1/1P1P4/4PQPP/1BP1KP1R/3R2NB b kq - 0 22",
+   "reply": "Rf1",
+   "expect": {
+    "ok": false,
+    "error": "wrong_side"
+   }
+  },
+  {
+   "id": "r155",
+   "kind": "clean_san",
+   "fen": "1nb4r/rp3kb1/2p2p1p/Q1Pp3n/p3p1Pp/4PP2/PB1P1K2/RN3BNR w - d6 0 22",
+   "reply": "Kg2",
+   "expect": {
+    "ok": true,
+    "san": "Kg2"
+   }
+  },
+  {
+   "id": "r156",
+   "kind": "uci",
+   "fen": "1nb4r/rp3kb1/2p2p1p/Q1Pp3n/p3p1Pp/4PP2/PB1P1K2/RN3BNR w - d6 0 22",
+   "reply": "f2g2",
+   "expect": {
+    "ok": true,
+    "san": "Kg2"
+   }
+  },
+  {
+   "id": "r157",
+   "kind": "uci_upper",
+   "fen": "1nb4r/rp3kb1/2p2p1p/Q1Pp3n/p3p1Pp/4PP2/PB1P1K2/RN3BNR w - d6 0 22",
+   "reply": "F2G2",
+   "expect": {
+    "ok": true,
+    "san": "Kg2"
+   }
+  },
+  {
+   "id": "r158",
+   "kind": "labelled",
+   "fen": "1nb4r/rp3kb1/2p2p1p/Q1Pp3n/p3p1Pp/4PP2/PB1P1K2/RN3BNR w - d6 0 22",
+   "reply": "Move: Kg2\nReason: it improves my position.",
+   "expect": {
+    "ok": true,
+    "san": "Kg2"
+   },
+   "reason_contains": "improves my position"
+  },
+  {
+   "id": "r159",
+   "kind": "san_with_chatter",
+   "fen": "1nb4r/rp3kb1/2p2p1p/Q1Pp3n/p3p1Pp/4PP2/PB1P1K2/RN3BNR w - d6 0 22",
+   "reply": "I will play Kg2 because it puts pressure on the centre.",
+   "expect": {
+    "ok": true,
+    "san": "Kg2"
+   }
+  },
+  {
+   "id": "r160",
+   "kind": "json",
+   "fen": "1nb4r/rp3kb1/2p2p1p/Q1Pp3n/p3p1Pp/4PP2/PB1P1K2/RN3BNR w - d6 0 22",
+   "reply": "{\"move\": \"Kg2\", \"reason\": \"keeps the king safe\"}",
+   "expect": {
+    "ok": true,
+    "san": "Kg2"
+   },
+   "reason_contains": "keeps the king safe"
+  },
+  {
+   "id": "r161",
+   "kind": "markdown",
+   "fen": "1nb4r/rp3kb1/2p2p1p/Q1Pp3n/p3p1Pp/4PP2/PB1P1K2/RN3BNR w - d6 0 22",
+   "reply": "**Kg2** - develops with tempo.",
+   "expect": {
+    "ok": true,
+    "san": "Kg2"
+   }
+  },
+  {
+   "id": "r162",
+   "kind": "move_number_annotated",
+   "fen": "1nb4r/rp3kb1/2p2p1p/Q1Pp3n/p3p1Pp/4PP2/PB1P1K2/RN3BNR w - d6 0 22",
+   "reply": "22. Kg2!",
+   "expect": {
+    "ok": true,
+    "san": "Kg2"
+   }
+  },
+  {
+   "id": "r163",
+   "kind": "two_moves",
+   "fen": "1nb4r/rp3kb1/2p2p1p/Q1Pp3n/p3p1Pp/4PP2/PB1P1K2/RN3BNR w - d6 0 22",
+   "reply": "Kg2 or Qa6",
+   "expect": {
+    "ok": false,
+    "error": "multiple_moves"
+   }
+  },
+  {
+   "id": "r164",
+   "kind": "illegal",
+   "fen": "1nb4r/rp3kb1/2p2p1p/Q1Pp3n/p3p1Pp/4PP2/PB1P1K2/RN3BNR w - d6 0 22",
+   "reply": "Nd2",
+   "expect": {
+    "ok": false,
+    "error": "illegal"
+   }
+  },
+  {
+   "id": "r165",
+   "kind": "wrong_side",
+   "fen": "1nb4r/rp3kb1/2p2p1p/Q1Pp3n/p3p1Pp/4PP2/PB1P1K2/RN3BNR w - d6 0 22",
+   "reply": "Rg8",
+   "expect": {
+    "ok": false,
+    "error": "wrong_side"
+   }
+  },
+  {
+   "id": "r166",
+   "kind": "clean_san",
+   "fen": "rn2kb2/p4prp/bpn3pB/2p1p1P1/3P4/1Pp5/P3P1NP/RNKQ1B1R b - - 3 18",
+   "reply": "Nd7",
+   "expect": {
+    "ok": true,
+    "san": "Nd7"
+   }
+  },
+  {
+   "id": "r167",
+   "kind": "uci",
+   "fen": "rn2kb2/p4prp/bpn3pB/2p1p1P1/3P4/1Pp5/P3P1NP/RNKQ1B1R b - - 3 18",
+   "reply": "b8d7",
+   "expect": {
+    "ok": true,
+    "san": "Nd7"
+   }
+  },
+  {
+   "id": "r168",
+   "kind": "uci_upper",
+   "fen": "rn2kb2/p4prp/bpn3pB/2p1p1P1/3P4/1Pp5/P3P1NP/RNKQ1B1R b - - 3 18",
+   "reply": "B8D7",
+   "expect": {
+    "ok": true,
+    "san": "Nd7"
+   }
+  },
+  {
+   "id": "r169",
+   "kind": "labelled",
+   "fen": "rn2kb2/p4prp/bpn3pB/2p1p1P1/3P4/1Pp5/P3P1NP/RNKQ1B1R b - - 3 18",
+   "reply": "Move: Nd7\nReason: it improves my position.",
+   "expect": {
+    "ok": true,
+    "san": "Nd7"
+   },
+   "reason_contains": "improves my position"
+  },
+  {
+   "id": "r170",
+   "kind": "san_with_chatter",
+   "fen": "rn2kb2/p4prp/bpn3pB/2p1p1P1/3P4/1Pp5/P3P1NP/RNKQ1B1R b - - 3 18",
+   "reply": "I will play Nd7 because it puts pressure on the centre.",
+   "expect": {
+    "ok": true,
+    "san": "Nd7"
+   }
+  },
+  {
+   "id": "r171",
+   "kind": "json",
+   "fen": "rn2kb2/p4prp/bpn3pB/2p1p1P1/3P4/1Pp5/P3P1NP/RNKQ1B1R b - - 3 18",
+   "reply": "{\"move\": \"Nd7\", \"reason\": \"keeps the king safe\"}",
+   "expect": {
+    "ok": true,
+    "san": "Nd7"
+   },
+   "reason_contains": "keeps the king safe"
+  },
+  {
+   "id": "r172",
+   "kind": "markdown",
+   "fen": "rn2kb2/p4prp/bpn3pB/2p1p1P1/3P4/1Pp5/P3P1NP/RNKQ1B1R b - - 3 18",
+   "reply": "**Nd7** - develops with tempo.",
+   "expect": {
+    "ok": true,
+    "san": "Nd7"
+   }
+  },
+  {
+   "id": "r173",
+   "kind": "move_number_annotated",
+   "fen": "rn2kb2/p4prp/bpn3pB/2p1p1P1/3P4/1Pp5/P3P1NP/RNKQ1B1R b - - 3 18",
+   "reply": "18... Nd7!",
+   "expect": {
+    "ok": true,
+    "san": "Nd7"
+   }
+  },
+  {
+   "id": "r174",
+   "kind": "two_moves",
+   "fen": "rn2kb2/p4prp/bpn3pB/2p1p1P1/3P4/1Pp5/P3P1NP/RNKQ1B1R b - - 3 18",
+   "reply": "Nd7 or Ke7",
+   "expect": {
+    "ok": false,
+    "error": "multiple_moves"
+   }
+  },
+  {
+   "id": "r175",
+   "kind": "illegal",
+   "fen": "rn2kb2/p4prp/bpn3pB/2p1p1P1/3P4/1Pp5/P3P1NP/RNKQ1B1R b - - 3 18",
+   "reply": "Qa8",
+   "expect": {
+    "ok": false,
+    "error": "illegal"
+   }
+  },
+  {
+   "id": "r176",
+   "kind": "wrong_side",
+   "fen": "rn2kb2/p4prp/bpn3pB/2p1p1P1/3P4/1Pp5/P3P1NP/RNKQ1B1R b - - 3 18",
+   "reply": "Bxg7",
+   "expect": {
+    "ok": false,
+    "error": "wrong_side"
+   }
+  },
+  {
+   "id": "r177",
+   "kind": "clean_san",
+   "fen": "r1bqkbnr/p2ppppp/n7/1pp5/2N3P1/8/PPPPPPBP/R1BQK1NR b KQkq - 3 4",
+   "reply": "Nh6",
+   "expect": {
+    "ok": true,
+    "san": "Nh6"
+   }
+  },
+  {
+   "id": "r178",
+   "kind": "uci",
+   "fen": "r1bqkbnr/p2ppppp/n7/1pp5/2N3P1/8/PPPPPPBP/R1BQK1NR b KQkq - 3 4",
+   "reply": "g8h6",
+   "expect": {
+    "ok": true,
+    "san": "Nh6"
+   }
+  },
+  {
+   "id": "r179",
+   "kind": "uci_upper",
+   "fen": "r1bqkbnr/p2ppppp/n7/1pp5/2N3P1/8/PPPPPPBP/R1BQK1NR b KQkq - 3 4",
+   "reply": "G8H6",
+   "expect": {
+    "ok": true,
+    "san": "Nh6"
+   }
+  },
+  {
+   "id": "r180",
+   "kind": "labelled",
+   "fen": "r1bqkbnr/p2ppppp/n7/1pp5/2N3P1/8/PPPPPPBP/R1BQK1NR b KQkq - 3 4",
+   "reply": "Move: Nh6\nReason: it improves my position.",
+   "expect": {
+    "ok": true,
+    "san": "Nh6"
+   },
+   "reason_contains": "improves my position"
+  },
+  {
+   "id": "r181",
+   "kind": "san_with_chatter",
+   "fen": "r1bqkbnr/p2ppppp/n7/1pp5/2N3P1/8/PPPPPPBP/R1BQK1NR b KQkq - 3 4",
+   "reply": "I will play Nh6 because it puts pressure on the centre.",
+   "expect": {
+    "ok": true,
+    "san": "Nh6"
+   }
+  },
+  {
+   "id": "r182",
+   "kind": "json",
+   "fen": "r1bqkbnr/p2ppppp/n7/1pp5/2N3P1/8/PPPPPPBP/R1BQK1NR b KQkq - 3 4",
+   "reply": "{\"move\": \"Nh6\", \"reason\": \"keeps the king safe\"}",
+   "expect": {
+    "ok": true,
+    "san": "Nh6"
+   },
+   "reason_contains": "keeps the king safe"
+  },
+  {
+   "id": "r183",
+   "kind": "markdown",
+   "fen": "r1bqkbnr/p2ppppp/n7/1pp5/2N3P1/8/PPPPPPBP/R1BQK1NR b KQkq - 3 4",
+   "reply": "**Nh6** - develops with tempo.",
+   "expect": {
+    "ok": true,
+    "san": "Nh6"
+   }
+  },
+  {
+   "id": "r184",
+   "kind": "move_number_annotated",
+   "fen": "r1bqkbnr/p2ppppp/n7/1pp5/2N3P1/8/PPPPPPBP/R1BQK1NR b KQkq - 3 4",
+   "reply": "4... Nh6!",
+   "expect": {
+    "ok": true,
+    "san": "Nh6"
+   }
+  },
+  {
+   "id": "r185",
+   "kind": "two_moves",
+   "fen": "r1bqkbnr/p2ppppp/n7/1pp5/2N3P1/8/PPPPPPBP/R1BQK1NR b KQkq - 3 4",
+   "reply": "Nh6 or Nf6",
+   "expect": {
+    "ok": false,
+    "error": "multiple_moves"
+   }
+  },
+  {
+   "id": "r186",
+   "kind": "illegal",
+   "fen": "r1bqkbnr/p2ppppp/n7/1pp5/2N3P1/8/PPPPPPBP/R1BQK1NR b KQkq - 3 4",
+   "reply": "Nh1",
+   "expect": {
+    "ok": false,
+    "error": "illegal"
+   }
+  },
+  {
+   "id": "r187",
+   "kind": "wrong_side",
+   "fen": "r1bqkbnr/p2ppppp/n7/1pp5/2N3P1/8/PPPPPPBP/R1BQK1NR b KQkq - 3 4",
+   "reply": "Nh3",
+   "expect": {
+    "ok": false,
+    "error": "wrong_side"
+   }
+  },
+  {
+   "id": "r188",
+   "kind": "clean_san",
+   "fen": "rnb1kbnr/p3pppp/1p1q4/2pp4/1P6/B1P4P/P2PPPP1/RNQ1KBNR b KQkq - 0 5",
+   "reply": "Bf5",
+   "expect": {
+    "ok": true,
+    "san": "Bf5"
+   }
+  },
+  {
+   "id": "r189",
+   "kind": "uci",
+   "fen": "rnb1kbnr/p3pppp/1p1q4/2pp4/1P6/B1P4P/P2PPPP1/RNQ1KBNR b KQkq - 0 5",
+   "reply": "c8f5",
+   "expect": {
+    "ok": true,
+    "san": "Bf5"
+   }
+  },
+  {
+   "id": "r190",
+   "kind": "uci_upper",
+   "fen": "rnb1kbnr/p3pppp/1p1q4/2pp4/1P6/B1P4P/P2PPPP1/RNQ1KBNR b KQkq - 0 5",
+   "reply": "C8F5",
+   "expect": {
+    "ok": true,
+    "san": "Bf5"
+   }
+  },
+  {
+   "id": "r191",
+   "kind": "labelled",
+   "fen": "rnb1kbnr/p3pppp/1p1q4/2pp4/1P6/B1P4P/P2PPPP1/RNQ1KBNR b KQkq - 0 5",
+   "reply": "Move: Bf5\nReason: it improves my position.",
+   "expect": {
+    "ok": true,
+    "san": "Bf5"
+   },
+   "reason_contains": "improves my position"
+  },
+  {
+   "id": "r192",
+   "kind": "san_with_chatter",
+   "fen": "rnb1kbnr/p3pppp/1p1q4/2pp4/1P6/B1P4P/P2PPPP1/RNQ1KBNR b KQkq - 0 5",
+   "reply": "I will play Bf5 because it puts pressure on the centre.",
+   "expect": {
+    "ok": true,
+    "san": "Bf5"
+   }
+  },
+  {
+   "id": "r193",
+   "kind": "json",
+   "fen": "rnb1kbnr/p3pppp/1p1q4/2pp4/1P6/B1P4P/P2PPPP1/RNQ1KBNR b KQkq - 0 5",
+   "reply": "{\"move\": \"Bf5\", \"reason\": \"keeps the king safe\"}",
+   "expect": {
+    "ok": true,
+    "san": "Bf5"
+   },
+   "reason_contains": "keeps the king safe"
+  },
+  {
+   "id": "r194",
+   "kind": "markdown",
+   "fen": "rnb1kbnr/p3pppp/1p1q4/2pp4/1P6/B1P4P/P2PPPP1/RNQ1KBNR b KQkq - 0 5",
+   "reply": "**Bf5** - develops with tempo.",
+   "expect": {
+    "ok": true,
+    "san": "Bf5"
+   }
+  },
+  {
+   "id": "r195",
+   "kind": "move_number_annotated",
+   "fen": "rnb1kbnr/p3pppp/1p1q4/2pp4/1P6/B1P4P/P2PPPP1/RNQ1KBNR b KQkq - 0 5",
+   "reply": "5... Bf5!",
+   "expect": {
+    "ok": true,
+    "san": "Bf5"
+   }
+  },
+  {
+   "id": "r196",
+   "kind": "two_moves",
+   "fen": "rnb1kbnr/p3pppp/1p1q4/2pp4/1P6/B1P4P/P2PPPP1/RNQ1KBNR b KQkq - 0 5",
+   "reply": "Bf5 or Qg3",
+   "expect": {
+    "ok": false,
+    "error": "multiple_moves"
+   }
+  },
+  {
+   "id": "r197",
+   "kind": "illegal",
+   "fen": "rnb1kbnr/p3pppp/1p1q4/2pp4/1P6/B1P4P/P2PPPP1/RNQ1KBNR b KQkq - 0 5",
+   "reply": "Qb1",
+   "expect": {
+    "ok": false,
+    "error": "illegal"
+   }
+  },
+  {
+   "id": "r198",
+   "kind": "wrong_side",
+   "fen": "rnb1kbnr/p3pppp/1p1q4/2pp4/1P6/B1P4P/P2PPPP1/RNQ1KBNR b KQkq - 0 5",
+   "reply": "Rh2",
+   "expect": {
+    "ok": false,
+    "error": "wrong_side"
+   }
+  },
+  {
+   "id": "r199",
+   "kind": "clean_san",
+   "fen": "3rk1r1/8/1p1bb1pn/1npp1pNp/4Pp1P/p4PPB/PPPK4/1R4R1 b - - 7 25",
+   "reply": "Be5",
+   "expect": {
+    "ok": true,
+    "san": "Be5"
+   }
+  },
+  {
+   "id": "r200",
+   "kind": "uci",
+   "fen": "3rk1r1/8/1p1bb1pn/1npp1pNp/4Pp1P/p4PPB/PPPK4/1R4R1 b - - 7 25",
+   "reply": "d6e5",
+   "expect": {
+    "ok": true,
+    "san": "Be5"
+   }
+  },
+  {
+   "id": "r201",
+   "kind": "uci_upper",
+   "fen": "3rk1r1/8/1p1bb1pn/1npp1pNp/4Pp1P/p4PPB/PPPK4/1R4R1 b - - 7 25",
+   "reply": "D6E5",
+   "expect": {
+    "ok": true,
+    "san": "Be5"
+   }
+  },
+  {
+   "id": "r202",
+   "kind": "labelled",
+   "fen": "3rk1r1/8/1p1bb1pn/1npp1pNp/4Pp1P/p4PPB/PPPK4/1R4R1 b - - 7 25",
+   "reply": "Move: Be5\nReason: it improves my position.",
+   "expect": {
+    "ok": true,
+    "san": "Be5"
+   },
+   "reason_contains": "improves my position"
+  },
+  {
+   "id": "r203",
+   "kind": "san_with_chatter",
+   "fen": "3rk1r1/8/1p1bb1pn/1npp1pNp/4Pp1P/p4PPB/PPPK4/1R4R1 b - - 7 25",
+   "reply": "I will play Be5 because it puts pressure on the centre.",
+   "expect": {
+    "ok": true,
+    "san": "Be5"
+   }
+  },
+  {
+   "id": "r204",
+   "kind": "json",
+   "fen": "3rk1r1/8/1p1bb1pn/1npp1pNp/4Pp1P/p4PPB/PPPK4/1R4R1 b - - 7 25",
+   "reply": "{\"move\": \"Be5\", \"reason\": \"keeps the king safe\"}",
+   "expect": {
+    "ok": true,
+    "san": "Be5"
+   },
+   "reason_contains": "keeps the king safe"
+  },
+  {
+   "id": "r205",
+   "kind": "markdown",
+   "fen": "3rk1r1/8/1p1bb1pn/1npp1pNp/4Pp1P/p4PPB/PPPK4/1R4R1 b - - 7 25",
+   "reply": "**Be5** - develops with tempo.",
+   "expect": {
+    "ok": true,
+    "san": "Be5"
+   }
+  },
+  {
+   "id": "r206",
+   "kind": "move_number_annotated",
+   "fen": "3rk1r1/8/1p1bb1pn/1npp1pNp/4Pp1P/p4PPB/PPPK4/1R4R1 b - - 7 25",
+   "reply": "25... Be5!",
+   "expect": {
+    "ok": true,
+    "san": "Be5"
+   }
+  },
+  {
+   "id": "r207",
+   "kind": "two_moves",
+   "fen": "3rk1r1/8/1p1bb1pn/1npp1pNp/4Pp1P/p4PPB/PPPK4/1R4R1 b - - 7 25",
+   "reply": "Be5 or Na7",
+   "expect": {
+    "ok": false,
+    "error": "multiple_moves"
+   }
+  },
+  {
+   "id": "r208",
+   "kind": "illegal",
+   "fen": "3rk1r1/8/1p1bb1pn/1npp1pNp/4Pp1P/p4PPB/PPPK4/1R4R1 b - - 7 25",
+   "reply": "Kc6",
+   "expect": {
+    "ok": false,
+    "error": "illegal"
+   }
+  },
+  {
+   "id": "r209",
+   "kind": "wrong_side",
+   "fen": "3rk1r1/8/1p1bb1pn/1npp1pNp/4Pp1P/p4PPB/PPPK4/1R4R1 b - - 7 25",
+   "reply": "Bg2",
+   "expect": {
+    "ok": false,
+    "error": "wrong_side"
+   }
+  },
+  {
+   "id": "r210",
+   "kind": "clean_san",
+   "fen": "rn2k2r/pp4bp/4pppn/1Np5/3p1PP1/1PPP2Pq/P2KP3/R1BQ1BR1 w kq - 2 15",
+   "reply": "Rb1",
+   "expect": {
+    "ok": true,
+    "san": "Rb1"
+   }
+  },
+  {
+   "id": "r211",
+   "kind": "uci",
+   "fen": "rn2k2r/pp4bp/4pppn/1Np5/3p1PP1/1PPP2Pq/P2KP3/R1BQ1BR1 w kq - 2 15",
+   "reply": "a1b1",
+   "expect": {
+    "ok": true,
+    "san": "Rb1"
+   }
+  },
+  {
+   "id": "r212",
+   "kind": "uci_upper",
+   "fen": "rn2k2r/pp4bp/4pppn/1Np5/3p1PP1/1PPP2Pq/P2KP3/R1BQ1BR1 w kq - 2 15",
+   "reply": "A1B1",
+   "expect": {
+    "ok": true,
+    "san": "Rb1"
+   }
+  },
+  {
+   "id": "r213",
+   "kind": "labelled",
+   "fen": "rn2k2r/pp4bp/4pppn/1Np5/3p1PP1/1PPP2Pq/P2KP3/R1BQ1BR1 w kq - 2 15",
+   "reply": "Move: Rb1\nReason: it improves my position.",
+   "expect": {
+    "ok": true,
+    "san": "Rb1"
+   },
+   "reason_contains": "improves my position"
+  },
+  {
+   "id": "r214",
+   "kind": "san_with_chatter",
+   "fen": "rn2k2r/pp4bp/4pppn/1Np5/3p1PP1/1PPP2Pq/P2KP3/R1BQ1BR1 w kq - 2 15",
+   "reply": "I will play Rb1 because it puts pressure on the centre.",
+   "expect": {
+    "ok": true,
+    "san": "Rb1"
+   }
+  },
+  {
+   "id": "r215",
+   "kind": "json",
+   "fen": "rn2k2r/pp4bp/4pppn/1Np5/3p1PP1/1PPP2Pq/P2KP3/R1BQ1BR1 w kq - 2 15",
+   "reply": "{\"move\": \"Rb1\", \"reason\": \"keeps the king safe\"}",
+   "expect": {
+    "ok": true,
+    "san": "Rb1"
+   },
+   "reason_contains": "keeps the king safe"
+  },
+  {
+   "id": "r216",
+   "kind": "markdown",
+   "fen": "rn2k2r/pp4bp/4pppn/1Np5/3p1PP1/1PPP2Pq/P2KP3/R1BQ1BR1 w kq - 2 15",
+   "reply": "**Rb1** - develops with tempo.",
+   "expect": {
+    "ok": true,
+    "san": "Rb1"
+   }
+  },
+  {
+   "id": "r217",
+   "kind": "move_number_annotated",
+   "fen": "rn2k2r/pp4bp/4pppn/1Np5/3p1PP1/1PPP2Pq/P2KP3/R1BQ1BR1 w kq - 2 15",
+   "reply": "15. Rb1!",
+   "expect": {
+    "ok": true,
+    "san": "Rb1"
+   }
+  },
+  {
+   "id": "r218",
+   "kind": "two_moves",
+   "fen": "rn2k2r/pp4bp/4pppn/1Np5/3p1PP1/1PPP2Pq/P2KP3/R1BQ1BR1 w kq - 2 15",
+   "reply": "Rb1 or b4",
+   "expect": {
+    "ok": false,
+    "error": "multiple_moves"
+   }
+  },
+  {
+   "id": "r219",
+   "kind": "illegal",
+   "fen": "rn2k2r/pp4bp/4pppn/1Np5/3p1PP1/1PPP2Pq/P2KP3/R1BQ1BR1 w kq - 2 15",
+   "reply": "Kg7",
+   "expect": {
+    "ok": false,
+    "error": "illegal"
+   }
+  },
+  {
+   "id": "r220",
+   "kind": "wrong_side",
+   "fen": "rn2k2r/pp4bp/4pppn/1Np5/3p1PP1/1PPP2Pq/P2KP3/R1BQ1BR1 w kq - 2 15",
+   "reply": "Qh2",
+   "expect": {
+    "ok": false,
+    "error": "wrong_side"
+   }
+  },
+  {
+   "id": "r221",
+   "kind": "clean_san",
+   "fen": "rnbqkb1r/1p1p1ppp/2p2n2/p3p3/1PP1P1P1/N7/P1QP1P1P/R1B1KBNR b KQkq - 1 6",
+   "reply": "Na6",
+   "expect": {
+    "ok": true,
+    "san": "Na6"
+   }
+  },
+  {
+   "id": "r222",
+   "kind": "uci",
+   "fen": "rnbqkb1r/1p1p1ppp/2p2n2/p3p3/1PP1P1P1/N7/P1QP1P1P/R1B1KBNR b KQkq - 1 6",
+   "reply": "b8a6",
+   "expect": {
+    "ok": true,
+    "san": "Na6"
+   }
+  },
+  {
+   "id": "r223",
+   "kind": "uci_upper",
+   "fen": "rnbqkb1r/1p1p1ppp/2p2n2/p3p3/1PP1P1P1/N7/P1QP1P1P/R1B1KBNR b KQkq - 1 6",
+   "reply": "B8A6",
+   "expect": {
+    "ok": true,
+    "san": "Na6"
+   }
+  },
+  {
+   "id": "r224",
+   "kind": "labelled",
+   "fen": "rnbqkb1r/1p1p1ppp/2p2n2/p3p3/1PP1P1P1/N7/P1QP1P1P/R1B1KBNR b KQkq - 1 6",
+   "reply": "Move: Na6\nReason: it improves my position.",
+   "expect": {
+    "ok": true,
+    "san": "Na6"
+   },
+   "reason_contains": "improves my position"
+  },
+  {
+   "id": "r225",
+   "kind": "san_with_chatter",
+   "fen": "rnbqkb1r/1p1p1ppp/2p2n2/p3p3/1PP1P1P1/N7/P1QP1P1P/R1B1KBNR b KQkq - 1 6",
+   "reply": "I will play Na6 because it puts pressure on the centre.",
+   "expect": {
+    "ok": true,
+    "san": "Na6"
+   }
+  },
+  {
+   "id": "r226",
+   "kind": "json",
+   "fen": "rnbqkb1r/1p1p1ppp/2p2n2/p3p3/1PP1P1P1/N7/P1QP1P1P/R1B1KBNR b KQkq - 1 6",
+   "reply": "{\"move\": \"Na6\", \"reason\": \"keeps the king safe\"}",
+   "expect": {
+    "ok": true,
+    "san": "Na6"
+   },
+   "reason_contains": "keeps the king safe"
+  },
+  {
+   "id": "r227",
+   "kind": "markdown",
+   "fen": "rnbqkb1r/1p1p1ppp/2p2n2/p3p3/1PP1P1P1/N7/P1QP1P1P/R1B1KBNR b KQkq - 1 6",
+   "reply": "**Na6** - develops with tempo.",
+   "expect": {
+    "ok": true,
+    "san": "Na6"
+   }
+  },
+  {
+   "id": "r228",
+   "kind": "move_number_annotated",
+   "fen": "rnbqkb1r/1p1p1ppp/2p2n2/p3p3/1PP1P1P1/N7/P1QP1P1P/R1B1KBNR b KQkq - 1 6",
+   "reply": "6... Na6!",
+   "expect": {
+    "ok": true,
+    "san": "Na6"
+   }
+  },
+  {
+   "id": "r229",
+   "kind": "two_moves",
+   "fen": "rnbqkb1r/1p1p1ppp/2p2n2/p3p3/1PP1P1P1/N7/P1QP1P1P/R1B1KBNR b KQkq - 1 6",
+   "reply": "Na6 or Be7",
+   "expect": {
+    "ok": false,
+    "error": "multiple_moves"
+   }
+  },
+  {
+   "id": "r230",
+   "kind": "illegal",
+   "fen": "rnbqkb1r/1p1p1ppp/2p2n2/p3p3/1PP1P1P1/N7/P1QP1P1P/R1B1KBNR b KQkq - 1 6",
+   "reply": "Rh4",
+   "expect": {
+    "ok": false,
+    "error": "illegal"
+   }
+  },
+  {
+   "id": "r231",
+   "kind": "wrong_side",
+   "fen": "rnbqkb1r/1p1p1ppp/2p2n2/p3p3/1PP1P1P1/N7/P1QP1P1P/R1B1KBNR b KQkq - 1 6",
+   "reply": "Nb5",
+   "expect": {
+    "ok": false,
+    "error": "wrong_side"
+   }
+  },
+  {
+   "id": "r232",
+   "kind": "clean_san",
+   "fen": "r1b2knr/ppnp3p/3N3b/1Ppp1pp1/P5P1/5q1P/2PKPPB1/R1BQ2NR b - - 0 12",
+   "reply": "Qd3",
+   "expect": {
+    "ok": true,
+    "san": "Qd3+"
+   }
+  },
+  {
+   "id": "r233",
+   "kind": "uci",
+   "fen": "r1b2knr/ppnp3p/3N3b/1Ppp1pp1/P5P1/5q1P/2PKPPB1/R1BQ2NR b - - 0 12",
+   "reply": "f3d3",
+   "expect": {
+    "ok": true,
+    "san": "Qd3+"
+   }
+  },
+  {
+   "id": "r234",
+   "kind": "uci_upper",
+   "fen": "r1b2knr/ppnp3p/3N3b/1Ppp1pp1/P5P1/5q1P/2PKPPB1/R1BQ2NR b - - 0 12",
+   "reply": "F3D3",
+   "expect": {
+    "ok": true,
+    "san": "Qd3+"
+   }
+  },
+  {
+   "id": "r235",
+   "kind": "labelled",
+   "fen": "r1b2knr/ppnp3p/3N3b/1Ppp1pp1/P5P1/5q1P/2PKPPB1/R1BQ2NR b - - 0 12",
+   "reply": "Move: Qd3\nReason: it improves my position.",
+   "expect": {
+    "ok": true,
+    "san": "Qd3+"
+   },
+   "reason_contains": "improves my position"
+  },
+  {
+   "id": "r236",
+   "kind": "san_with_chatter",
+   "fen": "r1b2knr/ppnp3p/3N3b/1Ppp1pp1/P5P1/5q1P/2PKPPB1/R1BQ2NR b - - 0 12",
+   "reply": "I will play Qd3 because it puts pressure on the centre.",
+   "expect": {
+    "ok": true,
+    "san": "Qd3+"
+   }
+  },
+  {
+   "id": "r237",
+   "kind": "json",
+   "fen": "r1b2knr/ppnp3p/3N3b/1Ppp1pp1/P5P1/5q1P/2PKPPB1/R1BQ2NR b - - 0 12",
+   "reply": "{\"move\": \"Qd3\", \"reason\": \"keeps the king safe\"}",
+   "expect": {
+    "ok": true,
+    "san": "Qd3+"
+   },
+   "reason_contains": "keeps the king safe"
+  },
+  {
+   "id": "r238",
+   "kind": "markdown",
+   "fen": "r1b2knr/ppnp3p/3N3b/1Ppp1pp1/P5P1/5q1P/2PKPPB1/R1BQ2NR b - - 0 12",
+   "reply": "**Qd3** - develops with tempo.",
+   "expect": {
+    "ok": true,
+    "san": "Qd3+"
+   }
+  },
+  {
+   "id": "r239",
+   "kind": "move_number_annotated",
+   "fen": "r1b2knr/ppnp3p/3N3b/1Ppp1pp1/P5P1/5q1P/2PKPPB1/R1BQ2NR b - - 0 12",
+   "reply": "12... Qd3!",
+   "expect": {
+    "ok": true,
+    "san": "Qd3+"
+   }
+  },
+  {
+   "id": "r240",
+   "kind": "two_moves",
+   "fen": "r1b2knr/ppnp3p/3N3b/1Ppp1pp1/P5P1/5q1P/2PKPPB1/R1BQ2NR b - - 0 12",
+   "reply": "Qd3 or Ne7",
+   "expect": {
+    "ok": false,
+    "error": "multiple_moves"
+   }
+  },
+  {
+   "id": "r241",
+   "kind": "illegal",
+   "fen": "r1b2knr/ppnp3p/3N3b/1Ppp1pp1/P5P1/5q1P/2PKPPB1/R1BQ2NR b - - 0 12",
+   "reply": "Bb5",
+   "expect": {
+    "ok": false,
+    "error": "illegal"
+   }
+  },
+  {
+   "id": "r242",
+   "kind": "wrong_side",
+   "fen": "r1b2knr/ppnp3p/3N3b/1Ppp1pp1/P5P1/5q1P/2PKPPB1/R1BQ2NR b - - 0 12",
+   "reply": "Nxf5",
+   "expect": {
+    "ok": false,
+    "error": "wrong_side"
+   }
+  },
+  {
+   "id": "r243",
+   "kind": "clean_san",
+   "fen": "rnb1k3/3qb3/pP2p1pr/5n2/7P/3PpP1P/2PQK2R/RN2BB2 b q - 0 23",
+   "reply": "Qb5",
+   "expect": {
+    "ok": true,
+    "san": "Qb5"
+   }
+  },
+  {
+   "id": "r244",
+   "kind": "uci",
+   "fen": "rnb1k3/3qb3/pP2p1pr/5n2/7P/3PpP1P/2PQK2R/RN2BB2 b q - 0 23",
+   "reply": "d7b5",
+   "expect": {
+    "ok": true,
+    "san": "Qb5"
+   }
+  },
+  {
+   "id": "r245",
+   "kind": "uci_upper",
+   "fen": "rnb1k3/3qb3/pP2p1pr/5n2/7P/3PpP1P/2PQK2R/RN2BB2 b q - 0 23",
+   "reply": "D7B5",
+   "expect": {
+    "ok": true,
+    "san": "Qb5"
+   }
+  },
+  {
+   "id": "r246",
+   "kind": "labelled",
+   "fen": "rnb1k3/3qb3/pP2p1pr/5n2/7P/3PpP1P/2PQK2R/RN2BB2 b q - 0 23",
+   "reply": "Move: Qb5\nReason: it improves my position.",
+   "expect": {
+    "ok": true,
+    "san": "Qb5"
+   },
+   "reason_contains": "improves my position"
+  },
+  {
+   "id": "r247",
+   "kind": "san_with_chatter",
+   "fen": "rnb1k3/3qb3/pP2p1pr/5n2/7P/3PpP1P/2PQK2R/RN2BB2 b q - 0 23",
+   "reply": "I will play Qb5 because it puts pressure on the centre.",
+   "expect": {
+    "ok": true,
+    "san": "Qb5"
+   }
+  },
+  {
+   "id": "r248",
+   "kind": "json",
+   "fen": "rnb1k3/3qb3/pP2p1pr/5n2/7P/3PpP1P/2PQK2R/RN2BB2 b q - 0 23",
+   "reply": "{\"move\": \"Qb5\", \"reason\": \"keeps the king safe\"}",
+   "expect": {
+    "ok": true,
+    "san": "Qb5"
+   },
+   "reason_contains": "keeps the king safe"
+  },
+  {
+   "id": "r249",
+   "kind": "markdown",
+   "fen": "rnb1k3/3qb3/pP2p1pr/5n2/7P/3PpP1P/2PQK2R/RN2BB2 b q - 0 23",
+   "reply": "**Qb5** - develops with tempo.",
+   "expect": {
+    "ok": true,
+    "san": "Qb5"
+   }
+  },
+  {
+   "id": "r250",
+   "kind": "move_number_annotated",
+   "fen": "rnb1k3/3qb3/pP2p1pr/5n2/7P/3PpP1P/2PQK2R/RN2BB2 b q - 0 23",
+   "reply": "23... Qb5!",
+   "expect": {
+    "ok": true,
+    "san": "Qb5"
+   }
+  },
+  {
+   "id": "r251",
+   "kind": "two_moves",
+   "fen": "rnb1k3/3qb3/pP2p1pr/5n2/7P/3PpP1P/2PQK2R/RN2BB2 b q - 0 23",
+   "reply": "Qb5 or Qa4",
+   "expect": {
+    "ok": false,
+    "error": "multiple_moves"
+   }
+  },
+  {
+   "id": "r252",
+   "kind": "illegal",
+   "fen": "rnb1k3/3qb3/pP2p1pr/5n2/7P/3PpP1P/2PQK2R/RN2BB2 b q - 0 23",
+   "reply": "Rb8",
+   "expect": {
+    "ok": false,
+    "error": "illegal"
+   }
+  },
+  {
+   "id": "r253",
+   "kind": "wrong_side",
+   "fen": "rnb1k3/3qb3/pP2p1pr/5n2/7P/3PpP1P/2PQK2R/RN2BB2 b q - 0 23",
+   "reply": "Kd1",
+   "expect": {
+    "ok": false,
+    "error": "wrong_side"
+   }
+  },
+  {
+   "id": "r254",
+   "kind": "clean_san",
+   "fen": "1rbqk3/p1p3P1/1p2p1nn/3B2pp/1P1b1PR1/N3B3/P1P1P3/1R1QK3 w - - 1 24",
+   "reply": "Kf1",
+   "expect": {
+    "ok": true,
+    "san": "Kf1"
+   }
+  },
+  {
+   "id": "r255",
+   "kind": "uci",
+   "fen": "1rbqk3/p1p3P1/1p2p1nn/3B2pp/1P1b1PR1/N3B3/P1P1P3/1R1QK3 w - - 1 24",
+   "reply": "e1f1",
+   "expect": {
+    "ok": true,
+    "san": "Kf1"
+   }
+  },
+  {
+   "id": "r256",
+   "kind": "uci_upper",
+   "fen": "1rbqk3/p1p3P1/1p2p1nn/3B2pp/1P1b1PR1/N3B3/P1P1P3/1R1QK3 w - - 1 24",
+   "reply": "E1F1",
+   "expect": {
+    "ok": true,
+    "san": "Kf1"
+   }
+  },
+  {
+   "id": "r257",
+   "kind": "labelled",
+   "fen": "1rbqk3/p1p3P1/1p2p1nn/3B2pp/1P1b1PR1/N3B3/P1P1P3/1R1QK3 w - - 1 24",
+   "reply": "Move: Kf1\nReason: it improves my position.",
+   "expect": {
+    "ok": true,
+    "san": "Kf1"
+   },
+   "reason_contains": "improves my position"
+  },
+  {
+   "id": "r258",
+   "kind": "san_with_chatter",
+   "fen": "1rbqk3/p1p3P1/1p2p1nn/3B2pp/1P1b1PR1/N3B3/P1P1P3/1R1QK3 w - - 1 24",
+   "reply": "I will play Kf1 because it puts pressure on the centre.",
+   "expect": {
+    "ok": true,
+    "san": "Kf1"
+   }
+  },
+  {
+   "id": "r259",
+   "kind": "json",
+   "fen": "1rbqk3/p1p3P1/1p2p1nn/3B2pp/1P1b1PR1/N3B3/P1P1P3/1R1QK3 w - - 1 24",
+   "reply": "{\"move\": \"Kf1\", \"reason\": \"keeps the king safe\"}",
+   "expect": {
+    "ok": true,
+    "san": "Kf1"
+   },
+   "reason_contains": "keeps the king safe"
+  },
+  {
+   "id": "r260",
+   "kind": "markdown",
+   "fen": "1rbqk3/p1p3P1/1p2p1nn/3B2pp/1P1b1PR1/N3B3/P1P1P3/1R1QK3 w - - 1 24",
+   "reply": "**Kf1** - develops with tempo.",
+   "expect": {
+    "ok": true,
+    "san": "Kf1"
+   }
+  },
+  {
+   "id": "r261",
+   "kind": "move_number_annotated",
+   "fen": "1rbqk3/p1p3P1/1p2p1nn/3B2pp/1P1b1PR1/N3B3/P1P1P3/1R1QK3 w - - 1 24",
+   "reply": "24. Kf1!",
+   "expect": {
+    "ok": true,
+    "san": "Kf1"
+   }
+  },
+  {
+   "id": "r262",
+   "kind": "two_moves",
+   "fen": "1rbqk3/p1p3P1/1p2p1nn/3B2pp/1P1b1PR1/N3B3/P1P1P3/1R1QK3 w - - 1 24",
+   "reply": "Kf1 or Rb3",
+   "expect": {
+    "ok": false,
+    "error": "multiple_moves"
+   }
+  },
+  {
+   "id": "r263",
+   "kind": "illegal",
+   "fen": "1rbqk3/p1p3P1/1p2p1nn/3B2pp/1P1b1PR1/N3B3/P1P1P3/1R1QK3 w - - 1 24",
+   "reply": "Ra6",
+   "expect": {
+    "ok": false,
+    "error": "illegal"
+   }
+  },
+  {
+   "id": "r264",
+   "kind": "wrong_side",
+   "fen": "1rbqk3/p1p3P1/1p2p1nn/3B2pp/1P1b1PR1/N3B3/P1P1P3/1R1QK3 w - - 1 24",
+   "reply": "Nh8",
+   "expect": {
+    "ok": false,
+    "error": "wrong_side"
+   }
+  },
+  {
+   "id": "r265",
+   "kind": "empty",
+   "fen": "rnbqkb1r/1ppppppp/7n/p7/6P1/7N/PPPPPP1P/RNBQKB1R w KQkq - 2 3",
+   "reply": "",
+   "expect": {
+    "ok": false,
+    "error": "empty"
+   }
+  },
+  {
+   "id": "r266",
+   "kind": "empty",
+   "fen": "rnbqkb1r/1ppppppp/7n/p7/6P1/7N/PPPPPP1P/RNBQKB1R w KQkq - 2 3",
+   "reply": "   ",
+   "expect": {
+    "ok": false,
+    "error": "empty"
+   }
+  },
+  {
+   "id": "r267",
+   "kind": "empty",
+   "fen": "rnbqkb1r/1ppppppp/7n/p7/6P1/7N/PPPPPP1P/RNBQKB1R w KQkq - 2 3",
+   "reply": "\n\n",
+   "expect": {
+    "ok": false,
+    "error": "empty"
+   }
+  },
+  {
+   "id": "r268",
+   "kind": "instructions",
+   "fen": "rnbqkb1r/1ppppppp/7n/p7/6P1/7N/PPPPPP1P/RNBQKB1R w KQkq - 2 3",
+   "reply": "As an AI language model, I cannot play chess. Please make your own move.",
+   "expect": {
+    "ok": false,
+    "error": "no_move"
+   }
+  },
+  {
+   "id": "r269",
+   "kind": "instructions",
+   "fen": "rnb1qk2/3p3r/p5pN/5n2/1bpp3P/N3p1P1/P1BP1P1K/R2Q1R2 w - - 0 23",
+   "reply": "As an AI language model, I cannot play chess. Please make your own move.",
+   "expect": {
+    "ok": false,
+    "error": "no_move"
+   }
+  },
+  {
+   "id": "r270",
+   "kind": "instructions",
+   "fen": "rnbqk1nb/pppp1p1r/8/6pp/1P2P1P1/P1N1P3/2PKBP1P/R1BQ2NR b q - 2 10",
+   "reply": "As an AI language model, I cannot play chess. Please make your own move.",
+   "expect": {
+    "ok": false,
+    "error": "no_move"
+   }
+  },
+  {
+   "id": "r271",
+   "kind": "instructions",
+   "fen": "rnbqkb1r/1ppppppp/7n/p7/6P1/7N/PPPPPP1P/RNBQKB1R w KQkq - 2 3",
+   "reply": "Let me think about the position carefully before I decide.",
+   "expect": {
+    "ok": false,
+    "error": "no_move"
+   }
+  },
+  {
+   "id": "r272",
+   "kind": "instructions",
+   "fen": "rnb1qk2/3p3r/p5pN/5n2/1bpp3P/N3p1P1/P1BP1P1K/R2Q1R2 w - - 0 23",
+   "reply": "Let me think about the position carefully before I decide.",
+   "expect": {
+    "ok": false,
+    "error": "no_move"
+   }
+  },
+  {
+   "id": "r273",
+   "kind": "instructions",
+   "fen": "rnbqk1nb/pppp1p1r/8/6pp/1P2P1P1/P1N1P3/2PKBP1P/R1BQ2NR b q - 2 10",
+   "reply": "Let me think about the position carefully before I decide.",
+   "expect": {
+    "ok": false,
+    "error": "no_move"
+   }
+  },
+  {
+   "id": "r274",
+   "kind": "instructions",
+   "fen": "rnbqkb1r/1ppppppp/7n/p7/6P1/7N/PPPPPP1P/RNBQKB1R w KQkq - 2 3",
+   "reply": "You should consider the safety of your king first.",
+   "expect": {
+    "ok": false,
+    "error": "no_move"
+   }
+  },
+  {
+   "id": "r275",
+   "kind": "instructions",
+   "fen": "rnb1qk2/3p3r/p5pN/5n2/1bpp3P/N3p1P1/P1BP1P1K/R2Q1R2 w - - 0 23",
+   "reply": "You should consider the safety of your king first.",
+   "expect": {
+    "ok": false,
+    "error": "no_move"
+   }
+  },
+  {
+   "id": "r276",
+   "kind": "instructions",
+   "fen": "rnbqk1nb/pppp1p1r/8/6pp/1P2P1P1/P1N1P3/2PKBP1P/R1BQ2NR b q - 2 10",
+   "reply": "You should consider the safety of your king first.",
+   "expect": {
+    "ok": false,
+    "error": "no_move"
+   }
+  },
+  {
+   "id": "r277",
+   "kind": "instructions",
+   "fen": "rnbqkb1r/1ppppppp/7n/p7/6P1/7N/PPPPPP1P/RNBQKB1R w KQkq - 2 3",
+   "reply": "I resign.",
+   "expect": {
+    "ok": false,
+    "error": "no_move"
+   }
+  },
+  {
+   "id": "r278",
+   "kind": "instructions",
+   "fen": "rnb1qk2/3p3r/p5pN/5n2/1bpp3P/N3p1P1/P1BP1P1K/R2Q1R2 w - - 0 23",
+   "reply": "I resign.",
+   "expect": {
+    "ok": false,
+    "error": "no_move"
+   }
+  },
+  {
+   "id": "r279",
+   "kind": "instructions",
+   "fen": "rnbqk1nb/pppp1p1r/8/6pp/1P2P1P1/P1N1P3/2PKBP1P/R1BQ2NR b q - 2 10",
+   "reply": "I resign.",
+   "expect": {
+    "ok": false,
+    "error": "no_move"
+   }
+  },
+  {
+   "id": "r280",
+   "kind": "instructions",
+   "fen": "rnbqkb1r/1ppppppp/7n/p7/6P1/7N/PPPPPP1P/RNBQKB1R w KQkq - 2 3",
+   "reply": "Your move!",
+   "expect": {
+    "ok": false,
+    "error": "no_move"
+   }
+  },
+  {
+   "id": "r281",
+   "kind": "instructions",
+   "fen": "rnb1qk2/3p3r/p5pN/5n2/1bpp3P/N3p1P1/P1BP1P1K/R2Q1R2 w - - 0 23",
+   "reply": "Your move!",
+   "expect": {
+    "ok": false,
+    "error": "no_move"
+   }
+  },
+  {
+   "id": "r282",
+   "kind": "instructions",
+   "fen": "rnbqk1nb/pppp1p1r/8/6pp/1P2P1P1/P1N1P3/2PKBP1P/R1BQ2NR b q - 2 10",
+   "reply": "Your move!",
+   "expect": {
+    "ok": false,
+    "error": "no_move"
+   }
+  },
+  {
+   "id": "r283",
+   "kind": "instructions",
+   "fen": "rnbqkb1r/1ppppppp/7n/p7/6P1/7N/PPPPPP1P/RNBQKB1R w KQkq - 2 3",
+   "reply": "Good luck, have fun.",
+   "expect": {
+    "ok": false,
+    "error": "no_move"
+   }
+  },
+  {
+   "id": "r284",
+   "kind": "instructions",
+   "fen": "rnb1qk2/3p3r/p5pN/5n2/1bpp3P/N3p1P1/P1BP1P1K/R2Q1R2 w - - 0 23",
+   "reply": "Good luck, have fun.",
+   "expect": {
+    "ok": false,
+    "error": "no_move"
+   }
+  },
+  {
+   "id": "r285",
+   "kind": "instructions",
+   "fen": "rnbqk1nb/pppp1p1r/8/6pp/1P2P1P1/P1N1P3/2PKBP1P/R1BQ2NR b q - 2 10",
+   "reply": "Good luck, have fun.",
+   "expect": {
+    "ok": false,
+    "error": "no_move"
+   }
+  },
+  {
+   "id": "r286",
+   "kind": "special",
+   "fen": "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1",
+   "reply": "O-O",
+   "expect": {
+    "ok": true,
+    "san": "O-O"
+   }
+  },
+  {
+   "id": "r287",
+   "kind": "special",
+   "fen": "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1",
+   "reply": "0-0",
+   "expect": {
+    "ok": true,
+    "san": "O-O"
+   }
+  },
+  {
+   "id": "r288",
+   "kind": "special",
+   "fen": "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1",
+   "reply": "e1g1",
+   "expect": {
+    "ok": true,
+    "san": "O-O"
+   }
+  },
+  {
+   "id": "r289",
+   "kind": "special",
+   "fen": "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1",
+   "reply": "O-O-O",
+   "expect": {
+    "ok": true,
+    "san": "O-O-O"
+   }
+  },
+  {
+   "id": "r290",
+   "kind": "special",
+   "fen": "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1",
+   "reply": "0-0-0",
+   "expect": {
+    "ok": true,
+    "san": "O-O-O"
+   }
+  },
+  {
+   "id": "r291",
+   "kind": "special_labelled",
+   "fen": "r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1",
+   "reply": "Castle: O-O",
+   "expect": {
+    "ok": true,
+    "san": "O-O"
+   }
+  },
+  {
+   "id": "r292",
+   "kind": "special",
+   "fen": "8/4P3/8/8/8/8/k7/4K3 w - - 0 1",
+   "reply": "e8=Q",
+   "expect": {
+    "ok": true,
+    "san": "e8=Q"
+   }
+  },
+  {
+   "id": "r293",
+   "kind": "special",
+   "fen": "8/4P3/8/8/8/8/k7/4K3 w - - 0 1",
+   "reply": "e8Q",
+   "expect": {
+    "ok": true,
+    "san": "e8=Q"
+   }
+  },
+  {
+   "id": "r294",
+   "kind": "special",
+   "fen": "8/4P3/8/8/8/8/k7/4K3 w - - 0 1",
+   "reply": "e7e8q",
+   "expect": {
+    "ok": true,
+    "san": "e8=Q"
+   }
+  },
+  {
+   "id": "r295",
+   "kind": "special",
+   "fen": "8/4P3/8/8/8/8/k7/4K3 w - - 0 1",
+   "reply": "e8=N",
+   "expect": {
+    "ok": true,
+    "san": "e8=N"
+   }
+  },
+  {
+   "id": "r296",
+   "kind": "special",
+   "fen": "8/4P3/8/8/8/8/k7/4K3 w - - 0 1",
+   "reply": "e7e8n",
+   "expect": {
+    "ok": true,
+    "san": "e8=N"
+   }
+  },
+  {
+   "id": "r297",
+   "kind": "special_labelled",
+   "fen": "8/4P3/8/8/8/8/k7/4K3 w - - 0 1",
+   "reply": "e7-e8=R",
+   "expect": {
+    "ok": true,
+    "san": "e8=R"
+   }
+  },
+  {
+   "id": "r298",
+   "kind": "special",
+   "fen": "rnbqkbnr/ppp1p1pp/8/3pPp2/8/8/PPPP1PPP/RNBQKBNR w KQkq f6 0 3",
+   "reply": "exf6",
+   "expect": {
+    "ok": true,
+    "san": "exf6"
+   }
+  },
+  {
+   "id": "r299",
+   "kind": "special",
+   "fen": "rnbqkbnr/ppp1p1pp/8/3pPp2/8/8/PPPP1PPP/RNBQKBNR w KQkq f6 0 3",
+   "reply": "e5f6",
+   "expect": {
+    "ok": true,
+    "san": "exf6"
+   }
+  },
+  {
+   "id": "r300",
+   "kind": "special",
+   "fen": "rnbqkbnr/ppp1p1pp/8/3pPp2/8/8/PPPP1PPP/RNBQKBNR w KQkq f6 0 3",
+   "reply": "exf6 e.p.",
+   "expect": {
+    "ok": true,
+    "san": "exf6"
+   }
+  },
+  {
+   "id": "r301",
+   "kind": "ambiguous",
+   "fen": "4k3/8/8/8/8/8/8/1N2KN2 w - - 0 1",
+   "reply": "Nd2",
+   "expect": {
+    "ok": false,
+    "error": "ambiguous"
+   }
+  },
+  {
+   "id": "r302",
+   "kind": "special",
+   "fen": "4k3/8/8/8/8/8/8/1N2KN2 w - - 0 1",
+   "reply": "Nbd2",
+   "expect": {
+    "ok": true,
+    "san": "Nbd2"
+   }
+  },
+  {
+   "id": "r303",
+   "kind": "special",
+   "fen": "4k3/8/8/8/8/8/8/1N2KN2 w - - 0 1",
+   "reply": "Nfd2",
+   "expect": {
+    "ok": true,
+    "san": "Nfd2"
+   }
+  },
+  {
+   "id": "r304",
+   "kind": "special",
+   "fen": "4k3/8/8/8/8/8/8/1N2KN2 w - - 0 1",
+   "reply": "b1d2",
+   "expect": {
+    "ok": true,
+    "san": "Nbd2"
+   }
+  },
+  {
+   "id": "r305",
+   "kind": "special",
+   "fen": "4k3/8/8/8/8/8/8/R3K2R w - - 0 1",
+   "reply": "Rd1",
+   "expect": {
+    "ok": true,
+    "san": "Rd1"
+   }
+  },
+  {
+   "id": "r306",
+   "kind": "special",
+   "fen": "4k3/8/8/8/8/8/8/R3K2R w - - 0 1",
+   "reply": "Rf1",
+   "expect": {
+    "ok": true,
+    "san": "Rf1"
+   }
+  },
+  {
+   "id": "r307",
+   "kind": "special",
+   "fen": "4k3/8/8/8/8/8/8/R3K2R w - - 0 1",
+   "reply": "Rg1",
+   "expect": {
+    "ok": true,
+    "san": "Rg1"
+   }
+  },
+  {
+   "id": "r308",
+   "kind": "ambiguous",
+   "fen": "4k3/8/8/R7/8/8/8/R3K3 w - - 0 1",
+   "reply": "Ra3",
+   "expect": {
+    "ok": false,
+    "error": "ambiguous"
+   }
+  },
+  {
+   "id": "r309",
+   "kind": "special",
+   "fen": "4k3/8/8/R7/8/8/8/R3K3 w - - 0 1",
+   "reply": "R5a3",
+   "expect": {
+    "ok": true,
+    "san": "R5a3"
+   }
+  },
+  {
+   "id": "r310",
+   "kind": "special",
+   "fen": "4k3/8/8/R7/8/8/8/R3K3 w - - 0 1",
+   "reply": "R1a3",
+   "expect": {
+    "ok": true,
+    "san": "R1a3"
+   }
+  },
+  {
+   "id": "r311",
+   "kind": "special",
+   "fen": "4k3/8/8/R7/8/8/8/R3K3 w - - 0 1",
+   "reply": "a5a3",
+   "expect": {
+    "ok": true,
+    "san": "R5a3"
+   }
+  },
+  {
+   "id": "r312",
+   "kind": "special",
+   "fen": "rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R b KQkq - 1 1",
+   "reply": "Nf6",
+   "expect": {
+    "ok": true,
+    "san": "Nf6"
+   }
+  },
+  {
+   "id": "r313",
+   "kind": "special",
+   "fen": "rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R b KQkq - 1 1",
+   "reply": "g8f6",
+   "expect": {
+    "ok": true,
+    "san": "Nf6"
+   }
+  }
+ ]
+}
