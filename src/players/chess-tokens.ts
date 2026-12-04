@@ -1,4 +1,4 @@
-// Chess-token protocol (prompt profile "chess-tokens-v1") for chess-native small language models
+// Chess-token protocol (prompt profile "chess-tokens-v2") for chess-native small language models
 // whose vocabulary has one token per square state and per move, such as LFM2.5-230M-Chess
 // (mlabonne/LFM2.5-230M-Chess, fine-tuned from LiquidAI/LFM2.5-230M-Base).
 //
@@ -16,7 +16,7 @@ import { makeRng } from '../util/rng';
 import type { ModelIdentity } from './model-player';
 import type { Player, Proposal } from './types';
 
-export const CHESS_TOKENS_PROFILE = 'chess-tokens-v1';
+export const CHESS_TOKENS_PROFILE = 'chess-tokens-v2'; // v2: the model's own value token is read each turn (v1 always passed <v:32>)
 const LEGAL_BIAS = 100;
 
 export interface TokenRuntime {
@@ -76,7 +76,7 @@ export function makeTokenChessPlayer(o: TokenPlayerOptions): Player {
       const prompt = encodePosition({ fen: ctx.fen, uciHistory: ctx.uciHistory ?? [], repetitions: ctx.repetitions ?? 0 });
       valueIds ??= await o.runtime.tokenize(VALUE_TOKENS.join(''));
       const valueBias = valueIds.length === 64 ? Object.fromEntries(valueIds.map((id) => [String(id), LEGAL_BIAS])) : undefined;
-      const ev = await o.runtime.complete(prompt, { max_tokens: 1, temperature: 0, logit_bias: valueBias });
+      const ev = await o.runtime.complete(prompt, { max_tokens: 1, temperature: 0, logit_bias: valueBias, logprobs: 1 }); // the id comes back only with logprobs
       const vIdx = valueIds.indexOf(firstId(ev) ?? -1);
       const value = vIdx >= 0 ? vIdx : 32;
       const legalIds = await o.runtime.tokenize(ctx.legal.map((m) => `<m:${m.uci}>`).join(''));
@@ -89,7 +89,7 @@ export function makeTokenChessPlayer(o: TokenPlayerOptions): Player {
         if (pick >= 0) {
           const san = ctx.legal[pick].san;
           attempts.push({ attempt: 1, raw: `<v:${value}><m:${ctx.legal[pick].uci}>`, parse: { ok: true, san, uci: ctx.legal[pick].uci, reason: '' }, latencyMs: ev.latencyMs + mv.latencyMs, promptTokens: mv.promptTokens, temperature: 0 });
-          return { san, reason: `I rate my winning chances at about ${winPct}%.`, attempts, latencyMs: Date.now() - t0 };
+          return { san, reason: vIdx >= 0 ? `I rate my winning chances at about ${winPct}%.` : '', attempts, latencyMs: Date.now() - t0 };
         }
         attempts.push({ attempt: 1, raw: `<v:${value}> token ${firstId(mv)}`, parse: { ok: false, error: 'illegal', detail: 'the model chose a token that is not a legal move' }, latencyMs: ev.latencyMs + mv.latencyMs, temperature: 0 });
       } else {

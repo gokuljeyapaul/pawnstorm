@@ -88,6 +88,7 @@ export function createBoard(orientation: Color, onMove: (uci: string) => void): 
         const p = piece(sq);
         b.textContent = p ? GLYPH[p] : '';
         b.classList.toggle('white-piece', p !== '' && p === p.toUpperCase());
+        b.classList.toggle('black-piece', p !== '' && p === p.toLowerCase());
         b.classList.toggle('last', !!o.lastMove && (o.lastMove.slice(0, 2) === sq || o.lastMove.slice(2, 4) === sq));
         b.classList.toggle('check', o.check === sq);
         b.setAttribute('aria-label', p ? `${sq} ${p === p.toUpperCase() ? 'white' : 'black'} ${NAME[p.toLowerCase()]}` : sq);
