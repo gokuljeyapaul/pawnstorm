@@ -1,0 +1,811 @@
+# S2 RED (host): npx vitest run --project fast tests/unit/profile.test.ts tests/unit/endpoint.test.ts tests/unit/gguf.test.ts — 2026-12-04T18:29:51Z — 01373fe (+ working tree: tests and module skeletons that compile but do nothing yet)
+# note: the refusal cases that pass here pass only because an empty skeleton refuses everything; the acceptance cases fail on assertions
+
+ RUN  v5.1.2 /home/user/pawnstorm
+
+ ❯ |fast| tests/unit/profile.test.ts (19 tests | 15 failed) 21ms
+   ❯ A15 model profile schema (19)
+     × config/models.json validates, with every bundled profile accepted as is 8ms
+     × refuses a profile missing "id", naming the field 2ms
+     × refuses a profile missing "name", naming the field 1ms
+     × refuses a profile missing "source", naming the field 1ms
+     × refuses a profile missing "runtime", naming the field 1ms
+     × refuses a profile missing "chatTemplate", naming the field 1ms
+     × refuses a profile missing "contextLength", naming the field 0ms
+     × refuses a profile missing "sampling", naming the field 0ms
+     × refuses a profile missing "promptProfile", naming the field 1ms
+     × refuses a profile missing "moveModes", naming the field 1ms
+     × refuses a profile missing "defaultMoveMode", naming the field 1ms
+     × refuses an unknown runtime 1ms
+     × constrained on a runtime without grammars is shown as unsupported, and the profile keeps its own modes 1ms
+     × refuses a profile whose default move mode is unsupported on its runtime (it cannot be silently replaced) 0ms
+     × accepts user sources: a Hugging Face file and a local file, each with its sha256 and size 0ms
+ ❯ |fast| tests/unit/gguf.test.ts (9 tests | 8 failed) 107ms
+   ❯ A12 GGUF metadata and refusals (9)
+     × reads name, architecture, context length, chat template and the bytes the tensors need 30ms
+     × a model without a chat template or context length still parses; those fields are null 2ms
+     × refuses a file cut short inside its tensor data, and one cut inside its header 2ms
+     × refuses a file larger than the limit before reading it 3ms
+     × refuses an unsupported GGUF version and an absurd count instead of reading past the header 1ms
+     × reads the real pinned qwen3-0.6b: metadata present and the tensors account for the whole file 20ms
+     × reads the real pinned smollm2-360m: metadata present and the tensors account for the whole file 25ms
+     × reads the real pinned lfm2.5-230m-chess: metadata present and the tensors account for the whole file 16ms
+ ❯ |fast| tests/unit/endpoint.test.ts (41 tests | 36 failed) 62ms
+   ❯ A13 local-only endpoint check (35)
+     × the copy file carries the local-only message 10ms
+     × accepts http://localhost:11434/v1 4ms
+     × accepts http://LOCALHOST:8080 1ms
+     × accepts http://127.0.0.1:8080/v1 1ms
+     × accepts http://127.8.9.10 1ms
+     × accepts http://[::1]:8080/v1 1ms
+     × accepts http://10.0.0.5:1234/v1 0ms
+     × accepts http://172.16.0.1 0ms
+     × accepts http://172.31.255.254:8000 1ms
+     × accepts http://192.168.1.20:1234/v1 1ms
+     × accepts http://[fd12:3456::1]:8080 0ms
+     × accepts http://[fc00::2] 3ms
+     × accepts https://192.168.0.9/v1 1ms
+     × accepts http://2130706433:8080 0ms
+     × refuses the public or non-LAN address https://api.openai.com/v1 with the local-only message 1ms
+     × refuses the public or non-LAN address http://8.8.8.8/v1 with the local-only message 0ms
+     × refuses the public or non-LAN address http://172.32.0.1 with the local-only message 1ms
+     × refuses the public or non-LAN address http://172.15.255.255 with the local-only message 5ms
+     × refuses the public or non-LAN address http://192.169.1.1 with the local-only message 0ms
+     × refuses the public or non-LAN address http://11.0.0.1 with the local-only message 0ms
+     × refuses the public or non-LAN address http://[2001:4860:4860::8888]/v1 with the local-only message 0ms
+     × refuses the public or non-LAN address http://[::ffff:8.8.8.8] with the local-only message 0ms
+     × refuses the public or non-LAN address http://100.64.0.1 with the local-only message 0ms
+     × refuses the public or non-LAN address http://169.254.169.254/latest with the local-only message 0ms
+     × refuses the public or non-LAN address http://0.0.0.0:8080 with the local-only message 0ms
+     × refuses the DNS name http://my-pc.lan:8080: the browser cannot prove where it resolves, so the user is asked for the address 0ms
+     × refuses the DNS name http://localhost.evil.example: the browser cannot prove where it resolves, so the user is asked for the address 1ms
+     × refuses the DNS name http://ollama.local:11434: the browser cannot prove where it resolves, so the user is asked for the address 1ms
+     × refuses the DNS name http://example.com: the browser cannot prove where it resolves, so the user is asked for the address 0ms
+     × normalises the address to the server's OpenAI-compatible base (…/v1) 0ms
+   ❯ A13 endpoint runtime sends nothing before the check, and refuses redirects (6)
+     × a public address is refused before any request is made 4ms
+     × connect lists the server's models; chat posts to /chat/completions without following redirects or sending credentials 1ms
+     × a redirect (which could lead off the local network) is refused with the local-only message 18ms
+     × an unreachable server or an HTTP error fails closed with a reason (never a made-up move) 0ms
+     × a slow server hits the answer time cap and reports a timeout (the illegal-move policy then applies) 0ms
+     × reports itself honestly: endpoint runtime, no grammar support, the server address and model 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 59 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |fast| tests/unit/endpoint.test.ts > A13 local-only endpoint check > the copy file carries the local-only message
+AssertionError: expected undefined to be 'pawnstorm only talks to models on you…' // Object.is equality
+
+- Expected:
+"pawnstorm only talks to models on your own machine or network."
+
++ Received:
+undefined
+
+ ❯ tests/unit/endpoint.test.ts:22:79
+     20| describe('A13 local-only endpoint check', () => {
+     21|   it('the copy file carries the local-only message', () => {
+     22|     expect((copy as { models?: { local_only?: string } }).models?.loca…
+       |                                                                               ^
+     23|   });
+     24|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/32]⎯
+
+ FAIL  |fast| tests/unit/endpoint.test.ts > A13 local-only endpoint check > accepts http://localhost:11434/v1
+ FAIL  |fast| tests/unit/endpoint.test.ts > A13 local-only endpoint check > accepts http://LOCALHOST:8080
+ FAIL  |fast| tests/unit/endpoint.test.ts > A13 local-only endpoint check > accepts http://127.0.0.1:8080/v1
+ FAIL  |fast| tests/unit/endpoint.test.ts > A13 local-only endpoint check > accepts http://127.8.9.10
+ FAIL  |fast| tests/unit/endpoint.test.ts > A13 local-only endpoint check > accepts http://[::1]:8080/v1
+ FAIL  |fast| tests/unit/endpoint.test.ts > A13 local-only endpoint check > accepts http://10.0.0.5:1234/v1
+ FAIL  |fast| tests/unit/endpoint.test.ts > A13 local-only endpoint check > accepts http://172.16.0.1
+ FAIL  |fast| tests/unit/endpoint.test.ts > A13 local-only endpoint check > accepts http://172.31.255.254:8000
+ FAIL  |fast| tests/unit/endpoint.test.ts > A13 local-only endpoint check > accepts http://192.168.1.20:1234/v1
+ FAIL  |fast| tests/unit/endpoint.test.ts > A13 local-only endpoint check > accepts http://[fd12:3456::1]:8080
+ FAIL  |fast| tests/unit/endpoint.test.ts > A13 local-only endpoint check > accepts http://[fc00::2]
+ FAIL  |fast| tests/unit/endpoint.test.ts > A13 local-only endpoint check > accepts https://192.168.0.9/v1
+ FAIL  |fast| tests/unit/endpoint.test.ts > A13 local-only endpoint check > accepts http://2130706433:8080
+AssertionError: {"ok":false,"code":"invalid","message":""}: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/unit/endpoint.test.ts:31:37
+     29|   ])('accepts %s', (u) => {
+     30|     const r = checkEndpoint(u);
+     31|     expect(r.ok, JSON.stringify(r)).toBe(true);
+       |                                     ^
+     32|   });
+     33|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/32]⎯
+
+ FAIL  |fast| tests/unit/endpoint.test.ts > A13 local-only endpoint check > refuses the public or non-LAN address https://api.openai.com/v1 with the local-only message
+ FAIL  |fast| tests/unit/endpoint.test.ts > A13 local-only endpoint check > refuses the public or non-LAN address http://8.8.8.8/v1 with the local-only message
+ FAIL  |fast| tests/unit/endpoint.test.ts > A13 local-only endpoint check > refuses the public or non-LAN address http://172.32.0.1 with the local-only message
+ FAIL  |fast| tests/unit/endpoint.test.ts > A13 local-only endpoint check > refuses the public or non-LAN address http://172.15.255.255 with the local-only message
+ FAIL  |fast| tests/unit/endpoint.test.ts > A13 local-only endpoint check > refuses the public or non-LAN address http://192.169.1.1 with the local-only message
+ FAIL  |fast| tests/unit/endpoint.test.ts > A13 local-only endpoint check > refuses the public or non-LAN address http://11.0.0.1 with the local-only message
+ FAIL  |fast| tests/unit/endpoint.test.ts > A13 local-only endpoint check > refuses the public or non-LAN address http://[2001:4860:4860::8888]/v1 with the local-only message
+ FAIL  |fast| tests/unit/endpoint.test.ts > A13 local-only endpoint check > refuses the public or non-LAN address http://[::ffff:8.8.8.8] with the local-only message
+ FAIL  |fast| tests/unit/endpoint.test.ts > A13 local-only endpoint check > refuses the public or non-LAN address http://100.64.0.1 with the local-only message
+ FAIL  |fast| tests/unit/endpoint.test.ts > A13 local-only endpoint check > refuses the public or non-LAN address http://169.254.169.254/latest with the local-only message
+ FAIL  |fast| tests/unit/endpoint.test.ts > A13 local-only endpoint check > refuses the public or non-LAN address http://0.0.0.0:8080 with the local-only message
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/unit/endpoint.test.ts:40:57
+     38|     const r = checkEndpoint(u);
+     39|     expect(r.ok).toBe(false);
+     40|     if (!r.ok) expect(r.message.startsWith(LOCAL_ONLY)).toBe(true);
+       |                                                         ^
+     41|   });
+     42|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/32]⎯
+
+ FAIL  |fast| tests/unit/endpoint.test.ts > A13 local-only endpoint check > refuses the DNS name http://my-pc.lan:8080: the browser cannot prove where it resolves, so the user is asked for the address
+ FAIL  |fast| tests/unit/endpoint.test.ts > A13 local-only endpoint check > refuses the DNS name http://localhost.evil.example: the browser cannot prove where it resolves, so the user is asked for the address
+ FAIL  |fast| tests/unit/endpoint.test.ts > A13 local-only endpoint check > refuses the DNS name http://ollama.local:11434: the browser cannot prove where it resolves, so the user is asked for the address
+ FAIL  |fast| tests/unit/endpoint.test.ts > A13 local-only endpoint check > refuses the DNS name http://example.com: the browser cannot prove where it resolves, so the user is asked for the address
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/unit/endpoint.test.ts:48:61
+     46|       const r = checkEndpoint(u);
+     47|       expect(r.ok).toBe(false);
+     48|       if (!r.ok) { expect(r.message.startsWith(LOCAL_ONLY)).toBe(true)…
+       |                                                             ^
+     49|     },
+     50|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/32]⎯
+
+ FAIL  |fast| tests/unit/endpoint.test.ts > A13 local-only endpoint check > normalises the address to the server's OpenAI-compatible base (…/v1)
+AssertionError: expected false to be 'http://127.0.0.1:8080/v1' // Object.is equality
+
+- Expected:
+"http://127.0.0.1:8080/v1"
+
++ Received:
+false
+
+ ❯ tests/unit/endpoint.test.ts:59:28
+     57|     const a = checkEndpoint('http://127.0.0.1:8080');
+     58|     const b = checkEndpoint('http://127.0.0.1:8080/v1/');
+     59|     expect(a.ok && a.base).toBe('http://127.0.0.1:8080/v1');
+       |                            ^
+     60|     expect(b.ok && b.base).toBe('http://127.0.0.1:8080/v1');
+     61|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/32]⎯
+
+ FAIL  |fast| tests/unit/endpoint.test.ts > A13 endpoint runtime sends nothing before the check, and refuses redirects > a public address is refused before any request is made
+AssertionError: expected [Function] to throw error including 'pawnstorm only talks to models on you…' but got 'not implemented'
+
+Expected: "pawnstorm only talks to models on your own machine or network."
+Received: "not implemented"
+
+ ❯ tests/unit/endpoint.test.ts:67:85
+     65|   it('a public address is refused before any request is made', async (…
+     66|     const { f, calls } = fakeFetch(() => reply('Move: e4'));
+     67|     await expect(EndpointRuntime.connect('https://api.openai.com/v1', …
+       |                                                                                     ^
+     68|     expect(calls).toHaveLength(0);
+     69|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/32]⎯
+
+ FAIL  |fast| tests/unit/endpoint.test.ts > A13 endpoint runtime sends nothing before the check, and refuses redirects > connect lists the server's models; chat posts to /chat/completions without following redirects or sending credentials
+Error: not implemented
+ ❯ Function.listModels src/models/endpoint.ts:6:103
+      4| export class EndpointError extends Error { constructor(readonly code: …
+      5| export class EndpointRuntime {
+      6|   static async listModels(_url: string, _o: { fetch?: typeof fetch } =…
+       |                                                                                                       ^
+      7|   static async connect(_url: string, _o: { fetch?: typeof fetch; model…
+      8| }
+ ❯ tests/unit/endpoint.test.ts:73:42
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/32]⎯
+
+ FAIL  |fast| tests/unit/endpoint.test.ts > A13 endpoint runtime sends nothing before the check, and refuses redirects > a redirect (which could lead off the local network) is refused with the local-only message
+Error: not implemented
+ ❯ Function.connect src/models/endpoint.ts:7:137
+      5| export class EndpointRuntime {
+      6|   static async listModels(_url: string, _o: { fetch?: typeof fetch } =…
+      7|   static async connect(_url: string, _o: { fetch?: typeof fetch; model…
+       |                                                                                                                                         ^
+      8| }
+      9|
+ ❯ tests/unit/endpoint.test.ts:92:38
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/32]⎯
+
+ FAIL  |fast| tests/unit/endpoint.test.ts > A13 endpoint runtime sends nothing before the check, and refuses redirects > an unreachable server or an HTTP error fails closed with a reason (never a made-up move)
+Error: not implemented
+ ❯ Function.connect src/models/endpoint.ts:7:137
+      5| export class EndpointRuntime {
+      6|   static async listModels(_url: string, _o: { fetch?: typeof fetch } =…
+      7|   static async connect(_url: string, _o: { fetch?: typeof fetch; model…
+       |                                                                                                                                         ^
+      8| }
+      9|
+ ❯ tests/unit/endpoint.test.ts:107:38
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/32]⎯
+
+ FAIL  |fast| tests/unit/endpoint.test.ts > A13 endpoint runtime sends nothing before the check, and refuses redirects > a slow server hits the answer time cap and reports a timeout (the illegal-move policy then applies)
+Error: not implemented
+ ❯ Function.connect src/models/endpoint.ts:7:137
+      5| export class EndpointRuntime {
+      6|   static async listModels(_url: string, _o: { fetch?: typeof fetch } =…
+      7|   static async connect(_url: string, _o: { fetch?: typeof fetch; model…
+       |                                                                                                                                         ^
+      8| }
+      9|
+ ❯ tests/unit/endpoint.test.ts:114:38
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/32]⎯
+
+ FAIL  |fast| tests/unit/endpoint.test.ts > A13 endpoint runtime sends nothing before the check, and refuses redirects > reports itself honestly: endpoint runtime, no grammar support, the server address and model
+Error: not implemented
+ ❯ Function.connect src/models/endpoint.ts:7:137
+      5| export class EndpointRuntime {
+      6|   static async listModels(_url: string, _o: { fetch?: typeof fetch } =…
+      7|   static async connect(_url: string, _o: { fetch?: typeof fetch; model…
+       |                                                                                                                                         ^
+      8| }
+      9|
+ ❯ tests/unit/endpoint.test.ts:121:38
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/32]⎯
+
+ FAIL  |fast| tests/unit/gguf.test.ts > A12 GGUF metadata and refusals > reads name, architecture, context length, chat template and the bytes the tensors need
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/unit/gguf.test.ts:34:18
+     32|     const f = gguf(META, TENSORS, 96);
+     33|     const r = parseGguf(f, f.length, LIMIT);
+     34|     expect(r.ok).toBe(true);
+       |                  ^
+     35|     if (r.ok) {
+     36|       expect(r.meta).toMatchObject({ name: 'Tiny Test', architecture: …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/32]⎯
+
+ FAIL  |fast| tests/unit/gguf.test.ts > A12 GGUF metadata and refusals > a model without a chat template or context length still parses; those fields are null
+AssertionError: expected false to be null
+
+- Expected:
+null
+
++ Received:
+false
+
+ ❯ tests/unit/gguf.test.ts:44:41
+     42|     const f = gguf([['general.architecture', 'str', 'llama']], TENSORS…
+     43|     const r = parseGguf(f, f.length, LIMIT);
+     44|     expect(r.ok && r.meta.chatTemplate).toBeNull();
+       |                                         ^
+     45|     expect(r.ok && r.meta.contextLength).toBeNull();
+     46|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/32]⎯
+
+ FAIL  |fast| tests/unit/gguf.test.ts > A12 GGUF metadata and refusals > refuses a file cut short inside its tensor data, and one cut inside its header
+AssertionError: expected 'not_gguf' to be 'truncated' // Object.is equality
+
+Expected: "truncated"
+Received: "not_gguf"
+
+ ❯ tests/unit/gguf.test.ts:60:33
+     58|     const r = parseGguf(cut, cut.length, LIMIT);
+     59|     expect(r.ok).toBe(false);
+     60|     if (!r.ok) { expect(r.code).toBe('truncated'); expect(r.needed).to…
+       |                                 ^
+     61|     const head = f.slice(0, 40);
+     62|     const r2 = parseGguf(head, head.length, LIMIT);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/32]⎯
+
+ FAIL  |fast| tests/unit/gguf.test.ts > A12 GGUF metadata and refusals > refuses a file larger than the limit before reading it
+AssertionError: expected { ok: true } to match object { ok: false, code: 'too_large' }
+
+- Expected
++ Received
+
+  {
+-   "code": "too_large",
+-   "ok": false,
++   "ok": true,
+  }
+
+ ❯ tests/unit/gguf.test.ts:68:50
+     66|
+     67|   it('refuses a file larger than the limit before reading it', () => {
+     68|     expect(checkModelSize(5 * 1024 ** 3, LIMIT)).toMatchObject({ ok: f…
+       |                                                  ^
+     69|     expect(checkModelSize(0, LIMIT)).toMatchObject({ ok: false, code: …
+     70|     expect(checkModelSize(300e6, LIMIT)).toEqual({ ok: true });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/32]⎯
+
+ FAIL  |fast| tests/unit/gguf.test.ts > A12 GGUF metadata and refusals > refuses an unsupported GGUF version and an absurd count instead of reading past the header
+AssertionError: expected { ok: false, code: 'not_gguf', …(1) } to match object { ok: false, code: 'unsupported' }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "code": "unsupported",
++   "code": "not_gguf",
+    "ok": false,
+  }
+
+ ❯ tests/unit/gguf.test.ts:78:45
+     76|     const f = gguf(META, TENSORS, 96);
+     77|     const v9 = f.slice(); v9[4] = 9;
+     78|     expect(parseGguf(v9, v9.length, LIMIT)).toMatchObject({ ok: false,…
+       |                                             ^
+     79|     const huge = f.slice(); new DataView(huge.buffer).setBigUint64(16,…
+     80|     expect(parseGguf(huge, huge.length, LIMIT).ok).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/32]⎯
+
+ FAIL  |fast| tests/unit/gguf.test.ts > A12 GGUF metadata and refusals > reads the real pinned qwen3-0.6b: metadata present and the tensors account for the whole file
+ FAIL  |fast| tests/unit/gguf.test.ts > A12 GGUF metadata and refusals > reads the real pinned smollm2-360m: metadata present and the tensors account for the whole file
+ FAIL  |fast| tests/unit/gguf.test.ts > A12 GGUF metadata and refusals > reads the real pinned lfm2.5-230m-chess: metadata present and the tensors account for the whole file
+AssertionError: {"ok":false,"code":"not_gguf","message":""}: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/unit/gguf.test.ts:92:39
+     90|       const fd = openSync(p, 'r'); readSync(fd, head, 0, head.length, …
+     91|       const r = parseGguf(new Uint8Array(head), size, LIMIT);
+     92|       expect(r.ok, JSON.stringify(r)).toBe(true);
+       |                                       ^
+     93|       if (!r.ok) return;
+     94|       expect(r.meta.architecture).toBeTruthy();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/32]⎯
+
+ FAIL  |fast| tests/unit/profile.test.ts > A15 model profile schema > config/models.json validates, with every bundled profile accepted as is
+AssertionError: expected [ 'not implemented' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "not implemented",
++ ]
+
+ ❯ tests/unit/profile.test.ts:18:22
+     16|   it('config/models.json validates, with every bundled profile accepte…
+     17|     const r = validateModelsFile(file);
+     18|     expect(r.errors).toEqual([]);
+       |                      ^
+     19|     expect(r.ok).toBe(true);
+     20|     expect(r.profiles.map((p) => p.id)).toEqual(file.profiles.map((p: …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/32]⎯
+
+ FAIL  |fast| tests/unit/profile.test.ts > A15 model profile schema > refuses a profile missing "id", naming the field
+AssertionError: expected 'not implemented' to contain 'id'
+
+Expected: "id"
+Received: "not implemented"
+
+ ❯ tests/unit/profile.test.ts:27:43
+     25|     const r = validateProfile(p);
+     26|     expect(r.ok).toBe(false);
+     27|     if (!r.ok) expect(r.errors.join(' ')).toContain(k);
+       |                                           ^
+     28|   });
+     29|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/32]⎯
+
+ FAIL  |fast| tests/unit/profile.test.ts > A15 model profile schema > refuses a profile missing "name", naming the field
+AssertionError: expected 'not implemented' to contain 'name'
+
+Expected: "name"
+Received: "not implemented"
+
+ ❯ tests/unit/profile.test.ts:27:43
+     25|     const r = validateProfile(p);
+     26|     expect(r.ok).toBe(false);
+     27|     if (!r.ok) expect(r.errors.join(' ')).toContain(k);
+       |                                           ^
+     28|   });
+     29|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/32]⎯
+
+ FAIL  |fast| tests/unit/profile.test.ts > A15 model profile schema > refuses a profile missing "source", naming the field
+AssertionError: expected 'not implemented' to contain 'source'
+
+Expected: "source"
+Received: "not implemented"
+
+ ❯ tests/unit/profile.test.ts:27:43
+     25|     const r = validateProfile(p);
+     26|     expect(r.ok).toBe(false);
+     27|     if (!r.ok) expect(r.errors.join(' ')).toContain(k);
+       |                                           ^
+     28|   });
+     29|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/32]⎯
+
+ FAIL  |fast| tests/unit/profile.test.ts > A15 model profile schema > refuses a profile missing "runtime", naming the field
+AssertionError: expected 'not implemented' to contain 'runtime'
+
+Expected: "runtime"
+Received: "not implemented"
+
+ ❯ tests/unit/profile.test.ts:27:43
+     25|     const r = validateProfile(p);
+     26|     expect(r.ok).toBe(false);
+     27|     if (!r.ok) expect(r.errors.join(' ')).toContain(k);
+       |                                           ^
+     28|   });
+     29|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/32]⎯
+
+ FAIL  |fast| tests/unit/profile.test.ts > A15 model profile schema > refuses a profile missing "chatTemplate", naming the field
+AssertionError: expected 'not implemented' to contain 'chatTemplate'
+
+Expected: "chatTemplate"
+Received: "not implemented"
+
+ ❯ tests/unit/profile.test.ts:27:43
+     25|     const r = validateProfile(p);
+     26|     expect(r.ok).toBe(false);
+     27|     if (!r.ok) expect(r.errors.join(' ')).toContain(k);
+       |                                           ^
+     28|   });
+     29|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/32]⎯
+
+ FAIL  |fast| tests/unit/profile.test.ts > A15 model profile schema > refuses a profile missing "contextLength", naming the field
+AssertionError: expected 'not implemented' to contain 'contextLength'
+
+Expected: "contextLength"
+Received: "not implemented"
+
+ ❯ tests/unit/profile.test.ts:27:43
+     25|     const r = validateProfile(p);
+     26|     expect(r.ok).toBe(false);
+     27|     if (!r.ok) expect(r.errors.join(' ')).toContain(k);
+       |                                           ^
+     28|   });
+     29|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/32]⎯
+
+ FAIL  |fast| tests/unit/profile.test.ts > A15 model profile schema > refuses a profile missing "sampling", naming the field
+AssertionError: expected 'not implemented' to contain 'sampling'
+
+Expected: "sampling"
+Received: "not implemented"
+
+ ❯ tests/unit/profile.test.ts:27:43
+     25|     const r = validateProfile(p);
+     26|     expect(r.ok).toBe(false);
+     27|     if (!r.ok) expect(r.errors.join(' ')).toContain(k);
+       |                                           ^
+     28|   });
+     29|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/32]⎯
+
+ FAIL  |fast| tests/unit/profile.test.ts > A15 model profile schema > refuses a profile missing "promptProfile", naming the field
+AssertionError: expected 'not implemented' to contain 'promptProfile'
+
+Expected: "promptProfile"
+Received: "not implemented"
+
+ ❯ tests/unit/profile.test.ts:27:43
+     25|     const r = validateProfile(p);
+     26|     expect(r.ok).toBe(false);
+     27|     if (!r.ok) expect(r.errors.join(' ')).toContain(k);
+       |                                           ^
+     28|   });
+     29|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/32]⎯
+
+ FAIL  |fast| tests/unit/profile.test.ts > A15 model profile schema > refuses a profile missing "moveModes", naming the field
+AssertionError: expected 'not implemented' to contain 'moveModes'
+
+Expected: "moveModes"
+Received: "not implemented"
+
+ ❯ tests/unit/profile.test.ts:27:43
+     25|     const r = validateProfile(p);
+     26|     expect(r.ok).toBe(false);
+     27|     if (!r.ok) expect(r.errors.join(' ')).toContain(k);
+       |                                           ^
+     28|   });
+     29|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/32]⎯
+
+ FAIL  |fast| tests/unit/profile.test.ts > A15 model profile schema > refuses a profile missing "defaultMoveMode", naming the field
+AssertionError: expected 'not implemented' to contain 'defaultMoveMode'
+
+Expected: "defaultMoveMode"
+Received: "not implemented"
+
+ ❯ tests/unit/profile.test.ts:27:43
+     25|     const r = validateProfile(p);
+     26|     expect(r.ok).toBe(false);
+     27|     if (!r.ok) expect(r.errors.join(' ')).toContain(k);
+       |                                           ^
+     28|   });
+     29|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/32]⎯
+
+ FAIL  |fast| tests/unit/profile.test.ts > A15 model profile schema > refuses an unknown runtime
+AssertionError: expected 'not implemented' to match /runtime.*onnx-magic/
+
+- Expected:
+/runtime.*onnx-magic/
+
++ Received:
+"not implemented"
+
+ ❯ tests/unit/profile.test.ts:33:43
+     31|     const r = validateProfile({ ...good(), runtime: 'onnx-magic' });
+     32|     expect(r.ok).toBe(false);
+     33|     if (!r.ok) expect(r.errors.join(' ')).toMatch(/runtime.*onnx-magic…
+       |                                           ^
+     34|   });
+     35|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/32]⎯
+
+ FAIL  |fast| tests/unit/profile.test.ts > A15 model profile schema > constrained on a runtime without grammars is shown as unsupported, and the profile keeps its own modes
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/unit/profile.test.ts:53:18
+     51|     const p = endpoint();
+     52|     const r = validateProfile(p);
+     53|     expect(r.ok).toBe(true);
+       |                  ^
+     54|     if (r.ok) {
+     55|       expect(r.unsupportedModes).toEqual(['constrained']);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/32]⎯
+
+ FAIL  |fast| tests/unit/profile.test.ts > A15 model profile schema > refuses a profile whose default move mode is unsupported on its runtime (it cannot be silently replaced)
+AssertionError: expected 'not implemented' to match /constrained.*unsupported/
+
+- Expected:
+/constrained.*unsupported/
+
++ Received:
+"not implemented"
+
+ ❯ tests/unit/profile.test.ts:65:43
+     63|     const r = validateProfile({ ...endpoint(), defaultMoveMode: 'const…
+     64|     expect(r.ok).toBe(false);
+     65|     if (!r.ok) expect(r.errors.join(' ')).toMatch(/constrained.*unsupp…
+       |                                           ^
+     66|   });
+     67|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/32]⎯
+
+ FAIL  |fast| tests/unit/profile.test.ts > A15 model profile schema > accepts user sources: a Hugging Face file and a local file, each with its sha256 and size
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/unit/profile.test.ts:75:149
+     73|     const base = { ...good(), id: 'user-1' };
+     74|     const sha = 'a'.repeat(64);
+     75|     expect(validateProfile({ ...base, source: { type: 'hf', url: 'http…
+       |                                                                                                                                                     ^
+     76|     expect(validateProfile({ ...base, source: { type: 'file', name: 'm…
+     77|     expect(validateProfile({ ...base, source: { type: 'file', name: 'm…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/32]⎯
+
+
+ Test Files  3 failed (3)
+      Tests  59 failed | 10 passed (69)
+   Start at  18:29:52
+   Duration  298ms (tests 51%, transform 36%, import 11%, worker 3%)
+
+exit_code=1
+
+# S2 RED (web): npx playwright test tests/e2e/models.spec.ts — 2026-12-04T18:40:25Z — 01373fe (+ working tree): the app has no #/models screen yet
+
+Running 5 tests using 1 worker
+
+[1/5] [chromium] › tests/e2e/models.spec.ts:70:1 › A12 add from a Hugging Face link: sha256 shown, template and context read from the file and overridable, unverified, plays in every seat
+  1) [chromium] › tests/e2e/models.spec.ts:70:1 › A12 add from a Hugging Face link: sha256 shown, template and context read from the file and overridable, unverified, plays in every seat 
+
+    TimeoutError: locator.fill: Timeout 60000ms exceeded.
+    Call log:
+      - waiting for getByLabel('Hugging Face link')
+
+
+      70 | test('A12 add from a Hugging Face link: sha256 shown, template and context read from the file and overridable, unverified, plays in every seat', async () => {
+      71 |   const { ctx, page } = await modelsPage();
+    > 72 |   await page.getByLabel('Hugging Face link').fill(LINK);
+         |                                              ^
+      73 |   await page.getByRole('button', { name: 'Check link' }).click();
+      74 |   await expect(review(page)).toBeVisible({ timeout: 180_000 });
+      75 |   await expect(review(page).getByTestId('sha256')).toHaveText(SMOL.sha256);
+        at /home/user/pawnstorm/tests/e2e/models.spec.ts:72:46
+
+    Error Context: test-results/models-A12-add-from-a-Hugg-97de7-erified-plays-in-every-seat-chromium/error-context.md
+
+    Error Context: test-results/models-A12-add-from-a-Hugg-97de7-erified-plays-in-every-seat-chromium/error-context.md
+
+
+[2/5] [chromium] › tests/e2e/models.spec.ts:104:1 › A12 refusals from a link: a public non-Hugging-Face URL, a page that is not GGUF, and a model over the size limit (refused before downloading it)
+  2) [chromium] › tests/e2e/models.spec.ts:104:1 › A12 refusals from a link: a public non-Hugging-Face URL, a page that is not GGUF, and a model over the size limit (refused before downloading it) 
+
+    TimeoutError: locator.fill: Timeout 60000ms exceeded.
+    Call log:
+      - waiting for getByLabel('Hugging Face link')
+
+
+      106 |   let elsewhere = 0;
+      107 |   await ctx.route('https://example.com/**', (r) => { elsewhere++; return r.abort(); });
+    > 108 |   await page.getByLabel('Hugging Face link').fill('https://example.com/model.gguf');
+          |                                              ^
+      109 |   await page.getByRole('button', { name: 'Check link' }).click();
+      110 |   await expect(addError(page)).toContainText(/Hugging Face/);
+      111 |   expect(elsewhere).toBe(0);
+        at /home/user/pawnstorm/tests/e2e/models.spec.ts:108:46
+
+    Error Context: test-results/models-A12-refusals-from-a-2e065-used-before-downloading-it--chromium/error-context.md
+
+    Error Context: test-results/models-A12-refusals-from-a-2e065-used-before-downloading-it--chromium/error-context.md
+
+
+[3/5] [chromium] › tests/e2e/models.spec.ts:126:1 › A12 add from a local file: sha256 shown, kept in this browser (still there after a reload), plays with no download
+  3) [chromium] › tests/e2e/models.spec.ts:126:1 › A12 add from a local file: sha256 shown, kept in this browser (still there after a reload), plays with no download 
+
+    TimeoutError: locator.setInputFiles: Timeout 60000ms exceeded.
+    Call log:
+      - waiting for getByLabel('Model file on this device')
+
+
+      126 | test('A12 add from a local file: sha256 shown, kept in this browser (still there after a reload), plays with no download', async () => {
+      127 |   const { ctx, page, served } = await modelsPage();
+    > 128 |   await page.getByLabel('Model file on this device').setInputFiles(SMOL_PATH);
+          |   ^
+      129 |   await expect(review(page)).toBeVisible({ timeout: 180_000 });
+      130 |   await expect(review(page).getByTestId('sha256')).toHaveText(SMOL.sha256);
+      131 |   await expect(page.getByLabel('Chat template')).toHaveValue(/<\|im_start\|>/);
+        at /home/user/pawnstorm/tests/e2e/models.spec.ts:128:3
+
+    Error Context: test-results/models-A12-add-from-a-loca-943b1-load-plays-with-no-download-chromium/error-context.md
+
+    Error Context: test-results/models-A12-add-from-a-loca-943b1-load-plays-with-no-download-chromium/error-context.md
+
+
+[4/5] [chromium] › tests/e2e/models.spec.ts:144:1 › A12 refusals from a local file: not a GGUF file, and a file cut short
+  4) [chromium] › tests/e2e/models.spec.ts:144:1 › A12 refusals from a local file: not a GGUF file, and a file cut short 
+
+    TimeoutError: locator.setInputFiles: Timeout 60000ms exceeded.
+    Call log:
+      - waiting for getByLabel('Model file on this device')
+
+
+      144 | test('A12 refusals from a local file: not a GGUF file, and a file cut short', async () => {
+      145 |   const { ctx, page } = await modelsPage();
+    > 146 |   await page.getByLabel('Model file on this device').setInputFiles({ name: 'notes.gguf', mimeType: 'application/octet-stream', buffer: Buffer.from('these are my notes, not a model') });
+          |   ^
+      147 |   await expect(addError(page)).toContainText(/isn't a GGUF model/, { timeout: 30_000 });
+      148 |   await expect(review(page)).toBeHidden();
+      149 |   const cut = path.join(mkdtempSync(path.join(tmpdir(), 'gguf-')), 'cut-short.gguf');
+        at /home/user/pawnstorm/tests/e2e/models.spec.ts:146:3
+
+    Error Context: test-results/models-A12-refusals-from-a-d85d3-F-file-and-a-file-cut-short-chromium/error-context.md
+
+    Error Context: test-results/models-A12-refusals-from-a-d85d3-F-file-and-a-file-cut-short-chromium/error-context.md
+
+
+[5/5] [chromium] › tests/e2e/models.spec.ts:164:3 › A14 local model server › A14 a local OpenAI-compatible server (real pinned GGUF) plays a game through the endpoint adapter; public addresses are refused before any request
+  5) [chromium] › tests/e2e/models.spec.ts:164:3 › A14 local model server › A14 a local OpenAI-compatible server (real pinned GGUF) plays a game through the endpoint adapter; public addresses are refused before any request 
+
+    TimeoutError: locator.fill: Timeout 60000ms exceeded.
+    Call log:
+      - waiting for getByLabel('Model server address')
+
+
+      167 |     await ctx.route(/api\.openai\.com|my-pc\.lan/, (r) => { publicHits++; return r.abort(); });
+      168 |     for (const bad of ['https://api.openai.com/v1', 'http://my-pc.lan:8080']) {
+    > 169 |       await page.getByLabel('Model server address').fill(bad);
+          |                                                     ^
+      170 |       await page.getByRole('button', { name: 'Connect' }).click();
+      171 |       await expect(addError(page)).toContainText(LOCAL_ONLY);
+      172 |     }
+        at /home/user/pawnstorm/tests/e2e/models.spec.ts:169:53
+
+    Error Context: test-results/models-A14-local-model-ser-18f51--refused-before-any-request-chromium/error-context.md
+
+    Error Context: test-results/models-A14-local-model-ser-18f51--refused-before-any-request-chromium/error-context.md
+
+    Error Context: test-results/models-A14-local-model-ser-18f51--refused-before-any-request-chromium/error-context.md
+
+
+  5 failed
+    [chromium] › tests/e2e/models.spec.ts:70:1 › A12 add from a Hugging Face link: sha256 shown, template and context read from the file and overridable, unverified, plays in every seat 
+    [chromium] › tests/e2e/models.spec.ts:104:1 › A12 refusals from a link: a public non-Hugging-Face URL, a page that is not GGUF, and a model over the size limit (refused before downloading it) 
+    [chromium] › tests/e2e/models.spec.ts:126:1 › A12 add from a local file: sha256 shown, kept in this browser (still there after a reload), plays with no download 
+    [chromium] › tests/e2e/models.spec.ts:144:1 › A12 refusals from a local file: not a GGUF file, and a file cut short 
+    [chromium] › tests/e2e/models.spec.ts:164:3 › A14 local model server › A14 a local OpenAI-compatible server (real pinned GGUF) plays a game through the endpoint adapter; public addresses are refused before any request 
+exit_code=1
+
+# S2 RED (session fails closed when a model runtime throws): npx vitest run --project fast tests/unit/session.test.ts — 2026-12-04T18:49:43Z
+   ❯ app session (8)
+     × a model whose runtime fails (a server that went away) stops the game with a message; no move is made up 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |fast| tests/unit/session.test.ts > app session > a model whose runtime fails (a server that went away) stops the game with a message; no move is made up
+Error: Can't reach the model server at http://127.0.0.1:9/v1: Failed to fetch
+ ❯ Object.propose tests/unit/session.test.ts:102:110
+    100|
+    101|   it('a model whose runtime fails (a server that went away) stops the …
+    102|     const broken: Player = { id: 'broken', kind: 'model', metadata: ()…
+       |                                                                                                              ^
+    103|     const s = new Session({ white: human, black: bot(broken) });
+    104|     const done = s.run();
+ ❯ Session.run src/app/session.ts:84:35
+ ❯ tests/unit/session.test.ts:107:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  18:49:43
+   Duration  6.51s (tests 98%, transform 1%)
+
+exit_code=1

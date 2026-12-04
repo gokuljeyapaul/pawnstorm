@@ -13,6 +13,8 @@ export interface WllamaLoadOptions {
   threads?: number;
   seed: number;
   chatTemplateKwargs?: Record<string, unknown>;
+  /** a Jinja chat template that replaces the file's own (user override, D4) */
+  chatTemplate?: string;
   onProgress?: (loaded: number, total: number) => void;
 }
 
@@ -34,7 +36,7 @@ export class WllamaRuntime implements Runtime {
 
   static async fromBlob(blob: Blob, o: WllamaLoadOptions): Promise<WllamaRuntime> {
     const w = new Wllama({ default: wasmUrl }, { logger: LoggerWithoutDebug, suppressNativeLog: true });
-    await w.loadModel([blob], { n_ctx: o.nCtx, n_batch: 512, n_threads: o.threads, seed: o.seed, n_gpu_layers: 0, jinja: true, warmup: false });
+    await w.loadModel([blob], { n_ctx: o.nCtx, n_batch: 512, n_threads: o.threads, seed: o.seed, n_gpu_layers: 0, jinja: true, warmup: false, ...(o.chatTemplate ? { chat_template: o.chatTemplate } : {}) });
     return new WllamaRuntime(w, o.chatTemplateKwargs);
   }
 

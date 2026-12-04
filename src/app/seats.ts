@@ -1,0 +1,50 @@
+// A seat in a game: `human`, `preset:<id>` (bundled, pinned), `user:<id>` (added by the user,
+// unverified) or `ladder:L0`..`L3` (the built-in bots). Any model can take any seat.
+import { getPreset, makePresetPlayer, deviceString } from '../players/preset';
+import { makeModelPlayer } from '../players/model-player';
+import { makeLadderPlayer } from '../players/ladder-player';
+import { limits } from '../players/preset';
+import type { LadderLevel } from '../players/ladder';
+import type { Player } from '../players/types';
+import { loadPreset, ModelLoadError, type LoadProgress } from './models';
+import { getUserModel, loadUserModel, USER_PREFIX } from './user-models';
+
+export interface LoadedSeat { label: string; threads: number | null; make(seed: number): Player }
+
+export function seatLabel(spec: string, you: string): string {
+  if (spec === 'human') return you;
+  if (spec.startsWith(USER_PREFIX)) return getUserModel(spec.slice(USER_PREFIX.length))?.name ?? spec.slice(USER_PREFIX.length);
+  if (spec.startsWith('ladder:')) return `Ladder ${spec.slice(7)}`;
+  return getPreset(spec.replace(/^preset:/, ''))?.file.id ?? spec.replace(/^preset:/, '');
+}
+
+export async function loadSeat(spec: string, onProgress: (p: LoadProgress) => void): Promise<LoadedSeat> {
+  const common = { appVersion: __APP_VERSION__, device: deviceString() };
+  if (/^ladder:L[0-3]$/.test(spec)) {
+    const level = spec.slice(7) as LadderLevel;
+    return { label: seatLabel(spec, ''), threads: null, make: (seed) => makeLadderPlayer(level, seed) };
+  }
+  if (spec.startsWith(USER_PREFIX)) {
+    const id = spec.slice(USER_PREFIX.length);
+    const { profile, runtime } = await loadUserModel(id, (phase) => onProgress({ phase, loaded: 0, total: 1 }));
+    const src = profile.source;
+    const model = {
+      id: `${USER_PREFIX}${profile.id}`, name: profile.name, verified: false, quant: 'unknown',
+      file: src.type === 'hf' ? src.url : src.type === 'file' ? src.name : src.type === 'endpoint' ? `${src.url}#${src.model}` : '',
+      sha256: src.type === 'hf' || src.type === 'file' ? src.sha256 : '',
+    };
+    const info = runtime.info();
+    return {
+      label: profile.name, threads: info.runtime === 'endpoint' ? null : info.threads,
+      make: (seed) => makeModelPlayer({
+        model, runtime, sampling: profile.sampling, contextLength: profile.contextLength, mode: profile.defaultMoveMode,
+        policy: 'casual', maxRetries: limits.maxRetries, answerTimeoutMs: limits.answerTimeoutMs, seed, ...common,
+      }),
+    };
+  }
+  const id = spec.replace(/^preset:/, '');
+  const { preset, runtime } = await loadPreset(id, onProgress);
+  return { label: preset.file.id, threads: runtime.info().threads, make: (seed) => makePresetPlayer(preset, runtime, { policy: 'casual', seed, ...common }) };
+}
+
+export { ModelLoadError };

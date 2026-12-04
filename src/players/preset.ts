@@ -4,6 +4,7 @@ import manifestJson from '../../scripts/model_manifest.json';
 import profilesJson from '../../config/models.json';
 import limitsJson from '../../config/limits.json';
 import { loadLimits } from '../config/limits';
+import { validateModelsFile } from '../models/profile';
 import type { IllegalPolicy, MoveMode } from '../game/types';
 import type { Sampling } from '../runtimes/types';
 import type { WllamaRuntime } from '../runtimes/wllama';
@@ -18,6 +19,10 @@ export interface PresetProfile {
 export interface PresetFile { id: string; name: string; repo: string; revision: string; file: string; sha256: string; size: number; quant: string; params_b?: number; }
 export interface Preset { profile: PresetProfile; file: PresetFile; }
 
+// config/models.json is validated when the app starts (A15): a bad profile stops the app with the
+// reasons instead of being repaired or skipped silently
+const profileCheck = validateModelsFile(profilesJson);
+if (!profileCheck.ok) throw new Error(`config/models.json refused: ${profileCheck.errors.join('; ')}`);
 const profiles = (profilesJson as unknown as { profiles: PresetProfile[] }).profiles;
 const files = (manifestJson as unknown as { models: PresetFile[] }).models;
 export const limits = loadLimits(limitsJson);

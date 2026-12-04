@@ -66,3 +66,19 @@ button:disabled { opacity: 0.5; cursor: default; }
 .moves .reason { color: var(--muted); font-size: 14px; }
 .moves .flag { color: var(--danger); font-size: 14px; }
 .side > button { margin: calc(var(--s) * 2) var(--s); }
+
+/* models screen */
+.models .add-row { display: grid; gap: 6px; margin: 12px 0; }
+.models .add-row input[type=url], .models .add-row input[type=file] { min-height: 44px; width: 100%; box-sizing: border-box; }
+.models .review label { display: block; margin-top: 10px; }
+.models .review input, .models .review select, .models .review textarea { width: 100%; box-sizing: border-box; min-height: 44px; font: inherit; }
+.models .review textarea { font-family: ui-monospace, monospace; font-size: 13px; }
+.models code { word-break: break-all; }
+.model-list { list-style: none; padding: 0; display: grid; gap: 8px; }
+.model-list li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line, #ccc); }
+.model-list .model-name { font-weight: 600; }
+.model-list .model-actions { display: flex; gap: 8px; margin-left: auto; }
+.badge { font-size: 13px; padding: 2px 8px; border-radius: 999px; background: var(--sq-light); }
+.badge.unverified { outline: 1px solid var(--accent); }
+.notice.error:empty, .models .status:empty { display: none; }
+fieldset.plain { border: 0; padding: 0; margin: 0; min-width: 0; }

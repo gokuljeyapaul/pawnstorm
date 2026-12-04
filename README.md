@@ -29,6 +29,32 @@ Deep links:
 
 The first game downloads the model from Hugging Face. The app checks the file against its pinned sha256 and keeps it in the browser's cache.
 
+**Add your own model** on the Models screen (`#/models`):
+
+- **Hugging Face link:** paste a link to a `.gguf` file, like `https://huggingface.co/<owner>/<repo>/resolve/main/<file>.gguf`.
+- **File on this device:** pick a `.gguf` file; it is kept in this browser.
+- **Model server on your machine or network:** an OpenAI-compatible server such as Ollama, llama.cpp server or LM Studio.
+
+The app checks a file before you can save it:
+
+- It reads the format and size first, and refuses a file that isn't GGUF, is cut short, or is over 4 GB.
+- It shows the file's sha256, its chat template and its trained context length. You can change the template and the context length.
+
+Models you add are labelled unverified and can take any seat.
+
+Model servers are accepted only on your machine (`localhost`, `127.x`, `[::1]`) or a private network (`10.x`, `172.16–31.x`, `192.168.x`, `fc00::/7`), entered by number. Anything else is refused before a request is sent.
+
+The server must allow the page's origin, for example `OLLAMA_ORIGINS=*` for Ollama or `--cors` / the CORS setting in LM Studio. Two browser limits apply:
+
+- A page on `https://` can reach `http://localhost` in Chromium-based browsers, which may first ask to allow local network access.
+- A plain-`http` server elsewhere on your network is blocked from an `https` page as mixed content. Run pawnstorm from `npm run dev` on that network, or give the server HTTPS.
+
+A real local server for trying this (dev tooling, not part of the app):
+
+```bash
+npx tsx tools/oai_server.ts --preset smollm2-360m --port 8090   # then connect to http://127.0.0.1:8090
+```
+
 ## Commands
 
 ```bash

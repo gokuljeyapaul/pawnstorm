@@ -97,4 +97,17 @@ describe('app session', () => {
     await until(() => s.over);
     expect(s.termination).toBe('threefold_repetition');
   });
+
+  it('a model whose runtime fails (a server that went away) stops the game with a message; no move is made up', async () => {
+    const broken: Player = { id: 'broken', kind: 'model', metadata: () => ({}), propose: async () => { throw new Error("Can't reach the model server at http://127.0.0.1:9/v1: Failed to fetch"); } };
+    const s = new Session({ white: human, black: bot(broken) });
+    const done = s.run();
+    await until(() => s.status === 'human');
+    s.submit('e4');
+    await done;
+    expect(s.status).toBe('error');
+    expect(s.lastNotice).toEqual({ kind: 'model_error', detail: "Can't reach the model server at http://127.0.0.1:9/v1: Failed to fetch" });
+    expect(s.moves).toHaveLength(1);
+    expect(s.over).toBe(false);
+  });
 });

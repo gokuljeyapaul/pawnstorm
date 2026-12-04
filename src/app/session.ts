@@ -7,7 +7,7 @@ import { material } from '../players/ladder';
 import type { Player } from '../players/types';
 
 export type Seat = { kind: 'human' } | { kind: 'player'; player: Player };
-export type Status = 'idle' | 'human' | 'thinking' | 'paused' | 'over';
+export type Status = 'idle' | 'human' | 'thinking' | 'paused' | 'over' | 'error';
 export const SPEEDS = { slow: 2500, normal: 900, fast: 0 } as const;
 export type Speed = keyof typeof SPEEDS;
 
@@ -33,7 +33,7 @@ export class Session {
   termination: Termination = 'none';
   status: Status = 'idle';
   speed: Speed;
-  lastNotice: { kind: 'illegal' | 'draw_declined' | 'draw_accepted' | 'thinking'; text?: string } | null = null;
+  lastNotice: { kind: 'illegal' | 'draw_declined' | 'draw_accepted' | 'thinking'; text?: string } | { kind: 'model_error'; detail: string } | null = null;
   private readonly maxPlies: number;
   private readonly onChange: (s: Session) => void;
   private waitingHuman: ((m: HumanMove) => void) | null = null;
@@ -81,10 +81,20 @@ export class Session {
       if (this.over) break;
       this.set('thinking');
       const fenBefore = this.board.fen();
-      const p = await seat.player.propose({
-        fen: fenBefore, history: this.board.history(), legal: this.board.legal(), ply: this.moves.length + 1,
-        uciHistory: this.moves.map((x) => x.uci), repetitions: this.repetitions(fenBefore),
-      });
+      let p: Awaited<ReturnType<Player['propose']>>;
+      try {
+        p = await seat.player.propose({
+          fen: fenBefore, history: this.board.history(), legal: this.board.legal(), ply: this.moves.length + 1,
+          uciHistory: this.moves.map((x) => x.uci), repetitions: this.repetitions(fenBefore),
+        });
+      } catch (e) {
+        // the model could not answer at all (a server that went away, a runtime that failed):
+        // stop with the reason; never invent a move for it
+        if (this.over) break;
+        this.lastNotice = { kind: 'model_error', detail: String((e as Error)?.message ?? e) };
+        this.set('error');
+        break;
+      }
       if (this.over) break; // resigned or stopped while the model was thinking
       if (p.forfeit) { this.finish(side === 'w' ? '0-1' : '1-0', 'forfeit_illegal'); break; }
       const mv = this.board.play(p.san);
