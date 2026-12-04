@@ -1,0 +1,54 @@
+// Bundled presets: the pinned file (scripts/model_manifest.json) plus its profile (config/models.json),
+// and the one way to turn a loaded preset into a Player, shared by the app and the test arena.
+import manifestJson from '../../scripts/model_manifest.json';
+import profilesJson from '../../config/models.json';
+import limitsJson from '../../config/limits.json';
+import { loadLimits } from '../config/limits';
+import type { IllegalPolicy, MoveMode } from '../game/types';
+import type { Sampling } from '../runtimes/types';
+import type { WllamaRuntime } from '../runtimes/wllama';
+import { makeModelPlayer } from './model-player';
+import { makeTokenChessPlayer } from './chess-tokens';
+import type { Player } from './types';
+
+export interface PresetProfile {
+  id: string; name: string; contextLength: number; protocol?: 'chat' | 'chess-tokens';
+  sampling: Sampling; chatTemplateKwargs?: Record<string, unknown>; moveModes?: MoveMode[];
+}
+export interface PresetFile { id: string; name: string; repo: string; revision: string; file: string; sha256: string; size: number; quant: string; params_b?: number; }
+export interface Preset { profile: PresetProfile; file: PresetFile; }
+
+const profiles = (profilesJson as unknown as { profiles: PresetProfile[] }).profiles;
+const files = (manifestJson as unknown as { models: PresetFile[] }).models;
+export const limits = loadLimits(limitsJson);
+/** The default opponent, chosen by measurement (S0b `model_selection.md`); `preset:<id>`. */
+export const DEFAULT_OPPONENT: string = (profilesJson as unknown as { defaultOpponent?: string }).defaultOpponent ?? `preset:${files[0].id}`;
+
+export function presetIds(): string[] { return profiles.filter((p) => files.some((f) => f.id === p.id)).map((p) => p.id); }
+export function getPreset(id: string): Preset | null {
+  const profile = profiles.find((p) => p.id === id);
+  const file = files.find((f) => f.id === id);
+  return profile && file ? { profile, file } : null;
+}
+/** Where a preset downloads from: its pinned revision on Hugging Face (never from the app's own host, D16). */
+export const presetUrl = (f: PresetFile) => `https://huggingface.co/${f.repo}/resolve/${f.revision}/${f.file}`;
+
+export interface SeatOptions { policy: IllegalPolicy; mode?: MoveMode; appVersion: string; device: string; seed: number; temperature?: number; }
+
+export function makePresetPlayer(p: Preset, runtime: WllamaRuntime, o: SeatOptions): Player {
+  const model = { id: p.file.id, name: p.file.name, file: p.file.file, sha256: p.file.sha256, quant: p.file.quant, verified: true };
+  if (p.profile.protocol === 'chess-tokens') {
+    return makeTokenChessPlayer({ model, runtime, policy: o.policy, appVersion: o.appVersion, device: o.device, seed: o.seed });
+  }
+  return makeModelPlayer({
+    model, runtime, sampling: { ...p.profile.sampling, ...(o.temperature !== undefined ? { temperature: o.temperature } : {}) },
+    contextLength: p.profile.contextLength, mode: o.mode ?? 'listed', policy: o.policy, maxRetries: limits.maxRetries,
+    answerTimeoutMs: limits.answerTimeoutMs, appVersion: o.appVersion, device: o.device, seed: o.seed,
+  });
+}
+
+export function deviceString(): string {
+  const ua = navigator.userAgent.match(/(Chrome|Firefox|Safari)\/[\d.]+/)?.[0] ?? 'browser';
+  const mem = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
+  return `${navigator.hardwareConcurrency} cores${mem ? `, ${mem} GB` : ''}; ${navigator.platform}; ${ua}; isolated=${crossOriginIsolated}`;
+}

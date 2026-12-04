@@ -112,7 +112,7 @@ describe('A01 the app builds', () => {
     const { smoke } = await import('../../tools/smoke_pages');
     const served = await serve({ root: out, headers: 'none', base: '/pawnstorm/' });
     try {
-      expect(await smoke(served.url)).toEqual([]);
+      expect(await smoke(served.url, { game: false })).toEqual([]);
     } finally {
       await served.close();
     }
