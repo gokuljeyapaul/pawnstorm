@@ -81,6 +81,7 @@ export function gameView(mode: Mode, params: URLSearchParams): { el: HTMLElement
   let hintState: { fen: string; level: HintLevel; shown: ShownHint | null; busy: boolean } | null = null;
   let flagState: { ply: number; uci: string; text: string; source: string } | null = null;
   let checkedPly = 0;
+  let coachNotice = ''; // stays visible: the coach model did not load, hints come from board rules
   const coachName = h('p', { class: 'muted', 'data-testid': 'coach' }, fill(copy.coach.coach_label, { coach: coachLabel(coachSpec) }));
   const hintBtn = button(copy.coach.get_hint, () => void askHint(), { class: 'primary' });
   const hintText = h('p', { 'data-testid': 'hint-text' }, '');
@@ -166,7 +167,7 @@ export function gameView(mode: Mode, params: URLSearchParams): { el: HTMLElement
     status.dataset.turn = turnAttr;
     status.textContent = s.status === 'human' ? copy.game.your_turn : s.status === 'thinking' ? copy.game.thinking : s.status === 'paused' ? copy.game.paused : s.status === 'idle' ? copy.game.ready_watch : '';
     const n = s.lastNotice;
-    notice.textContent = n?.kind === 'model_error' ? fill(copy.game.load_failed, { why: n.detail }) : n?.kind === 'illegal' ? copy.game.illegal : n?.kind === 'draw_accepted' ? copy.game.draw_accepted : n?.kind === 'draw_declined' ? copy.game.draw_declined : '';
+    notice.textContent = (n?.kind === 'model_error' ? fill(copy.game.load_failed, { why: n.detail }) : n?.kind === 'illegal' ? copy.game.illegal : n?.kind === 'draw_accepted' ? copy.game.draw_accepted : n?.kind === 'draw_declined' ? copy.game.draw_declined : '') || coachNotice;
     if (s.over && s.termination !== 'none') {
       result.hidden = false;
       result.dataset.result = s.result;
@@ -234,7 +235,7 @@ export function gameView(mode: Mode, params: URLSearchParams): { el: HTMLElement
           // fail closed, visibly: the coach model did not load, so hints come from board rules
           coach = rulesCoach(copy.coach.rules);
           coachName.textContent = fill(copy.coach.coach_label, { coach: copy.coach.rules });
-          notice.textContent = fill(copy.coach.coach_failed, { why: e instanceof ModelLoadError && e.code === 'checksum' ? copy.game.checksum : String((e as Error).message) });
+          coachNotice = notice.textContent = fill(copy.coach.coach_failed, { why: e instanceof ModelLoadError && e.code === 'checksum' ? copy.game.checksum : String((e as Error).message) });
         }
       }
     } catch (e) {
