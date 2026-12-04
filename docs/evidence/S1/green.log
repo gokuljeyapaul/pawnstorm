@@ -1,0 +1,168 @@
+# GREEN: bash scripts/test.sh (JUnit -> docs/evidence/S1/junit) — 2026-12-04T15:05:32Z — 45eaadf (+ working tree), source digest b7d6217dfc4658fb5d5bdb71ffdcaecdaa077ecb1397148aa37542dc46989fa8
+plan_lint self-test: 12 checks passed
+plan_lint OK: 12 use cases, 33 acceptance IDs, 8 slices, 7 owner-visual items
+verify_evidence self-test: 10 seeded violations caught
+
+ RUN  v5.1.2 /home/user/pawnstorm-s1
+
+ ✓ |fast| tests/unit/session.test.ts (7 tests) 4588ms
+   ✓ app session (7)
+     ✓ watch: pause holds the game, step plays exactly one move, play resumes 4546ms
+ ✓ |fast| tests/unit/host.test.ts (8 tests) 3568ms
+   ✓ A01 arena CLI (3)
+     ✓ plays ladder-only games without a browser and prints PGN, result and illegal-move count 865ms
+   ✓ A01 the app builds (2)
+     ✓ vite build produces index.html and assets 430ms
+     ✓ Pages build (base /pawnstorm/) serves under the subpath with no test hooks and passes the live smoke checks 1545ms
+ ✓ |fast| tests/unit/parser.test.ts (316 tests) 663ms
+ ✓ |fast| tests/unit/turn.test.ts (7 tests) 81ms
+ ✓ |fast| tests/unit/chess-tokens.test.ts (5 tests) 59ms
+ ✓ |fast| tests/unit/prompt.test.ts (77 tests) 36ms
+ ✓ |fast| tests/unit/model-player.test.ts (6 tests) 36ms
+ ✓ |fast| tests/unit/selection.test.ts (9 tests) 7ms
+ ✓ |fast| tests/unit/rules.test.ts (171 tests) 17231ms
+   ✓ A02 rules: perft (6)
+     ✓ perft-start 305ms
+   ✓ A02 PGN export/import round-trips (2)
+     ✓ round-trips 20 seeded random games with headers and result 16015ms
+ ✓ |fast| tests/unit/ladder.test.ts (44 tests) 32371ms
+   ✓ A06 L0 random mover (2)
+     ✓ only plays legal moves on every fixture position 828ms
+     ✓ chooses uniformly (chi-square, 20 moves x 1000 draws, p > 0.001) 14376ms
+   ✓ A06 L3 vs L1 over 40 games (20 openings, colours swapped) (1)
+     ✓ L3 scores at least 70% 16339ms
+
+ Test Files  10 passed (10)
+      Tests  650 passed (650)
+   Start at  15:05:36
+   Duration  32.52s (tests 99%)
+
+JUNIT report written to /home/user/pawnstorm-s1/docs/evidence/S1/junit/host.xml
+
+ RUN  v5.1.2 /home/user/pawnstorm-s1
+
+ ✓ |slow| tests/slow/tokenizer.test.ts (6 tests) 703604ms
+   ✓ A07 prompt fits each preset context (real tokenizer) (6)
+     ✓ qwen2.5-0.5b: every fixture position fits n_ctx 2048 minus answer budget 94106ms
+     ✓ qwen3-0.6b: every fixture position fits n_ctx 2048 minus answer budget 140838ms
+     ✓ smollm2-360m: every fixture position fits n_ctx 2048 minus answer budget 98056ms
+     ✓ gemma3-1b: every fixture position fits n_ctx 2048 minus answer budget 159822ms
+     ✓ llama3.2-1b: every fixture position fits n_ctx 2048 minus answer budget 210542ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  15:06:09
+   Duration  703.94s (tests 100%)
+
+JUNIT report written to /home/user/pawnstorm-s1/docs/evidence/S1/junit/host-slow.xml
+
+Running 29 tests using 1 worker
+
+
+=== Game 1/1: model:lfm2.5-230m-chess vs ladder:L1 — op-01 Ruy Lopez
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.04"]
+[Round "-"]
+[White "model:lfm2.5-230m-chess"]
+[Black "ladder:L1"]
+[Result "1/2-1/2"]
+[Termination "adjudication_max_plies"]
+[Opening "op-01 Ruy Lopez"]
+[WhiteModelId "lfm2.5-230m-chess"]
+[WhiteModelName "LFM2.5 230M Chess"]
+[WhiteFile "LFM2.5-230M-Chess.Q5_K_M.gguf"]
+[WhiteSha256 "d9951f640ea38f1c52a2969f6cdfe1d8dc436065fb7cb4279e9e45a84100c57b"]
+[WhiteQuant "Q5_K_M"]
+[WhiteVerified "true"]
+[WhiteRuntime "wllama"]
+[WhiteRuntimeVersion "4.0.0"]
+[WhiteThreads "2"]
+[WhiteMultithread "true"]
+[WhiteNCtx "256"]
+[WhiteTemperature "0"]
+[WhiteTopP "1"]
+[WhiteSeed "1000"]
+[WhiteMaxTokens "1"]
+[WhiteMoveMode "constrained"]
+[WhiteIllegalPolicy "casual"]
+[WhitePromptProfile "chess-tokens-v2"]
+[WhiteAppVersion "0.1.0"]
+[WhiteDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[BlackBot "L1"]
+[BlackBotDescription "greedy: best immediate material, random tie-break"]
+[BlackSeed "1500"]
+[PawnstormGameIndex "0"]
+[PawnstormSeed "1000"]
+[PawnstormAppVersion "0.1.0"]
+[PawnstormMoveMode "listed"]
+[PawnstormIllegalPolicy "casual"]
+[PawnstormDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[PawnstormMaxPlies "20"]
+[PawnstormOpening "op-01"]
+[PawnstormWallMs "5475"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. c4 {I rate my winning chances at about 49%.}
+axb5 5. cxb5 {I rate my winning chances at about 24%.} Rxa2 6. Rxa2
+{I rate my winning chances at about 54%.} h5 7. bxc6
+{I rate my winning chances at about 82%.} dxc6 8. Nxe5
+{I rate my winning chances at about 85%.} Qxd2+ 9. Kxd2
+{I rate my winning chances at about 98%.} Bh3 10. gxh3
+{I rate my winning chances at about 98%.} f5 1/2-1/2
+
+Result: 1/2-1/2 (adjudication_max_plies, 20 plies)
+Illegal moves: 0 — model:lfm2.5-230m-chess: 0 illegal/unparseable replies over 7 turns (first-try failures 0, flagged moves 0)
+
+Total illegal moves: 0
+
+[arena] loaded lfm2.5-230m-chess in 1126 ms
+[arena] g0 ply 7 white c4 938ms tries=1
+[arena] g0 ply 8 black axb5 7ms tries=0
+[arena] g0 ply 9 white cxb5 774ms tries=1
+[arena] g0 ply 10 black Rxa2 2ms tries=0
+[arena] g0 ply 11 white Rxa2 744ms tries=1
+[arena] g0 ply 12 black h5 1ms tries=0
+[arena] g0 ply 13 white bxc6 742ms tries=1
+[arena] g0 ply 14 black dxc6 1ms tries=0
+[arena] g0 ply 15 white Nxe5 734ms tries=1
+[arena] g0 ply 16 black Qxd2+ 2ms tries=0
+[arena] g0 ply 17 white Kxd2 722ms tries=1
+[arena] g0 ply 18 black Bh3 1ms tries=0
+[arena] g0 ply 19 white gxh3 702ms tries=1
+[arena] g0 ply 20 black f5 0ms tries=0
+[arena] g0 ply 20 black f5 0ms tries=0
+[arena] game 1/1 model:lfm2.5-230m-chess vs ladder:L1: 1/2-1/2 (adjudication_max_plies, 20 plies)
+
+  ✓   1 [chromium] › tests/e2e/arena.spec.ts:17:1 › A04 arena: preset:lfm2.5-230m-chess vs ladder:L1, capped at 20 plies, every move legal, D10 metadata (7.5s)
+  ✓   2 [chromium] › tests/e2e/isolation.spec.ts:23:1 › A30 headerless static server: isolated after the first load via the service worker; the model runs multi-threaded (6.7s)
+  ✓   3 [chromium] › tests/e2e/isolation.spec.ts:33:1 › A30 shim disabled: single-threaded, says so, still plays a legal move (7.1s)
+  ✓   4 [chromium] › tests/e2e/isolation.spec.ts:44:1 › A33 Pages build under /pawnstorm/ with no special headers: shell, service worker scope, deep link, isolation, a legal move (6.5s)
+  ✓   5 [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 home at 360×800: no horizontal overflow, touch targets >= 44 px (112ms)
+  ✓   6 [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 play at 360×800: no horizontal overflow, touch targets >= 44 px (942ms)
+  ✓   7 [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 watch at 360×800: no horizontal overflow, touch targets >= 44 px (1.9s)
+  ✓   8 [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 result at 360×800: no horizontal overflow, touch targets >= 44 px (8.6s)
+  ✓   9 [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 home at 390×844: no horizontal overflow, touch targets >= 44 px (108ms)
+  ✓  10 [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 play at 390×844: no horizontal overflow, touch targets >= 44 px (723ms)
+  ✓  11 [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 watch at 390×844: no horizontal overflow, touch targets >= 44 px (1.8s)
+  ✓  12 [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 result at 390×844: no horizontal overflow, touch targets >= 44 px (9.2s)
+  ✓  13 [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 home at 1280×800: no horizontal overflow, touch targets >= 44 px (106ms)
+  ✓  14 [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 play at 1280×800: no horizontal overflow, touch targets >= 44 px (689ms)
+  ✓  15 [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 watch at 1280×800: no horizontal overflow, touch targets >= 44 px (3.1s)
+  ✓  16 [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 result at 1280×800: no horizontal overflow, touch targets >= 44 px (8.0s)
+  ✓  17 [chromium] › tests/e2e/layout.spec.ts:41:1 › A10 keyboard move entry plays a move (7.8s)
+  ✓  18 [chromium] › tests/e2e/negative.spec.ts:15:1 › A08 negative: a tampered model download is refused with the checksum message and is not cached (4.2s)
+  ✓  19 [chromium] › tests/e2e/negative.spec.ts:38:1 › A08 negative: an unknown preset in the link fails closed with a message (146ms)
+  ✓  20 [chromium] › tests/e2e/play.spec.ts:17:1 › A08 play: tap and drag moves against the real default model; the model replies with legal moves (9.3s)
+  ✓  21 [chromium] › tests/e2e/play.spec.ts:32:1 › A08 play: an illegal human move is refused and the board does not change (6.0s)
+  ✓  22 [chromium] › tests/e2e/play.spec.ts:42:1 › A08 play: undo takes back your move and the reply; resign and draw offer end or answer correctly (6.9s)
+  ✓  23 [chromium] › tests/e2e/play.spec.ts:66:3 › A08 play: checkmate is announced (5.9s)
+  ✓  24 [chromium] › tests/e2e/play.spec.ts:66:3 › A08 play: stalemate is announced (5.8s)
+  ✓  25 [chromium] › tests/e2e/play.spec.ts:66:3 › A08 play: insufficient material is announced (5.8s)
+  ✓  26 [chromium] › tests/e2e/play.spec.ts:66:3 › A08 play: fifty-move rule is announced (5.7s)
+  ✓  27 [chromium] › tests/e2e/play.spec.ts:66:3 › A08 play: threefold repetition is announced (5.8s)
+  ✓  28 [chromium] › tests/e2e/watch.spec.ts:13:1 › A09 watch: one model against itself is downloaded once; pause, step and speed control the game (14.8s)
+  ✓  29 [chromium] › tests/e2e/watch.spec.ts:35:1 › A09 watch: a chat model explains its moves, and a fallback move after illegal replies is visibly flagged (22.9s)
+
+  29 passed (2.8m)
+test OK (JUnit in docs/evidence/S1/junit)
+exit_code=0

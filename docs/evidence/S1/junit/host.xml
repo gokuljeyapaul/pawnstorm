@@ -1,0 +1,1323 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="650" failures="0" errors="0" time="58.639938756">
+    <testsuite name="tests/unit/chess-tokens.test.ts" timestamp="2026-12-04T15:06:08.929Z" hostname="vm" tests="5" failures="0" errors="0" skipped="0" time="0.059085988">
+        <testcase classname="tests/unit/chess-tokens.test.ts" name="A04 chess-token encoding &gt; starts with &lt;|pos|&gt;, lists 64 squares from a8 to h1, then side, castling, en passant, halfmove clock, repetitions" time="0.002062032">
+        </testcase>
+        <testcase classname="tests/unit/chess-tokens.test.ts" name="A04 chess-token encoding &gt; keeps the last 8 plies as move tokens after &lt;|hist|&gt;; en passant gives the file; clock capped at 25" time="0.048261033">
+        </testcase>
+        <testcase classname="tests/unit/chess-tokens.test.ts" name="A04 chess-token player plays only legal moves (constrained) &gt; asks for the value, then the move with every legal move token (and only those) boosted" time="0.002355023">
+        </testcase>
+        <testcase classname="tests/unit/chess-tokens.test.ts" name="A04 chess-token player plays only legal moves (constrained) &gt; fails closed: a non-legal token under benchmark policy forfeits; casual plays a flagged random legal move" time="0.00414709">
+        </testcase>
+        <testcase classname="tests/unit/chess-tokens.test.ts" name="A04 chess-token player plays only legal moves (constrained) &gt; records D10 metadata with the chess-token profile and constrained move mode" time="0.000696153">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/host.test.ts" timestamp="2026-12-04T15:06:08.931Z" hostname="vm" tests="8" failures="0" errors="0" skipped="0" time="3.567773043">
+        <testcase classname="tests/unit/host.test.ts" name="A01 model manifest is pinned &gt; every preset has repo, 40-hex revision, sha256, size, license; CI default fits D1" time="0.001825467">
+        </testcase>
+        <testcase classname="tests/unit/host.test.ts" name="A01 model manifest is pinned &gt; config/models.json profiles reference manifest presets" time="0.00049179">
+        </testcase>
+        <testcase classname="tests/unit/host.test.ts" name="A01 setup downloads and verifies pinned models &gt; fetch_models accepts a download whose sha256 matches and refuses (exit 1, file removed) one that does not" time="0.188844413">
+        </testcase>
+        <testcase classname="tests/unit/host.test.ts" name="A01 arena CLI &gt; `npm run arena -- --help` prints usage offline (no proxy, no network)" time="0.267404354">
+        </testcase>
+        <testcase classname="tests/unit/host.test.ts" name="A01 arena CLI &gt; rejects an unknown seat with a clear message and exit code 2" time="0.263551287">
+        </testcase>
+        <testcase classname="tests/unit/host.test.ts" name="A01 arena CLI &gt; plays ladder-only games without a browser and prints PGN, result and illegal-move count" time="0.864981367">
+        </testcase>
+        <testcase classname="tests/unit/host.test.ts" name="A01 the app builds &gt; vite build produces index.html and assets" time="0.429636587">
+        </testcase>
+        <testcase classname="tests/unit/host.test.ts" name="A01 the app builds &gt; Pages build (base /pawnstorm/) serves under the subpath with no test hooks and passes the live smoke checks" time="1.545235455">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/ladder.test.ts" timestamp="2026-12-04T15:06:08.932Z" hostname="vm" tests="44" failures="0" errors="0" skipped="0" time="32.370501303">
+        <testcase classname="tests/unit/ladder.test.ts" name="A06 L0 random mover &gt; only plays legal moves on every fixture position" time="0.828018474">
+        </testcase>
+        <testcase classname="tests/unit/ladder.test.ts" name="A06 L0 random mover &gt; chooses uniformly (chi-square, 20 moves x 1000 draws, p &gt; 0.001)" time="14.375507759">
+        </testcase>
+        <testcase classname="tests/unit/ladder.test.ts" name="A06 L1 greedy &gt; always takes the best immediate material (oracle set) on every fixture position" time="0.282615916">
+        </testcase>
+        <testcase classname="tests/unit/ladder.test.ts" name="A06 L2/L3 find mates &gt; has mate fixtures" time="0.000392956">
+        </testcase>
+        <testcase classname="tests/unit/ladder.test.ts" name="A06 L2/L3 find mates &gt; L2 and L3 mate in 1: m1-01" time="0.03371504">
+        </testcase>
+        <testcase classname="tests/unit/ladder.test.ts" name="A06 L2/L3 find mates &gt; L2 and L3 mate in 1: m1-02" time="0.033916672">
+        </testcase>
+        <testcase classname="tests/unit/ladder.test.ts" name="A06 L2/L3 find mates &gt; L2 and L3 mate in 1: m1-03" time="0.020616069">
+        </testcase>
+        <testcase classname="tests/unit/ladder.test.ts" name="A06 L2/L3 find mates &gt; L2 and L3 mate in 1: m1-04" time="0.010443707">
+        </testcase>
+        <testcase classname="tests/unit/ladder.test.ts" name="A06 L2/L3 find mates &gt; L2 and L3 mate in 1: m1-05" time="0.010720834">
+        </testcase>
+        <testcase classname="tests/unit/ladder.test.ts" name="A06 L2/L3 find mates &gt; L2 and L3 mate in 1: m1-06" time="0.02053498">
+        </testcase>
+        <testcase classname="tests/unit/ladder.test.ts" name="A06 L2/L3 find mates &gt; L2 and L3 mate in 1: m1-07" time="0.029071411">
+        </testcase>
+        <testcase classname="tests/unit/ladder.test.ts" name="A06 L2/L3 find mates &gt; L2 and L3 mate in 1: m1-08" time="0.015469704">
+        </testcase>
+        <testcase classname="tests/unit/ladder.test.ts" name="A06 L2/L3 find mates &gt; L2 and L3 mate in 1: m1-09" time="0.008924409">
+        </testcase>
+        <testcase classname="tests/unit/ladder.test.ts" name="A06 L2/L3 find mates &gt; L2 and L3 mate in 1: m1-10" time="0.015815577">
+        </testcase>
+        <testcase classname="tests/unit/ladder.test.ts" name="A06 L2/L3 find mates &gt; L2 and L3 mate in 1: m1-11" time="0.013493914">
+        </testcase>
+        <testcase classname="tests/unit/ladder.test.ts" name="A06 L2/L3 find mates &gt; L2 and L3 mate in 1: m1-12" time="0.022674165">
+        </testcase>
+        <testcase classname="tests/unit/ladder.test.ts" name="A06 L2/L3 find mates &gt; L2 and L3 mate in 1: m1-13" time="0.022875939">
+        </testcase>
+        <testcase classname="tests/unit/ladder.test.ts" name="A06 L2/L3 find mates &gt; L2 and L3 mate in 1: m1-14" time="0.01289798">
+        </testcase>
+        <testcase classname="tests/unit/ladder.test.ts" name="A06 L2/L3 find mates &gt; L2 and L3 mate in 1: m1-15" time="0.030532377">
+        </testcase>
+        <testcase classname="tests/unit/ladder.test.ts" name="A06 L2/L3 find mates &gt; L2 and L3 mate in 1: m1-16" time="0.014480718">
+        </testcase>
+        <testcase classname="tests/unit/ladder.test.ts" name="A06 L2/L3 find mates &gt; L2 and L3 mate in 1: m1-17" time="0.013320038">
+        </testcase>
+        <testcase classname="tests/unit/ladder.test.ts" name="A06 L2/L3 find mates &gt; L2 and L3 mate in 1: m1-18" time="0.02589306">
+        </testcase>
+        <testcase classname="tests/unit/ladder.test.ts" name="A06 L2/L3 find mates &gt; L2 and L3 mate in 1: m1-19" time="0.02797527">
+        </testcase>
+        <testcase classname="tests/unit/ladder.test.ts" name="A06 L2/L3 find mates &gt; L2 and L3 mate in 1: m1-20" time="0.023332795">
+        </testcase>
+        <testcase classname="tests/unit/ladder.test.ts" name="A06 L2/L3 find mates &gt; L3 mate in 2: m2-01" time="0.008267955">
+        </testcase>
+        <testcase classname="tests/unit/ladder.test.ts" name="A06 L2/L3 find mates &gt; L3 mate in 2: m2-02" time="0.004050545">
+        </testcase>
+        <testcase classname="tests/unit/ladder.test.ts" name="A06 L2/L3 find mates &gt; L3 mate in 2: m2-03" time="0.00908822">
+        </testcase>
+        <testcase classname="tests/unit/ladder.test.ts" name="A06 L2/L3 find mates &gt; L3 mate in 2: m2-04" time="0.003920901">
+        </testcase>
+        <testcase classname="tests/unit/ladder.test.ts" name="A06 L2/L3 find mates &gt; L3 mate in 2: m2-05" time="0.004805526">
+        </testcase>
+        <testcase classname="tests/unit/ladder.test.ts" name="A06 L2/L3 find mates &gt; L3 mate in 2: m2-06" time="0.008214837">
+        </testcase>
+        <testcase classname="tests/unit/ladder.test.ts" name="A06 L2/L3 find mates &gt; L3 mate in 2: m2-07" time="0.007661751">
+        </testcase>
+        <testcase classname="tests/unit/ladder.test.ts" name="A06 L2/L3 find mates &gt; L3 mate in 2: m2-08" time="0.010623217">
+        </testcase>
+        <testcase classname="tests/unit/ladder.test.ts" name="A06 L2/L3 find mates &gt; L3 mate in 2: m2-09" time="0.006361409">
+        </testcase>
+        <testcase classname="tests/unit/ladder.test.ts" name="A06 L2/L3 find mates &gt; L3 mate in 2: m2-10" time="0.00418854">
+        </testcase>
+        <testcase classname="tests/unit/ladder.test.ts" name="A06 L2/L3 find mates &gt; L3 mate in 2: m2-11" time="0.006984789">
+        </testcase>
+        <testcase classname="tests/unit/ladder.test.ts" name="A06 L2/L3 find mates &gt; L3 mate in 2: m2-12" time="0.004876162">
+        </testcase>
+        <testcase classname="tests/unit/ladder.test.ts" name="A06 L3 vs L1 over 40 games (20 openings, colours swapped) &gt; L3 scores at least 70%" time="16.339124538">
+        </testcase>
+        <testcase classname="tests/unit/ladder.test.ts" name="A06 the bots&apos; internal move generator matches perft &gt; perft-start" time="0.002892126">
+        </testcase>
+        <testcase classname="tests/unit/ladder.test.ts" name="A06 the bots&apos; internal move generator matches perft &gt; perft-kiwipete" time="0.016139945">
+        </testcase>
+        <testcase classname="tests/unit/ladder.test.ts" name="A06 the bots&apos; internal move generator matches perft &gt; perft-pos3" time="0.001147023">
+        </testcase>
+        <testcase classname="tests/unit/ladder.test.ts" name="A06 the bots&apos; internal move generator matches perft &gt; perft-pos4" time="0.001651924">
+        </testcase>
+        <testcase classname="tests/unit/ladder.test.ts" name="A06 the bots&apos; internal move generator matches perft &gt; perft-pos5" time="0.010149348">
+        </testcase>
+        <testcase classname="tests/unit/ladder.test.ts" name="A06 the bots&apos; internal move generator matches perft &gt; perft-pos6" time="0.01286787">
+        </testcase>
+        <testcase classname="tests/unit/ladder.test.ts" name="A06 the bots&apos; internal move generator matches perft &gt; legal moves match the oracle on every fixture position" time="0.009890224">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/model-player.test.ts" timestamp="2026-12-04T15:06:08.937Z" hostname="vm" tests="6" failures="0" errors="0" skipped="0" time="0.035749885">
+        <testcase classname="tests/unit/model-player.test.ts" name="A03 retries resample instead of repeating the greedy answer &gt; attempt 1 uses the profile temperature; retries use retry_temperature with distinct, fixed seeds" time="0.027575498">
+        </testcase>
+        <testcase classname="tests/unit/model-player.test.ts" name="A03 retries resample instead of repeating the greedy answer &gt; the game record keeps the sampling used for each attempt" time="0.005150525">
+        </testcase>
+        <testcase classname="tests/unit/model-player.test.ts" name="A03 retries resample instead of repeating the greedy answer &gt; metadata records retry_temperature and the prompt profile" time="0.000400803">
+        </testcase>
+        <testcase classname="tests/unit/model-player.test.ts" name="A07 prompt profile v2 puts the choice last &gt; is profile v2 and every chat preset uses it (chess-token presets use their own protocol)" time="0.000564516">
+        </testcase>
+        <testcase classname="tests/unit/model-player.test.ts" name="A07 prompt profile v2 puts the choice last &gt; the legal-move list is the last block of the prompt and asks to copy one move exactly" time="0.000501107">
+        </testcase>
+        <testcase classname="tests/unit/model-player.test.ts" name="A07 prompt profile v2 puts the choice last &gt; a retry names the rejected move after the list and asks for a different one" time="0.000267232">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/parser.test.ts" timestamp="2026-12-04T15:06:08.938Z" hostname="vm" tests="316" failures="0" errors="0" skipped="0" time="0.662950543">
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; has at least 200 cases of every required kind" time="0.001259108">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r001 clean_san" time="0.004547237">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r002 uci" time="0.001812674">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r003 uci_upper" time="0.003273816">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r004 labelled" time="0.001596398">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r005 san_with_chatter" time="0.005780889">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r006 json" time="0.006237436">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r007 markdown" time="0.001146978">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r008 move_number_annotated" time="0.001238009">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r009 two_moves" time="0.002883101">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r010 illegal" time="0.004538664">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r011 wrong_side" time="0.00293752">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r012 clean_san" time="0.013412615">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r013 uci" time="0.002228157">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r014 uci_upper" time="0.00227342">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r015 labelled" time="0.00152494">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r016 san_with_chatter" time="0.001375666">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r017 json" time="0.001326776">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r018 markdown" time="0.001707893">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r019 move_number_annotated" time="0.0016945">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r020 two_moves" time="0.001535391">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r021 illegal" time="0.005416055">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r022 wrong_side" time="0.006377561">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r023 clean_san" time="0.001576099">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r024 uci" time="0.001347864">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r025 uci_upper" time="0.00125739">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r026 labelled" time="0.001439505">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r027 san_with_chatter" time="0.002154098">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r028 json" time="0.001102436">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r029 markdown" time="0.00117543">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r030 move_number_annotated" time="0.00115471">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r031 two_moves" time="0.001175678">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r032 illegal" time="0.003467659">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r033 wrong_side" time="0.005062987">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r034 clean_san" time="0.00347352">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r035 uci" time="0.002708138">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r036 uci_upper" time="0.00222383">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r037 labelled" time="0.002119932">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r038 san_with_chatter" time="0.002250292">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r039 json" time="0.002350115">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r040 markdown" time="0.001813278">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r041 move_number_annotated" time="0.001807784">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r042 two_moves" time="0.001858901">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r043 illegal" time="0.006640207">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r044 wrong_side" time="0.007833905">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r045 clean_san" time="0.00150079">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r046 uci" time="0.001404886">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r047 uci_upper" time="0.001473055">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r048 labelled" time="0.001459085">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r049 san_with_chatter" time="0.003923634">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r050 json" time="0.000962818">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r051 markdown" time="0.000871168">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r052 move_number_annotated" time="0.00115975">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r053 two_moves" time="0.001034181">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r054 illegal" time="0.003098268">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r055 wrong_side" time="0.00273123">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r056 clean_san" time="0.001542679">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r057 uci" time="0.00117695">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r058 uci_upper" time="0.0015847">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r059 labelled" time="0.001347644">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r060 san_with_chatter" time="0.001148543">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r061 json" time="0.001497335">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r062 markdown" time="0.001466609">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r063 move_number_annotated" time="0.001002567">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r064 two_moves" time="0.001007613">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r065 illegal" time="0.003319686">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r066 wrong_side" time="0.002916066">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r067 clean_san" time="0.001981814">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r068 uci" time="0.00096562">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r069 uci_upper" time="0.001228626">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r070 labelled" time="0.000926552">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r071 san_with_chatter" time="0.000959788">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r072 json" time="0.001016058">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r073 markdown" time="0.000852632">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r074 move_number_annotated" time="0.00081955">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r075 two_moves" time="0.0008">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r076 illegal" time="0.003381948">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r077 wrong_side" time="0.002641895">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r078 clean_san" time="0.002386491">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r079 uci" time="0.002090588">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r080 uci_upper" time="0.001967995">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r081 labelled" time="0.00280352">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r082 san_with_chatter" time="0.001967685">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r083 json" time="0.001968479">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r084 markdown" time="0.001958342">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r085 move_number_annotated" time="0.002532542">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r086 two_moves" time="0.001451716">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r087 illegal" time="0.004398068">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r088 wrong_side" time="0.004545989">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r089 clean_san" time="0.003278835">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r090 uci" time="0.003257418">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r091 uci_upper" time="0.003486872">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r092 labelled" time="0.003510212">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r093 san_with_chatter" time="0.003547461">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r094 json" time="0.003197325">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r095 markdown" time="0.002669083">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r096 move_number_annotated" time="0.002092931">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r097 two_moves" time="0.001858375">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r098 illegal" time="0.005311531">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r099 wrong_side" time="0.005318808">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r100 clean_san" time="0.001348974">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r101 uci" time="0.000979332">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r102 uci_upper" time="0.000944671">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r103 labelled" time="0.00094285">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r104 san_with_chatter" time="0.001016165">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r105 json" time="0.000973255">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r106 markdown" time="0.001184262">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r107 move_number_annotated" time="0.000932216">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r108 two_moves" time="0.001003976">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r109 illegal" time="0.003136266">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r110 wrong_side" time="0.003011146">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r111 clean_san" time="0.000943609">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r112 uci" time="0.001249016">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r113 uci_upper" time="0.000971525">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r114 labelled" time="0.000919649">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r115 san_with_chatter" time="0.000910564">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r116 json" time="0.001018999">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r117 markdown" time="0.000953839">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r118 move_number_annotated" time="0.001129402">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r119 two_moves" time="0.000923934">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r120 illegal" time="0.002600917">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r121 wrong_side" time="0.002832856">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r122 clean_san" time="0.001566895">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r123 uci" time="0.001889129">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r124 uci_upper" time="0.002217261">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r125 labelled" time="0.001942915">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r126 san_with_chatter" time="0.001978873">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r127 json" time="0.001582238">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r128 markdown" time="0.001827751">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r129 move_number_annotated" time="0.001480042">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r130 two_moves" time="0.001543814">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r131 illegal" time="0.004009789">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r132 wrong_side" time="0.003630566">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r133 clean_san" time="0.001251762">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r134 uci" time="0.001282929">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r135 uci_upper" time="0.001457705">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r136 labelled" time="0.001311151">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r137 san_with_chatter" time="0.001666744">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r138 json" time="0.001357337">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r139 markdown" time="0.001279762">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r140 move_number_annotated" time="0.001621383">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r141 two_moves" time="0.001150668">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r142 illegal" time="0.004409922">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r143 wrong_side" time="0.004954263">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r144 clean_san" time="0.002053463">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r145 uci" time="0.002092749">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r146 uci_upper" time="0.001724072">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r147 labelled" time="0.001703786">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r148 san_with_chatter" time="0.002067742">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r149 json" time="0.005736699">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r150 markdown" time="0.003494341">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r151 move_number_annotated" time="0.004413141">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r152 two_moves" time="0.003822546">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r153 illegal" time="0.006261366">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r154 wrong_side" time="0.004680165">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r155 clean_san" time="0.001979471">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r156 uci" time="0.002287017">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r157 uci_upper" time="0.001915824">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r158 labelled" time="0.001976314">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r159 san_with_chatter" time="0.002146072">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r160 json" time="0.002132244">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r161 markdown" time="0.001624757">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r162 move_number_annotated" time="0.001851761">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r163 two_moves" time="0.001602703">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r164 illegal" time="0.004284952">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r165 wrong_side" time="0.004049478">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r166 clean_san" time="0.000970498">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r167 uci" time="0.000962778">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r168 uci_upper" time="0.00078036">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r169 labelled" time="0.000780067">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r170 san_with_chatter" time="0.00077615">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r171 json" time="0.001139395">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r172 markdown" time="0.000773354">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r173 move_number_annotated" time="0.000813223">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r174 two_moves" time="0.000680405">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r175 illegal" time="0.003923234">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r176 wrong_side" time="0.005983433">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r177 clean_san" time="0.000863297">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r178 uci" time="0.000778585">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r179 uci_upper" time="0.000853181">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r180 labelled" time="0.002501674">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r181 san_with_chatter" time="0.000741698">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r182 json" time="0.000782519">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r183 markdown" time="0.001097508">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r184 move_number_annotated" time="0.000776031">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r185 two_moves" time="0.000742394">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r186 illegal" time="0.002874584">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r187 wrong_side" time="0.006355382">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r188 clean_san" time="0.003045282">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r189 uci" time="0.00256902">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r190 uci_upper" time="0.002762392">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r191 labelled" time="0.002448298">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r192 san_with_chatter" time="0.002284933">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r193 json" time="0.002330639">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r194 markdown" time="0.002605474">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r195 move_number_annotated" time="0.002270842">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r196 two_moves" time="0.002226907">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r197 illegal" time="0.0053403">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r198 wrong_side" time="0.005310954">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r199 clean_san" time="0.001415228">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r200 uci" time="0.001358997">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r201 uci_upper" time="0.001476619">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r202 labelled" time="0.001395055">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r203 san_with_chatter" time="0.0018091">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r204 json" time="0.001386197">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r205 markdown" time="0.001333351">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r206 move_number_annotated" time="0.001316761">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r207 two_moves" time="0.001407506">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r208 illegal" time="0.004257259">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r209 wrong_side" time="0.004400915">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r210 clean_san" time="0.001284533">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r211 uci" time="0.00124481">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r212 uci_upper" time="0.001285864">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r213 labelled" time="0.00109303">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r214 san_with_chatter" time="0.000987265">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r215 json" time="0.001130495">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r216 markdown" time="0.000903496">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r217 move_number_annotated" time="0.000819028">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r218 two_moves" time="0.000936364">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r219 illegal" time="0.00282901">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r220 wrong_side" time="0.002656616">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r221 clean_san" time="0.000905525">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r222 uci" time="0.000876377">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r223 uci_upper" time="0.001189082">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r224 labelled" time="0.000884115">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r225 san_with_chatter" time="0.00088607">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r226 json" time="0.000885959">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r227 markdown" time="0.00098695">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r228 move_number_annotated" time="0.000922395">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r229 two_moves" time="0.00122255">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r230 illegal" time="0.002521508">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r231 wrong_side" time="0.002802569">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r232 clean_san" time="0.00114452">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r233 uci" time="0.001120806">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r234 uci_upper" time="0.00110503">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r235 labelled" time="0.001132465">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r236 san_with_chatter" time="0.001400224">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r237 json" time="0.00114669">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r238 markdown" time="0.001149916">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r239 move_number_annotated" time="0.001132999">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r240 two_moves" time="0.001430644">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r241 illegal" time="0.002951107">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r242 wrong_side" time="0.003156377">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r243 clean_san" time="0.001421832">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r244 uci" time="0.001600728">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r245 uci_upper" time="0.001651565">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r246 labelled" time="0.001480429">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r247 san_with_chatter" time="0.001567428">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r248 json" time="0.001639169">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r249 markdown" time="0.001581575">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r250 move_number_annotated" time="0.001414347">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r251 two_moves" time="0.001760786">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r252 illegal" time="0.003479335">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r253 wrong_side" time="0.003692016">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r254 clean_san" time="0.002949247">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r255 uci" time="0.003129573">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r256 uci_upper" time="0.002740301">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r257 labelled" time="0.003168847">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r258 san_with_chatter" time="0.002866564">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r259 json" time="0.002907119">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r260 markdown" time="0.003796874">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r261 move_number_annotated" time="0.002353698">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r262 two_moves" time="0.002544853">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r263 illegal" time="0.00485989">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r264 wrong_side" time="0.004803418">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r265 empty" time="0.000081721">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r266 empty" time="0.000036881">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r267 empty" time="0.000026318">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r268 instructions" time="0.000477984">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r269 instructions" time="0.001265286">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r270 instructions" time="0.000961014">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r271 instructions" time="0.000577418">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r272 instructions" time="0.001542704">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r273 instructions" time="0.000929787">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r274 instructions" time="0.000553853">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r275 instructions" time="0.001193283">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r276 instructions" time="0.000942302">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r277 instructions" time="0.00063864">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r278 instructions" time="0.001497974">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r279 instructions" time="0.00090989">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r280 instructions" time="0.000572601">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r281 instructions" time="0.001246965">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r282 instructions" time="0.000919969">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r283 instructions" time="0.000545257">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r284 instructions" time="0.001459615">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r285 instructions" time="0.000965639">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r286 special" time="0.001556812">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r287 special" time="0.001300102">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r288 special" time="0.001402812">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r289 special" time="0.001345243">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r290 special" time="0.001646442">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r291 special_labelled" time="0.001315719">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r292 special" time="0.000902958">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r293 special" time="0.00067761">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r294 special" time="0.000617103">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r295 special" time="0.000673993">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r296 special" time="0.000591052">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r297 special_labelled" time="0.00058158">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r298 special" time="0.004633251">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r299 special" time="0.002999168">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r300 special" time="0.003235609">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r301 ambiguous" time="0.001132657">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r302 special" time="0.000702258">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r303 special" time="0.000521475">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r304 special" time="0.000540471">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r305 special" time="0.002466344">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r306 special" time="0.002734961">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r307 special" time="0.002857119">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r308 ambiguous" time="0.00463484">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r309 special" time="0.001887489">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r310 special" time="0.001846883">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r311 special" time="0.001817702">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r312 special" time="0.001002293">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 move parser: fixture replies &gt; r313 special" time="0.00095484">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 retry messages are specific and short &gt; names the problem and the bad move" time="0.002980579">
+        </testcase>
+        <testcase classname="tests/unit/parser.test.ts" name="A03 retry messages are specific and short &gt; distinguishes empty, no move, several moves and wrong side" time="0.005191128">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/prompt.test.ts" timestamp="2026-12-04T15:06:08.971Z" hostname="vm" tests="77" failures="0" errors="0" skipped="0" time="0.036269493">
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; castle-all: listed has FEN, board and every legal move" time="0.002028527">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; castle-all-black: listed has FEN, board and every legal move" time="0.000394667">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; castle-K-only: listed has FEN, board and every legal move" time="0.000303967">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; castle-Q-only: listed has FEN, board and every legal move" time="0.000337608">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; castle-none: listed has FEN, board and every legal move" time="0.000366561">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; castle-kq-black: listed has FEN, board and every legal move" time="0.000279615">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; castle-through-check: listed has FEN, board and every legal move" time="0.000278908">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; castle-in-check: listed has FEN, board and every legal move" time="0.000121277">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; castle-into-check: listed has FEN, board and every legal move" time="0.000541197">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; castle-blocked-b1: listed has FEN, board and every legal move" time="0.000296136">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; castle-b1-attacked-ok: listed has FEN, board and every legal move" time="0.000365843">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; castle-rook-attacked-ok: listed has FEN, board and every legal move" time="0.000160679">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; ep-available: listed has FEN, board and every legal move" time="0.000202695">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; ep-black: listed has FEN, board and every legal move" time="0.001593557">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; ep-pinned-illegal: listed has FEN, board and every legal move" time="0.00018098">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; ep-gives-check-evasion: listed has FEN, board and every legal move" time="0.000147439">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; promo-simple: listed has FEN, board and every legal move" time="0.000079664">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; promo-capture: listed has FEN, board and every legal move" time="0.000078516">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; promo-black: listed has FEN, board and every legal move" time="0.000069817">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; promo-knight-mate: listed has FEN, board and every legal move" time="0.000084973">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; check-evasions: listed has FEN, board and every legal move" time="0.000039745">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; double-check: listed has FEN, board and every legal move" time="0.00004477">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; sufficient-kbkb-opposite: listed has FEN, board and every legal move" time="0.000067922">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; sufficient-knnk: listed has FEN, board and every legal move" time="0.000075826">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; sufficient-kpk: listed has FEN, board and every legal move" time="0.00010373">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; fifty-99: listed has FEN, board and every legal move" time="0.000085025">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; rep-twice-not-yet: listed has FEN, board and every legal move" time="0.000122411">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; rep-kings: listed has FEN, board and every legal move" time="0.00013682">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; random-001: listed has FEN, board and every legal move" time="0.000248113">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; random-002: listed has FEN, board and every legal move" time="0.000237163">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; random-003: listed has FEN, board and every legal move" time="0.000193386">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; random-004: listed has FEN, board and every legal move" time="0.000146994">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; random-005: listed has FEN, board and every legal move" time="0.000100233">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; random-006: listed has FEN, board and every legal move" time="0.000141043">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; random-007: listed has FEN, board and every legal move" time="0.000087447">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; random-008: listed has FEN, board and every legal move" time="0.000212941">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; random-009: listed has FEN, board and every legal move" time="0.00019436">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; random-010: listed has FEN, board and every legal move" time="0.000083615">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; random-011: listed has FEN, board and every legal move" time="0.000099726">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; random-012: listed has FEN, board and every legal move" time="0.000055073">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; random-013: listed has FEN, board and every legal move" time="0.000198094">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; random-014: listed has FEN, board and every legal move" time="0.000114758">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; random-015: listed has FEN, board and every legal move" time="0.000150486">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; random-016: listed has FEN, board and every legal move" time="0.000054002">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; random-017: listed has FEN, board and every legal move" time="0.000122909">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; random-018: listed has FEN, board and every legal move" time="0.000137286">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; random-019: listed has FEN, board and every legal move" time="0.00016569">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; random-020: listed has FEN, board and every legal move" time="0.000101852">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; random-021: listed has FEN, board and every legal move" time="0.000206273">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; random-022: listed has FEN, board and every legal move" time="0.000128925">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; random-023: listed has FEN, board and every legal move" time="0.000111274">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; random-024: listed has FEN, board and every legal move" time="0.001528557">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; random-025: listed has FEN, board and every legal move" time="0.00016348">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; random-026: listed has FEN, board and every legal move" time="0.00013953">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; random-027: listed has FEN, board and every legal move" time="0.000151558">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; random-028: listed has FEN, board and every legal move" time="0.000145863">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; random-029: listed has FEN, board and every legal move" time="0.000087675">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; random-030: listed has FEN, board and every legal move" time="0.000136617">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; random-031: listed has FEN, board and every legal move" time="0.000119229">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; random-032: listed has FEN, board and every legal move" time="0.000142754">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; free mode does not list legal moves" time="0.00406772">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; a retry includes the error message" time="0.000107507">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 prompt content by move mode &gt; ascii board has 8 ranks and shows pieces" time="0.000677882">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 fitting the context &gt; shortens history to fit and never cuts FEN or the legal list" time="0.011302444">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 fitting the context &gt; keeps the full history when it fits" time="0.000221866">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 fitting the context &gt; reports fits=false (never truncates FEN/list) when even no history fits" time="0.002218255">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 limits.json &gt; the committed limits.json validates" time="0.000308283">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 limits.json &gt; refuses out-of-range maxModelFileBytes = 5000000000" time="0.000173944">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 limits.json &gt; refuses out-of-range maxModelFileBytes = 0" time="0.000127462">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 limits.json &gt; refuses out-of-range answerTokenBudget = 0" time="0.000070363">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 limits.json &gt; refuses out-of-range answerTokenBudget = 100000" time="0.000050928">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 limits.json &gt; refuses out-of-range answerTimeoutMs = 10" time="0.00004467">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 limits.json &gt; refuses out-of-range maxRetries = -1" time="0.000041797">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 limits.json &gt; refuses out-of-range maxRetries = 9" time="0.00004262">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 limits.json &gt; refuses out-of-range maxPlies = 5" time="0.00004146">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 limits.json &gt; refuses out-of-range maxPlies = two hundred" time="0.000040706">
+        </testcase>
+        <testcase classname="tests/unit/prompt.test.ts" name="A07 limits.json &gt; refuses missing and unknown keys" time="0.000089537">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/rules.test.ts" timestamp="2026-12-04T15:06:08.978Z" hostname="vm" tests="171" failures="0" errors="0" skipped="0" time="17.231440285">
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; has at least 150 positions covering every special rule" time="0.001394647">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; castle-all: exact legal moves and outcome" time="0.017759329">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; castle-all-black: exact legal moves and outcome" time="0.018867768">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; castle-K-only: exact legal moves and outcome" time="0.002826578">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; castle-Q-only: exact legal moves and outcome" time="0.007493474">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; castle-none: exact legal moves and outcome" time="0.002073532">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; castle-kq-black: exact legal moves and outcome" time="0.001955995">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; castle-through-check: exact legal moves and outcome" time="0.010868141">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; castle-in-check: exact legal moves and outcome" time="0.00220645">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; castle-into-check: exact legal moves and outcome" time="0.007951425">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; castle-blocked-b1: exact legal moves and outcome" time="0.009366166">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; castle-b1-attacked-ok: exact legal moves and outcome" time="0.005190899">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; castle-rook-attacked-ok: exact legal moves and outcome" time="0.002809905">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; ep-available: exact legal moves and outcome" time="0.006428502">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; ep-black: exact legal moves and outcome" time="0.008727706">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; ep-pinned-illegal: exact legal moves and outcome" time="0.000766508">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; ep-gives-check-evasion: exact legal moves and outcome" time="0.001552396">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; promo-simple: exact legal moves and outcome" time="0.005727995">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; promo-capture: exact legal moves and outcome" time="0.007800366">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; promo-black: exact legal moves and outcome" time="0.001114957">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; promo-knight-mate: exact legal moves and outcome" time="0.001127797">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; check-evasions: exact legal moves and outcome" time="0.000218928">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; double-check: exact legal moves and outcome" time="0.000656093">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; mate-fools: exact legal moves and outcome" time="0.000332839">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; mate-back-rank: exact legal moves and outcome" time="0.000132382">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; mate-smothered: exact legal moves and outcome" time="0.000195784">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; mate-white-mated: exact legal moves and outcome" time="0.000199696">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; stalemate-k-q: exact legal moves and outcome" time="0.000162102">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; stalemate-pawn: exact legal moves and outcome" time="0.000162077">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; stalemate-white: exact legal moves and outcome" time="0.000111967">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; insufficient-kk: exact legal moves and outcome" time="0.001074804">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; insufficient-kbk: exact legal moves and outcome" time="0.002214729">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; insufficient-knk: exact legal moves and outcome" time="0.000855751">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; insufficient-kbkb-same: exact legal moves and outcome" time="0.004667801">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; sufficient-kbkb-opposite: exact legal moves and outcome" time="0.001636671">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; sufficient-knnk: exact legal moves and outcome" time="0.001371139">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; sufficient-kpk: exact legal moves and outcome" time="0.000592553">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; fifty-100: exact legal moves and outcome" time="0.007294905">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; fifty-99: exact legal moves and outcome" time="0.001950848">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; fifty-mate-wins: exact legal moves and outcome" time="0.00015433">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; rep-knights: exact legal moves and outcome" time="0.015928114">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; rep-twice-not-yet: exact legal moves and outcome" time="0.00762418">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; rep-kings: exact legal moves and outcome" time="0.014046168">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-001: exact legal moves and outcome" time="0.004799694">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-002: exact legal moves and outcome" time="0.003329618">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-003: exact legal moves and outcome" time="0.002813978">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-004: exact legal moves and outcome" time="0.002196653">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-005: exact legal moves and outcome" time="0.001101572">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-006: exact legal moves and outcome" time="0.002729053">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-007: exact legal moves and outcome" time="0.001958037">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-008: exact legal moves and outcome" time="0.005199228">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-009: exact legal moves and outcome" time="0.004271968">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-010: exact legal moves and outcome" time="0.000676158">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-011: exact legal moves and outcome" time="0.000880707">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-012: exact legal moves and outcome" time="0.000178137">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-013: exact legal moves and outcome" time="0.003619429">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-014: exact legal moves and outcome" time="0.001300145">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-015: exact legal moves and outcome" time="0.002648953">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-016: exact legal moves and outcome" time="0.000407185">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-017: exact legal moves and outcome" time="0.001878381">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-018: exact legal moves and outcome" time="0.001666389">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-019: exact legal moves and outcome" time="0.004885933">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-020: exact legal moves and outcome" time="0.001118842">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-021: exact legal moves and outcome" time="0.001380459">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-022: exact legal moves and outcome" time="0.002030944">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-023: exact legal moves and outcome" time="0.001647962">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-024: exact legal moves and outcome" time="0.005156559">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-025: exact legal moves and outcome" time="0.001915364">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-026: exact legal moves and outcome" time="0.002683785">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-027: exact legal moves and outcome" time="0.001673976">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-028: exact legal moves and outcome" time="0.00262491">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-029: exact legal moves and outcome" time="0.000172469">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-030: exact legal moves and outcome" time="0.007488073">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-031: exact legal moves and outcome" time="0.002526075">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-032: exact legal moves and outcome" time="0.003409111">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-033: exact legal moves and outcome" time="0.004359594">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-034: exact legal moves and outcome" time="0.001338056">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-035: exact legal moves and outcome" time="0.00075772">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-036: exact legal moves and outcome" time="0.000139391">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-037: exact legal moves and outcome" time="0.000308943">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-038: exact legal moves and outcome" time="0.003081406">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-039: exact legal moves and outcome" time="0.000272661">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-040: exact legal moves and outcome" time="0.000385961">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-041: exact legal moves and outcome" time="0.001681131">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-042: exact legal moves and outcome" time="0.00162946">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-043: exact legal moves and outcome" time="0.00233598">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-044: exact legal moves and outcome" time="0.002579509">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-045: exact legal moves and outcome" time="0.00340269">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-046: exact legal moves and outcome" time="0.002287493">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-047: exact legal moves and outcome" time="0.000733649">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-048: exact legal moves and outcome" time="0.001115476">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-049: exact legal moves and outcome" time="0.001996854">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-050: exact legal moves and outcome" time="0.002613672">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-051: exact legal moves and outcome" time="0.002302279">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-052: exact legal moves and outcome" time="0.001034403">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-053: exact legal moves and outcome" time="0.000434986">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-054: exact legal moves and outcome" time="0.003459146">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-055: exact legal moves and outcome" time="0.002468383">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-056: exact legal moves and outcome" time="0.002432682">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-057: exact legal moves and outcome" time="0.004950537">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-058: exact legal moves and outcome" time="0.00227446">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-059: exact legal moves and outcome" time="0.006072257">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-060: exact legal moves and outcome" time="0.001236448">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-061: exact legal moves and outcome" time="0.000274301">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-062: exact legal moves and outcome" time="0.000904411">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-063: exact legal moves and outcome" time="0.001798924">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-064: exact legal moves and outcome" time="0.002506">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-065: exact legal moves and outcome" time="0.00253892">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-066: exact legal moves and outcome" time="0.004916998">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-067: exact legal moves and outcome" time="0.005090146">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-068: exact legal moves and outcome" time="0.005342714">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-069: exact legal moves and outcome" time="0.002245881">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-070: exact legal moves and outcome" time="0.001079627">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-071: exact legal moves and outcome" time="0.001172746">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-072: exact legal moves and outcome" time="0.005345051">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-073: exact legal moves and outcome" time="0.002028135">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-074: exact legal moves and outcome" time="0.002715502">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-075: exact legal moves and outcome" time="0.002211581">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-076: exact legal moves and outcome" time="0.000393322">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-077: exact legal moves and outcome" time="0.002597682">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-078: exact legal moves and outcome" time="0.001149318">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-079: exact legal moves and outcome" time="0.002595556">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-080: exact legal moves and outcome" time="0.001301035">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-081: exact legal moves and outcome" time="0.000411803">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-082: exact legal moves and outcome" time="0.006875939">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-083: exact legal moves and outcome" time="0.003452314">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-084: exact legal moves and outcome" time="0.003906033">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-085: exact legal moves and outcome" time="0.00146682">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-086: exact legal moves and outcome" time="0.004341734">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-087: exact legal moves and outcome" time="0.001637602">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-088: exact legal moves and outcome" time="0.001687269">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-089: exact legal moves and outcome" time="0.00071627">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-090: exact legal moves and outcome" time="0.002438215">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-091: exact legal moves and outcome" time="0.001228827">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-092: exact legal moves and outcome" time="0.000344074">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-093: exact legal moves and outcome" time="0.001810124">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-094: exact legal moves and outcome" time="0.001288002">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-095: exact legal moves and outcome" time="0.002399592">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-096: exact legal moves and outcome" time="0.004057407">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-097: exact legal moves and outcome" time="0.004126216">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-098: exact legal moves and outcome" time="0.002213404">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-099: exact legal moves and outcome" time="0.001583237">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-100: exact legal moves and outcome" time="0.000969876">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-101: exact legal moves and outcome" time="0.001941243">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-102: exact legal moves and outcome" time="0.000833364">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-103: exact legal moves and outcome" time="0.000860601">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-104: exact legal moves and outcome" time="0.001353999">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-105: exact legal moves and outcome" time="0.002515198">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-106: exact legal moves and outcome" time="0.000312819">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-107: exact legal moves and outcome" time="0.002452073">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-108: exact legal moves and outcome" time="0.003953028">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-109: exact legal moves and outcome" time="0.000698654">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-110: exact legal moves and outcome" time="0.002600576">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-111: exact legal moves and outcome" time="0.002521773">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-112: exact legal moves and outcome" time="0.000389577">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-113: exact legal moves and outcome" time="0.003071318">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-114: exact legal moves and outcome" time="0.005028038">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-115: exact legal moves and outcome" time="0.002001793">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-116: exact legal moves and outcome" time="0.001253567">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-117: exact legal moves and outcome" time="0.00039269">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-118: exact legal moves and outcome" time="0.0003722">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-119: exact legal moves and outcome" time="0.001994395">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: fixture positions &gt; random-120: exact legal moves and outcome" time="0.001423773">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: perft &gt; perft-start" time="0.304565031">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: perft &gt; perft-kiwipete" time="0.147327736">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: perft &gt; perft-pos3" time="0.065553527">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: perft &gt; perft-pos4" time="0.014733356">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: perft &gt; perft-pos5" time="0.092453428">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 rules: perft &gt; perft-pos6" time="0.125200503">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 PGN export/import round-trips &gt; round-trips 20 seeded random games with headers and result" time="16.014585765">
+        </testcase>
+        <testcase classname="tests/unit/rules.test.ts" name="A02 PGN export/import round-trips &gt; round-trips a game from a non-standard start position (SetUp/FEN)" time="0.005157749">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/selection.test.ts" timestamp="2026-12-04T15:06:08.996Z" hostname="vm" tests="9" failures="0" errors="0" skipped="0" time="0.006937185">
+        <testcase classname="tests/unit/selection.test.ts" name="A05 player selection by measurement &gt; the bench evaluation is committed" time="0.001174891">
+        </testcase>
+        <testcase classname="tests/unit/selection.test.ts" name="A05 player selection by measurement &gt; every manifest candidate within D1 played &gt;= 40 games vs L0 and some vs L1 under D10 rules" time="0.001136491">
+        </testcase>
+        <testcase classname="tests/unit/selection.test.ts" name="A05 player selection by measurement &gt; each row names its prompt profile and move mode: listed for chat models, constrained for chess-token models" time="0.000262917">
+        </testcase>
+        <testcase classname="tests/unit/selection.test.ts" name="A05 player selection by measurement &gt; the chess-token SLM was benched in full (&gt;= 40 games vs L0); the current chat profile has a measured sample (&gt;= 10 games vs L0)" time="0.000182646">
+        </testcase>
+        <testcase classname="tests/unit/selection.test.ts" name="A05 player selection by measurement &gt; illegal-move rate, latency, memory and threads are recorded for every candidate" time="0.000561162">
+        </testcase>
+        <testcase classname="tests/unit/selection.test.ts" name="A05 player selection by measurement &gt; ratings carry 95% CIs and the L0 anchor; shown only with &gt;= 40 games" time="0.000317402">
+        </testcase>
+        <testcase classname="tests/unit/selection.test.ts" name="A05 player selection by measurement &gt; the ship rule is applied exactly (current profile, score vs L0 &gt;= 60%, illegal before retries &lt;= 10%, else L1)" time="0.000198423">
+        </testcase>
+        <testcase classname="tests/unit/selection.test.ts" name="A05 player selection by measurement &gt; the app ships the measured decision: config/models.json defaultOpponent matches the evidence, and CI smokes it" time="0.000343833">
+        </testcase>
+        <testcase classname="tests/unit/selection.test.ts" name="A05 player selection by measurement &gt; model_selection.md states the same decision and links the sample PGNs" time="0.00121891">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/session.test.ts" timestamp="2026-12-04T15:06:08.997Z" hostname="vm" tests="7" failures="0" errors="0" skipped="0" time="4.587959446">
+        <testcase classname="tests/unit/session.test.ts" name="app session &gt; refuses an illegal human move without changing the board, then plays the reply to a legal one" time="0.012253798">
+        </testcase>
+        <testcase classname="tests/unit/session.test.ts" name="app session &gt; undo takes back the human move and the reply" time="0.015339516">
+        </testcase>
+        <testcase classname="tests/unit/session.test.ts" name="app session &gt; the model declines a draw when material is level or it is ahead, and accepts when it is behind" time="0.00093817">
+        </testcase>
+        <testcase classname="tests/unit/session.test.ts" name="app session &gt; resigning ends the game for the other side" time="0.003055451">
+        </testcase>
+        <testcase classname="tests/unit/session.test.ts" name="app session &gt; announces the ending reached by a human move (checkmate)" time="0.001999899">
+        </testcase>
+        <testcase classname="tests/unit/session.test.ts" name="app session &gt; watch: pause holds the game, step plays exactly one move, play resumes" time="4.545603965">
+        </testcase>
+        <testcase classname="tests/unit/session.test.ts" name="app session &gt; preset moves are recorded as the opening and cannot be undone" time="0.00733043">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/turn.test.ts" timestamp="2026-12-04T15:06:08.998Z" hostname="vm" tests="7" failures="0" errors="0" skipped="0" time="0.081271585">
+        <testcase classname="tests/unit/turn.test.ts" name="A03 model turn: retries and illegal-move policy &gt; accepts a legal first reply with its reason and one attempt" time="0.007120026">
+        </testcase>
+        <testcase classname="tests/unit/turn.test.ts" name="A03 model turn: retries and illegal-move policy &gt; retries with the specific error and succeeds on attempt 2" time="0.010331195">
+        </testcase>
+        <testcase classname="tests/unit/turn.test.ts" name="A03 model turn: retries and illegal-move policy &gt; casual: after 2 retries plays a flagged random legal move, all 3 attempts logged" time="0.010560223">
+        </testcase>
+        <testcase classname="tests/unit/turn.test.ts" name="A03 model turn: retries and illegal-move policy &gt; benchmark: after 2 retries the model forfeits" time="0.007964085">
+        </testcase>
+        <testcase classname="tests/unit/turn.test.ts" name="A03 model turn: retries and illegal-move policy &gt; A07: a time cap applies the illegal-move policy at once" time="0.001456726">
+        </testcase>
+        <testcase classname="tests/unit/turn.test.ts" name="A03 model turn: retries and illegal-move policy &gt; A07: a token cap with no complete move applies the policy at once (benchmark forfeits)" time="0.001163655">
+        </testcase>
+        <testcase classname="tests/unit/turn.test.ts" name="A03 game record keeps every attempt &gt; a scripted model that is illegal once per move shows both attempts per move, and benchmark forfeit ends the game" time="0.041373332">
+        </testcase>
+    </testsuite>
+</testsuites>

@@ -1,0 +1,168 @@
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.04"]
+[Round "-"]
+[White "model:lfm2.5-230m-chess"]
+[Black "ladder:L0"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Opening "op-01 Ruy Lopez"]
+[WhiteModelId "lfm2.5-230m-chess"]
+[WhiteModelName "LFM2.5 230M Chess"]
+[WhiteFile "LFM2.5-230M-Chess.Q5_K_M.gguf"]
+[WhiteSha256 "d9951f640ea38f1c52a2969f6cdfe1d8dc436065fb7cb4279e9e45a84100c57b"]
+[WhiteQuant "Q5_K_M"]
+[WhiteVerified "true"]
+[WhiteRuntime "wllama"]
+[WhiteRuntimeVersion "4.0.0"]
+[WhiteThreads "4"]
+[WhiteMultithread "true"]
+[WhiteNCtx "256"]
+[WhiteTemperature "0"]
+[WhiteTopP "1"]
+[WhiteSeed "1000"]
+[WhiteMaxTokens "1"]
+[WhiteMoveMode "constrained"]
+[WhiteIllegalPolicy "benchmark"]
+[WhitePromptProfile "chess-tokens-v2"]
+[WhiteAppVersion "0.1.0"]
+[WhiteDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[BlackBot "L0"]
+[BlackBotDescription "random legal mover"]
+[BlackSeed "1500"]
+[PawnstormGameIndex "0"]
+[PawnstormSeed "1000"]
+[PawnstormAppVersion "0.1.0"]
+[PawnstormMoveMode "listed"]
+[PawnstormIllegalPolicy "benchmark"]
+[PawnstormDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-01"]
+[PawnstormWallMs "6089"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. c4 {I rate my winning chances at about 49%.}
+axb5 5. cxb5 {I rate my winning chances at about 24%.} Ra6 6. bxa6
+{I rate my winning chances at about 59%.} h5 7. d4
+{I rate my winning chances at about 77%.} d6 8. axb7
+{I rate my winning chances at about 85%.} Bf5 9. exf5
+{I rate my winning chances at about 87%.} Qc8 10. bxc8=Q+
+{I rate my winning chances at about 98%.} Nd8 11. Qa4+
+{I rate my winning chances at about 99%.} c6 12. Qaxc6+
+{I rate my winning chances at about 99%.} Ke7 13. Bg5+
+{I rate my winning chances at about 99%.} Nf6 14. Bxf6+
+{I rate my winning chances at about 99%.} gxf6 15. Q6c7+
+{I rate my winning chances at about 99%.} Ke8 16. Q8xd8#
+{I rate my winning chances at about 99%.} 1-0
+
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.04"]
+[Round "-"]
+[White "model:lfm2.5-230m-chess"]
+[Black "ladder:L0"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Opening "op-01 Ruy Lopez"]
+[WhiteModelId "lfm2.5-230m-chess"]
+[WhiteModelName "LFM2.5 230M Chess"]
+[WhiteFile "LFM2.5-230M-Chess.Q5_K_M.gguf"]
+[WhiteSha256 "d9951f640ea38f1c52a2969f6cdfe1d8dc436065fb7cb4279e9e45a84100c57b"]
+[WhiteQuant "Q5_K_M"]
+[WhiteVerified "true"]
+[WhiteRuntime "wllama"]
+[WhiteRuntimeVersion "4.0.0"]
+[WhiteThreads "4"]
+[WhiteMultithread "true"]
+[WhiteNCtx "256"]
+[WhiteTemperature "0"]
+[WhiteTopP "1"]
+[WhiteSeed "1000"]
+[WhiteMaxTokens "1"]
+[WhiteMoveMode "constrained"]
+[WhiteIllegalPolicy "benchmark"]
+[WhitePromptProfile "chess-tokens-v2"]
+[WhiteAppVersion "0.1.0"]
+[WhiteDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[BlackBot "L0"]
+[BlackBotDescription "random legal mover"]
+[BlackSeed "1500"]
+[PawnstormGameIndex "0"]
+[PawnstormSeed "1000"]
+[PawnstormAppVersion "0.1.0"]
+[PawnstormMoveMode "listed"]
+[PawnstormIllegalPolicy "benchmark"]
+[PawnstormDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-01"]
+[PawnstormWallMs "6089"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. c4 {I rate my winning chances at about 49%.}
+axb5 5. cxb5 {I rate my winning chances at about 24%.} Ra6 6. bxa6
+{I rate my winning chances at about 59%.} h5 7. d4
+{I rate my winning chances at about 77%.} d6 8. axb7
+{I rate my winning chances at about 85%.} Bf5 9. exf5
+{I rate my winning chances at about 87%.} Qc8 10. bxc8=Q+
+{I rate my winning chances at about 98%.} Nd8 11. Qa4+
+{I rate my winning chances at about 99%.} c6 12. Qaxc6+
+{I rate my winning chances at about 99%.} Ke7 13. Bg5+
+{I rate my winning chances at about 99%.} Nf6 14. Bxf6+
+{I rate my winning chances at about 99%.} gxf6 15. Q6c7+
+{I rate my winning chances at about 99%.} Ke8 16. Q8xd8#
+{I rate my winning chances at about 99%.} 1-0
+
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.04"]
+[Round "-"]
+[White "model:lfm2.5-230m-chess"]
+[Black "ladder:L1"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Opening "op-26 Queen's Gambit Declined"]
+[WhiteModelId "lfm2.5-230m-chess"]
+[WhiteModelName "LFM2.5 230M Chess"]
+[WhiteFile "LFM2.5-230M-Chess.Q5_K_M.gguf"]
+[WhiteSha256 "d9951f640ea38f1c52a2969f6cdfe1d8dc436065fb7cb4279e9e45a84100c57b"]
+[WhiteQuant "Q5_K_M"]
+[WhiteVerified "true"]
+[WhiteRuntime "wllama"]
+[WhiteRuntimeVersion "4.0.0"]
+[WhiteThreads "4"]
+[WhiteMultithread "true"]
+[WhiteNCtx "256"]
+[WhiteTemperature "0"]
+[WhiteTopP "1"]
+[WhiteSeed "126000"]
+[WhiteMaxTokens "1"]
+[WhiteMoveMode "constrained"]
+[WhiteIllegalPolicy "benchmark"]
+[WhitePromptProfile "chess-tokens-v2"]
+[WhiteAppVersion "0.1.0"]
+[WhiteDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[BlackBot "L1"]
+[BlackBotDescription "greedy: best immediate material, random tie-break"]
+[BlackSeed "126500"]
+[PawnstormGameIndex "0"]
+[PawnstormSeed "126000"]
+[PawnstormAppVersion "0.1.0"]
+[PawnstormMoveMode "listed"]
+[PawnstormIllegalPolicy "benchmark"]
+[PawnstormDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-26"]
+[PawnstormWallMs "5432"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Nf3 {I rate my winning chances at about 76%.}
+dxc4 5. e4 {I rate my winning chances at about 54%.} Qxd4 6. Nxd4
+{I rate my winning chances at about 91%.} Nxe4 7. Nxe4
+{I rate my winning chances at about 96%.} f6 8. Bxc4
+{I rate my winning chances at about 98%.} h6 9. Qh5+
+{I rate my winning chances at about 99%.} g6 10. Qxg6+
+{I rate my winning chances at about 99%.} Kd7 11. Nxf6+
+{I rate my winning chances at about 99%.} Kd6 12. Bf4+
+{I rate my winning chances at about 99%.} Ke7 13. Nd5+
+{I rate my winning chances at about 99%.} exd5 14. Bxd5
+{I rate my winning chances at about 99%.} Kd7 15. Be6+
+{I rate my winning chances at about 99%.} Ke7 16. Qf7+
+{I rate my winning chances at about 99%.} Kd8 17. Bxc7#
+{I rate my winning chances at about 99%.} 1-0

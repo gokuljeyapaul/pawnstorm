@@ -3,22 +3,49 @@
 ## Current status
 
 - **Phase:** `BUILDING`. Builder: Claude in a Claude Code cloud session (`docs/runners/claude-cloud.md`); Hermes remains an alternative runner.
-- **Current slice:** S0b — make the small models genuinely play (chess-token SLM, prompt v2, resampled retries) and re-run the measured choice of the default opponent. S1 (#3) is built and waits to be rebased on S0b.
-- **Next required action:** merge S0b when `ci / verify` is green, verify `main`, then rebase and ship S1 (#3). The owner's answer on the S0b needs-decision issue (constrained vs listed mode for the default) may switch the default back to `ladder:L1`.
+- **Current slice:** S1: watch and play in the browser, phone-first, live on GitHub Pages.
+- **Next required action:** merge S1 when `ci / verify` is green, verify `main` (ci, plus the Pages deploy and live smoke), then start S2 (#4). The owner's answer in #13 (constrained vs listed mode for the default) may switch the default back to `ladder:L1`.
 
 ## Slice overview
 
 | Slice | Observable result | Status | PR / merge | Evidence |
 |---|---|---|---|---|
 | S0 | `npm run arena` plays a real pinned SLM (wllama, CPU, headless Chromium) against the ladder with every move legal and full D10 metadata; the default opponent is chosen by measurement | MERGED | [#12](https://github.com/gokuljeyapaul/pawnstorm/pull/12), `69466bd` | `docs/evidence/S0/` |
-| S0b | A 230M-parameter chess-trained SLM (LFM2.5-230M-Chess) plays real chess in the browser: 95% vs L0, 90% vs L1, ladder rating 566 (95% CI 388–743); it is the measured default opponent | READY_FOR_MERGE | see PR (refs #2) | `docs/evidence/S0b/` |
-| S1 | see plan | NOT_STARTED | - | - |
+| S0b | A 230M-parameter chess-trained SLM (LFM2.5-230M-Chess) plays real chess in the browser: 95% vs L0, 90% vs L1, ladder rating 566 (95% CI 388–743); it is the measured default opponent | MERGED | [#14](https://github.com/gokuljeyapaul/pawnstorm/pull/14), `3559ac5` | `docs/evidence/S0b/` |
+| S1 | In the browser (phone or laptop), watch two SLMs play with their reasons shown, or play the default model by tap, drag or typing. It runs multi-threaded from a static host and is live on GitHub Pages | READY_FOR_MERGE | see PR (closes #3) | `docs/evidence/S1/` |
 | S2 | see plan | NOT_STARTED | - | - |
 | S3 | see plan | NOT_STARTED | - | - |
 | S4 | see plan | NOT_STARTED | - | - |
 | S5 | see plan | NOT_STARTED | - | - |
 | S6 | see plan | NOT_STARTED | - | - |
 | S7 | see plan | NOT_STARTED | - | - |
+
+## S1: watch and play in the browser
+
+- **Branch:** `feature/pawnstorm/S1-watch-and-play` (closes #3).
+- **Acceptance:** statuses in `docs/evidence/S1/summary.json`.
+  - A08, A09, A10, A30 and A33 PASS, from real Chromium with the real pinned models.
+  - A11 NOT_RUN: it needs the owner's phone.
+  - A04 and A05 re-run.
+- **App:**
+  - Hash routes `#/play` and `#/watch`.
+  - The board is a grid of 64 buttons: tap, drag, or type a move.
+  - Undo, draw offer, resign, Save PGN.
+  - Every ending is announced.
+  - Watch has pause, step and speed controls.
+  - Models download from their pinned Hugging Face revision in 32 MB range requests. The sha256 is checked before anything runs, and the file is kept in Cache Storage and checked again when reused.
+  - A service-worker shim adds COOP/COEP, so the page is cross-origin isolated and multi-threaded even on GitHub Pages.
+- **Found and fixed through the owner screenshots:**
+  - The chess-token player never read LFM's own value token: llama.cpp returns ids only when logprobs are requested, so v1 always passed `<v:32>` and showed "51%". `chess-tokens-v2` reads it.
+  - LFM was re-benched: 38-2-0 vs L0, 8-2-0 vs L1, rating 601 (95% CI 426–776). It stays the default (`docs/evidence/S1/model_selection.md`).
+  - Black pieces are now visible in dark mode.
+- **Limitations:**
+  - Tap or drag promotion always makes a queen; typing underpromotes.
+  - A11 waits for the owner's device.
+  - CSP and the production-build audit are in S5 (A26).
+  - `ui-validate` is not installed here, so A10 is checked by in-repo Playwright tests; personality polish is S6.
+  - The live A33 smoke runs in the pages workflow after merge.
+- **Owner-visual:** O02 is `docs/evidence/S1/owner/` (home, play and watch at phone and desktop size, light and dark).
 
 ## S0b — small models that play
 
