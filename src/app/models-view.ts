@@ -67,10 +67,12 @@ export function modelsView(): { el: HTMLElement; dispose(): void } {
     review({ kind: 'endpoint', base: c.base, models });
   }); });
 
+  // one thing at a time: while a file is checked or saved, the add controls are disabled
+  const setBusy = (b: boolean) => { busy = b; addSet.disabled = b; };
   async function run(f: () => Promise<void>) {
     if (busy) return;
-    busy = true; clear();
-    try { await f(); } catch (e) { fail(String((e as Error)?.message ?? e)); } finally { busy = false; }
+    setBusy(true); clear();
+    try { await f(); } catch (e) { fail(String((e as Error)?.message ?? e)); } finally { setBusy(false); }
   }
 
   async function checkFile(bytes: Uint8Array, src: { type: 'hf'; url: string } | { type: 'file'; name: string }, suggestedName: string) {
@@ -133,10 +135,12 @@ export function modelsView(): { el: HTMLElement; dispose(): void } {
       const prof = draft();
       const v = validateProfile(prof);
       if (!v.ok) { error.textContent = v.errors.join('; '); return; }
+      if (busy) return;
       saveBtn.disabled = true;
+      setBusy(true);
       try {
         await saveUserModel(prof, p.kind === 'gguf' ? p.blob : undefined);
-      } catch (e) { saveBtn.disabled = false; return fail(String((e as Error)?.message ?? e)); }
+      } catch (e) { saveBtn.disabled = false; return fail(String((e as Error)?.message ?? e)); } finally { setBusy(false); }
       clear();
       saved.textContent = M.saved;
       renderList();
@@ -167,9 +171,10 @@ export function modelsView(): { el: HTMLElement; dispose(): void } {
   }
 
   const emptyNote = h('p', { class: 'muted', 'data-testid': 'empty' }, M.empty);
+  const addSet = h('fieldset', { class: 'plain' }, hfForm, fileRow, serverForm) as HTMLFieldSetElement;
   root.append(
     h('h1', {}, M.title),
-    h('div', { class: 'card add' }, h('h2', {}, M.add_title), h('p', {}, M.add_body), hfForm, fileRow, serverForm, progress, error, saved),
+    h('div', { class: 'card add' }, h('h2', {}, M.add_title), h('p', {}, M.add_body), addSet, progress, error, saved),
     reviewBox,
     h('h2', {}, M.list_title), emptyNote, list,
   );

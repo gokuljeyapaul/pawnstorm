@@ -3,8 +3,8 @@
 ## Current status
 
 - **Phase:** `BUILDING`. Builder: Claude in a Claude Code cloud session (`docs/runners/claude-cloud.md`); Hermes remains an alternative runner.
-- **Current slice:** S1: watch and play in the browser, phone-first, live on GitHub Pages.
-- **Next required action:** merge S1 when `ci / verify` is green, verify `main` (ci, plus the Pages deploy and live smoke), then start S2 (#4). The owner's answer in #13 (constrained vs listed mode for the default) may switch the default back to `ladder:L1`.
+- **Current slice:** S2: plug and play (add a model from a Hugging Face link, a file, or a model server on your own machine or network).
+- **Next required action:** merge S2 when `ci / verify` is green, verify `main` (ci, plus the Pages deploy and live smoke), then start S3 (#5). The owner's answer in #13 (constrained vs listed mode for the default) may switch the default back to `ladder:L1`.
 
 ## Slice overview
 
@@ -12,17 +12,32 @@
 |---|---|---|---|---|
 | S0 | `npm run arena` plays a real pinned SLM (wllama, CPU, headless Chromium) against the ladder with every move legal and full D10 metadata; the default opponent is chosen by measurement | MERGED | [#12](https://github.com/gokuljeyapaul/pawnstorm/pull/12), `69466bd` | `docs/evidence/S0/` |
 | S0b | A 230M-parameter chess-trained SLM (LFM2.5-230M-Chess) plays real chess in the browser: 95% vs L0, 90% vs L1, ladder rating 566 (95% CI 388–743); it is the measured default opponent | MERGED | [#14](https://github.com/gokuljeyapaul/pawnstorm/pull/14), `3559ac5` | `docs/evidence/S0b/` |
-| S1 | In the browser (phone or laptop), watch two SLMs play with their reasons shown, or play the default model by tap, drag or typing. It runs multi-threaded from a static host and is live on GitHub Pages | READY_FOR_MERGE | see PR (closes #3) | `docs/evidence/S1/` |
-| S2 | see plan | NOT_STARTED | - | - |
+| S1 | In the browser (phone or laptop), watch two SLMs play with their reasons shown, or play the default model by tap, drag or typing. It runs multi-threaded from a static host and is live on GitHub Pages | MERGED | [#15](https://github.com/gokuljeyapaul/pawnstorm/pull/15), `01373fe` | `docs/evidence/S1/` |
+| S2 | Add your own model from a Hugging Face link, a file on this device, or a model server on your own machine or network (anything else is refused); it is checked, saved, labelled unverified, and can take any seat | READY_FOR_MERGE | see PR (closes #4) | `docs/evidence/S2/` |
 | S3 | see plan | NOT_STARTED | - | - |
 | S4 | see plan | NOT_STARTED | - | - |
 | S5 | see plan | NOT_STARTED | - | - |
 | S6 | see plan | NOT_STARTED | - | - |
 | S7 | see plan | NOT_STARTED | - | - |
 
+## S2: plug and play
+
+- **Branch:** `feature/pawnstorm/S2-plug-and-play` (closes #4).
+- **Acceptance:** statuses in `docs/evidence/S2/summary.json`. A12, A13, A14, A15 PASS from Vitest and real Chromium with real GGUF files; A08, A09, A10, A30, A33 re-run.
+- **App:**
+  - `#/models` lists the bundled models and the user's own (labelled Unverified), with Play and Watch links; any model can take any seat (`user:<id>`).
+  - Add a model from a Hugging Face file link (a 1 MiB probe checks the GGUF magic and size before the rest downloads), a GGUF file on this device, or an OpenAI-compatible model server.
+  - Every file is read as GGUF before it can be saved: sha256, size, trained context and chat template are shown, and context length and template can be overridden. Files are kept in the origin-private file system by sha256 and re-hashed before each load.
+  - Model servers must be on loopback or a private network address (checked before every request; redirects refused; DNS names other than localhost refused). Constrained mode is reported as unsupported on servers, never rewritten.
+  - Model profiles share one validated schema (`src/models/profile.ts`); `config/models.json` is checked at start-up.
+  - A model that throws mid-game stops the game with a visible error instead of moving for it.
+- **Dev tool:** `tools/oai_server.ts` serves a real pinned GGUF (wllama in headless Chromium) behind an OpenAI-compatible API on 127.0.0.1, used by the A14 test.
+- **Limitations:** see `milestone-status.json` (DNS names refused, mixed content from https Pages to http LAN servers, endpoint token estimate, whole-file hashing in memory, the save race fixed without a reproducing test, user models unverified until S4, plain styling until S6).
+- **Owner-visual:** O03 is `docs/evidence/S2/owner/` (adding from each source, the refused-server message and the list, phone and desktop, light and dark).
+
 ## S1: watch and play in the browser
 
-- **Branch:** `feature/pawnstorm/S1-watch-and-play` (closes #3).
+- **Branch:** `feature/pawnstorm/S1-watch-and-play` (closes #3, merged in #15).
 - **Acceptance:** statuses in `docs/evidence/S1/summary.json`.
   - A08, A09, A10, A30 and A33 PASS, from real Chromium with the real pinned models.
   - A11 NOT_RUN: it needs the owner's phone.

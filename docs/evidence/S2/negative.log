@@ -1,0 +1,26 @@
+# NEGATIVE: refusals, illegal input, fail-closed paths — 2026-12-04T19:52:17Z — da9b4ab (+ working tree), source digest ec132e148b530ea1550e1ff9ffa48634f6b49d55c6a6eba0be60df7c964f58b3
+$ npx vitest run --project fast -t "illegal|wrong_side|ambiguous|empty|no_move|instructions|two_moves|refuses|unknown seat|forfeit|cap|retries|fits=false|local-only|redirect|unreachable|not GGUF|cut short|larger than the limit|unsupported|fails"
+
+ RUN  v5.1.2 /home/user/pawnstorm
+
+-----------------------------------------------------------·--·--------------------------------------------------------------------------------------------------------------------------------------------------------·------·--····--------------···--------···--------···--------···--------···--------···--------···--------···········--------···--------···--------···--------···--------···--------···--------···--------···--------···--------············································--------···--------···--------···--------···--------···--------························---------------·------·------·-·-·-·---------------·--·-----------------------------------------------·-·············----···············-------·-·--·--
+
+ Test Files  12 passed | 1 skipped (13)
+      Tests  190 passed | 530 skipped (720)
+   Start at  19:52:18
+   Duration  2.10s (tests 85%, import 11%, transform 3%, worker 1%)
+
+exit_code=0
+
+$ npx playwright test tests/e2e/negative.spec.ts tests/e2e/models.spec.ts -g "negative|refus"   # fail-closed paths in the browser app
+
+Running 5 tests using 1 worker
+
+  ✓  1 [chromium] › tests/e2e/models.spec.ts:104:1 › A12 refusals from a link: a public non-Hugging-Face URL, a page that is not GGUF, and a model over the size limit (refused before downloading it) (393ms)
+  ✓  2 [chromium] › tests/e2e/models.spec.ts:144:1 › A12 refusals from a local file: not a GGUF file, and a file cut short (327ms)
+  ✓  3 [chromium] › tests/e2e/models.spec.ts:164:3 › A14 local model server › A14 a local OpenAI-compatible server (real pinned GGUF) plays a game through the endpoint adapter; public addresses are refused before any request (28.6s)
+  ✓  4 [chromium] › tests/e2e/negative.spec.ts:15:1 › A08 negative: a tampered model download is refused with the checksum message and is not cached (4.5s)
+  ✓  5 [chromium] › tests/e2e/negative.spec.ts:38:1 › A08 negative: an unknown preset in the link fails closed with a message (149ms)
+
+  5 passed (37.0s)
+exit_code=0

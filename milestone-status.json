@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "project": "pawnstorm",
   "phase": "BUILDING",
-  "current_slice": "S1",
+  "current_slice": "S2",
   "owner_decisions": {
     "product_inference": "local CPU only: in-browser or loopback/LAN model server; open-weight presets pinned per project",
     "builder": "Claude in a Claude Code cloud session (build-time only; docs/runners/claude-cloud.md). Hermes via Ollama Cloud remains an alternative runner.",
@@ -66,9 +66,9 @@
       "feature": "Watch and play in the browser, phone-first: real SLMs in Chromium, verified model downloads, service-worker isolation shim, GitHub Pages",
       "issue": 3,
       "branch": "feature/pawnstorm/S1-watch-and-play",
-      "state": "READY_FOR_MERGE",
-      "pr": null,
-      "merge_sha": null,
+      "state": "MERGED",
+      "pr": "https://github.com/gokuljeyapaul/pawnstorm/pull/15",
+      "merge_sha": "01373fe",
       "acceptance": [
         "A08",
         "A09",
@@ -90,6 +90,38 @@
         "ui-validate / ui-build are not installed here; A10 layout is checked by in-repo Playwright tests, and personality polish is S6.",
         "The live Pages smoke (A33 on the real site, a game against the smallest preset downloaded from Hugging Face) runs in the pages workflow after merge.",
         "The default opponent stays measured in constrained mode pending the owner's answer in #13."
+      ]
+    },
+    "S2": {
+      "feature": "Plug and play: add a model from a Hugging Face link, a file on this device, or a model server on your own machine or network; any model takes any seat",
+      "issue": 4,
+      "branch": "feature/pawnstorm/S2-plug-and-play",
+      "state": "READY_FOR_MERGE",
+      "pr": null,
+      "merge_sha": null,
+      "acceptance": [
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A08",
+        "A09",
+        "A10",
+        "A30",
+        "A33"
+      ],
+      "evidence": "docs/evidence/S2/",
+      "owner_visual": {
+        "O03": "PENDING_OWNER"
+      },
+      "limitations": [
+        "Model server names other than localhost are refused: a browser cannot resolve DNS to prove a name is local, so the user enters the address as a number (fails closed).",
+        "From the https Pages site, a plain-http model server elsewhere on the LAN is blocked by the browser as mixed content; localhost works (Chromium may ask to allow local network access). Documented in the README.",
+        "The endpoint runtime estimates prompt tokens (about 3 characters per token, an over-estimate): an OpenAI-compatible API exposes no tokenizer.",
+        "Adding a model reads the whole file into memory to hash it; very large files on phones may run out of memory (the phone memory warning lands with S5/S6).",
+        "A save racing the next add (seen while taking the O03 screenshots) is fixed by disabling the add controls while busy; an e2e test could not reproduce the race deterministically, so no test covers it.",
+        "User models are unverified until they have benchmark results on this device (S4).",
+        "Screens are plain UI-kit styling; personality and polish land in S6."
       ]
     }
   },
@@ -148,6 +180,26 @@
       "status": "NOT_RUN",
       "slice": "S1",
       "tests": 0
+    },
+    "A12": {
+      "status": "PASS",
+      "slice": "S2",
+      "tests": 13
+    },
+    "A13": {
+      "status": "PASS",
+      "slice": "S2",
+      "tests": 41
+    },
+    "A14": {
+      "status": "PASS",
+      "slice": "S2",
+      "tests": 1
+    },
+    "A15": {
+      "status": "PASS",
+      "slice": "S2",
+      "tests": 19
     },
     "A30": {
       "status": "PASS",

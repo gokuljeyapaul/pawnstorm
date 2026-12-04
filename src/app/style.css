@@ -81,3 +81,4 @@ button:disabled { opacity: 0.5; cursor: default; }
 .badge { font-size: 13px; padding: 2px 8px; border-radius: 999px; background: var(--sq-light); }
 .badge.unverified { outline: 1px solid var(--accent); }
 .notice.error:empty, .models .status:empty { display: none; }
+fieldset.plain { border: 0; padding: 0; margin: 0; min-width: 0; }
