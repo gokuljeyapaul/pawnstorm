@@ -1,0 +1,352 @@
+# RED: npx vitest run --project fast tests/unit/model-player.test.ts — 2026-12-04T09:05:47Z — 69466bd (+ working tree)
+
+ RUN  v5.1.2 /home/user/pawnstorm
+
+ ❯ |fast| tests/unit/model-player.test.ts (7 tests | 7 failed) 42ms
+   ❯ A03 retries resample instead of repeating the greedy answer (3)
+     × attempt 1 uses the profile temperature; retries use retry_temperature with distinct, fixed seeds 31ms
+     × the game record keeps the sampling used for each attempt 6ms
+     × metadata records retry_temperature and the prompt profile 1ms
+   ❯ A07 prompt profile v2 puts the choice last (4)
+     × is profile v2 and every preset uses it 1ms
+     × the legal-move list is the last block of the prompt and asks to copy one move exactly 1ms
+     × a retry names the rejected move after the list and asks for a different one 1ms
+     × explains SAN marks: # is checkmate, + is check, x is a capture 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |fast| tests/unit/model-player.test.ts > A03 retries resample instead of repeating the greedy answer > attempt 1 uses the profile temperature; retries use retry_temperature with distinct, fixed seeds
+AssertionError: expected [ +0, +0, +0 ] to deeply equal [ +0, 0.8, 0.8 ]
+
+- Expected
++ Received
+
+  [
+    0,
+-   0.8,
+-   0.8,
++   0,
++   0,
+  ]
+
+ ❯ tests/unit/model-player.test.ts:35:56
+     33|     const p = await player(rt).propose(ctx());
+     34|     expect(p.san).toBe('e4');
+     35|     expect(calls.map((c) => c.o.sampling.temperature)).toEqual([0, 0.8…
+       |                                                        ^
+     36|     const seeds = calls.map((c) => c.o.sampling.seed);
+     37|     expect(new Set(seeds).size).toBe(3);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  |fast| tests/unit/model-player.test.ts > A03 retries resample instead of repeating the greedy answer > the game record keeps the sampling used for each attempt
+AssertionError: expected [ undefined, undefined ] to deeply equal [ +0, 0.8 ]
+
+- Expected
++ Received
+
+  [
+-   0,
+-   0.8,
++   undefined,
++   undefined,
+  ]
+
+ ❯ tests/unit/model-player.test.ts:45:51
+     43|     const { rt } = scripted(['Move: Bb5', 'Move: e4']);
+     44|     const p = await player(rt).propose(ctx());
+     45|     expect(p.attempts?.map((a) => a.temperature)).toEqual([0, 0.8]);
+       |                                                   ^
+     46|   });
+     47|   it('metadata records retry_temperature and the prompt profile', () =…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  |fast| tests/unit/model-player.test.ts > A03 retries resample instead of repeating the greedy answer > metadata records retry_temperature and the prompt profile
+AssertionError: expected undefined to be 0.8 // Object.is equality
+
+- Expected:
+0.8
+
++ Received:
+undefined
+
+ ❯ tests/unit/model-player.test.ts:50:34
+     48|     const { rt } = scripted(['Move: e4']);
+     49|     const md = player(rt).metadata();
+     50|     expect(md.retry_temperature).toBe(0.8);
+       |                                  ^
+     51|     expect(md.prompt_profile).toBe(PROMPT_PROFILE_VERSION);
+     52|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  |fast| tests/unit/model-player.test.ts > A07 prompt profile v2 puts the choice last > is profile v2 and every preset uses it
+AssertionError: expected 'v1' to be 'v2' // Object.is equality
+
+Expected: "v2"
+Received: "v1"
+
+ ❯ tests/unit/model-player.test.ts:58:36
+     56|   const p = { fen: START_FEN, history: ['e4', 'e5'].slice(0, 0), mode:…
+     57|   it('is profile v2 and every preset uses it', () => {
+     58|     expect(PROMPT_PROFILE_VERSION).toBe('v2');
+       |                                    ^
+     59|     for (const prof of loadJson<{ profiles: { promptProfile: string; s…
+     60|       expect(prof.promptProfile).toBe('v2');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  |fast| tests/unit/model-player.test.ts > A07 prompt profile v2 puts the choice last > the legal-move list is the last block of the prompt and asks to copy one move exactly
+AssertionError: expected 'Position (FEN): rnbqkbnr/pppppppp/8/8…' to match /exactly one/i
+
+- Expected:
+/exactly one/i
+
++ Received:
+"Position (FEN): rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+Board (White pieces are uppercase, Black lowercase):
+  +-----------------+
+8 | r n b q k b n r |
+7 | p p p p p p p p |
+6 | . . . . . . . . |
+5 | . . . . . . . . |
+4 | . . . . . . . . |
+3 | . . . . . . . . |
+2 | P P P P P P P P |
+1 | R N B Q K B N R |
+  +-----------------+
+    a b c d e f g h
+You play: White
+Moves so far: (none, this is the first move)
+Legal moves: a3, a4, b3, b4, c3, c4, d3, d4, e3, e4, f3, f4, g3, g4, h3, h4, Na3, Nc3, Nf3, Nh3
+Your move as White:"
+
+ ❯ tests/unit/model-player.test.ts:68:18
+     66|     const last = user.split('\n\n').at(-1)!;
+     67|     expect(last).toMatch(/legal moves/i);
+     68|     expect(last).toMatch(/exactly one/i);
+       |                  ^
+     69|     for (const s of p.legalSan) expect(last).toContain(s);
+     70|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  |fast| tests/unit/model-player.test.ts > A07 prompt profile v2 puts the choice last > a retry names the rejected move after the list and asks for a different one
+AssertionError: expected 'Position (FEN): rnbqkbnr/pppppppp/8/8…' to match /different move/i
+
+- Expected:
+/different move/i
+
++ Received:
+"Position (FEN): rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+Board (White pieces are uppercase, Black lowercase):
+  +-----------------+
+8 | r n b q k b n r |
+7 | p p p p p p p p |
+6 | . . . . . . . . |
+5 | . . . . . . . . |
+4 | . . . . . . . . |
+3 | . . . . . . . . |
+2 | P P P P P P P P |
+1 | R N B Q K B N R |
+  +-----------------+
+    a b c d e f g h
+You play: White
+Moves so far: (none, this is the first move)
+Legal moves: a3, a4, b3, b4, c3, c4, d3, d4, e3, e4, f3, f4, g3, g4, h3, h4, Na3, Nc3, Nf3, Nh3
+Your previous answer was rejected: Bb5 is not legal in this position.
+Your move as White:"
+
+ ❯ tests/unit/model-player.test.ts:74:18
+     72|     const user = buildMessages({ ...p, lastError: 'Bb5 is not legal in…
+     73|     expect(user.indexOf('Bb5 is not legal')).toBeGreaterThan(user.last…
+     74|     expect(user).toMatch(/different move/i);
+       |                  ^
+     75|   });
+     76|   it('explains SAN marks: # is checkmate, + is check, x is a capture',…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  |fast| tests/unit/model-player.test.ts > A07 prompt profile v2 puts the choice last > explains SAN marks: # is checkmate, + is check, x is a capture
+AssertionError: expected 'You are a chess player. You play Whit…' to match /#.*checkmate/
+
+- Expected:
+/#.*checkmate/
+
++ Received:
+"You are a chess player. You play White. Reply with exactly one legal move in SAN (for example e4, Nf3, O-O, exd5, e8=Q), then one short reason.
+Answer in this format and nothing else:
+Move: <your move>
+Reason: <one short sentence>"
+
+ ❯ tests/unit/model-player.test.ts:78:17
+     76|   it('explains SAN marks: # is checkmate, + is check, x is a capture',…
+     77|     const sys = buildMessages(p)[0].content;
+     78|     expect(sys).toMatch(/#.*checkmate/);
+       |                 ^
+     79|     expect(sys).toMatch(/\+.*check/);
+     80|     expect(sys).toMatch(/x.*captur/);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed (7)
+   Start at  09:05:41
+   Duration  315ms (transform 50%, tests 26%, import 22%, worker 2%)
+
+exit_code=1
+
+# RED (chess-token player): npx vitest run --project fast tests/unit/chess-tokens.test.ts — 2026-12-04T09:33:41Z
+
+ RUN  v5.1.2 /home/user/pawnstorm
+
+ ❯ |fast| tests/unit/chess-tokens.test.ts (5 tests | 5 failed) 64ms
+   ❯ A04 chess-token encoding (2)
+     × starts with <|pos|>, lists 64 squares from a8 to h1, then side, castling, en passant, halfmove clock, repetitions 5ms
+     × keeps the last 8 plies as move tokens after <|hist|>; en passant gives the file; clock capped at 25 52ms
+   ❯ A04 chess-token player plays only legal moves (constrained) (3)
+     × asks for the value, then the move with every legal move token (and only those) boosted 2ms
+     × fails closed: a non-legal token under benchmark policy forfeits; casual plays a flagged random legal move 2ms
+     × records D10 metadata with the chess-token profile and constrained move mode 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |fast| tests/unit/chess-tokens.test.ts > A04 chess-token encoding > starts with <|pos|>, lists 64 squares from a8 to h1, then side, castling, en passant, halfmove clock, repetitions
+AssertionError: expected undefined to be '<|pos|>' // Object.is equality
+
+- Expected:
+"<|pos|>"
+
++ Received:
+undefined
+
+ ❯ tests/unit/chess-tokens.test.ts:14:18
+     12|   it('starts with <|pos|>, lists 64 squares from a8 to h1, then side, …
+     13|     const t = tokens(encodePosition({ fen: START_FEN, uciHistory: [], …
+     14|     expect(t[0]).toBe('<|pos|>');
+       |                  ^
+     15|     expect(t.slice(1, 9)).toEqual(['<c:r>', '<c:n>', '<c:b>', '<c:q>',…
+     16|     expect(t.slice(57, 65)).toEqual(['<c:R>', '<c:N>', '<c:B>', '<c:Q>…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |fast| tests/unit/chess-tokens.test.ts > A04 chess-token encoding > keeps the last 8 plies as move tokens after <|hist|>; en passant gives the file; clock capped at 25
+AssertionError: expected [] to deeply equal [ '<m:e4e5>', '<m:b8c6>', …(6) ]
+
+- Expected
++ Received
+
+- [
+-   "<m:e4e5>",
+-   "<m:b8c6>",
+-   "<m:g1f3>",
+-   "<m:a7a6>",
+-   "<m:b1c3>",
+-   "<m:h7h6>",
+-   "<m:d2d4>",
+-   "<m:d7d5>",
+- ]
++ []
+
+ ❯ tests/unit/chess-tokens.test.ts:26:35
+     24|     const t = tokens(encodePosition({ fen: b.fen(), uciHistory: ucis, …
+     25|     const h = t.indexOf('<|hist|>');
+     26|     expect(t.slice(h + 1, h + 9)).toEqual(ucis.slice(-8).map((u) => `<…
+       |                                   ^
+     27|     expect(t).toContain('<ep:d>');
+     28|     expect(t).toContain('<rep:1>');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |fast| tests/unit/chess-tokens.test.ts > A04 chess-token player plays only legal moves (constrained) > asks for the value, then the move with every legal move token (and only those) boosted
+AssertionError: expected '' to be 'Nf3' // Object.is equality
+
+- Expected
++ Received
+
+- Nf3
+
+ ❯ tests/unit/chess-tokens.test.ts:61:19
+     59|     const { rt, calls } = fakeRuntime((p) => (p.endsWith('<|eval|>') ?…
+     60|     const p = await makeTokenChessPlayer({ model, runtime: rt, policy:…
+     61|     expect(p.san).toBe('Nf3');
+       |                   ^
+     62|     expect(calls).toHaveLength(2);
+     63|     expect(calls[1].prompt.endsWith('<v:40><|bestmove|>')).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |fast| tests/unit/chess-tokens.test.ts > A04 chess-token player plays only legal moves (constrained) > fails closed: a non-legal token under benchmark policy forfeits; casual plays a flagged random legal move
+AssertionError: expected undefined to be true // Object.is equality
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ tests/unit/chess-tokens.test.ts:72:23
+     70|     const rtB = bad().rt; rtB.complete = (async (prompt: string) => ({…
+     71|     const f = await makeTokenChessPlayer({ model, runtime: rtB, policy…
+     72|     expect(f.forfeit).toBe(true);
+       |                       ^
+     73|     const c = await makeTokenChessPlayer({ model, runtime: rtB, policy…
+     74|     expect(c.flagged).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |fast| tests/unit/chess-tokens.test.ts > A04 chess-token player plays only legal moves (constrained) > records D10 metadata with the chess-token profile and constrained move mode
+AssertionError: expected {} to match object { model_id: 'lfm', …(7) }
+
+- Expected
++ Received
+
+- {
+-   "illegal_policy": "benchmark",
+-   "model_id": "lfm",
+-   "move_mode": "constrained",
+-   "prompt_profile": "chess-tokens-v1",
+-   "quant": "Q5_K_M",
+-   "runtime": "fake",
+-   "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+-   "temperature": 0,
+- }
++ {}
+
+ ❯ tests/unit/chess-tokens.test.ts:80:16
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+   Start at  09:33:13
+   Duration  370ms (transform 55%, tests 33%, import 10%, worker 2%)
+
+exit_code=1
+
+# RED (A05 re-selection evidence): npx vitest run --project fast tests/unit/selection.test.ts — 2026-12-04T09:39:44Z
+     × the bench evaluation is committed 15ms
+     × every manifest candidate within D1 played >= 40 games vs L0 and some vs L1 under D10 rules 1ms
+     × each row names its prompt profile and move mode: listed for chat models, constrained for chess-token models 1ms
+     × the chess-token SLM and the current chat profile were benched (>= 40 games vs L0) 0ms
+     × illegal-move rate, latency, memory and threads are recorded for every candidate 0ms
+     × ratings carry 95% CIs and the L0 anchor; shown only with >= 40 games 0ms
+     × the ship rule is applied exactly (current profile, score vs L0 >= 60%, illegal before retries <= 10%, else L1) 0ms
+     × model_selection.md states the same decision and links the sample PGNs 5ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |fast| tests/unit/selection.test.ts > A05 player selection by measurement > the bench evaluation is committed
+AssertionError: docs/evidence/S0b/eval/model_selection.json: expected false to be true // Object.is equality
+ FAIL  |fast| tests/unit/selection.test.ts > A05 player selection by measurement > every manifest candidate within D1 played >= 40 games vs L0 and some vs L1 under D10 rules
+AssertionError: expected null not to be null
+ FAIL  |fast| tests/unit/selection.test.ts > A05 player selection by measurement > each row names its prompt profile and move mode: listed for chat models, constrained for chess-token models
+ FAIL  |fast| tests/unit/selection.test.ts > A05 player selection by measurement > the chess-token SLM and the current chat profile were benched (>= 40 games vs L0)
+ FAIL  |fast| tests/unit/selection.test.ts > A05 player selection by measurement > illegal-move rate, latency, memory and threads are recorded for every candidate
+ FAIL  |fast| tests/unit/selection.test.ts > A05 player selection by measurement > ratings carry 95% CIs and the L0 anchor; shown only with >= 40 games
+ FAIL  |fast| tests/unit/selection.test.ts > A05 player selection by measurement > the ship rule is applied exactly (current profile, score vs L0 >= 60%, illegal before retries <= 10%, else L1)
+ FAIL  |fast| tests/unit/selection.test.ts > A05 player selection by measurement > model_selection.md states the same decision and links the sample PGNs
+      Tests  8 failed (8)
+exit_code=1

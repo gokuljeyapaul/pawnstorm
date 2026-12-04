@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="6" failures="0" errors="0" time="752.222446979">
+    <testsuite name="tests/slow/tokenizer.test.ts" timestamp="2026-12-04T14:23:43.308Z" hostname="vm" tests="6" failures="0" errors="0" skipped="0" time="752.222446979">
+        <testcase classname="tests/slow/tokenizer.test.ts" name="A07 prompt fits each preset context (real tokenizer) &gt; checks every cached preset, including the CI default" time="0.001273022">
+        </testcase>
+        <testcase classname="tests/slow/tokenizer.test.ts" name="A07 prompt fits each preset context (real tokenizer) &gt; qwen2.5-0.5b: every fixture position fits n_ctx 2048 minus answer budget" time="103.947927578">
+        </testcase>
+        <testcase classname="tests/slow/tokenizer.test.ts" name="A07 prompt fits each preset context (real tokenizer) &gt; qwen3-0.6b: every fixture position fits n_ctx 2048 minus answer budget" time="141.60010145">
+        </testcase>
+        <testcase classname="tests/slow/tokenizer.test.ts" name="A07 prompt fits each preset context (real tokenizer) &gt; smollm2-360m: every fixture position fits n_ctx 2048 minus answer budget" time="96.668968882">
+        </testcase>
+        <testcase classname="tests/slow/tokenizer.test.ts" name="A07 prompt fits each preset context (real tokenizer) &gt; gemma3-1b: every fixture position fits n_ctx 2048 minus answer budget" time="176.860370238">
+        </testcase>
+        <testcase classname="tests/slow/tokenizer.test.ts" name="A07 prompt fits each preset context (real tokenizer) &gt; llama3.2-1b: every fixture position fits n_ctx 2048 minus answer budget" time="232.860959871">
+        </testcase>
+    </testsuite>
+</testsuites>

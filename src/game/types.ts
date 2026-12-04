@@ -42,6 +42,9 @@ export interface Attempt {
   latencyMs: number;
   promptTokens?: number;
   completionTokens?: number;
+  /** sampling used for this attempt (retries resample, D6) */
+  temperature?: number;
+  seed?: number;
 }
 
 export interface PlayedMove {

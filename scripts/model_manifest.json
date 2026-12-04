@@ -91,6 +91,28 @@
         "coach"
       ],
       "ci": false
+    },
+    {
+      "id": "lfm2.5-230m-chess",
+      "name": "LFM2.5 230M Chess",
+      "repo": "mradermacher/LFM2.5-230M-Chess-GGUF",
+      "revision": "04c020ebef1109bb7d65aed77bf1d7b6e626cc4b",
+      "file": "LFM2.5-230M-Chess.Q5_K_M.gguf",
+      "size": 172459264,
+      "sha256": "d9951f640ea38f1c52a2969f6cdfe1d8dc436065fb7cb4279e9e45a84100c57b",
+      "quant": "Q5_K_M",
+      "params_b": 0.23,
+      "license": "LFM Open License v1.0 (lfm1.0)",
+      "license_check": "Apache-2.0-style terms; commercial use licensed only below USD 10M annual revenue (section 5); not copyleft. Weights are never bundled: the browser downloads them from Hugging Face at runtime. GGUF conversion of mlabonne/LFM2.5-230M-Chess@341bfd2ea4b696cda7d2016d4a721f27eb9cf34d (fine-tuned from LiquidAI/LFM2.5-230M-Base by Stockfish distillation; the engine is not part of the model or of pawnstorm). Checked 2026-12-04.",
+      "upstream": {
+        "repo": "mlabonne/LFM2.5-230M-Chess",
+        "revision": "341bfd2ea4b696cda7d2016d4a721f27eb9cf34d"
+      },
+      "protocol": "chess-tokens",
+      "roles": [
+        "player"
+      ],
+      "ci": true
     }
   ],
   "quant_decision": "Q4_0 for every preset: measured 109 vs 71 prompt tokens/s (Q4_0 vs Q4_K_M, Qwen2.5 0.5B, 4 threads, wllama 4.0.0 in headless Chromium, 2026-12-03); prompt processing dominates move latency in the browser. Q8_0 was only 8% faster and is outside D1 (<= Q4/Q5).",

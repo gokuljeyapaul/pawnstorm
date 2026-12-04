@@ -9,11 +9,12 @@ import type { GameRecord, IllegalPolicy, MoveMode } from '../game/types';
 import { makeLadderPlayer } from '../players/ladder-player';
 import type { LadderLevel } from '../players/ladder';
 import { makeModelPlayer } from '../players/model-player';
+import { makeTokenChessPlayer, supportsChessTokens } from '../players/chess-tokens';
 import type { ChatMessage } from '../players/prompt';
 import type { Player } from '../players/types';
 import { WllamaRuntime } from '../runtimes/wllama';
 
-interface Profile { id: string; name: string; contextLength: number; sampling: { temperature: number; top_p: number; seed: number; max_tokens: number }; chatTemplateKwargs?: Record<string, unknown>; }
+interface Profile { id: string; name: string; contextLength: number; protocol?: 'chat' | 'chess-tokens'; sampling: { temperature: number; top_p: number; seed: number; max_tokens: number }; chatTemplateKwargs?: Record<string, unknown>; }
 interface ManifestModel { id: string; name: string; file: string; sha256: string; quant: string; }
 const profiles = (profilesJson as { profiles: Profile[] }).profiles;
 const manifest = (manifestJson as { models: ManifestModel[] }).models;
@@ -44,6 +45,7 @@ async function load(presetId: string, o: { threads?: number; modelBase?: string 
     if (!res.ok) throw new Error(`model ${presetId}: HTTP ${res.status}`);
     const blob = await res.blob();
     rt = await WllamaRuntime.fromBlob(blob, { nCtx: prof.contextLength, threads: o.threads, seed: prof.sampling.seed, chatTemplateKwargs: prof.chatTemplateKwargs });
+    if (prof.protocol === 'chess-tokens' && !(await supportsChessTokens(rt))) { await rt.unload(); throw new Error(`model ${presetId}: its vocabulary does not have the chess-token protocol`); }
     loaded.set(presetId, rt);
     console.log(`[arena] loaded ${presetId} in ${Math.round(performance.now() - t0)} ms`);
   }
@@ -58,6 +60,12 @@ async function seat(spec: string, cfg: ArenaConfig, gameSeed: number): Promise<P
   await load(id, { threads: cfg.threads, modelBase: cfg.modelBase });
   const prof = profiles.find((p) => p.id === id)!;
   const man = manifest.find((m) => m.id === id)!;
+  if (prof.protocol === 'chess-tokens') {
+    return makeTokenChessPlayer({
+      model: { id, name: man.name, file: man.file, sha256: man.sha256, quant: man.quant, verified: true },
+      runtime: loaded.get(id)!, policy: cfg.policy, appVersion: __APP_VERSION__, device: device(), seed: gameSeed,
+    });
+  }
   return makeModelPlayer({
     model: { id, name: man.name, file: man.file, sha256: man.sha256, quant: man.quant, verified: true },
     runtime: loaded.get(id)!, sampling: { ...prof.sampling, ...(cfg.temperature !== undefined ? { temperature: cfg.temperature } : {}) },
@@ -92,10 +100,10 @@ async function playGames(cfg: ArenaConfig): Promise<GameRecord[]> {
 
 async function countTokens(presetId: string, messages: ChatMessage[]) { await load(presetId); return loaded.get(presetId)!.countTokens(messages); }
 async function templatedTokens(presetId: string, messages: ChatMessage[]) { await load(presetId); return loaded.get(presetId)!.templatedTokens(messages); }
-async function chat(presetId: string, messages: ChatMessage[], maxTokens = 48) {
+async function chat(presetId: string, messages: ChatMessage[], maxTokens = 48, sampling?: Partial<{ temperature: number; top_p: number; seed: number }>, grammar?: string, chatTemplateKwargs?: Record<string, unknown>) {
   await load(presetId);
   const prof = profiles.find((p) => p.id === presetId)!;
-  return loaded.get(presetId)!.chat(messages, { sampling: { ...prof.sampling, max_tokens: maxTokens }, timeoutMs: limits.answerTimeoutMs });
+  return loaded.get(presetId)!.chat(messages, { sampling: { ...prof.sampling, ...sampling, max_tokens: maxTokens }, grammar, chatTemplateKwargs, timeoutMs: chatTemplateKwargs ? 300000 : limits.answerTimeoutMs });
 }
 /** Dev probes: load any file under /models/ as `key` (default sampling, 2048 context). */
 async function loadFile(key: string, file: string, threads?: number) {
@@ -113,6 +121,8 @@ async function timed(key: string, messages: ChatMessage[]) {
   const r = await rt.chat(messages, { sampling: { temperature: 0, top_p: 1, seed: 1, max_tokens: 48 }, timeoutMs: 120000 });
   return { promptTokens, ppMs, chatMs: performance.now() - t, completionTokens: r.completionTokens, text: r.text };
 }
+async function complete(key: string, prompt: string, o: Parameters<WllamaRuntime['complete']>[1]) { return loaded.get(key)!.complete(prompt, o); }
+async function tokenizeRaw(key: string, text: string) { return loaded.get(key)!.tokenize(text); }
 async function unload(presetId: string) { await loaded.get(presetId)?.unload(); loaded.delete(presetId); }
 
 async function clearOpfs() {
@@ -123,5 +133,5 @@ async function clearOpfs() {
 }
 
 declare global { interface Window { __pawnstorm: unknown } }
-window.__pawnstorm = { ready: true, load, loadFile, timed, playGames, countTokens, templatedTokens, chat, unload, device };
+window.__pawnstorm = { ready: true, load, loadFile, complete, tokenizeRaw, timed, playGames, countTokens, templatedTokens, chat, unload, device };
 void clearOpfs().then(() => { document.body.dataset.ready = '1'; });

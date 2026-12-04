@@ -1,4 +1,4 @@
-// A04 — CI smoke: a real pinned SLM plays a capped game (<= 20 plies) against L1 in headless
+// A04 — CI smoke: the shipped default SLM plays a capped game (<= 20 plies) against L1 in headless
 // Chromium through the arena CLI; every played move is legal; the record carries D10 metadata.
 import { test, expect } from '@playwright/test';
 import { spawnSync } from 'node:child_process';
@@ -9,7 +9,9 @@ import { Board } from '../../src/game/rules';
 import type { GameRecord } from '../../src/game/types';
 
 const manifest = JSON.parse(readFileSync('scripts/model_manifest.json', 'utf8')) as { models: { id: string; sha256: string; ci: boolean }[] };
-const ciModel = manifest.models.find((m) => m.ci)!;
+// the shipped default model (D1): config/models.json defaultOpponent, else the first CI preset
+const smokeId = spawnSync('python3', ['scripts/smoke_model.py'], { encoding: 'utf8' }).stdout.trim();
+const ciModel = manifest.models.find((m) => m.id === smokeId)!;
 const D10_KEYS = ['model_id', 'sha256', 'quant', 'runtime', 'runtime_version', 'threads', 'temperature', 'top_p', 'seed', 'max_tokens', 'move_mode', 'prompt_profile', 'app_version', 'device'];
 
 test(`A04 arena: preset:${ciModel.id} vs ladder:L1, capped at 20 plies, every move legal, D10 metadata`, async () => {

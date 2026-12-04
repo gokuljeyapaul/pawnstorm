@@ -15,7 +15,7 @@ stamp() { echo "# $1 — $(date -u +%FT%TZ) — $(git rev-parse --short HEAD) (+
 grep -E "Tests |passed|failed|exit_code" "$E/green.log" | tail -8
 
 { stamp "E2E/DEMO: uncapped observable result + scripts/demo.sh"
-  CI_MODEL="$(python3 -c "import json;print(next(m['id'] for m in json.load(open('scripts/model_manifest.json'))['models'] if m['ci']))")"
+  CI_MODEL="$(python3 scripts/smoke_model.py)"
   echo "\$ npm run arena -- --white preset:$CI_MODEL --black ladder:L1 --games 2 --quiet"
   npm run -s arena -- --white "preset:$CI_MODEL" --black ladder:L1 --games 2 --quiet 2>&1; echo "exit_code=$?"
   echo; echo '$ bash scripts/demo.sh'; bash scripts/demo.sh 2>&1; echo "exit_code=$?"; } | scrub > "$E/e2e.log"

@@ -28,11 +28,14 @@ Play games from the command line (offline once models are cached):
 
 ```bash
 npm run arena -- --help
-npm run arena -- --white preset:qwen3-0.6b --black ladder:L1 --games 2
+npm run arena -- --white preset:lfm2.5-230m-chess --black ladder:L1 --games 2   # chess-trained 230M SLM
+npm run arena -- --white preset:qwen3-0.6b --black ladder:L1 --games 2          # general chat SLM
 npm run arena -- --white ladder:L3 --black ladder:L0 --games 4
 ```
 
-Seats are `preset:<id>` (pinned models in `scripts/model_manifest.json`) or `ladder:L0`..`L3` (built-in bots: random, greedy, minimax depth 2, alpha-beta depth 3). Each game prints its PGN (with the model, file sha256, runtime, threads, sampling, seed, move mode and prompt profile as headers), the result and every illegal reply. How the default opponent was chosen: [`docs/evidence/S0/model_selection.md`](docs/evidence/S0/model_selection.md).
+Seats are `preset:<id>` (pinned models in `scripts/model_manifest.json`) or `ladder:L0`..`L3` (built-in bots: random, greedy, minimax depth 2, alpha-beta depth 3). Each game prints its PGN (with the model, file sha256, runtime, threads, sampling, seed, move mode and prompt profile as headers), the result and every illegal reply. How the default opponent was chosen: [`docs/evidence/S0b/model_selection.md`](docs/evidence/S0b/model_selection.md) (S0's first, prompt-v1-only run: [`docs/evidence/S0/model_selection.md`](docs/evidence/S0/model_selection.md)).
+
+**Two kinds of small model.** General chat SLMs (Qwen, SmolLM2, Gemma) get the board as text and answer `Move: …` with a short reason; at ≤ 1B parameters they pick legal moves but barely better than at random ([prompt probe](docs/evidence/S0b/prompt_variants.md)). Chess-trained SLMs such as **LFM2.5-230M-Chess** read the position as chess tokens and choose one legal move token themselves (nothing in pawnstorm searches for them); they play real chess.
 
 Under the hood (kept out of the app's screens): models run with wllama (llama.cpp compiled to WebAssembly) on the CPU, multi-threaded when the page is cross-origin isolated.
 

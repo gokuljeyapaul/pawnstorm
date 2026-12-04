@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "note": "Model profiles (D4). Presets reference scripts/model_manifest.json. Temperature 0 = greedy decoding, so a fixed seed reproduces moves (A20).",
+  "note": "Model profiles (D4). Presets reference scripts/model_manifest.json. Temperature 0 = greedy decoding, so a fixed seed reproduces moves (A20). Retries after a rejected reply resample at retry_temperature with a fixed seed per attempt (still reproducible).",
   "profiles": [
     {
       "id": "qwen2.5-0.5b",
@@ -16,9 +16,10 @@
         "temperature": 0,
         "top_p": 1,
         "seed": 1,
-        "max_tokens": 48
+        "max_tokens": 48,
+        "retry_temperature": 0.8
       },
-      "promptProfile": "v1",
+      "promptProfile": "v2",
       "moveModes": [
         "free",
         "listed",
@@ -40,9 +41,10 @@
         "temperature": 0,
         "top_p": 1,
         "seed": 1,
-        "max_tokens": 48
+        "max_tokens": 48,
+        "retry_temperature": 0.8
       },
-      "promptProfile": "v1",
+      "promptProfile": "v2",
       "moveModes": [
         "free",
         "listed",
@@ -67,9 +69,10 @@
         "temperature": 0,
         "top_p": 1,
         "seed": 1,
-        "max_tokens": 48
+        "max_tokens": 48,
+        "retry_temperature": 0.8
       },
-      "promptProfile": "v1",
+      "promptProfile": "v2",
       "moveModes": [
         "free",
         "listed",
@@ -91,9 +94,10 @@
         "temperature": 0,
         "top_p": 1,
         "seed": 1,
-        "max_tokens": 48
+        "max_tokens": 48,
+        "retry_temperature": 0.8
       },
-      "promptProfile": "v1",
+      "promptProfile": "v2",
       "moveModes": [
         "free",
         "listed",
@@ -115,15 +119,40 @@
         "temperature": 0,
         "top_p": 1,
         "seed": 1,
-        "max_tokens": 48
+        "max_tokens": 48,
+        "retry_temperature": 0.8
       },
-      "promptProfile": "v1",
+      "promptProfile": "v2",
       "moveModes": [
         "free",
         "listed",
         "constrained"
       ],
       "defaultMoveMode": "listed"
+    },
+    {
+      "id": "lfm2.5-230m-chess",
+      "name": "LFM2.5 230M Chess",
+      "source": {
+        "type": "preset",
+        "manifestId": "lfm2.5-230m-chess"
+      },
+      "runtime": "wllama",
+      "chatTemplate": "none",
+      "contextLength": 256,
+      "protocol": "chess-tokens",
+      "sampling": {
+        "temperature": 0,
+        "top_p": 1,
+        "seed": 1,
+        "max_tokens": 1
+      },
+      "promptProfile": "chess-tokens-v1",
+      "moveModes": [
+        "constrained"
+      ],
+      "defaultMoveMode": "constrained"
     }
-  ]
+  ],
+  "defaultOpponent": "preset:lfm2.5-230m-chess"
 }

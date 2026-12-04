@@ -12,7 +12,8 @@ import { ROOT, loadJson, positions } from '../unit/fixtures';
 const manifest = loadJson<{ models: { id: string; file: string; ci: boolean }[] }>('scripts/model_manifest.json').models;
 // every preset whose pinned file is cached (all of them on the building host; the CI preset in CI, D1)
 const cached = new Set(manifest.filter((m) => existsSync(path.join(ROOT, '.cache/models', m.file))).map((m) => m.id));
-const profiles = loadJson<{ profiles: { id: string; contextLength: number; sampling: { max_tokens: number } }[] }>('config/models.json').profiles.filter((p) => cached.has(p.id));
+// chat presets only: chess-token presets read a fixed 80-token position, not a text prompt
+const profiles = loadJson<{ profiles: { id: string; contextLength: number; protocol?: string; sampling: { max_tokens: number } }[] }>('config/models.json').profiles.filter((p) => cached.has(p.id) && p.protocol !== 'chess-tokens');
 const live = positions.filter((p) => !p.outcome.over);
 const longHistory = Array.from({ length: 160 }, (_, i) => ['e4', 'e5', 'Nf3', 'Nc6', 'Bb5', 'a6', 'Ba4', 'Nf6'][i % 8]);
 
