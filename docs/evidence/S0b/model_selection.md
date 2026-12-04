@@ -1,6 +1,6 @@
 # S0b — default opponent, chosen by measurement again (A05, O01)
 
-Generated 2026-12-04T10:06:14.516Z from `artifacts/bench/S0/` and `artifacts/bench/S0b/` by `npx tsx tools/bench_select.ts --report`. Raw numbers: [eval/model_selection.json](eval/model_selection.json). Sample games: [pgn/](pgn/). The S0 report (prompt v1 only) stays in [../S0/model_selection.md](../S0/model_selection.md).
+Generated 2026-12-04T14:10:24.855Z from `artifacts/bench/S0/` and `artifacts/bench/S0b/` by `npx tsx tools/bench_select.ts --report`. Raw numbers: [eval/model_selection.json](eval/model_selection.json). Sample games: [pgn/](pgn/). The S0 report (prompt v1 only) stays in [../S0/model_selection.md](../S0/model_selection.md).
 
 ## Why S0b
 
@@ -29,10 +29,13 @@ Generated 2026-12-04T10:06:14.516Z from `artifacts/bench/S0/` and `artifacts/ben
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Qwen2.5 0.5B Instruct | v1 / listed (superseded) | 0.49B / 429 MB Q4_0 | 0-0-40, 0.0% | 0-0-10, 0.0% | 56.1% (98 turns) | 50 / 50 games | 9 | 4.7 s / 6.3 s | 25 | 1606 MB | superseded profile |
 | Qwen3 0.6B | v1 / listed (superseded) | 0.6B / 382 MB Q4_0 | 0-1-39, 1.3% | 0-0-10, 0.0% | 10.3% (555 turns) | 49 / 50 games | 27 | 7.1 s / 12.2 s | 31 | 2092 MB | superseded profile |
+| Qwen3 0.6B | v2 / listed | 0.6B / 382 MB Q4_0 | 0-5-5, 25.0% | 0-2-2, 25.0% | 2.5% (1125 turns) | 6 / 14 games | 166 | 8.6 s / 15.3 s | 33 | 2887 MB | partial sample (10 < 40 games): not eligible |
 | SmolLM2 360M Instruct | v1 / listed (superseded) | 0.36B / 230 MB Q4_0 | 0-0-40, 0.0% | 0-0-10, 0.0% | 38.2% (131 turns) | 50 / 50 games | 10 | 3.4 s / 4.6 s | 13 | 1404 MB | superseded profile |
 | Gemma 3 1B instruct | v1 / listed (superseded) | 1B / 722 MB Q4_0 | 0-0-40, 0.0% | 0-0-10, 0.0% | 62.7% (102 turns) | 50 / 50 games | 9 | 8.3 s / 17.1 s | 19 | 2381 MB | superseded profile |
 | Llama 3.2 1B Instruct | v1 / listed (superseded) | 1.24B / 773 MB Q4_0 | 0-0-4, 0.0% | – | 17.1% (129 turns) | 4 / 4 games | 69 | 15.5 s / 20.5 s | 23 | 2296 MB | outside D1 (host bench only) |
-| LFM2.5 230M Chess | chess-tokens-v1 / constrained | 0.23B / 172 MB Q5_K_M | 36-4-0, 95.0% | 8-2-0, 90.0% | 0.0% (2217 turns) | 0 / 70 games | 70 | 0.4 s / 0.5 s | NaN | 2808 MB | **meets** |
+| LFM2.5 230M Chess | chess-tokens-v1 / constrained | 0.23B / 172 MB Q5_K_M | 36-4-0, 95.0% | 8-2-0, 90.0% | 0 by construction (masked to legal moves; unmasked probe 30/30 legal) (2217 turns) | 0 / 70 games | 70 | 0.4 s / 0.5 s | 1 (move token) | 942 MB | **meets** |
+
+**Partial samples:** Qwen3 0.6B (v2, 10 games vs L0). With prompt v2 and resampled retries these games run to 100–200 plies at about 9 s per model move (p50 8.6 s) on this 4-core host (17–33 minutes per pair of games), so the run was stopped at this sample to keep the host free for the slice's tests. A sample under 40 games cannot meet the ship rule; the row shows how the fixes changed the chat models' play (compare its forfeits and game length with the superseded v1 row). The full 40-game run is part of the S4 tournament bench.
 
 **Outside D1:** Llama 3.2 1B Instruct (1.24B parameters) exceeds D1's 1B-parameter cap for a shipped default, so it is a host-bench candidate and not eligible to ship by default. Its games are long (it plays legal moves for 100+ plies before forfeiting), about 30 minutes per pair on this host, so its selection run was stopped after 4 games; the full run is part of the S4 tournament bench. Its row is partial and shown for information only.
 
@@ -42,6 +45,7 @@ Generated 2026-12-04T10:06:14.516Z from `artifacts/bench/S0/` and `artifacts/ben
 |---|---|---|---|---|---|
 | Qwen2.5 0.5B Instruct | 17 | 103 | 6 | 126 | 98 |
 | Qwen3 0.6B | 0 | 137 | 18 | 155 | 555 |
+| Qwen3 0.6B | 0 | 41 | 0 | 41 | 1125 |
 | SmolLM2 360M Instruct | 8 | 117 | 9 | 134 | 131 |
 | Gemma 3 1B instruct | 0 | 134 | 31 | 165 | 102 |
 | Llama 3.2 1B Instruct | 0 | 30 | 1 | 31 | 129 |
@@ -49,14 +53,15 @@ Generated 2026-12-04T10:06:14.516Z from `artifacts/bench/S0/` and `artifacts/ben
 
 ### How games ended
 
-| Model | checkmate | forfeit_illegal | stalemate | threefold_repetition |
-|---|---|---|---|---|
-| Qwen2.5 0.5B Instruct | 0 | 50 | 0 | 0 |
-| Qwen3 0.6B | 0 | 49 | 0 | 1 |
-| SmolLM2 360M Instruct | 0 | 50 | 0 | 0 |
-| Gemma 3 1B instruct | 0 | 50 | 0 | 0 |
-| Llama 3.2 1B Instruct | 0 | 4 | 0 | 0 |
-| LFM2.5 230M Chess | 52 | 0 | 3 | 15 |
+| Model | adjudication_max_plies | checkmate | forfeit_illegal | stalemate | threefold_repetition |
+|---|---|---|---|---|---|
+| Qwen2.5 0.5B Instruct | 0 | 0 | 50 | 0 | 0 |
+| Qwen3 0.6B | 0 | 0 | 49 | 0 | 1 |
+| Qwen3 0.6B | 7 | 1 | 6 | 0 | 0 |
+| SmolLM2 360M Instruct | 0 | 0 | 50 | 0 | 0 |
+| Gemma 3 1B instruct | 0 | 0 | 50 | 0 | 0 |
+| Llama 3.2 1B Instruct | 0 | 0 | 4 | 0 | 0 |
+| LFM2.5 230M Chess | 0 | 52 | 0 | 3 | 15 |
 
 ## Ladder ratings (relative to this app's ladder, L0 = 0, 95% CI)
 
@@ -64,15 +69,16 @@ Bradley–Terry fit over every bench game plus 240 ladder-vs-ladder anchor games
 
 | Player | Games | Opponents | Score | Rating | 95% CI |
 |---|---|---|---|---|---|
-| ladder:L0 | 324 | 9 | 56.9% | 0 | 0 … 0 |
-| ladder:L1 | 170 | 8 | 38.5% | 45 | -56 … 145 |
-| ladder:L2 | 130 | 4 | 66.5% | 541 | 387 … 696 |
-| ladder:L3 | 130 | 4 | 93.8% | 852 | 666 … 1039 |
+| ladder:L0 | 334 | 10 | 57.5% | 0 | 0 … 0 |
+| ladder:L1 | 174 | 9 | 39.4% | 43 | -56 … 141 |
+| ladder:L2 | 130 | 4 | 66.5% | 540 | 386 … 694 |
+| ladder:L3 | 130 | 4 | 93.8% | 851 | 666 … 1037 |
 | model:gemma3-1b@v1 | 50 | 2 | 0.0% | lost every game: below the ladder, unbounded | – |
-| model:lfm2.5-230m-chess@chess-tokens-v1 | 70 | 4 | 78.6% | 566 | 388 … 743 |
+| model:lfm2.5-230m-chess@chess-tokens-v1 | 70 | 4 | 78.6% | 565 | 388 … 742 |
 | model:llama3.2-1b@v1 | 4 | 1 | 0.0% | lost every game: below the ladder, unbounded | – |
 | model:qwen2.5-0.5b@v1 | 50 | 2 | 0.0% | lost every game: below the ladder, unbounded | – |
-| model:qwen3-0.6b@v1 | 50 | 2 | 1.0% | -790 | -1274 … -306 |
+| model:qwen3-0.6b@v1 | 50 | 2 | 1.0% | -790 | -1275 … -306 |
+| model:qwen3-0.6b@v2 | 14 | 2 | 25.0% | hidden (below minimum) | – |
 | model:smollm2-360m@v1 | 50 | 2 | 0.0% | lost every game: below the ladder, unbounded | – |
 
 ## What this does and does not show

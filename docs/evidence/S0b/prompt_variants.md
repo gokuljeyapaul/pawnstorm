@@ -36,7 +36,12 @@ Even when the mating move is in the list and the prompt says "a move ending in #
 
 ## Qwen3 thinking mode
 
-THINKING_RESULT
+Qwen3 can reason before it answers (`enable_thinking`). `tools/probe_prompt.ts --set mid --limit 3 --variants v4think` measured it on the first 3 middlegame positions, allowing 1,024 tokens per reply and up to 3 attempts per position ([eval/prompt_variants_think.json](eval/prompt_variants_think.json)).
+
+- All **9 / 9** attempts were still inside `<think>` when they reached the 1,024-token limit, so no move came out (0 / 3 positions with a legal move).
+- It took **905 s per position** on this host's CPU, about 5 minutes per attempt.
+
+A move that takes 15 minutes and still doesn't come is not playable in a browser. Thinking mode was not pursued, and the chat profiles keep `enable_thinking: false`.
 
 ## Chess-token protocol layout (LFM2.5-230M-Chess)
 

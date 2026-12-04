@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T10:06:14.516Z",
+ "generated": "2026-12-04T14:10:24.855Z",
  "host": {
   "os": "Linux 6.18.44-fc-v1252",
   "cpus": 4,
@@ -135,6 +135,65 @@
    "attempt_latency_ms_p50": 6783.970000000671,
    "completion_tokens_avg": 31.3267776096823,
    "prompt_tokens_avg": 522.9288956127081,
+   "within_d1": true,
+   "meets_ship_rule": false
+  },
+  {
+   "id": "qwen3-0.6b",
+   "name": "Qwen3 0.6B",
+   "prompt_profile": "v2",
+   "move_mode": "listed",
+   "current": true,
+   "bench_dir": "artifacts/bench/S0b",
+   "params_b": 0.6,
+   "quant": "Q4_0",
+   "file_mb": 382,
+   "license": "Apache-2.0",
+   "threads": 4,
+   "multithread": true,
+   "cross_origin_isolated": true,
+   "load_ms": 15173,
+   "peak_rss_mb": 2887,
+   "overall": {
+    "games": 14,
+    "wins": 0,
+    "draws": 7,
+    "losses": 7,
+    "score": 0.25
+   },
+   "vs_L0": {
+    "games": 10,
+    "wins": 0,
+    "draws": 5,
+    "losses": 5,
+    "score": 0.25
+   },
+   "vs_L1": {
+    "games": 4,
+    "wins": 0,
+    "draws": 2,
+    "losses": 2,
+    "score": 0.25
+   },
+   "model_turns": 1125,
+   "illegal_before_retries": 0.024888888888888887,
+   "illegal_replies_total": 41,
+   "forfeits": 6,
+   "forfeit_rate_per_game": 0.42857142857142855,
+   "error_kinds": {
+    "illegal": 41
+   },
+   "terminations": {
+    "forfeit_illegal": 6,
+    "adjudication_max_plies": 7,
+    "checkmate": 1
+   },
+   "avg_plies": 166,
+   "latency_ms_p50": 8640,
+   "latency_ms_p95": 15283,
+   "attempt_latency_ms_p50": 8453.415000000969,
+   "completion_tokens_avg": 32.779310344827586,
+   "prompt_tokens_avg": 752.5405172413793,
    "within_d1": true,
    "meets_ship_rule": false
   },
@@ -327,8 +386,8 @@
    "threads": 4,
    "multithread": true,
    "cross_origin_isolated": true,
-   "load_ms": 3359,
-   "peak_rss_mb": 2808,
+   "load_ms": 3418,
+   "peak_rss_mb": 942,
    "overall": {
     "games": 70,
     "wins": 46,
@@ -374,9 +433,9 @@
  "ratings": [
   {
    "player": "ladder:L0",
-   "games": 324,
-   "opponents": 9,
-   "score": 0.5694444444444444,
+   "games": 334,
+   "opponents": 10,
+   "score": 0.5748502994011976,
    "shown": true,
    "rating": 0,
    "ci95": [
@@ -387,14 +446,14 @@
   },
   {
    "player": "ladder:L1",
-   "games": 170,
-   "opponents": 8,
-   "score": 0.38529411764705884,
+   "games": 174,
+   "opponents": 9,
+   "score": 0.3936781609195402,
    "shown": true,
-   "rating": 44.67839388060495,
+   "rating": 42.73131293663066,
    "ci95": [
-    -56.088537416028124,
-    145.44532517723803
+    -55.826201267175634,
+    141.28882714043695
    ]
   },
   {
@@ -403,10 +462,10 @@
    "opponents": 4,
    "score": 0.6653846153846154,
    "shown": true,
-   "rating": 541.2674128888416,
+   "rating": 540.3181726335507,
    "ci95": [
-    386.95378460522227,
-    695.5810411724609
+    386.4035966026846,
+    694.2327486644168
    ]
   },
   {
@@ -415,10 +474,10 @@
    "opponents": 4,
    "score": 0.9384615384615385,
    "shown": true,
-   "rating": 852.4089984278896,
+   "rating": 851.4777798897475,
    "ci95": [
-    666.146481695087,
-    1038.6715151606923
+    665.5391871487222,
+    1037.4163726307727
    ]
   },
   {
@@ -437,10 +496,10 @@
    "opponents": 4,
    "score": 0.7857142857142857,
    "shown": true,
-   "rating": 565.6059075027089,
+   "rating": 564.8199379297093,
    "ci95": [
-    388.3116299909027,
-    742.900185014515
+    387.84133125565455,
+    741.7985446037642
    ]
   },
   {
@@ -469,10 +528,22 @@
    "opponents": 2,
    "score": 0.01,
    "shown": true,
-   "rating": -790.175008510204,
+   "rating": -790.49314234263,
    "ci95": [
-    -1274.4210766453023,
-    -305.9289403751056
+    -1274.7304080184076,
+    -306.25587666685226
+   ]
+  },
+  {
+   "player": "model:qwen3-0.6b@v2",
+   "games": 14,
+   "opponents": 2,
+   "score": 0.25,
+   "shown": false,
+   "rating": -179.18004832104162,
+   "ci95": [
+    -391.12199063710244,
+    32.76189399501919
    ]
   },
   {

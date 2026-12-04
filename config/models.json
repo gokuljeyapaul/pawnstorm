@@ -153,5 +153,6 @@
       ],
       "defaultMoveMode": "constrained"
     }
-  ]
+  ],
+  "defaultOpponent": "preset:lfm2.5-230m-chess"
 }
