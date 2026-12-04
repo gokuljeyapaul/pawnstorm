@@ -1,0 +1,90 @@
+{
+ "generated": "2026-12-04T20:40:55.886Z",
+ "learner_setup": {
+  "blunderRate": 0.1,
+  "followProb": 1,
+  "opponent": "L2",
+  "maxPlies": 160,
+  "seed": 3
+ },
+ "ship_rule": {
+  "verifiedRate": 0.95,
+  "deltaPp": 10
+ },
+ "rows": [
+  {
+   "coach": "none",
+   "within_d1": true,
+   "fixtures": null,
+   "learner": {
+    "games": 40,
+    "score": 0,
+    "pct": 0,
+    "ci95": [
+     0,
+     0.08762453925039232
+    ],
+    "hints": 0,
+    "coach_hints": 0,
+    "fallbacks": 0,
+    "followed": 0,
+    "blunders": 61,
+    "plies": 1300
+   }
+  },
+  {
+   "coach": "rules",
+   "within_d1": true,
+   "fixtures": null,
+   "learner": {
+    "games": 40,
+    "score": 9.5,
+    "pct": 0.2375,
+    "ci95": [
+     0.13244941025968585,
+     0.3885534728467702
+    ],
+    "hints": 783,
+    "coach_hints": 0,
+    "fallbacks": 0,
+    "followed": 783,
+    "blunders": 79,
+    "plies": 1578
+   }
+  },
+  {
+   "coach": "lfm2.5-230m-chess",
+   "within_d1": true,
+   "fixtures": null,
+   "learner": {
+    "games": 26,
+    "score": 1.5,
+    "pct": 0.057692307692307696,
+    "ci95": [
+     0.013436316487399055,
+     0.21582752995515098
+    ],
+    "hints": 470,
+    "coach_hints": 470,
+    "fallbacks": 0,
+    "followed": 470,
+    "blunders": 46,
+    "plies": 952
+   }
+  }
+ ],
+ "decisions": [
+  {
+   "coach": "lfm2.5-230m-chess",
+   "within_d1": true,
+   "verified_rate": null,
+   "rule_a": false,
+   "learner_games": 26,
+   "delta_pp": 5.769230769230769,
+   "rules_delta_pp": 23.75,
+   "rule_b": false,
+   "ships": false
+  }
+ ],
+ "default_coach": "rules"
+}
