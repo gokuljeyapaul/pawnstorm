@@ -781,3 +781,31 @@ Running 5 tests using 1 worker
     [chromium] › tests/e2e/models.spec.ts:144:1 › A12 refusals from a local file: not a GGUF file, and a file cut short 
     [chromium] › tests/e2e/models.spec.ts:164:3 › A14 local model server › A14 a local OpenAI-compatible server (real pinned GGUF) plays a game through the endpoint adapter; public addresses are refused before any request 
 exit_code=1
+
+# S2 RED (session fails closed when a model runtime throws): npx vitest run --project fast tests/unit/session.test.ts — 2026-12-04T18:49:43Z
+   ❯ app session (8)
+     × a model whose runtime fails (a server that went away) stops the game with a message; no move is made up 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |fast| tests/unit/session.test.ts > app session > a model whose runtime fails (a server that went away) stops the game with a message; no move is made up
+Error: Can't reach the model server at http://127.0.0.1:9/v1: Failed to fetch
+ ❯ Object.propose tests/unit/session.test.ts:102:110
+    100|
+    101|   it('a model whose runtime fails (a server that went away) stops the …
+    102|     const broken: Player = { id: 'broken', kind: 'model', metadata: ()…
+       |                                                                                                              ^
+    103|     const s = new Session({ white: human, black: bot(broken) });
+    104|     const done = s.run();
+ ❯ Session.run src/app/session.ts:84:35
+ ❯ tests/unit/session.test.ts:107:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  18:49:43
+   Duration  6.51s (tests 98%, transform 1%)
+
+exit_code=1

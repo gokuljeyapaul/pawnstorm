@@ -1,12 +1,14 @@
 // The game screen, in two shapes: play (you against a model) and watch (model against model).
-// Routes: #/play?opponent=preset:<id>[&human=b][&fen=…][&moves=a,b,c]
-//         #/watch?white=preset:<id>&black=preset:<id>[&speed=slow|normal|fast][&fen=…]
+// Routes: #/play?opponent=<seat>[&human=b][&fen=…][&moves=a,b,c]
+//         #/watch?white=<seat>&black=<seat>[&speed=slow|normal|fast][&fen=…]
+// A seat is preset:<id>, user:<id> (a model the user added) or ladder:L0..L3 (see seats.ts).
 import copy from '../copy.json';
 import { Board } from '../game/rules';
 import type { Color } from '../game/types';
 import { toPgn } from '../game/pgn';
-import { DEFAULT_OPPONENT, deviceString, makePresetPlayer } from '../players/preset';
-import { loadPreset, ModelLoadError, type LoadProgress } from './models';
+import { DEFAULT_OPPONENT } from '../players/preset';
+import { ModelLoadError, type LoadProgress } from './models';
+import { loadSeat, seatLabel, type LoadedSeat } from './seats';
 import { createBoard } from './board';
 import { Session, SPEEDS, type Seat, type Speed } from './session';
 import { button, fill, h } from './dom';
@@ -21,7 +23,7 @@ export function gameView(mode: Mode, params: URLSearchParams): { el: HTMLElement
   const specs: Record<Color, string> = mode === 'play'
     ? (human === 'w' ? { w: 'human', b: params.get('opponent') ?? DEFAULT_OPPONENT } : { w: params.get('opponent') ?? DEFAULT_OPPONENT, b: 'human' })
     : { w: params.get('white') ?? DEFAULT_OPPONENT, b: params.get('black') ?? DEFAULT_OPPONENT };
-  const label = (s: string) => (s === 'human' ? copy.game.you : s.replace(/^preset:/, ''));
+  const label = (s: string) => seatLabel(s, copy.game.you);
 
   const root = h('section', { class: 'game' });
   const title = h('h1', {}, mode === 'play'
@@ -78,11 +80,11 @@ export function gameView(mode: Mode, params: URLSearchParams): { el: HTMLElement
     const plies = s ? s.moves.filter((m) => m.by !== 'opening').length : 0;
     board.render({ grid: b.grid(), fen: b.fen(), plies, turn: b.turn(), interactive: !!s && s.status === 'human', lastMove: last?.uci, check: b.inCheck() ? kingSquare(b) : null });
     if (!s) return;
-    const turnAttr = s.status === 'human' ? 'human' : s.status === 'thinking' ? 'model' : s.status === 'paused' ? 'paused' : s.status === 'over' ? 'over' : 'ready';
+    const turnAttr = s.status === 'human' ? 'human' : s.status === 'thinking' ? 'model' : s.status === 'paused' ? 'paused' : s.status === 'over' ? 'over' : s.status === 'error' ? 'error' : 'ready';
     status.dataset.turn = turnAttr;
     status.textContent = s.status === 'human' ? copy.game.your_turn : s.status === 'thinking' ? copy.game.thinking : s.status === 'paused' ? copy.game.paused : s.status === 'idle' ? copy.game.ready_watch : '';
     const n = s.lastNotice;
-    notice.textContent = n?.kind === 'illegal' ? copy.game.illegal : n?.kind === 'draw_accepted' ? copy.game.draw_accepted : n?.kind === 'draw_declined' ? copy.game.draw_declined : '';
+    notice.textContent = n?.kind === 'model_error' ? fill(copy.game.load_failed, { why: n.detail }) : n?.kind === 'illegal' ? copy.game.illegal : n?.kind === 'draw_accepted' ? copy.game.draw_accepted : n?.kind === 'draw_declined' ? copy.game.draw_declined : '';
     if (s.over && s.termination !== 'none') {
       result.hidden = false;
       result.dataset.result = s.result;
@@ -131,15 +133,16 @@ export function gameView(mode: Mode, params: URLSearchParams): { el: HTMLElement
 
   async function start() {
     render();
-    const ids = [...new Set(Object.values(specs).filter((s) => s !== 'human').map((s) => s.replace(/^preset:/, '')))];
-    const runtimes = new Map<string, Awaited<ReturnType<typeof loadPreset>>>();
+    const specsUsed = [...new Set(Object.values(specs).filter((s) => s !== 'human'))];
+    const seats = new Map<string, LoadedSeat>();
     try {
-      for (const id of ids) {
+      for (const spec of specsUsed) {
+        const name = label(spec);
         const progress = (p: LoadProgress) => {
           if (disposed) return;
-          status.textContent = p.phase === 'download' ? fill(copy.game.loading_model, { model: id, pct: Math.floor((100 * p.loaded) / Math.max(1, p.total)) }) : p.phase === 'verify' ? copy.game.verifying : fill(copy.game.starting, { model: id });
+          status.textContent = p.phase === 'download' ? fill(copy.game.loading_model, { model: name, pct: Math.floor((100 * p.loaded) / Math.max(1, p.total)) }) : p.phase === 'verify' ? copy.game.verifying : fill(copy.game.starting, { model: name });
         };
-        runtimes.set(id, await loadPreset(id, progress));
+        seats.set(spec, await loadSeat(spec, progress));
       }
     } catch (e) {
       if (disposed) return;
@@ -149,15 +152,13 @@ export function gameView(mode: Mode, params: URLSearchParams): { el: HTMLElement
       return;
     }
     if (disposed) return;
-    const seat = (spec: string, seed: number): Seat => {
-      if (spec === 'human') return { kind: 'human' };
-      const { preset, runtime } = runtimes.get(spec.replace(/^preset:/, ''))!;
-      return { kind: 'player', player: makePresetPlayer(preset, runtime, { policy: 'casual', appVersion: __APP_VERSION__, device: deviceString(), seed }) };
-    };
-    const first = runtimes.values().next().value;
-    const n = first?.runtime.info().threads ?? 1;
-    threads.dataset.threads = String(n);
-    threads.textContent = n > 1 ? fill(copy.game.threads_many, { n }) : copy.game.threads_one;
+    const seat = (spec: string, seed: number): Seat => (spec === 'human' ? { kind: 'human' } : { kind: 'player', player: seats.get(spec)!.make(seed) });
+    const counted = [...seats.values()].map((x) => x.threads).filter((x): x is number => x !== null);
+    if (counted.length) {
+      const n = counted[0];
+      threads.dataset.threads = String(n);
+      threads.textContent = n > 1 ? fill(copy.game.threads_many, { n }) : copy.game.threads_one;
+    }
     const seed = Number(params.get('seed') ?? Date.now() % 100000);
     session = new Session({ white: seat(specs.w, seed), black: seat(specs.b, seed + 500), startFen: fen, moves, speed, onChange: render });
     if (mode === 'play') void session.run();
