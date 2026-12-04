@@ -35,4 +35,10 @@ test(`A04 arena: preset:${ciModel.id} vs ladder:L1, capped at 20 plies, every mo
   expect(Number(g.metadata.white.threads)).toBeGreaterThanOrEqual(1);
   const modelMoves = g.moves.filter((m) => m.by === 'white');
   for (const m of modelMoves) expect(m.attempts?.length ?? 0).toBeGreaterThanOrEqual(1);
+  if (g.metadata.white.move_mode === 'constrained') {
+    // the chess-token model's own evaluation is read each turn (not a fixed fallback): it changes over the game
+    const values = new Set(modelMoves.map((m) => m.attempts?.[0]?.raw.match(/<v:(\d+)>/)?.[1]));
+    expect(values.has(undefined), 'every model move records its value token').toBe(false);
+    expect(values.size, `values read: ${[...values].join(',')}`).toBeGreaterThan(1);
+  }
 });

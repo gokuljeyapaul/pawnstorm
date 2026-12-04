@@ -34,7 +34,8 @@ describe('A04 chess-token encoding', () => {
 });
 
 // A scripted runtime: token ids are positions in a fake vocabulary; the "model" prefers the
-// highest-ranked token in `preference` that survives the logit bias.
+// highest-ranked token in `preference` that survives the logit bias. Like llama.cpp, it reports
+// the chosen token's id only when logprobs were requested.
 function fakeRuntime(preference: (prompt: string) => string[]) {
   const vocab: string[] = [];
   const id = (t: string) => { let i = vocab.indexOf(t); if (i < 0) { vocab.push(t); i = vocab.length - 1; } return i + 1000; };
@@ -46,7 +47,7 @@ function fakeRuntime(preference: (prompt: string) => string[]) {
       calls.push({ prompt, bias: o.logit_bias });
       const pref = preference(prompt).map(id);
       const pick = o.logit_bias ? pref.find((p) => String(p) in o.logit_bias!) ?? pref[0] : pref[0];
-      return { logprobs: { content: [{ id: pick, top_logprobs: [{ id: pick, logprob: -0.1 }] }] }, latencyMs: 1 };
+      return { logprobs: o.logprobs ? { content: [{ id: pick, top_logprobs: [{ id: pick, logprob: -0.1 }] }] } : null, latencyMs: 1 };
     },
   };
   return { rt, calls };

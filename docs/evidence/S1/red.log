@@ -520,3 +520,83 @@ Running 26 tests using 1 worker
     [chromium] › tests/e2e/watch.spec.ts:35:1 › A09 watch: a chat model explains its moves, and a fallback move after illegal replies is visibly flagged 
   9 passed (47.3m)
 exit=1
+# RED (chess-token value read): npx vitest run --project fast tests/unit/chess-tokens.test.ts — 2026-12-04T14:52:15Z — 538535f (+ working tree)
+# Found in the S1 owner screenshots: every LFM move read 'about 51%' (the fallback <v:32>). The fake runtime now returns token ids only when logprobs are requested, as llama.cpp does.
+
+ RUN  v5.1.2 /home/user/pawnstorm-s1
+
+ ❯ |fast| tests/unit/chess-tokens.test.ts (5 tests | 1 failed) 37ms
+   ❯ A04 chess-token player plays only legal moves (constrained) (3)
+     × asks for the value, then the move with every legal move token (and only those) boosted 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |fast| tests/unit/chess-tokens.test.ts > A04 chess-token player plays only legal moves (constrained) > asks for the value, then the move with every legal move token (and only those) boosted
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/unit/chess-tokens.test.ts:64:60
+     62|     expect(p.san).toBe('Nf3');
+     63|     expect(calls).toHaveLength(2);
+     64|     expect(calls[1].prompt.endsWith('<v:40><|bestmove|>')).toBe(true);
+       |                                                            ^
+     65|     expect(Object.keys(calls[1].bias!)).toHaveLength(20);
+     66|     expect(p.reason).toMatch(/63%/); // <v:40> = win probability in [4…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  14:52:15
+   Duration  188ms (transform 42%, tests 38%, import 18%, worker 2%)
+
+exit_code=1
+
+# RED (real model, value read): npx playwright test tests/e2e/arena.spec.ts — 2026-12-04T14:53:20Z — without the fix in src/players/chess-tokens.ts
+[arena] g0 ply 9 white cxb5 764ms tries=1
+[arena] g0 ply 10 black Rxa2 1ms tries=0
+[arena] g0 ply 11 white Rxa2 755ms tries=1
+[arena] g0 ply 12 black h5 1ms tries=0
+[arena] g0 ply 13 white bxc6 761ms tries=1
+[arena] g0 ply 14 black dxc6 1ms tries=0
+[arena] g0 ply 15 white d4 787ms tries=1
+[arena] g0 ply 16 black Qxd4 2ms tries=0
+[arena] g0 ply 17 white Nxd4 776ms tries=1
+[arena] g0 ply 18 black exd4 1ms tries=0
+[arena] g0 ply 19 white Qxd4 745ms tries=1
+[arena] g0 ply 20 black f6 1ms tries=0
+[arena] g0 ply 20 black f6 1ms tries=0
+[arena] game 1/1 model:lfm2.5-230m-chess vs ladder:L1: 1/2-1/2 (adjudication_max_plies, 20 plies)
+
+  ✘  1 [chromium] › tests/e2e/arena.spec.ts:17:1 › A04 arena: preset:lfm2.5-230m-chess vs ladder:L1, capped at 20 plies, every move legal, D10 metadata (8.0s)
+
+
+  1) [chromium] › tests/e2e/arena.spec.ts:17:1 › A04 arena: preset:lfm2.5-230m-chess vs ladder:L1, capped at 20 plies, every move legal, D10 metadata 
+
+    Error: values read: 32
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 1
+    Received:   1
+
+      40 |     const values = new Set(modelMoves.map((m) => m.attempts?.[0]?.raw.match(/<v:(\d+)>/)?.[1]));
+      41 |     expect(values.has(undefined), 'every model move records its value token').toBe(false);
+    > 42 |     expect(values.size, `values read: ${[...values].join(',')}`).toBeGreaterThan(1);
+         |                                                                  ^
+      43 |   }
+      44 | });
+      45 |
+        at /home/user/pawnstorm-s1/tests/e2e/arena.spec.ts:42:66
+
+    Error Context: test-results/arena-A04-arena-preset-lfm-967f1-ery-move-legal-D10-metadata-chromium/error-context.md
+
+  1 failed
+    [chromium] › tests/e2e/arena.spec.ts:17:1 › A04 arena: preset:lfm2.5-230m-chess vs ladder:L1, capped at 20 plies, every move legal, D10 metadata 
+exit_code=1
