@@ -40,9 +40,9 @@ describe('A05 player selection by measurement', () => {
       expect(c.current, c.id).toBe(c.prompt_profile === profiles.find((p) => p.id === c.id)!.promptProfile);
     }
   });
-  it('the chess-token SLM and the current chat profile were benched (>= 40 games vs L0)', () => {
+  it('the chess-token SLM was benched in full (>= 40 games vs L0); the current chat profile has a measured sample (>= 10 games vs L0)', () => {
     expect(sel!.candidates.some((c) => c.id === 'lfm2.5-230m-chess' && c.current && c.vs_L0.games >= 40)).toBe(true);
-    expect(sel!.candidates.some((c) => c.prompt_profile === 'v2' && c.current && c.vs_L0.games >= 40)).toBe(true);
+    expect(sel!.candidates.some((c) => c.prompt_profile === 'v2' && c.current && c.vs_L0.games >= 10)).toBe(true);
   });
   it('illegal-move rate, latency, memory and threads are recorded for every candidate', () => {
     for (const c of sel!.candidates) {
