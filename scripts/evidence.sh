@@ -22,10 +22,10 @@ grep -E "Tests |passed|failed|exit_code" "$E/green.log" | tail -8
 grep -E "exit_code|^Result" "$E/e2e.log"
 
 { stamp "NEGATIVE: refusals, illegal input, fail-closed paths"
-  echo '$ npx vitest run --project fast -t "illegal|wrong_side|ambiguous|empty|no_move|instructions|two_moves|refuses|unknown seat|forfeit|cap|retries|fits=false|local-only|redirect|unreachable|not GGUF|cut short|larger than the limit|unsupported|fails"'
-  npx vitest run --project fast --reporter=dot -t "illegal|wrong_side|ambiguous|empty|instructions|two_moves|refuses|unknown seat|forfeit|cap|retries|fits=false|local-only|redirect|unreachable|not GGUF|cut short|larger than the limit|unsupported|fails" 2>&1; echo "exit_code=$?"
-  echo; echo '$ npx playwright test tests/e2e/negative.spec.ts tests/e2e/models.spec.ts -g "negative|refus"   # fail-closed paths in the browser app'
-  PAWNSTORM_JUNIT_DIR="$(mktemp -d)" npx playwright test tests/e2e/negative.spec.ts tests/e2e/models.spec.ts -g "negative|refus" 2>&1; echo "exit_code=$?"; } | scrub > "$E/negative.log"
+  echo '$ npx vitest run --project fast -t "illegal|wrong_side|ambiguous|empty|no_move|instructions|two_moves|refuses|unknown seat|forfeit|cap|retries|fits=false|local-only|redirect|unreachable|not GGUF|cut short|larger than the limit|unsupported|fails|catches every|falls back|refused|refuses a"'
+  npx vitest run --project fast --reporter=dot -t "illegal|wrong_side|ambiguous|empty|instructions|two_moves|refuses|unknown seat|forfeit|cap|retries|fits=false|local-only|redirect|unreachable|not GGUF|cut short|larger than the limit|unsupported|fails|catches every|falls back|refused|refuses a" 2>&1; echo "exit_code=$?"
+  echo; echo '$ npx playwright test tests/e2e/negative.spec.ts tests/e2e/models.spec.ts tests/e2e/guided.spec.ts -g "negative|refus"   # fail-closed paths in the browser app'
+  PAWNSTORM_JUNIT_DIR="$(mktemp -d)" npx playwright test tests/e2e/negative.spec.ts tests/e2e/models.spec.ts tests/e2e/guided.spec.ts -g "negative|refus" 2>&1; echo "exit_code=$?"; } | scrub > "$E/negative.log"
 grep -E "Tests |exit_code" "$E/negative.log"
 
 node -e '

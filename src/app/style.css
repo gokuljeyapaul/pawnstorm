@@ -82,3 +82,8 @@ button:disabled { opacity: 0.5; cursor: default; }
 .badge.unverified { outline: 1px solid var(--accent); }
 .notice.error:empty, .models .status:empty { display: none; }
 fieldset.plain { border: 0; padding: 0; margin: 0; min-width: 0; }
+
+/* guided mode: the coach panel (plain until the UI/UX slice, S6) */
+.coach-panel { display: grid; gap: calc(2 * var(--s)); margin: calc(2 * var(--s)) 0; }
+.coach-panel .hint p { margin: 0 0 var(--s); }
+.coach-panel .hint-level { font-weight: 600; }

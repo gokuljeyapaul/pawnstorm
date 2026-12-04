@@ -19,6 +19,8 @@ export interface SessionOptions {
   moves?: string[];
   speed?: Speed;
   maxPlies?: number;
+  /** extra run metadata recorded with the game (for example the coach in guided mode) */
+  runMeta?: Record<string, string | number | boolean>;
   onChange?: (s: Session) => void;
 }
 
@@ -35,6 +37,7 @@ export class Session {
   speed: Speed;
   lastNotice: { kind: 'illegal' | 'draw_declined' | 'draw_accepted' | 'thinking'; text?: string } | { kind: 'model_error'; detail: string } | null = null;
   private readonly maxPlies: number;
+  private readonly runMeta: Record<string, string | number | boolean>;
   private readonly onChange: (s: Session) => void;
   private waitingHuman: ((m: HumanMove) => void) | null = null;
   private paused = false;
@@ -47,6 +50,7 @@ export class Session {
     this.seats = { w: o.white, b: o.black };
     this.speed = o.speed ?? 'normal';
     this.maxPlies = o.maxPlies ?? 400;
+    this.runMeta = o.runMeta ?? {};
     this.onChange = o.onChange ?? (() => {});
     this.board = new Board(this.startFen);
     for (const m of o.moves ?? []) {
@@ -171,7 +175,7 @@ export class Session {
   toRecord(): GameRecord {
     const meta = (s: Seat) => (s.kind === 'human' ? { player: 'human' } : s.player.metadata());
     const id = (s: Seat) => (s.kind === 'human' ? 'human' : s.player.id);
-    return { white: id(this.seats.w), black: id(this.seats.b), startFen: this.startFen, moves: this.moves, result: this.result, termination: this.termination, metadata: { white: meta(this.seats.w), black: meta(this.seats.b), run: { app_version: __APP_VERSION__ } } };
+    return { white: id(this.seats.w), black: id(this.seats.b), startFen: this.startFen, moves: this.moves, result: this.result, termination: this.termination, metadata: { white: meta(this.seats.w), black: meta(this.seats.b), run: { app_version: __APP_VERSION__, ...this.runMeta } } };
   }
 
   private async gate(): Promise<void> {

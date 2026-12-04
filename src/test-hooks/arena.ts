@@ -13,6 +13,10 @@ import { getPreset, makePresetPlayer, deviceString as device } from '../players/
 import type { ChatMessage } from '../players/prompt';
 import type { Player } from '../players/types';
 import { WllamaRuntime } from '../runtimes/wllama';
+import { Board } from '../game/rules';
+import { COACH_SAMPLING, modelCoach, moveCoach, rulesCoach, type Coach } from '../coach/coach';
+import { ladderMove } from '../players/ladder';
+import { makeRng, pick } from '../util/rng';
 
 interface Profile { id: string; name: string; contextLength: number; protocol?: 'chat' | 'chess-tokens'; sampling: { temperature: number; top_p: number; seed: number; max_tokens: number }; chatTemplateKwargs?: Record<string, unknown>; }
 interface ManifestModel { id: string; name: string; file: string; sha256: string; quant: string; }
@@ -113,6 +117,83 @@ async function clearOpfs() {
   } catch { /* no OPFS */ }
 }
 
+// ---- coach bench (A18): the same coach code as guided mode, on fixture positions and in games
+async function coachFor(spec: string, threads?: number): Promise<Coach> {
+  if (spec === 'rules') return rulesCoach('rules');
+  const id = spec.replace(/^preset:/, '');
+  await load(id, { threads });
+  const prof = profiles.find((p) => p.id === id)!;
+  if (prof.protocol === 'chess-tokens') return moveCoach(spec, id, makePresetPlayer(getPreset(id)!, loaded.get(id)!, { policy: 'casual', appVersion: __APP_VERSION__, device: device(), seed: 1 }));
+  return modelCoach(spec, id, loaded.get(id)!, { sampling: COACH_SAMPLING, timeoutMs: limits.answerTimeoutMs });
+}
+
+interface FixtureItem { id: string; fen: string; last: { uci: string; san: string } | null }
+async function coachFixtureHints(spec: string, items: FixtureItem[], levels: (1 | 2 | 3)[], threads?: number) {
+  const coach = await coachFor(spec, threads);
+  const out = [];
+  for (const it of items) {
+    for (const level of levels) {
+      const t0 = performance.now();
+      const s = await coach.hint(it.fen, [], level, it.last);
+      out.push({ id: it.id, level, source: s.source, problems: s.problems, text: s.text, move: s.move ?? null, raw: s.raw ?? null, ms: Math.round(performance.now() - t0) });
+    }
+    console.log(`[coach] ${spec} ${it.id} done`);
+  }
+  return out;
+}
+
+export interface LearnerConfig { coach: string; games: number; seed: number; maxPlies: number; followProb: number; blunderRate: number; opponent: LadderLevel; openings: { id: string; moves: string[] }[]; threads?: number; from?: number }
+/**
+ * The simulated learner (plan "Coach (S3)"): L1 that plays a random legal move at `blunderRate`,
+ * asks for a level-3 hint every turn and plays the hinted move with probability `followProb`.
+ * The random draws are taken every turn in every condition, so conditions stay paired.
+ */
+async function learnerGames(cfg: LearnerConfig) {
+  const coach = cfg.coach === 'none' ? null : await coachFor(cfg.coach, cfg.threads);
+  const out = [];
+  for (let g = cfg.from ?? 0; g < cfg.games; g++) {
+    const learner = g % 2 === 0 ? 'w' : 'b';
+    const b = new Board();
+    const opening = cfg.openings[Math.floor(g / 2) % cfg.openings.length];
+    for (const m of opening?.moves ?? []) b.play(m);
+    const rng = makeRng(cfg.seed * 1000 + g);
+    const opp = makeRng(cfg.seed * 1000 + g + 500);
+    let lastMove: { uci: string; san: string } | null = null;
+    let plies = 0; let hints = 0; let coachHints = 0; let fallbacks = 0; let followed = 0; let blunders = 0;
+    const t0 = performance.now();
+    while (!b.outcome().over && plies < cfg.maxPlies) {
+      const fen = b.fen();
+      let move: string;
+      if (b.turn() === learner) {
+        const blunder = rng() < cfg.blunderRate;
+        const own = blunder ? pick(rng, b.legal()).uci : ladderMove('L1', fen, rng);
+        const follow = rng() < cfg.followProb;
+        move = own;
+        if (blunder) blunders++;
+        if (coach) {
+          const h = await coach.hint(fen, b.history(), 3, lastMove);
+          hints++;
+          if (h.source === 'coach') coachHints++;
+          if (h.source === 'fallback') fallbacks++;
+          if (follow && h.move) { move = h.move; followed++; }
+        }
+      } else {
+        move = ladderMove(cfg.opponent, fen, opp);
+      }
+      const mv = b.play(move);
+      if (!mv) throw new Error(`game ${g}: ${move} is not legal in ${fen}`);
+      lastMove = mv;
+      plies++;
+    }
+    const o = b.outcome();
+    const result = o.over ? o.result : '1/2-1/2';
+    const score = result === '1/2-1/2' ? 0.5 : (result === '1-0') === (learner === 'w') ? 1 : 0;
+    out.push({ g, learner, opening: opening?.id, result, termination: o.over ? o.termination : 'adjudication_max_plies', plies, score, hints, coachHints, fallbacks, followed, blunders, ms: Math.round(performance.now() - t0) });
+    console.log(`[learner] ${cfg.coach} g${g} learner=${learner} ${result} score=${score} plies=${plies} hints=${hints} coach=${coachHints} fallback=${fallbacks}`);
+  }
+  return out;
+}
+
 declare global { interface Window { __pawnstorm: unknown } }
-window.__pawnstorm = { ready: true, load, loadFile, complete, tokenizeRaw, timed, playGames, countTokens, templatedTokens, chat, unload, device };
+window.__pawnstorm = { ready: true, load, loadFile, complete, tokenizeRaw, timed, playGames, countTokens, templatedTokens, chat, unload, device, coachFixtureHints, learnerGames };
 void clearOpfs().then(() => { document.body.dataset.ready = '1'; });

@@ -334,3 +334,20 @@ exit_code=1
     [chromium] › tests/e2e/guided.spec.ts:58:1 › A17 guided: a blunder is flagged after your move, naming the piece left hanging, and undo takes it back 
     [chromium] › tests/e2e/guided.spec.ts:75:1 › A17 guided: with the rule-based coach, hints keep to their level and a sound move is not flagged 
 exit_code=1
+
+# S3 RED (A18): npx vitest run --project fast tests/unit/coach-selection.test.ts — 2026-12-04T20:36:10Z — before the coach bench has produced docs/evidence/S3/eval/coach_eval.json or any recorded coach replies
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |fast| tests/unit/coach-selection.test.ts > A18 coach selection by measurement > the bench evaluation is committed
+AssertionError: docs/evidence/S3/eval/coach_eval.json: expected null not to be null
+ FAIL  |fast| tests/unit/coach-selection.test.ts > A18 coach selection by measurement > the learner setup is the plan's: L1 with random blunders at a fixed rate, following hints, against L2
+ FAIL  |fast| tests/unit/coach-selection.test.ts > A18 coach selection by measurement > the baselines (no coach, rules coach) played >= 40 learner games each
+ FAIL  |fast| tests/unit/coach-selection.test.ts > A18 coach selection by measurement > every chat SLM in the manifest was measured on every fixture position at all three levels, and in >= 20 learner games
+ FAIL  |fast| tests/unit/coach-selection.test.ts > A18 coach selection by measurement > rates and scores are consistent with their counts and carry 95% intervals
+ FAIL  |fast| tests/unit/coach-selection.test.ts > A18 coach selection by measurement > the ship rule is applied exactly: >= 95% verified, learner gain >= 10 points over the rules coach's, within D1
+ FAIL  |fast| tests/unit/coach-selection.test.ts > A18 coach selection by measurement > the app ships the measured decision: config/models.json defaultCoach matches, and a model default is a CI preset
+ FAIL  |fast| tests/unit/coach-selection.test.ts > A18 coach selection by measurement > coach_selection.md states the decision and the numbers
+ FAIL  |fast| tests/unit/coach-selection.test.ts > A16 verifier on recorded real coach replies > has recorded replies from at least three coach SLMs
+AssertionError: expected 0 to be greater than or equal to 3
+ Test Files  1 failed (1)
+      Tests  9 failed | 1 passed (10)
+exit_code=1

@@ -1,33 +1,40 @@
-// The game screen, in two shapes: play (you against a model) and watch (model against model).
+// The game screen, in three shapes: play (you against a model), guided (play with a coach) and
+// watch (model against model).
 // Routes: #/play?opponent=<seat>[&human=b][&fen=…][&moves=a,b,c]
+//         #/coach?opponent=<seat>&coach=rules|preset:<id>|user:<id>[&human=b][&fen=…][&moves=…]
 //         #/watch?white=<seat>&black=<seat>[&speed=slow|normal|fast][&fen=…]
 // A seat is preset:<id>, user:<id> (a model the user added) or ladder:L0..L3 (see seats.ts).
 import copy from '../copy.json';
 import { Board } from '../game/rules';
 import type { Color } from '../game/types';
 import { toPgn } from '../game/pgn';
-import { DEFAULT_OPPONENT } from '../players/preset';
+import { DEFAULT_COACH, DEFAULT_OPPONENT } from '../players/preset';
+import type { Coach, ShownHint } from '../coach/coach';
+import { rulesCoach } from '../coach/coach';
+import type { HintLevel } from '../coach/types';
 import { ModelLoadError, type LoadProgress } from './models';
-import { loadSeat, seatLabel, type LoadedSeat } from './seats';
+import { COACH_PROMPT_VERSION, coachLabel, loadCoach, loadSeat, seatLabel, type LoadedSeat } from './seats';
 import { createBoard } from './board';
 import { Session, SPEEDS, type Seat, type Speed } from './session';
 import { button, fill, h } from './dom';
 
-type Mode = 'play' | 'watch';
+type Mode = 'play' | 'guided' | 'watch';
 
 export function gameView(mode: Mode, params: URLSearchParams): { el: HTMLElement; dispose(): void } {
   const fen = params.get('fen') ?? undefined;
   const moves = params.get('moves')?.split(',').filter(Boolean);
   const speed = (params.get('speed') as Speed) in SPEEDS ? (params.get('speed') as Speed) : 'normal';
   const human: Color = params.get('human') === 'b' ? 'b' : 'w';
-  const specs: Record<Color, string> = mode === 'play'
+  const playing = mode !== 'watch';
+  const coachSpec = params.get('coach') ?? DEFAULT_COACH;
+  const specs: Record<Color, string> = playing
     ? (human === 'w' ? { w: 'human', b: params.get('opponent') ?? DEFAULT_OPPONENT } : { w: params.get('opponent') ?? DEFAULT_OPPONENT, b: 'human' })
     : { w: params.get('white') ?? DEFAULT_OPPONENT, b: params.get('black') ?? DEFAULT_OPPONENT };
   const label = (s: string) => seatLabel(s, copy.game.you);
 
   const root = h('section', { class: 'game' });
-  const title = h('h1', {}, mode === 'play'
-    ? fill(copy.game.title_play, { model: label(specs[human === 'w' ? 'b' : 'w']) })
+  const title = h('h1', {}, playing
+    ? fill(mode === 'guided' ? copy.coach.title : copy.game.title_play, { model: label(specs[human === 'w' ? 'b' : 'w']) })
     : fill(copy.game.title_watch, { white: label(specs.w), black: label(specs.b) }));
   const status = h('p', { class: 'status', 'data-testid': 'status', 'data-turn': 'loading', 'aria-live': 'polite' }, '');
   const notice = h('p', { class: 'notice', 'data-testid': 'notice', 'aria-live': 'assertive' }, '');
@@ -35,7 +42,7 @@ export function gameView(mode: Mode, params: URLSearchParams): { el: HTMLElement
   const threads = h('p', { class: 'threads muted', 'data-testid': 'threads' }, '');
   const list = h('ol', { class: 'moves', 'data-testid': 'move-list', 'aria-label': copy.game.moves });
   const controls = h('div', { class: 'controls' });
-  const orientation: Color = mode === 'play' ? human : 'w';
+  const orientation: Color = playing ? human : 'w';
   let session: Session | null = null;
   let disposed = false;
   const board = createBoard(orientation, (uci) => { if (session && !session.submit(uci)) render(); });
@@ -64,12 +71,87 @@ export function gameView(mode: Mode, params: URLSearchParams): { el: HTMLElement
   const pgnBtn = button(copy.game.download_pgn, () => { if (session) download(`pawnstorm-${Date.now()}.pgn`, toPgn(session.toRecord())); });
 
   startBtn.disabled = true; // enabled once the models are loaded
-  if (mode === 'play') {
+  if (playing) {
     controls.append(undoBtn, drawBtn, resignBtn);
   } else {
     controls.append(startBtn, pauseBtn, stepBtn, h('label', { class: 'speed', for: 'speed' }, copy.game.speed, speedSel));
   }
-  const side = h('div', { class: 'side' }, status, notice, result, controls, mode === 'play' ? typed : '', h('h2', {}, copy.game.moves), list, pgnBtn, threads);
+  // --- guided mode: the coach panel (one primary action, "Get a hint", one level deeper per press)
+  let coach: Coach | null = null;
+  let hintState: { fen: string; level: HintLevel; shown: ShownHint | null; busy: boolean } | null = null;
+  let flagState: { ply: number; uci: string; text: string; source: string } | null = null;
+  let checkedPly = 0;
+  const coachName = h('p', { class: 'muted', 'data-testid': 'coach' }, fill(copy.coach.coach_label, { coach: coachLabel(coachSpec) }));
+  const hintBtn = button(copy.coach.get_hint, () => void askHint(), { class: 'primary' });
+  const hintText = h('p', { 'data-testid': 'hint-text' }, '');
+  const hintLevel = h('p', { class: 'hint-level muted' }, '');
+  const hintNote = h('p', { class: 'muted hint-note' }, '');
+  const playHintBtn = button(copy.coach.play_hint, () => { const m = hintState?.shown?.move; if (m && session) session.submit(m); });
+  const hintBox = h('div', { class: 'hint card', 'data-testid': 'hint', hidden: '' }, hintLevel, hintText, hintNote, playHintBtn);
+  const coachStatus = h('p', { class: 'status', 'aria-live': 'polite' }, '');
+  const flagBox = h('p', { class: 'notice blunder', 'data-testid': 'blunder', role: 'alert', hidden: '' }, '');
+  const coachPanel = h('div', { class: 'coach-panel' }, coachName, hintBtn, coachStatus, hintBox, flagBox);
+  hintBtn.disabled = true;
+
+  async function askHint() {
+    const s = session;
+    if (!s || !coach || s.status !== 'human') return;
+    const fenNow = s.board.fen();
+    const level = (hintState && hintState.fen === fenNow ? Math.min(3, hintState.level + 1) : 1) as HintLevel;
+    if (hintState && hintState.fen === fenNow && hintState.level === 3 && hintState.shown) { coachStatus.textContent = copy.coach.deepest; return; }
+    hintState = { fen: fenNow, level, shown: null, busy: true };
+    render();
+    const last = s.moves[s.moves.length - 1];
+    const shown = await coach.hint(fenNow, s.board.history(), level, last ? { uci: last.uci, san: last.san } : null);
+    if (disposed || !hintState || hintState.fen !== fenNow || hintState.level !== level) return;
+    hintState = { fen: fenNow, level, shown, busy: false };
+    render();
+  }
+
+  function checkFlag(s: Session) {
+    // after each of your moves the coach looks for a blunder (code finds it; the coach words it)
+    if (!coach || human === null) return;
+    const humanBy = human === 'w' ? 'white' : 'black';
+    if (flagState && !s.moves.some((m) => m.ply === flagState!.ply && m.uci === flagState!.uci)) flagState = null; // undone
+    const mine = s.moves.filter((m) => m.by === humanBy);
+    const lastMine = mine[mine.length - 1];
+    if (!lastMine || lastMine.ply <= checkedPly) { checkedPly = Math.min(checkedPly, lastMine?.ply ?? 0); return; }
+    checkedPly = lastMine.ply;
+    flagState = null; // a flag belongs to the move it was about
+    const after = new Board(lastMine.fenBefore); after.play(lastMine.uci);
+    const history = s.moves.slice(0, lastMine.ply).map((m) => m.san);
+    const ply = lastMine.ply; const uci = lastMine.uci;
+    void coach.flag(lastMine.fenBefore, uci, after.fen(), history).then((f) => {
+      if (disposed || !f || !session || !session.moves.some((m) => m.ply === ply && m.uci === uci)) return;
+      flagState = { ply, uci, text: f.text, source: f.source };
+      render();
+    });
+  }
+
+  function renderCoach(s: Session) {
+    const fenNow = s.board.fen();
+    if (hintState && hintState.fen !== fenNow) hintState = null;
+    const humanTurn = s.status === 'human';
+    hintBtn.disabled = !coach || !humanTurn || !!hintState?.busy;
+    coachStatus.textContent = hintState?.busy ? copy.coach.thinking : '';
+    const shown = hintState?.shown;
+    hintBox.hidden = !shown;
+    if (shown) {
+      hintBox.dataset.level = String(shown.level);
+      hintBox.dataset.source = shown.source;
+      hintBox.dataset.state = shown.source === 'coach' ? 'verified_hint' : shown.source === 'fallback' ? 'rejected_hint' : 'hint';
+      if (shown.move) hintBox.dataset.move = shown.move; else delete hintBox.dataset.move;
+      hintLevel.textContent = copy.coach[`level_${shown.level}`];
+      hintText.textContent = shown.text;
+      hintNote.textContent = shown.source === 'coach' ? copy.coach.verified : shown.source === 'fallback' ? copy.coach.rejected : copy.coach.from_rules;
+      playHintBtn.hidden = !shown.move;
+      playHintBtn.disabled = !humanTurn;
+    }
+    flagBox.hidden = !flagState;
+    if (flagState) { flagBox.textContent = fill(copy.coach.blunder, { text: flagState.text }); flagBox.dataset.source = flagState.source; }
+  }
+
+  const side = h('div', { class: 'side' }, status, notice, result, mode === 'guided' ? coachPanel : '', controls, playing ? typed : '', h('h2', {}, copy.game.moves), list, pgnBtn, threads);
   root.append(title, h('div', { class: 'game-layout' }, h('div', { class: 'board-wrap' }, board.el), side));
 
   function render() {
@@ -90,7 +172,7 @@ export function gameView(mode: Mode, params: URLSearchParams): { el: HTMLElement
       result.dataset.result = s.result;
       const winner = s.result === '1-0' ? 0 : s.result === '0-1' ? 1 : -1;
       const names = [copy.game.white, copy.game.black];
-      const humanWon = mode === 'play' && winner === (human === 'w' ? 0 : 1);
+      const humanWon = playing && winner === (human === 'w' ? 0 : 1);
       result.textContent = s.termination === 'checkmate' && humanWon ? copy.states.success.title
         : fill(copy.result[s.termination as keyof typeof copy.result] ?? s.termination, { winner: winner >= 0 ? names[winner] : '', loser: winner >= 0 ? names[1 - winner] : '' });
     }
@@ -102,6 +184,7 @@ export function gameView(mode: Mode, params: URLSearchParams): { el: HTMLElement
     pauseBtn.textContent = s.isPaused ? copy.game.resume : copy.game.pause;
     pauseBtn.disabled = stepBtn.disabled = s.over || !startBtn.hidden;
     pgnBtn.hidden = s.moves.length === 0;
+    if (mode === 'guided') { checkFlag(s); renderCoach(s); }
     renderMoves(s);
   }
 
@@ -144,6 +227,16 @@ export function gameView(mode: Mode, params: URLSearchParams): { el: HTMLElement
         };
         seats.set(spec, await loadSeat(spec, progress));
       }
+      if (mode === 'guided') {
+        try {
+          coach = await loadCoach(coachSpec, (p) => { if (!disposed) status.textContent = p.phase === 'download' ? fill(copy.game.loading_model, { model: coachLabel(coachSpec), pct: Math.floor((100 * p.loaded) / Math.max(1, p.total)) }) : fill(copy.coach.loading, { coach: coachLabel(coachSpec) }); });
+        } catch (e) {
+          // fail closed, visibly: the coach model did not load, so hints come from board rules
+          coach = rulesCoach(copy.coach.rules);
+          coachName.textContent = fill(copy.coach.coach_label, { coach: copy.coach.rules });
+          notice.textContent = fill(copy.coach.coach_failed, { why: e instanceof ModelLoadError && e.code === 'checksum' ? copy.game.checksum : String((e as Error).message) });
+        }
+      }
     } catch (e) {
       if (disposed) return;
       status.dataset.turn = 'error';
@@ -160,8 +253,9 @@ export function gameView(mode: Mode, params: URLSearchParams): { el: HTMLElement
       threads.textContent = n > 1 ? fill(copy.game.threads_many, { n }) : copy.game.threads_one;
     }
     const seed = Number(params.get('seed') ?? Date.now() % 100000);
-    session = new Session({ white: seat(specs.w, seed), black: seat(specs.b, seed + 500), startFen: fen, moves, speed, onChange: render });
-    if (mode === 'play') void session.run();
+    const runMeta = mode === 'guided' && coach ? { coach: coach.id, coach_kind: coach.kind, coach_prompt: coach.kind === 'model' ? COACH_PROMPT_VERSION : coach.kind === 'move-model' ? 'move+facts' : 'rules' } : undefined;
+    session = new Session({ white: seat(specs.w, seed), black: seat(specs.b, seed + 500), startFen: fen, moves, speed, runMeta, onChange: render });
+    if (playing) void session.run();
     render();
   }
   void start();

@@ -6,7 +6,7 @@ import { parseGguf, formatBytes, type GgufMeta } from '../models/gguf';
 import { checkEndpoint, EndpointRuntime } from '../models/endpoint';
 import { validateProfile, type ModelProfile, type ProfileSource } from '../models/profile';
 import { PROMPT_PROFILE_VERSION } from '../players/prompt';
-import { presetIds, getPreset, limits } from '../players/preset';
+import { presetIds, getPreset, limits, DEFAULT_OPPONENT } from '../players/preset';
 import { button, fill, h } from './dom';
 import { downloadHf, parseHfLink } from './hf';
 import { listUserModels, newId, removeUserModel, saveUserModel, sha256Hex, USER_PREFIX } from './user-models';
@@ -155,6 +155,7 @@ export function modelsView(): { el: HTMLElement; dispose(): void } {
       h('span', { class: 'model-actions' },
         h('a', { class: 'button', href: `#/play?opponent=${encodeURIComponent(seat)}` }, M.play),
         h('a', { class: 'button', href: `#/watch?white=${encodeURIComponent(seat)}&black=${encodeURIComponent(seat)}` }, M.watch),
+        h('a', { class: 'button', href: `#/coach?opponent=${encodeURIComponent(DEFAULT_OPPONENT)}&coach=${encodeURIComponent(seat)}` }, M.coach),
         onRemove ? button(M.remove, onRemove) : ''));
     return li;
   }

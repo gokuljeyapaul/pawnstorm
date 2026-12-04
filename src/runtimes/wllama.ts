@@ -23,6 +23,14 @@ export class WllamaRuntime implements Runtime {
   private w: Wllama;
   private overhead: number | null = null;
   private kwargs?: Record<string, unknown>;
+  // one call at a time: a coach and a player can share one loaded model (D3), and llama.cpp runs
+  // one completion per context; later calls wait their turn (their timeout starts when they run)
+  private queue: Promise<unknown> = Promise.resolve();
+  private serial<T>(f: () => Promise<T>): Promise<T> {
+    const run = this.queue.then(f, f);
+    this.queue = run.catch(() => undefined);
+    return run;
+  }
   private constructor(w: Wllama, kwargs?: Record<string, unknown>) { this.w = w; this.kwargs = kwargs; }
 
   static async fromUrl(url: string, o: WllamaLoadOptions): Promise<WllamaRuntime> {
@@ -50,7 +58,10 @@ export class WllamaRuntime implements Runtime {
   }
 
   /** Raw completion over a text prompt (special tokens parsed), for chess-native token protocols. */
-  async complete(prompt: string, o: { max_tokens: number; temperature?: number; seed?: number; logit_bias?: Record<string, number>; logprobs?: number }) {
+  complete(prompt: string, o: { max_tokens: number; temperature?: number; seed?: number; logit_bias?: Record<string, number>; logprobs?: number }) {
+    return this.serial(() => this.completeNow(prompt, o));
+  }
+  private async completeNow(prompt: string, o: { max_tokens: number; temperature?: number; seed?: number; logit_bias?: Record<string, number>; logprobs?: number }) {
     const t0 = performance.now();
     const r = await this.w.createCompletion({ prompt, stream: false, max_tokens: o.max_tokens, temperature: o.temperature ?? 0, seed: o.seed ?? 1, logit_bias: o.logit_bias, logprobs: o.logprobs, cache_prompt: true } as never);
     const c = r.choices[0];
@@ -62,7 +73,8 @@ export class WllamaRuntime implements Runtime {
 
   async tokenize(text: string): Promise<number[]> { return this.w.tokenize(text, { addSpecial: false, parseSpecial: true }); }
 
-  async chat(messages: ChatMessage[], o: ChatOptions): Promise<ModelReply> {
+  chat(messages: ChatMessage[], o: ChatOptions): Promise<ModelReply> { return this.serial(() => this.chatNow(messages, o)); }
+  private async chatNow(messages: ChatMessage[], o: ChatOptions): Promise<ModelReply> {
     const ac = new AbortController();
     let timedOut = false;
     const timer = setTimeout(() => { timedOut = true; ac.abort(); }, o.timeoutMs);
@@ -94,7 +106,8 @@ export class WllamaRuntime implements Runtime {
   }
 
   /** Exact templated prompt token count from the runtime itself (runs prompt processing; slow). */
-  async templatedTokens(messages: ChatMessage[]): Promise<number> {
+  templatedTokens(messages: ChatMessage[]): Promise<number> { return this.serial(() => this.templatedNow(messages)); }
+  private async templatedNow(messages: ChatMessage[]): Promise<number> {
     const r = await this.w.createChatCompletion({ messages, stream: false, max_tokens: 1, temperature: 0, cache_prompt: false, chat_template_kwargs: this.kwargs });
     return r.usage.prompt_tokens;
   }

@@ -8,6 +8,8 @@ import type { LadderLevel } from '../players/ladder';
 import type { Player } from '../players/types';
 import { loadPreset, ModelLoadError, type LoadProgress } from './models';
 import { getUserModel, loadUserModel, USER_PREFIX } from './user-models';
+import copy from '../copy.json';
+import { COACH_PROMPT_VERSION, COACH_SAMPLING, modelCoach, moveCoach, rulesCoach, type Coach } from '../coach/coach';
 
 export interface LoadedSeat { label: string; threads: number | null; make(seed: number): Player }
 
@@ -47,4 +49,28 @@ export async function loadSeat(spec: string, onProgress: (p: LoadProgress) => vo
   return { label: preset.file.id, threads: runtime.info().threads, make: (seed) => makePresetPlayer(preset, runtime, { policy: 'casual', seed, ...common }) };
 }
 
+
+export function coachLabel(spec: string): string {
+  if (spec === 'rules') return copy.coach.rules;
+  if (spec.startsWith(USER_PREFIX)) return getUserModel(spec.slice(USER_PREFIX.length))?.name ?? spec.slice(USER_PREFIX.length);
+  return getPreset(spec.replace(/^preset:/, ''))?.profile.name ?? spec.replace(/^preset:/, '');
+}
+
+/** The coach for guided mode: `rules` (deterministic hints), `preset:<id>` or `user:<id>`. */
+export async function loadCoach(spec: string, onProgress: (p: LoadProgress) => void): Promise<Coach> {
+  if (spec === 'rules') return rulesCoach(copy.coach.rules);
+  const o = { sampling: COACH_SAMPLING, timeoutMs: limits.answerTimeoutMs };
+  if (spec.startsWith(USER_PREFIX)) {
+    const { runtime } = await loadUserModel(spec.slice(USER_PREFIX.length), (phase) => onProgress({ phase, loaded: 0, total: 1 }));
+    return modelCoach(spec, coachLabel(spec), runtime, o);
+  }
+  const { preset, runtime } = await loadPreset(spec.replace(/^preset:/, ''), onProgress);
+  if (preset.profile.protocol === 'chess-tokens') {
+    // a chess-token model picks moves but writes no sentences: its moves, explained from board facts
+    return moveCoach(spec, coachLabel(spec), makePresetPlayer(preset, runtime, { policy: 'casual', seed: 1, appVersion: __APP_VERSION__, device: deviceString() }));
+  }
+  return modelCoach(spec, coachLabel(spec), runtime, o);
+}
+
+export { COACH_PROMPT_VERSION };
 export { ModelLoadError };

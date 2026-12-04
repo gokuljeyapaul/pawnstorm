@@ -155,3 +155,28 @@ describe('A16 coach reply parsing', () => {
     expect(parseCoachReply('{"move": "Nf3", "text": "Look at the knight."}', 1)).toEqual({ level: 1, move: 'Nf3', text: 'Look at the knight.' });
   });
 });
+
+describe('A16 verifier: a hint must point at the board and keep to its level', () => {
+  const p = () => byId.get('hanging-queen')!;
+  const v = (h: Hint) => verifyHint(h, p().fen, { you: 'w', last: last(p()) });
+  it('refuses a hint that only repeats the last move or says nothing checkable', () => {
+    expect(v({ level: 1, text: "The opponent's last move was Qh4." }).ok).toBe(false);
+    expect(v({ level: 1, text: 'Keep calm and think.' }).ok).toBe(false);
+  });
+  it('refuses a level 2 hint that names no piece of yours that can move', () => {
+    expect(v({ level: 2, text: "Black's queen on h4 is not defended." }).ok).toBe(false);
+    expect(v({ level: 2, text: 'Think about your rook on a1.' }).ok).toBe(false); // the rook cannot move
+    expect(v({ level: 2, text: 'Think about your knight on f3.' })).toEqual({ ok: true });
+  });
+  it('checks the number in a material claim', () => {
+    const k = byId.get('knight-fork')!;
+    const f = k.facts; const diff = Math.abs(f.material.w - f.material.b);
+    const word = f.material.w > f.material.b ? 'ahead' : 'behind';
+    expect(verifyHint({ level: 1, text: `You are ${word} in material by ${diff}.` }, k.fen, { you: 'w' })).toEqual({ ok: true });
+    expect(verifyHint({ level: 1, text: `You are ${word} in material by ${diff + 1}.` }, k.fen, { you: 'w' }).ok).toBe(false);
+  });
+  it('checks "is attacking": the piece must attack an enemy piece', () => {
+    expect(v({ level: 1, text: 'Your knight on f3 is attacking.' })).toEqual({ ok: true }); // it attacks the queen and e5
+    expect(v({ level: 1, text: 'Your bishop on c1 is attacking.' }).ok).toBe(false);
+  });
+});

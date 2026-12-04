@@ -4,7 +4,7 @@ import { ensureIsolation } from './app/isolation';
 import { gameView } from './app/game-view';
 import { modelsView } from './app/models-view';
 import { h } from './app/dom';
-import { DEFAULT_OPPONENT } from './players/preset';
+import { DEFAULT_COACH, DEFAULT_OPPONENT } from './players/preset';
 
 const app = document.getElementById('app')!;
 let current: { dispose(): void } | null = null;
@@ -17,6 +17,7 @@ function homeView(): HTMLElement {
     h('p', { class: 'promise' }, copy.app.promise),
     h('div', { class: 'cards' },
       h('div', { class: 'card' }, h('p', {}, copy.home.play_body), play),
+      h('div', { class: 'card' }, h('p', {}, copy.home.guided_body), h('a', { class: 'button', href: `#/coach?opponent=${DEFAULT_OPPONENT}&coach=${DEFAULT_COACH}` }, copy.home.guided)),
       h('div', { class: 'card' }, h('p', {}, copy.home.watch_body), watch),
       h('div', { class: 'card' }, h('p', {}, copy.home.models_body), h('a', { class: 'button', href: '#/models' }, copy.home.models))));
 }
@@ -28,8 +29,8 @@ function route() {
   const params = new URLSearchParams(query);
   app.replaceChildren();
   const header = h('header', { class: 'top' }, h('a', { href: '#/', class: 'brand' }, copy.nav.home));
-  if (path === '/play' || path === '/watch') {
-    const v = gameView(path === '/play' ? 'play' : 'watch', params);
+  if (path === '/play' || path === '/watch' || path === '/coach') {
+    const v = gameView(path === '/play' ? 'play' : path === '/coach' ? 'guided' : 'watch', params);
     current = v;
     app.append(header, v.el);
   } else if (path === '/models') {

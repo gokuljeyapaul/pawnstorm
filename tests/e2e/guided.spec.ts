@@ -87,3 +87,13 @@ test('A17 guided: with the rule-based coach, hints keep to their level and a sou
   await expect.poll(() => plies(page), { timeout: 180_000 }).toBe(2);
   await expect(page.getByTestId('blunder')).toBeHidden();
 });
+
+test('A17 negative: a coach model that does not load fails closed: a visible notice, and hints come from board rules', async () => {
+  const { page, errors } = await openApp(browser, guidedUrl('&coach=user:not-a-model&seed=5'));
+  await waitHumanTurn(page);
+  await expect(page.getByTestId('notice')).toContainText(/coach model didn't load/i);
+  await expect(page.getByTestId('coach')).toContainText(/board rules/i);
+  const h1 = await askHint(page, 1);
+  expect(h1.source).toBe('rules');
+  expect(errors).toEqual([]);
+});
