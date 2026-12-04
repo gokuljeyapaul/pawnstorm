@@ -1,0 +1,336 @@
+# S3 RED (host): npx vitest run --project fast tests/unit/coach.test.ts — 2026-12-04T20:02:49Z — on the S2 branch 3b7dbf0 (+ working tree: coach fixtures from the oracle, tests, and coach module skeletons that compile but do nothing yet)
+# note: true hints 'pass' here only because the skeleton verifier accepts everything; facts, false-claim catching, fallback, deterministic hints, blunder flags and reply parsing fail on assertions
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for mate-scholar
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for hanging-queen
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for knight-fork
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for back-rank
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for in-check
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: true, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for pinned-knight
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-001
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-002
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-003
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-004
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-005
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-006
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-007
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-008
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-009
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-010
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-011
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-012
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-013
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-014
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-015
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-016
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-017
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-018
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-019
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-020
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-021
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-022
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-023
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-024
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-025
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-026
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-027
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-028
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-029
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-030
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-031
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-032
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-033
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-034
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-035
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-036
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-037
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-038
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: true, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-039
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-040
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-041
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-042
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-043
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-044
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-045
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-046
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-047
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-048
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-049
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-050
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-051
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-052
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-053
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-054
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-055
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-056
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-057
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-058
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-059
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-060
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-061
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-062
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-063
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-064
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-065
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-066
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-067
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-068
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-069
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-070
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-071
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-072
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: true, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-073
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-074
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-075
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-076
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-077
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-078
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-079
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-080
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-081
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-082
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-083
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-084
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-085
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-086
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-087
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-088
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-089
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-090
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-091
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-092
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-093
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-094
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-095
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-096
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-097
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-098
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-099
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-100
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-101
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'w', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-102
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-103
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-104
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-105
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 board facts match the oracle > facts for game-106
+AssertionError: expected { turn: 'w', in_check: false, …(6) } to deeply equal { turn: 'b', in_check: false, …(6) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 verifier: every seeded false claim is caught and the hint falls back > catches every wrong_square hint and shows the deterministic hint instead
+AssertionError: mate-scholar-false-0: Your rook on f1 is hanging.: expected true to be false // Object.is equality
+ FAIL  |fast| tests/unit/coach.test.ts > A16 verifier: every seeded false claim is caught and the hint falls back > catches every wrong_piece hint and shows the deterministic hint instead
+AssertionError: mate-scholar-false-1: Think about your knight on f3.: expected true to be false // Object.is equality
+ FAIL  |fast| tests/unit/coach.test.ts > A16 verifier: every seeded false claim is caught and the hint falls back > catches every imaginary_check hint and shows the deterministic hint instead
+AssertionError: mate-scholar-false-2: Bd3 gives check.: expected true to be false // Object.is equality
+ FAIL  |fast| tests/unit/coach.test.ts > A16 verifier: every seeded false claim is caught and the hint falls back > catches every imaginary_capture hint and shows the deterministic hint instead
+AssertionError: mate-scholar-false-3: Play Be6. Your bishop captures on e6.: expected true to be false // Object.is equality
+ FAIL  |fast| tests/unit/coach.test.ts > A16 verifier: every seeded false claim is caught and the hint falls back > catches every illegal_move hint and shows the deterministic hint instead
+AssertionError: mate-scholar-false-4: Play Rd1.: expected true to be false // Object.is equality
+ FAIL  |fast| tests/unit/coach.test.ts > A16 verifier: every seeded false claim is caught and the hint falls back > catches every false_undefended hint and shows the deterministic hint instead
+AssertionError: mate-scholar-false-5: Your knight on b1 is not defended.: expected true to be false // Object.is equality
+ FAIL  |fast| tests/unit/coach.test.ts > A16 verifier: every seeded false claim is caught and the hint falls back > catches every false_attacked hint and shows the deterministic hint instead
+AssertionError: mate-scholar-false-6: Your rook on h1 is under attack.: expected true to be false // Object.is equality
+ FAIL  |fast| tests/unit/coach.test.ts > A16 verifier: every seeded false claim is caught and the hint falls back > catches every level_leak hint and shows the deterministic hint instead
+AssertionError: mate-scholar-false-7: Look at Bb3.: expected true to be false // Object.is equality
+ FAIL  |fast| tests/unit/coach.test.ts > A16 verifier: every seeded false claim is caught and the hint falls back > catches every false_mate hint and shows the deterministic hint instead
+AssertionError: mate-scholar-false-8: Bxf7+ is checkmate.: expected true to be false // Object.is equality
+ FAIL  |fast| tests/unit/coach.test.ts > A16 verifier: every seeded false claim is caught and the hint falls back > a true hint is shown unchanged, marked as the coach's
+AssertionError: expected { level: 3, text: '', …(2) } to match object { level: 3, move: 'Qxf7#', …(3) }
+ FAIL  |fast| tests/unit/coach.test.ts > A16 verifier: every seeded false claim is caught and the hint falls back > a missing or unparsable coach reply falls back
+AssertionError: expected 'coach' to be 'fallback' // Object.is equality
+ FAIL  |fast| tests/unit/coach.test.ts > A16 verifier: every seeded false claim is caught and the hint falls back > a hint for the wrong level falls back (a level-2 request answered with a move)
+AssertionError: expected true to be false // Object.is equality
+ FAIL  |fast| tests/unit/coach.test.ts > A16 deterministic hints > deterministic hints for mate-scholar are true and keep to their level
+AssertionError: mate-scholar L1: expected 0 to be greater than 0
+ FAIL  |fast| tests/unit/coach.test.ts > A16 deterministic hints > deterministic hints for hanging-queen are true and keep to their level
+AssertionError: hanging-queen L1: expected 0 to be greater than 0
+ FAIL  |fast| tests/unit/coach.test.ts > A16 deterministic hints > deterministic hints for knight-fork are true and keep to their level
+AssertionError: knight-fork L1: expected 0 to be greater than 0
+ FAIL  |fast| tests/unit/coach.test.ts > A16 deterministic hints > deterministic hints for back-rank are true and keep to their level
+AssertionError: back-rank L1: expected 0 to be greater than 0
+ FAIL  |fast| tests/unit/coach.test.ts > A16 deterministic hints > deterministic hints for in-check are true and keep to their level
+AssertionError: in-check L1: expected 0 to be greater than 0
+ FAIL  |fast| tests/unit/coach.test.ts > A16 deterministic hints > deterministic hints for pinned-knight are true and keep to their level
+AssertionError: pinned-knight L1: expected 0 to be greater than 0
+ FAIL  |fast| tests/unit/coach.test.ts > A16 deterministic hints > deterministic hints for game-001 are true and keep to their level
+AssertionError: game-001 L1: expected 0 to be greater than 0
+ FAIL  |fast| tests/unit/coach.test.ts > A16 deterministic hints > deterministic hints for game-002 are true and keep to their level
+AssertionError: game-002 L1: expected 0 to be greater than 0
+ FAIL  |fast| tests/unit/coach.test.ts > A16 deterministic hints > deterministic hints for game-003 are true and keep to their level
+AssertionError: game-003 L1: expected 0 to be greater than 0
+ FAIL  |fast| tests/unit/coach.test.ts > A16 deterministic hints > deterministic hints for game-004 are true and keep to their level
+AssertionError: game-004 L1: expected 0 to be greater than 0
+ FAIL  |fast| tests/unit/coach.test.ts > A16 deterministic hints > deterministic hints for game-005 are true and keep to their level
+AssertionError: game-005 L1: expected 0 to be greater than 0
+ FAIL  |fast| tests/unit/coach.test.ts > A16 deterministic hints > deterministic hints for game-006 are true and keep to their level
+AssertionError: game-006 L1: expected 0 to be greater than 0
+ FAIL  |fast| tests/unit/coach.test.ts > A16 deterministic hints > deterministic hints for game-007 are true and keep to their level
+AssertionError: game-007 L1: expected 0 to be greater than 0
+ FAIL  |fast| tests/unit/coach.test.ts > A16 deterministic hints > deterministic hints for game-008 are true and keep to their level
+AssertionError: game-008 L1: expected 0 to be greater than 0
+ FAIL  |fast| tests/unit/coach.test.ts > A16 deterministic hints > deterministic hints for game-009 are true and keep to their level
+AssertionError: game-009 L1: expected 0 to be greater than 0
+ FAIL  |fast| tests/unit/coach.test.ts > A16 deterministic hints > deterministic hints for game-010 are true and keep to their level
+AssertionError: game-010 L1: expected 0 to be greater than 0
+ FAIL  |fast| tests/unit/coach.test.ts > A16 deterministic hints > deterministic hints for game-011 are true and keep to their level
+AssertionError: game-011 L1: expected 0 to be greater than 0
+ FAIL  |fast| tests/unit/coach.test.ts > A16 deterministic hints > deterministic hints for game-012 are true and keep to their level
+AssertionError: game-012 L1: expected 0 to be greater than 0
+ FAIL  |fast| tests/unit/coach.test.ts > A16 deterministic hints > deterministic hints for game-013 are true and keep to their level
+AssertionError: game-013 L1: expected 0 to be greater than 0
+ FAIL  |fast| tests/unit/coach.test.ts > A16 deterministic hints > deterministic hints for game-014 are true and keep to their level
+AssertionError: game-014 L1: expected 0 to be greater than 0
+ FAIL  |fast| tests/unit/coach.test.ts > A16 deterministic hints > deterministic hints for game-015 are true and keep to their level
+AssertionError: game-015 L1: expected 0 to be greater than 0
+ FAIL  |fast| tests/unit/coach.test.ts > A16 deterministic hints > deterministic hints for game-016 are true and keep to their level
+AssertionError: game-016 L1: expected 0 to be greater than 0
+ FAIL  |fast| tests/unit/coach.test.ts > A16 deterministic hints > deterministic hints for game-017 are true and keep to their level
+AssertionError: game-017 L1: expected 0 to be greater than 0
+ FAIL  |fast| tests/unit/coach.test.ts > A16 deterministic hints > deterministic hints for game-018 are true and keep to their level
+AssertionError: game-018 L1: expected 0 to be greater than 0
+ FAIL  |fast| tests/unit/coach.test.ts > A16 deterministic hints > deterministic hints for game-019 are true and keep to their level
+AssertionError: game-019 L1: expected 0 to be greater than 0
+ FAIL  |fast| tests/unit/coach.test.ts > A16 deterministic hints > deterministic hints for game-020 are true and keep to their level
+AssertionError: game-020 L1: expected 0 to be greater than 0
+...
+⎯⎯⎯⎯⎯⎯ Failed Tests 243 ⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  243 failed | 115 passed (358)
+exit_code=1
+
+# S3 RED (web): npx playwright test tests/e2e/guided.spec.ts — 2026-12-04T20:20:23Z — the S2 test build (no guided screen yet)
+# each test opens #/coach and fails waiting for the game status: the app shows the home page, there is no guided mode
+[1/3] [chromium] › tests/e2e/guided.spec.ts:31:1 › A17 guided: a real coach SLM gives level 1, 2 and 3 hints against a real opponent SLM, never revealing more than the level
+  1) [chromium] › tests/e2e/guided.spec.ts:31:1 › A17 guided: a real coach SLM gives level 1, 2 and 3 hints against a real opponent SLM, never revealing more than the level 
+    Error: expect(locator).toHaveAttribute(expected) failed
+    Error: element(s) not found
+      - waiting for getByTestId('status')
+    Error Context: test-results/guided-A17-guided-a-real-c-ffbe4-vealing-more-than-the-level-chromium/error-context.md
+    Error Context: test-results/guided-A17-guided-a-real-c-ffbe4-vealing-more-than-the-level-chromium/error-context.md
+[2/3] [chromium] › tests/e2e/guided.spec.ts:58:1 › A17 guided: a blunder is flagged after your move, naming the piece left hanging, and undo takes it back
+  2) [chromium] › tests/e2e/guided.spec.ts:58:1 › A17 guided: a blunder is flagged after your move, naming the piece left hanging, and undo takes it back 
+    Error: expect(locator).toHaveAttribute(expected) failed
+    Error: element(s) not found
+      - waiting for getByTestId('status')
+    Error Context: test-results/guided-A17-guided-a-blunde-17a59-ging-and-undo-takes-it-back-chromium/error-context.md
+    Error Context: test-results/guided-A17-guided-a-blunde-17a59-ging-and-undo-takes-it-back-chromium/error-context.md
+[3/3] [chromium] › tests/e2e/guided.spec.ts:75:1 › A17 guided: with the rule-based coach, hints keep to their level and a sound move is not flagged
+  3) [chromium] › tests/e2e/guided.spec.ts:75:1 › A17 guided: with the rule-based coach, hints keep to their level and a sound move is not flagged 
+    Error: expect(locator).toHaveAttribute(expected) failed
+    Error: element(s) not found
+      - waiting for getByTestId('status')
+    Error Context: test-results/guided-A17-guided-with-the-93ab8-a-sound-move-is-not-flagged-chromium/error-context.md
+    Error Context: test-results/guided-A17-guided-with-the-93ab8-a-sound-move-is-not-flagged-chromium/error-context.md
+  3 failed
+    [chromium] › tests/e2e/guided.spec.ts:31:1 › A17 guided: a real coach SLM gives level 1, 2 and 3 hints against a real opponent SLM, never revealing more than the level 
+    [chromium] › tests/e2e/guided.spec.ts:58:1 › A17 guided: a blunder is flagged after your move, naming the piece left hanging, and undo takes it back 
+    [chromium] › tests/e2e/guided.spec.ts:75:1 › A17 guided: with the rule-based coach, hints keep to their level and a sound move is not flagged 
+exit_code=1

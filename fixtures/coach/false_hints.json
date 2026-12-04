@@ -1,0 +1,6950 @@
+{
+ "meta": {
+  "generator": "tools/gen_coach_fixtures.py",
+  "oracle": "python-chess 1.11.2 (host-only, GPL-3, never bundled)",
+  "seed": 20261204,
+  "spec": "fixtures/coach/README.md"
+ },
+ "hints": [
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your rook on f1 is hanging.",
+   "id": "mate-scholar-false-0",
+   "position_id": "mate-scholar"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your knight on f3.",
+   "id": "mate-scholar-false-1",
+   "position_id": "mate-scholar"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Bd3",
+   "text": "Bd3 gives check.",
+   "id": "mate-scholar-false-2",
+   "position_id": "mate-scholar"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Be6",
+   "text": "Play Be6. Your bishop captures on e6.",
+   "id": "mate-scholar-false-3",
+   "position_id": "mate-scholar"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Rd1",
+   "text": "Play Rd1.",
+   "id": "mate-scholar-false-4",
+   "position_id": "mate-scholar"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your knight on b1 is not defended.",
+   "id": "mate-scholar-false-5",
+   "position_id": "mate-scholar"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your rook on h1 is under attack.",
+   "id": "mate-scholar-false-6",
+   "position_id": "mate-scholar"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Bb3.",
+   "id": "mate-scholar-false-7",
+   "position_id": "mate-scholar"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Bxf7+",
+   "text": "Bxf7+ is checkmate.",
+   "id": "mate-scholar-false-8",
+   "position_id": "mate-scholar"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your knight on d3 is hanging.",
+   "id": "hanging-queen-false-0",
+   "position_id": "hanging-queen"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your rook on h2.",
+   "id": "hanging-queen-false-1",
+   "position_id": "hanging-queen"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "h3",
+   "text": "h3 gives check.",
+   "id": "hanging-queen-false-2",
+   "position_id": "hanging-queen"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Ng1",
+   "text": "Play Ng1. Your knight captures on g1.",
+   "id": "hanging-queen-false-3",
+   "position_id": "hanging-queen"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Re2",
+   "text": "Play Re2.",
+   "id": "hanging-queen-false-4",
+   "position_id": "hanging-queen"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your knight on f3 is not defended.",
+   "id": "hanging-queen-false-5",
+   "position_id": "hanging-queen"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your knight on f3 is under attack.",
+   "id": "hanging-queen-false-6",
+   "position_id": "hanging-queen"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your knight on b2 is hanging.",
+   "id": "knight-fork-false-0",
+   "position_id": "knight-fork"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your queen on d5.",
+   "id": "knight-fork-false-1",
+   "position_id": "knight-fork"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Kd2",
+   "text": "Kd2 gives check.",
+   "id": "knight-fork-false-2",
+   "position_id": "knight-fork"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Nf4",
+   "text": "Play Nf4. Your knight captures on f4.",
+   "id": "knight-fork-false-3",
+   "position_id": "knight-fork"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Na1",
+   "text": "Play Na1.",
+   "id": "knight-fork-false-4",
+   "position_id": "knight-fork"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your knight on d5 is under attack.",
+   "id": "knight-fork-false-5",
+   "position_id": "knight-fork"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Nf6+.",
+   "id": "knight-fork-false-6",
+   "position_id": "knight-fork"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Nc7+",
+   "text": "Nc7+ is checkmate.",
+   "id": "knight-fork-false-7",
+   "position_id": "knight-fork"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on a8 is hanging.",
+   "id": "back-rank-false-0",
+   "position_id": "back-rank"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your bishop on g2.",
+   "id": "back-rank-false-1",
+   "position_id": "back-rank"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Rd1",
+   "text": "Rd1 gives check.",
+   "id": "back-rank-false-2",
+   "position_id": "back-rank"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Ra7",
+   "text": "Play Ra7. Your rook captures on a7.",
+   "id": "back-rank-false-3",
+   "position_id": "back-rank"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Rh1",
+   "text": "Play Rh1.",
+   "id": "back-rank-false-4",
+   "position_id": "back-rank"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on f2 is not defended.",
+   "id": "back-rank-false-5",
+   "position_id": "back-rank"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on h2 is under attack.",
+   "id": "back-rank-false-6",
+   "position_id": "back-rank"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on g6 is hanging.",
+   "id": "in-check-false-0",
+   "position_id": "in-check"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your rook on d2.",
+   "id": "in-check-false-1",
+   "position_id": "in-check"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "g3",
+   "text": "g3 gives check.",
+   "id": "in-check-false-2",
+   "position_id": "in-check"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "g3",
+   "text": "Play g3. Your pawn captures on g3.",
+   "id": "in-check-false-3",
+   "position_id": "in-check"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Kf2",
+   "text": "Play Kf2.",
+   "id": "in-check-false-4",
+   "position_id": "in-check"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on b2 is not defended.",
+   "id": "in-check-false-5",
+   "position_id": "in-check"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on b2 is under attack.",
+   "id": "in-check-false-6",
+   "position_id": "in-check"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your queen on g4 is hanging.",
+   "id": "pinned-knight-false-0",
+   "position_id": "pinned-knight"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your bishop on d3.",
+   "id": "pinned-knight-false-1",
+   "position_id": "pinned-knight"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "g3",
+   "text": "g3 gives check.",
+   "id": "pinned-knight-false-2",
+   "position_id": "pinned-knight"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Be3",
+   "text": "Play Be3. Your bishop captures on e3.",
+   "id": "pinned-knight-false-3",
+   "position_id": "pinned-knight"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Nb1",
+   "text": "Play Nb1.",
+   "id": "pinned-knight-false-4",
+   "position_id": "pinned-knight"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on b2 is not defended.",
+   "id": "pinned-knight-false-5",
+   "position_id": "pinned-knight"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on d3 is under attack.",
+   "id": "pinned-knight-false-6",
+   "position_id": "pinned-knight"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Bg5.",
+   "id": "pinned-knight-false-7",
+   "position_id": "pinned-knight"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your rook on f2 is hanging.",
+   "id": "game-001-false-0",
+   "position_id": "game-001"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your rook on g1.",
+   "id": "game-001-false-1",
+   "position_id": "game-001"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "a3",
+   "text": "a3 gives check.",
+   "id": "game-001-false-2",
+   "position_id": "game-001"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Bh3",
+   "text": "Play Bh3. Your bishop captures on h3.",
+   "id": "game-001-false-3",
+   "position_id": "game-001"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Rc1",
+   "text": "Play Rc1.",
+   "id": "game-001-false-4",
+   "position_id": "game-001"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your bishop on f1 is not defended.",
+   "id": "game-001-false-5",
+   "position_id": "game-001"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your queen on d1 is under attack.",
+   "id": "game-001-false-6",
+   "position_id": "game-001"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Kf2.",
+   "id": "game-001-false-7",
+   "position_id": "game-001"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on a7 is hanging.",
+   "id": "game-002-false-0",
+   "position_id": "game-002"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your queen on h8.",
+   "id": "game-002-false-1",
+   "position_id": "game-002"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Qd6",
+   "text": "Qd6 gives check.",
+   "id": "game-002-false-2",
+   "position_id": "game-002"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Qc8",
+   "text": "Play Qc8. Your queen captures on c8.",
+   "id": "game-002-false-3",
+   "position_id": "game-002"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Kf7",
+   "text": "Play Kf7.",
+   "id": "game-002-false-4",
+   "position_id": "game-002"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your knight on b8 is not defended.",
+   "id": "game-002-false-5",
+   "position_id": "game-002"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on h7 is under attack.",
+   "id": "game-002-false-6",
+   "position_id": "game-002"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Na6.",
+   "id": "game-002-false-7",
+   "position_id": "game-002"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Ng4+",
+   "text": "Ng4+ is checkmate.",
+   "id": "game-002-false-8",
+   "position_id": "game-002"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on h2 is hanging.",
+   "id": "game-003-false-0",
+   "position_id": "game-003"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your bishop on e8.",
+   "id": "game-003-false-1",
+   "position_id": "game-003"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Rh8",
+   "text": "Rh8 gives check.",
+   "id": "game-003-false-2",
+   "position_id": "game-003"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Re7",
+   "text": "Play Re7. Your rook captures on e7.",
+   "id": "game-003-false-3",
+   "position_id": "game-003"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Ra1",
+   "text": "Play Ra1.",
+   "id": "game-003-false-4",
+   "position_id": "game-003"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your rook on e8 is not defended.",
+   "id": "game-003-false-5",
+   "position_id": "game-003"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your rook on e8 is under attack.",
+   "id": "game-003-false-6",
+   "position_id": "game-003"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Re6.",
+   "id": "game-003-false-7",
+   "position_id": "game-003"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Rxe3+",
+   "text": "Rxe3+ is checkmate.",
+   "id": "game-003-false-8",
+   "position_id": "game-003"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your bishop on d4 is hanging.",
+   "id": "game-004-false-0",
+   "position_id": "game-004"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your bishop on d6.",
+   "id": "game-004-false-1",
+   "position_id": "game-004"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Qe3",
+   "text": "Qe3 gives check.",
+   "id": "game-004-false-2",
+   "position_id": "game-004"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "a6",
+   "text": "Play a6. Your pawn captures on a6.",
+   "id": "game-004-false-3",
+   "position_id": "game-004"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Bd1",
+   "text": "Play Bd1.",
+   "id": "game-004-false-4",
+   "position_id": "game-004"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on c7 is not defended.",
+   "id": "game-004-false-5",
+   "position_id": "game-004"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your knight on c6 is under attack.",
+   "id": "game-004-false-6",
+   "position_id": "game-004"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Qe3.",
+   "id": "game-004-false-7",
+   "position_id": "game-004"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Qxe2+",
+   "text": "Qxe2+ is checkmate.",
+   "id": "game-004-false-8",
+   "position_id": "game-004"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your bishop on g7 is hanging.",
+   "id": "game-005-false-0",
+   "position_id": "game-005"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your bishop on b2.",
+   "id": "game-005-false-1",
+   "position_id": "game-005"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "f4",
+   "text": "f4 gives check.",
+   "id": "game-005-false-2",
+   "position_id": "game-005"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Bc4",
+   "text": "Play Bc4. Your bishop captures on c4.",
+   "id": "game-005-false-3",
+   "position_id": "game-005"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Rd1",
+   "text": "Play Rd1.",
+   "id": "game-005-false-4",
+   "position_id": "game-005"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on f2 is not defended.",
+   "id": "game-005-false-5",
+   "position_id": "game-005"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your knight on g1 is under attack.",
+   "id": "game-005-false-6",
+   "position_id": "game-005"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Bb5.",
+   "id": "game-005-false-7",
+   "position_id": "game-005"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on b5 is hanging.",
+   "id": "game-006-false-0",
+   "position_id": "game-006"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your bishop on a2.",
+   "id": "game-006-false-1",
+   "position_id": "game-006"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "b4",
+   "text": "b4 gives check.",
+   "id": "game-006-false-2",
+   "position_id": "game-006"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Re7",
+   "text": "Play Re7. Your rook captures on e7.",
+   "id": "game-006-false-3",
+   "position_id": "game-006"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Kg3",
+   "text": "Play Kg3.",
+   "id": "game-006-false-4",
+   "position_id": "game-006"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on h2 is not defended.",
+   "id": "game-006-false-5",
+   "position_id": "game-006"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on b3 is under attack.",
+   "id": "game-006-false-6",
+   "position_id": "game-006"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Ne2.",
+   "id": "game-006-false-7",
+   "position_id": "game-006"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Rf5+",
+   "text": "Rf5+ is checkmate.",
+   "id": "game-006-false-8",
+   "position_id": "game-006"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on d6 is hanging.",
+   "id": "game-007-false-0",
+   "position_id": "game-007"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your knight on a2.",
+   "id": "game-007-false-1",
+   "position_id": "game-007"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Kc3",
+   "text": "Kc3 gives check.",
+   "id": "game-007-false-2",
+   "position_id": "game-007"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Bg2",
+   "text": "Play Bg2. Your bishop captures on g2.",
+   "id": "game-007-false-3",
+   "position_id": "game-007"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Kc4",
+   "text": "Play Kc4.",
+   "id": "game-007-false-4",
+   "position_id": "game-007"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on b3 is not defended.",
+   "id": "game-007-false-5",
+   "position_id": "game-007"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on d3 is under attack.",
+   "id": "game-007-false-6",
+   "position_id": "game-007"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Kxd5.",
+   "id": "game-007-false-7",
+   "position_id": "game-007"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on c4 is hanging.",
+   "id": "game-008-false-0",
+   "position_id": "game-008"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your rook on b4.",
+   "id": "game-008-false-1",
+   "position_id": "game-008"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Ke1",
+   "text": "Ke1 gives check.",
+   "id": "game-008-false-2",
+   "position_id": "game-008"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Kf2",
+   "text": "Play Kf2. Your king captures on f2.",
+   "id": "game-008-false-3",
+   "position_id": "game-008"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on b4 is under attack.",
+   "id": "game-008-false-4",
+   "position_id": "game-008"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on a4 is hanging.",
+   "id": "game-009-false-0",
+   "position_id": "game-009"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your queen on f2.",
+   "id": "game-009-false-1",
+   "position_id": "game-009"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "O-O",
+   "text": "O-O gives check.",
+   "id": "game-009-false-2",
+   "position_id": "game-009"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Bc6",
+   "text": "Play Bc6. Your bishop captures on c6.",
+   "id": "game-009-false-3",
+   "position_id": "game-009"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "d4",
+   "text": "Play d4.",
+   "id": "game-009-false-4",
+   "position_id": "game-009"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your bishop on b5 is not defended.",
+   "id": "game-009-false-5",
+   "position_id": "game-009"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your queen on d1 is under attack.",
+   "id": "game-009-false-6",
+   "position_id": "game-009"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Ba4.",
+   "id": "game-009-false-7",
+   "position_id": "game-009"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Qf3+",
+   "text": "Qf3+ is checkmate.",
+   "id": "game-009-false-8",
+   "position_id": "game-009"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your knight on b2 is hanging.",
+   "id": "game-010-false-0",
+   "position_id": "game-010"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your bishop on h4.",
+   "id": "game-010-false-1",
+   "position_id": "game-010"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Qa4",
+   "text": "Qa4 gives check.",
+   "id": "game-010-false-2",
+   "position_id": "game-010"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Bf3",
+   "text": "Play Bf3. Your bishop captures on f3.",
+   "id": "game-010-false-3",
+   "position_id": "game-010"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Na1",
+   "text": "Play Na1.",
+   "id": "game-010-false-4",
+   "position_id": "game-010"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your knight on b1 is not defended.",
+   "id": "game-010-false-5",
+   "position_id": "game-010"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your queen on d1 is under attack.",
+   "id": "game-010-false-6",
+   "position_id": "game-010"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Qa4.",
+   "id": "game-010-false-7",
+   "position_id": "game-010"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Qd5+",
+   "text": "Qd5+ is checkmate.",
+   "id": "game-010-false-8",
+   "position_id": "game-010"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on h6 is hanging.",
+   "id": "game-011-false-0",
+   "position_id": "game-011"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your rook on g1.",
+   "id": "game-011-false-1",
+   "position_id": "game-011"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "e4",
+   "text": "e4 gives check.",
+   "id": "game-011-false-2",
+   "position_id": "game-011"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Rb3",
+   "text": "Play Rb3. Your rook captures on b3.",
+   "id": "game-011-false-3",
+   "position_id": "game-011"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Na1",
+   "text": "Play Na1.",
+   "id": "game-011-false-4",
+   "position_id": "game-011"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on g2 is not defended.",
+   "id": "game-011-false-5",
+   "position_id": "game-011"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your rook on a3 is under attack.",
+   "id": "game-011-false-6",
+   "position_id": "game-011"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Rb3.",
+   "id": "game-011-false-7",
+   "position_id": "game-011"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your bishop on a4 is hanging.",
+   "id": "game-012-false-0",
+   "position_id": "game-012"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your knight on c5.",
+   "id": "game-012-false-1",
+   "position_id": "game-012"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "e5",
+   "text": "e5 gives check.",
+   "id": "game-012-false-2",
+   "position_id": "game-012"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "b6",
+   "text": "Play b6. Your pawn captures on b6.",
+   "id": "game-012-false-3",
+   "position_id": "game-012"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Kf7",
+   "text": "Play Kf7.",
+   "id": "game-012-false-4",
+   "position_id": "game-012"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your bishop on f8 is not defended.",
+   "id": "game-012-false-5",
+   "position_id": "game-012"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on b7 is under attack.",
+   "id": "game-012-false-6",
+   "position_id": "game-012"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Ngf6.",
+   "id": "game-012-false-7",
+   "position_id": "game-012"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your rook on b5 is hanging.",
+   "id": "game-013-false-0",
+   "position_id": "game-013"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your rook on c7.",
+   "id": "game-013-false-1",
+   "position_id": "game-013"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "b6",
+   "text": "b6 gives check.",
+   "id": "game-013-false-2",
+   "position_id": "game-013"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Bh6",
+   "text": "Play Bh6. Your bishop captures on h6.",
+   "id": "game-013-false-3",
+   "position_id": "game-013"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Qb1",
+   "text": "Play Qb1.",
+   "id": "game-013-false-4",
+   "position_id": "game-013"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on g6 is not defended.",
+   "id": "game-013-false-5",
+   "position_id": "game-013"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on d7 is under attack.",
+   "id": "game-013-false-6",
+   "position_id": "game-013"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Qg3.",
+   "id": "game-013-false-7",
+   "position_id": "game-013"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on c1 is hanging.",
+   "id": "game-014-false-0",
+   "position_id": "game-014"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your knight on c7.",
+   "id": "game-014-false-1",
+   "position_id": "game-014"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Na7",
+   "text": "Na7 gives check.",
+   "id": "game-014-false-2",
+   "position_id": "game-014"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Be7",
+   "text": "Play Be7. Your bishop captures on e7.",
+   "id": "game-014-false-3",
+   "position_id": "game-014"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Kd8",
+   "text": "Play Kd8.",
+   "id": "game-014-false-4",
+   "position_id": "game-014"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on g7 is not defended.",
+   "id": "game-014-false-5",
+   "position_id": "game-014"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on b7 is under attack.",
+   "id": "game-014-false-6",
+   "position_id": "game-014"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Ra8.",
+   "id": "game-014-false-7",
+   "position_id": "game-014"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Bc5+",
+   "text": "Bc5+ is checkmate.",
+   "id": "game-014-false-8",
+   "position_id": "game-014"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on c4 is hanging.",
+   "id": "game-015-false-0",
+   "position_id": "game-015"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your queen on g8.",
+   "id": "game-015-false-1",
+   "position_id": "game-015"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "c5",
+   "text": "c5 gives check.",
+   "id": "game-015-false-2",
+   "position_id": "game-015"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Bf5",
+   "text": "Play Bf5. Your bishop captures on f5.",
+   "id": "game-015-false-3",
+   "position_id": "game-015"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Kf8",
+   "text": "Play Kf8.",
+   "id": "game-015-false-4",
+   "position_id": "game-015"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your knight on g8 is not defended.",
+   "id": "game-015-false-5",
+   "position_id": "game-015"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your bishop on c8 is under attack.",
+   "id": "game-015-false-6",
+   "position_id": "game-015"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Nxf6.",
+   "id": "game-015-false-7",
+   "position_id": "game-015"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your knight on a5 is hanging.",
+   "id": "game-016-false-0",
+   "position_id": "game-016"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your bishop on d1.",
+   "id": "game-016-false-1",
+   "position_id": "game-016"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Qf1",
+   "text": "Qf1 gives check.",
+   "id": "game-016-false-2",
+   "position_id": "game-016"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Qg4",
+   "text": "Play Qg4. Your queen captures on g4.",
+   "id": "game-016-false-3",
+   "position_id": "game-016"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Rb2",
+   "text": "Play Rb2.",
+   "id": "game-016-false-4",
+   "position_id": "game-016"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on c2 is not defended.",
+   "id": "game-016-false-5",
+   "position_id": "game-016"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your rook on a1 is under attack.",
+   "id": "game-016-false-6",
+   "position_id": "game-016"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Qe1.",
+   "id": "game-016-false-7",
+   "position_id": "game-016"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Ke2+",
+   "text": "Ke2+ is checkmate.",
+   "id": "game-016-false-8",
+   "position_id": "game-016"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your knight on e6 is hanging.",
+   "id": "game-017-false-0",
+   "position_id": "game-017"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your queen on g6.",
+   "id": "game-017-false-1",
+   "position_id": "game-017"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Bxh2",
+   "text": "Bxh2 gives check.",
+   "id": "game-017-false-2",
+   "position_id": "game-017"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Bc3",
+   "text": "Play Bc3. Your bishop captures on c3.",
+   "id": "game-017-false-3",
+   "position_id": "game-017"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Kc6",
+   "text": "Play Kc6.",
+   "id": "game-017-false-4",
+   "position_id": "game-017"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your rook on h8 is not defended.",
+   "id": "game-017-false-5",
+   "position_id": "game-017"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your knight on g6 is under attack.",
+   "id": "game-017-false-6",
+   "position_id": "game-017"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Bd4.",
+   "id": "game-017-false-7",
+   "position_id": "game-017"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Bg3+",
+   "text": "Bg3+ is checkmate.",
+   "id": "game-017-false-8",
+   "position_id": "game-017"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your bishop on d1 is hanging.",
+   "id": "game-018-false-0",
+   "position_id": "game-018"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your knight on c5.",
+   "id": "game-018-false-1",
+   "position_id": "game-018"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Bf4",
+   "text": "Bf4 gives check.",
+   "id": "game-018-false-2",
+   "position_id": "game-018"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Bc1",
+   "text": "Play Bc1. Your bishop captures on c1.",
+   "id": "game-018-false-3",
+   "position_id": "game-018"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Kf6",
+   "text": "Play Kf6.",
+   "id": "game-018-false-4",
+   "position_id": "game-018"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on b7 is not defended.",
+   "id": "game-018-false-5",
+   "position_id": "game-018"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on b7 is under attack.",
+   "id": "game-018-false-6",
+   "position_id": "game-018"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Ra5.",
+   "id": "game-018-false-7",
+   "position_id": "game-018"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Be3+",
+   "text": "Be3+ is checkmate.",
+   "id": "game-018-false-8",
+   "position_id": "game-018"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on e2 is hanging.",
+   "id": "game-019-false-0",
+   "position_id": "game-019"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your bishop on c7.",
+   "id": "game-019-false-1",
+   "position_id": "game-019"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "R3h5",
+   "text": "R3h5 gives check.",
+   "id": "game-019-false-2",
+   "position_id": "game-019"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "g5",
+   "text": "Play g5. Your pawn captures on g5.",
+   "id": "game-019-false-3",
+   "position_id": "game-019"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Rb1",
+   "text": "Play Rb1.",
+   "id": "game-019-false-4",
+   "position_id": "game-019"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your rook on h8 is not defended.",
+   "id": "game-019-false-5",
+   "position_id": "game-019"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on f7 is under attack.",
+   "id": "game-019-false-6",
+   "position_id": "game-019"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at R8h4.",
+   "id": "game-019-false-7",
+   "position_id": "game-019"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Rh1+",
+   "text": "Rh1+ is checkmate.",
+   "id": "game-019-false-8",
+   "position_id": "game-019"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your bishop on g6 is hanging.",
+   "id": "game-020-false-0",
+   "position_id": "game-020"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your rook on g7.",
+   "id": "game-020-false-1",
+   "position_id": "game-020"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Qc8",
+   "text": "Qc8 gives check.",
+   "id": "game-020-false-2",
+   "position_id": "game-020"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Nc6",
+   "text": "Play Nc6. Your knight captures on c6.",
+   "id": "game-020-false-3",
+   "position_id": "game-020"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Rd1",
+   "text": "Play Rd1.",
+   "id": "game-020-false-4",
+   "position_id": "game-020"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on e7 is not defended.",
+   "id": "game-020-false-5",
+   "position_id": "game-020"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your knight on b8 is under attack.",
+   "id": "game-020-false-6",
+   "position_id": "game-020"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your rook on d5 is hanging.",
+   "id": "game-021-false-0",
+   "position_id": "game-021"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your rook on h2.",
+   "id": "game-021-false-1",
+   "position_id": "game-021"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "c4",
+   "text": "c4 gives check.",
+   "id": "game-021-false-2",
+   "position_id": "game-021"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "f4",
+   "text": "Play f4. Your pawn captures on f4.",
+   "id": "game-021-false-3",
+   "position_id": "game-021"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Rd1",
+   "text": "Play Rd1.",
+   "id": "game-021-false-4",
+   "position_id": "game-021"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on c3 is not defended.",
+   "id": "game-021-false-5",
+   "position_id": "game-021"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your bishop on f1 is under attack.",
+   "id": "game-021-false-6",
+   "position_id": "game-021"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Be2.",
+   "id": "game-021-false-7",
+   "position_id": "game-021"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your knight on h6 is hanging.",
+   "id": "game-022-false-0",
+   "position_id": "game-022"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your rook on d8.",
+   "id": "game-022-false-1",
+   "position_id": "game-022"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "h6",
+   "text": "h6 gives check.",
+   "id": "game-022-false-2",
+   "position_id": "game-022"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "e5",
+   "text": "Play e5. Your pawn captures on e5.",
+   "id": "game-022-false-3",
+   "position_id": "game-022"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Nc1",
+   "text": "Play Nc1.",
+   "id": "game-022-false-4",
+   "position_id": "game-022"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on d7 is not defended.",
+   "id": "game-022-false-5",
+   "position_id": "game-022"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your rook on h8 is under attack.",
+   "id": "game-022-false-6",
+   "position_id": "game-022"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your knight on c2 is hanging.",
+   "id": "game-023-false-0",
+   "position_id": "game-023"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your knight on g3.",
+   "id": "game-023-false-1",
+   "position_id": "game-023"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Nh3",
+   "text": "Nh3 gives check.",
+   "id": "game-023-false-2",
+   "position_id": "game-023"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Kg2",
+   "text": "Play Kg2. Your king captures on g2.",
+   "id": "game-023-false-3",
+   "position_id": "game-023"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Na1",
+   "text": "Play Na1.",
+   "id": "game-023-false-4",
+   "position_id": "game-023"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your knight on g1 is not defended.",
+   "id": "game-023-false-5",
+   "position_id": "game-023"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your knight on g1 is under attack.",
+   "id": "game-023-false-6",
+   "position_id": "game-023"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Nh3.",
+   "id": "game-023-false-7",
+   "position_id": "game-023"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your bishop on b7 is hanging.",
+   "id": "game-024-false-0",
+   "position_id": "game-024"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your queen on a3.",
+   "id": "game-024-false-1",
+   "position_id": "game-024"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "f3",
+   "text": "f3 gives check.",
+   "id": "game-024-false-2",
+   "position_id": "game-024"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Ra4",
+   "text": "Play Ra4. Your rook captures on a4.",
+   "id": "game-024-false-3",
+   "position_id": "game-024"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Ba1",
+   "text": "Play Ba1.",
+   "id": "game-024-false-4",
+   "position_id": "game-024"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on e2 is not defended.",
+   "id": "game-024-false-5",
+   "position_id": "game-024"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on e2 is under attack.",
+   "id": "game-024-false-6",
+   "position_id": "game-024"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Ra6.",
+   "id": "game-024-false-7",
+   "position_id": "game-024"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Ra7+",
+   "text": "Ra7+ is checkmate.",
+   "id": "game-024-false-8",
+   "position_id": "game-024"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on h2 is hanging.",
+   "id": "game-025-false-0",
+   "position_id": "game-025"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your knight on e7.",
+   "id": "game-025-false-1",
+   "position_id": "game-025"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Qc7",
+   "text": "Qc7 gives check.",
+   "id": "game-025-false-2",
+   "position_id": "game-025"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Kf7",
+   "text": "Play Kf7. Your king captures on f7.",
+   "id": "game-025-false-3",
+   "position_id": "game-025"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Bf1",
+   "text": "Play Bf1.",
+   "id": "game-025-false-4",
+   "position_id": "game-025"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on a7 is not defended.",
+   "id": "game-025-false-5",
+   "position_id": "game-025"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on a7 is under attack.",
+   "id": "game-025-false-6",
+   "position_id": "game-025"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Rh7.",
+   "id": "game-025-false-7",
+   "position_id": "game-025"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on f1 is hanging.",
+   "id": "game-026-false-0",
+   "position_id": "game-026"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your rook on c3.",
+   "id": "game-026-false-1",
+   "position_id": "game-026"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "h3",
+   "text": "h3 gives check.",
+   "id": "game-026-false-2",
+   "position_id": "game-026"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "h3",
+   "text": "Play h3. Your pawn captures on h3.",
+   "id": "game-026-false-3",
+   "position_id": "game-026"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Kd1",
+   "text": "Play Kd1.",
+   "id": "game-026-false-4",
+   "position_id": "game-026"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on h2 is under attack.",
+   "id": "game-026-false-5",
+   "position_id": "game-026"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on e5 is hanging.",
+   "id": "game-027-false-0",
+   "position_id": "game-027"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your queen on a5.",
+   "id": "game-027-false-1",
+   "position_id": "game-027"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Bh6",
+   "text": "Bh6 gives check.",
+   "id": "game-027-false-2",
+   "position_id": "game-027"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Bh6",
+   "text": "Play Bh6. Your bishop captures on h6.",
+   "id": "game-027-false-3",
+   "position_id": "game-027"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Kd1",
+   "text": "Play Kd1.",
+   "id": "game-027-false-4",
+   "position_id": "game-027"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your bishop on g7 is under attack.",
+   "id": "game-027-false-5",
+   "position_id": "game-027"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Ba1.",
+   "id": "game-027-false-6",
+   "position_id": "game-027"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Be5+",
+   "text": "Be5+ is checkmate.",
+   "id": "game-027-false-7",
+   "position_id": "game-027"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your knight on f3 is hanging.",
+   "id": "game-028-false-0",
+   "position_id": "game-028"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your bishop on g1.",
+   "id": "game-028-false-1",
+   "position_id": "game-028"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "c3",
+   "text": "c3 gives check.",
+   "id": "game-028-false-2",
+   "position_id": "game-028"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "b4",
+   "text": "Play b4. Your pawn captures on b4.",
+   "id": "game-028-false-3",
+   "position_id": "game-028"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Rc1",
+   "text": "Play Rc1.",
+   "id": "game-028-false-4",
+   "position_id": "game-028"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on h2 is not defended.",
+   "id": "game-028-false-5",
+   "position_id": "game-028"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on d3 is under attack.",
+   "id": "game-028-false-6",
+   "position_id": "game-028"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on a3 is hanging.",
+   "id": "game-029-false-0",
+   "position_id": "game-029"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your queen on c1.",
+   "id": "game-029-false-1",
+   "position_id": "game-029"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "c4",
+   "text": "c4 gives check.",
+   "id": "game-029-false-2",
+   "position_id": "game-029"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Bb2",
+   "text": "Play Bb2. Your bishop captures on b2.",
+   "id": "game-029-false-3",
+   "position_id": "game-029"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Re1",
+   "text": "Play Re1.",
+   "id": "game-029-false-4",
+   "position_id": "game-029"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on h3 is not defended.",
+   "id": "game-029-false-5",
+   "position_id": "game-029"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your rook on a1 is under attack.",
+   "id": "game-029-false-6",
+   "position_id": "game-029"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Ke1.",
+   "id": "game-029-false-7",
+   "position_id": "game-029"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "c6+",
+   "text": "c6+ is checkmate.",
+   "id": "game-029-false-8",
+   "position_id": "game-029"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your bishop on e2 is hanging.",
+   "id": "game-030-false-0",
+   "position_id": "game-030"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your rook on e5.",
+   "id": "game-030-false-1",
+   "position_id": "game-030"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Qxa8",
+   "text": "Qxa8 gives check.",
+   "id": "game-030-false-2",
+   "position_id": "game-030"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Be2",
+   "text": "Play Be2. Your bishop captures on e2.",
+   "id": "game-030-false-3",
+   "position_id": "game-030"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Ke2",
+   "text": "Play Ke2.",
+   "id": "game-030-false-4",
+   "position_id": "game-030"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on f2 is not defended.",
+   "id": "game-030-false-5",
+   "position_id": "game-030"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your knight on g1 is under attack.",
+   "id": "game-030-false-6",
+   "position_id": "game-030"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Bc4.",
+   "id": "game-030-false-7",
+   "position_id": "game-030"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Qb5+",
+   "text": "Qb5+ is checkmate.",
+   "id": "game-030-false-8",
+   "position_id": "game-030"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your knight on b1 is hanging.",
+   "id": "game-031-false-0",
+   "position_id": "game-031"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your bishop on e4.",
+   "id": "game-031-false-1",
+   "position_id": "game-031"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Ne5",
+   "text": "Ne5 gives check.",
+   "id": "game-031-false-2",
+   "position_id": "game-031"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Ne5",
+   "text": "Play Ne5. Your knight captures on e5.",
+   "id": "game-031-false-3",
+   "position_id": "game-031"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Kd7",
+   "text": "Play Kd7.",
+   "id": "game-031-false-4",
+   "position_id": "game-031"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on e7 is not defended.",
+   "id": "game-031-false-5",
+   "position_id": "game-031"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on a6 is under attack.",
+   "id": "game-031-false-6",
+   "position_id": "game-031"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Nd3+.",
+   "id": "game-031-false-7",
+   "position_id": "game-031"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Nd3+",
+   "text": "Nd3+ is checkmate.",
+   "id": "game-031-false-8",
+   "position_id": "game-031"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your rook on g2 is hanging.",
+   "id": "game-032-false-0",
+   "position_id": "game-032"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your queen on h2.",
+   "id": "game-032-false-1",
+   "position_id": "game-032"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Rg4",
+   "text": "Rg4 gives check.",
+   "id": "game-032-false-2",
+   "position_id": "game-032"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Kf3",
+   "text": "Play Kf3. Your king captures on f3.",
+   "id": "game-032-false-3",
+   "position_id": "game-032"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Ke3",
+   "text": "Play Ke3.",
+   "id": "game-032-false-4",
+   "position_id": "game-032"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your bishop on f1 is not defended.",
+   "id": "game-032-false-5",
+   "position_id": "game-032"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your bishop on f1 is under attack.",
+   "id": "game-032-false-6",
+   "position_id": "game-032"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Rh1.",
+   "id": "game-032-false-7",
+   "position_id": "game-032"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Rg7+",
+   "text": "Rg7+ is checkmate.",
+   "id": "game-032-false-8",
+   "position_id": "game-032"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your rook on h6 is hanging.",
+   "id": "game-033-false-0",
+   "position_id": "game-033"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your bishop on d7.",
+   "id": "game-033-false-1",
+   "position_id": "game-033"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Qd1",
+   "text": "Qd1 gives check.",
+   "id": "game-033-false-2",
+   "position_id": "game-033"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Qe7+",
+   "text": "Play Qe7+. Your queen captures on e7.",
+   "id": "game-033-false-3",
+   "position_id": "game-033"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "f4",
+   "text": "Play f4.",
+   "id": "game-033-false-4",
+   "position_id": "game-033"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on g2 is not defended.",
+   "id": "game-033-false-5",
+   "position_id": "game-033"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your knight on e2 is under attack.",
+   "id": "game-033-false-6",
+   "position_id": "game-033"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Bb2.",
+   "id": "game-033-false-7",
+   "position_id": "game-033"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Qe7+",
+   "text": "Qe7+ is checkmate.",
+   "id": "game-033-false-8",
+   "position_id": "game-033"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your queen on e4 is hanging.",
+   "id": "game-034-false-0",
+   "position_id": "game-034"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your knight on b8.",
+   "id": "game-034-false-1",
+   "position_id": "game-034"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Rg3",
+   "text": "Rg3 gives check.",
+   "id": "game-034-false-2",
+   "position_id": "game-034"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Ba6",
+   "text": "Play Ba6. Your bishop captures on a6.",
+   "id": "game-034-false-3",
+   "position_id": "game-034"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Qa1",
+   "text": "Play Qa1.",
+   "id": "game-034-false-4",
+   "position_id": "game-034"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on d5 is not defended.",
+   "id": "game-034-false-5",
+   "position_id": "game-034"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on d5 is under attack.",
+   "id": "game-034-false-6",
+   "position_id": "game-034"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Kf8.",
+   "id": "game-034-false-7",
+   "position_id": "game-034"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Qc1+",
+   "text": "Qc1+ is checkmate.",
+   "id": "game-034-false-8",
+   "position_id": "game-034"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on f2 is hanging.",
+   "id": "game-035-false-0",
+   "position_id": "game-035"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your queen on c7.",
+   "id": "game-035-false-1",
+   "position_id": "game-035"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "c6",
+   "text": "c6 gives check.",
+   "id": "game-035-false-2",
+   "position_id": "game-035"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "c5",
+   "text": "Play c5. Your pawn captures on c5.",
+   "id": "game-035-false-3",
+   "position_id": "game-035"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Rc1",
+   "text": "Play Rc1.",
+   "id": "game-035-false-4",
+   "position_id": "game-035"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on e7 is not defended.",
+   "id": "game-035-false-5",
+   "position_id": "game-035"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your rook on a8 is under attack.",
+   "id": "game-035-false-6",
+   "position_id": "game-035"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Nh6.",
+   "id": "game-035-false-7",
+   "position_id": "game-035"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Ba6+",
+   "text": "Ba6+ is checkmate.",
+   "id": "game-035-false-8",
+   "position_id": "game-035"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on e6 is hanging.",
+   "id": "game-036-false-0",
+   "position_id": "game-036"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your knight on g3.",
+   "id": "game-036-false-1",
+   "position_id": "game-036"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "e4",
+   "text": "e4 gives check.",
+   "id": "game-036-false-2",
+   "position_id": "game-036"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Qc2",
+   "text": "Play Qc2. Your queen captures on c2.",
+   "id": "game-036-false-3",
+   "position_id": "game-036"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Re1",
+   "text": "Play Re1.",
+   "id": "game-036-false-4",
+   "position_id": "game-036"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on d2 is not defended.",
+   "id": "game-036-false-5",
+   "position_id": "game-036"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on h2 is under attack.",
+   "id": "game-036-false-6",
+   "position_id": "game-036"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Ra2.",
+   "id": "game-036-false-7",
+   "position_id": "game-036"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your rook on b6 is hanging.",
+   "id": "game-037-false-0",
+   "position_id": "game-037"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your rook on c3.",
+   "id": "game-037-false-1",
+   "position_id": "game-037"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Qe5",
+   "text": "Qe5 gives check.",
+   "id": "game-037-false-2",
+   "position_id": "game-037"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Rf5",
+   "text": "Play Rf5. Your rook captures on f5.",
+   "id": "game-037-false-3",
+   "position_id": "game-037"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Ba1",
+   "text": "Play Ba1.",
+   "id": "game-037-false-4",
+   "position_id": "game-037"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on d3 is not defended.",
+   "id": "game-037-false-5",
+   "position_id": "game-037"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on d3 is under attack.",
+   "id": "game-037-false-6",
+   "position_id": "game-037"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Kg2.",
+   "id": "game-037-false-7",
+   "position_id": "game-037"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Be7+",
+   "text": "Be7+ is checkmate.",
+   "id": "game-037-false-8",
+   "position_id": "game-037"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your knight on c3 is hanging.",
+   "id": "game-038-false-0",
+   "position_id": "game-038"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your bishop on g7.",
+   "id": "game-038-false-1",
+   "position_id": "game-038"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Ke7",
+   "text": "Ke7 gives check.",
+   "id": "game-038-false-2",
+   "position_id": "game-038"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Ke7",
+   "text": "Play Ke7. Your king captures on e7.",
+   "id": "game-038-false-3",
+   "position_id": "game-038"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Rh6",
+   "text": "Play Rh6.",
+   "id": "game-038-false-4",
+   "position_id": "game-038"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on a7 is not defended.",
+   "id": "game-038-false-5",
+   "position_id": "game-038"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on g7 is under attack.",
+   "id": "game-038-false-6",
+   "position_id": "game-038"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Kxd7.",
+   "id": "game-038-false-7",
+   "position_id": "game-038"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on a6 is hanging.",
+   "id": "game-039-false-0",
+   "position_id": "game-039"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your bishop on b4.",
+   "id": "game-039-false-1",
+   "position_id": "game-039"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "f3",
+   "text": "f3 gives check.",
+   "id": "game-039-false-2",
+   "position_id": "game-039"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Nf3",
+   "text": "Play Nf3. Your knight captures on f3.",
+   "id": "game-039-false-3",
+   "position_id": "game-039"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Ba1",
+   "text": "Play Ba1.",
+   "id": "game-039-false-4",
+   "position_id": "game-039"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your bishop on f1 is not defended.",
+   "id": "game-039-false-5",
+   "position_id": "game-039"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your bishop on c1 is under attack.",
+   "id": "game-039-false-6",
+   "position_id": "game-039"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Qxa4+.",
+   "id": "game-039-false-7",
+   "position_id": "game-039"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Qxa4+",
+   "text": "Qxa4+ is checkmate.",
+   "id": "game-039-false-8",
+   "position_id": "game-039"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on a2 is hanging.",
+   "id": "game-040-false-0",
+   "position_id": "game-040"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your bishop on g6.",
+   "id": "game-040-false-1",
+   "position_id": "game-040"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Rd2",
+   "text": "Rd2 gives check.",
+   "id": "game-040-false-2",
+   "position_id": "game-040"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Ra6",
+   "text": "Play Ra6. Your rook captures on a6.",
+   "id": "game-040-false-3",
+   "position_id": "game-040"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Na1",
+   "text": "Play Na1.",
+   "id": "game-040-false-4",
+   "position_id": "game-040"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on g6 is not defended.",
+   "id": "game-040-false-5",
+   "position_id": "game-040"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on c2 is under attack.",
+   "id": "game-040-false-6",
+   "position_id": "game-040"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Rf6+",
+   "text": "Rf6+ is checkmate.",
+   "id": "game-040-false-7",
+   "position_id": "game-040"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your bishop on b8 is hanging.",
+   "id": "game-041-false-0",
+   "position_id": "game-041"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your knight on h1.",
+   "id": "game-041-false-1",
+   "position_id": "game-041"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Rd4",
+   "text": "Rd4 gives check.",
+   "id": "game-041-false-2",
+   "position_id": "game-041"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Qa4",
+   "text": "Play Qa4. Your queen captures on a4.",
+   "id": "game-041-false-3",
+   "position_id": "game-041"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Ra2",
+   "text": "Play Ra2.",
+   "id": "game-041-false-4",
+   "position_id": "game-041"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your bishop on f1 is not defended.",
+   "id": "game-041-false-5",
+   "position_id": "game-041"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on f4 is under attack.",
+   "id": "game-041-false-6",
+   "position_id": "game-041"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Qc5.",
+   "id": "game-041-false-7",
+   "position_id": "game-041"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Qxb5+",
+   "text": "Qxb5+ is checkmate.",
+   "id": "game-041-false-8",
+   "position_id": "game-041"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on f2 is hanging.",
+   "id": "game-042-false-0",
+   "position_id": "game-042"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your queen on c4.",
+   "id": "game-042-false-1",
+   "position_id": "game-042"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Nh6",
+   "text": "Nh6 gives check.",
+   "id": "game-042-false-2",
+   "position_id": "game-042"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "a6",
+   "text": "Play a6. Your pawn captures on a6.",
+   "id": "game-042-false-3",
+   "position_id": "game-042"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Bb1",
+   "text": "Play Bb1.",
+   "id": "game-042-false-4",
+   "position_id": "game-042"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on a7 is not defended.",
+   "id": "game-042-false-5",
+   "position_id": "game-042"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your bishop on b7 is under attack.",
+   "id": "game-042-false-6",
+   "position_id": "game-042"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Kc7.",
+   "id": "game-042-false-7",
+   "position_id": "game-042"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Bb4+",
+   "text": "Bb4+ is checkmate.",
+   "id": "game-042-false-8",
+   "position_id": "game-042"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on e1 is hanging.",
+   "id": "game-043-false-0",
+   "position_id": "game-043"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your rook on d7.",
+   "id": "game-043-false-1",
+   "position_id": "game-043"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Rf5",
+   "text": "Rf5 gives check.",
+   "id": "game-043-false-2",
+   "position_id": "game-043"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Rd4",
+   "text": "Play Rd4. Your rook captures on d4.",
+   "id": "game-043-false-3",
+   "position_id": "game-043"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Kg7",
+   "text": "Play Kg7.",
+   "id": "game-043-false-4",
+   "position_id": "game-043"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on d7 is not defended.",
+   "id": "game-043-false-5",
+   "position_id": "game-043"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your rook on d5 is under attack.",
+   "id": "game-043-false-6",
+   "position_id": "game-043"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Rxc5+.",
+   "id": "game-043-false-7",
+   "position_id": "game-043"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Rxc5+",
+   "text": "Rxc5+ is checkmate.",
+   "id": "game-043-false-8",
+   "position_id": "game-043"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your bishop on d7 is hanging.",
+   "id": "game-044-false-0",
+   "position_id": "game-044"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your queen on h1.",
+   "id": "game-044-false-1",
+   "position_id": "game-044"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Ba8",
+   "text": "Ba8 gives check.",
+   "id": "game-044-false-2",
+   "position_id": "game-044"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Bb5",
+   "text": "Play Bb5. Your bishop captures on b5.",
+   "id": "game-044-false-3",
+   "position_id": "game-044"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Kf2",
+   "text": "Play Kf2.",
+   "id": "game-044-false-4",
+   "position_id": "game-044"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your knight on g1 is not defended.",
+   "id": "game-044-false-5",
+   "position_id": "game-044"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your bishop on c6 is under attack.",
+   "id": "game-044-false-6",
+   "position_id": "game-044"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Bb5.",
+   "id": "game-044-false-7",
+   "position_id": "game-044"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Bd7+",
+   "text": "Bd7+ is checkmate.",
+   "id": "game-044-false-8",
+   "position_id": "game-044"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your knight on h8 is hanging.",
+   "id": "game-045-false-0",
+   "position_id": "game-045"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your rook on c3.",
+   "id": "game-045-false-1",
+   "position_id": "game-045"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Ba1",
+   "text": "Ba1 gives check.",
+   "id": "game-045-false-2",
+   "position_id": "game-045"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Kh1",
+   "text": "Play Kh1. Your king captures on h1.",
+   "id": "game-045-false-3",
+   "position_id": "game-045"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Bb1",
+   "text": "Play Bb1.",
+   "id": "game-045-false-4",
+   "position_id": "game-045"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on c3 is not defended.",
+   "id": "game-045-false-5",
+   "position_id": "game-045"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on d2 is under attack.",
+   "id": "game-045-false-6",
+   "position_id": "game-045"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Na7.",
+   "id": "game-045-false-7",
+   "position_id": "game-045"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on c4 is hanging.",
+   "id": "game-046-false-0",
+   "position_id": "game-046"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your bishop on h5.",
+   "id": "game-046-false-1",
+   "position_id": "game-046"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Rd3",
+   "text": "Rd3 gives check.",
+   "id": "game-046-false-2",
+   "position_id": "game-046"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Rc2",
+   "text": "Play Rc2. Your rook captures on c2.",
+   "id": "game-046-false-3",
+   "position_id": "game-046"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Kf3",
+   "text": "Play Kf3.",
+   "id": "game-046-false-4",
+   "position_id": "game-046"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your rook on d2 is not defended.",
+   "id": "game-046-false-5",
+   "position_id": "game-046"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your knight on b1 is under attack.",
+   "id": "game-046-false-6",
+   "position_id": "game-046"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Rh4.",
+   "id": "game-046-false-7",
+   "position_id": "game-046"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Rh6+",
+   "text": "Rh6+ is checkmate.",
+   "id": "game-046-false-8",
+   "position_id": "game-046"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your knight on f5 is hanging.",
+   "id": "game-047-false-0",
+   "position_id": "game-047"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your queen on h7.",
+   "id": "game-047-false-1",
+   "position_id": "game-047"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "c6",
+   "text": "c6 gives check.",
+   "id": "game-047-false-2",
+   "position_id": "game-047"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "e6",
+   "text": "Play e6. Your pawn captures on e6.",
+   "id": "game-047-false-3",
+   "position_id": "game-047"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Qa1",
+   "text": "Play Qa1.",
+   "id": "game-047-false-4",
+   "position_id": "game-047"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on h7 is not defended.",
+   "id": "game-047-false-5",
+   "position_id": "game-047"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your queen on d7 is under attack.",
+   "id": "game-047-false-6",
+   "position_id": "game-047"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your rook on a8 is hanging.",
+   "id": "game-048-false-0",
+   "position_id": "game-048"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your rook on d2.",
+   "id": "game-048-false-1",
+   "position_id": "game-048"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "d4",
+   "text": "d4 gives check.",
+   "id": "game-048-false-2",
+   "position_id": "game-048"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Rb2",
+   "text": "Play Rb2. Your rook captures on b2.",
+   "id": "game-048-false-3",
+   "position_id": "game-048"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Rd1",
+   "text": "Play Rd1.",
+   "id": "game-048-false-4",
+   "position_id": "game-048"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on d2 is not defended.",
+   "id": "game-048-false-5",
+   "position_id": "game-048"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your bishop on c1 is under attack.",
+   "id": "game-048-false-6",
+   "position_id": "game-048"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Rxb7.",
+   "id": "game-048-false-7",
+   "position_id": "game-048"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Bb2+",
+   "text": "Bb2+ is checkmate.",
+   "id": "game-048-false-8",
+   "position_id": "game-048"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your queen on g4 is hanging.",
+   "id": "game-049-false-0",
+   "position_id": "game-049"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your rook on c8.",
+   "id": "game-049-false-1",
+   "position_id": "game-049"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Qb8",
+   "text": "Qb8 gives check.",
+   "id": "game-049-false-2",
+   "position_id": "game-049"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Kh8",
+   "text": "Play Kh8. Your king captures on h8.",
+   "id": "game-049-false-3",
+   "position_id": "game-049"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Re1",
+   "text": "Play Re1.",
+   "id": "game-049-false-4",
+   "position_id": "game-049"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your bishop on f8 is not defended.",
+   "id": "game-049-false-5",
+   "position_id": "game-049"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your knight on a4 is under attack.",
+   "id": "game-049-false-6",
+   "position_id": "game-049"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Qe6.",
+   "id": "game-049-false-7",
+   "position_id": "game-049"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Rd1+",
+   "text": "Rd1+ is checkmate.",
+   "id": "game-049-false-8",
+   "position_id": "game-049"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on d8 is hanging.",
+   "id": "game-050-false-0",
+   "position_id": "game-050"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your rook on e5.",
+   "id": "game-050-false-1",
+   "position_id": "game-050"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Kc4",
+   "text": "Kc4 gives check.",
+   "id": "game-050-false-2",
+   "position_id": "game-050"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Nh3",
+   "text": "Play Nh3. Your knight captures on h3.",
+   "id": "game-050-false-3",
+   "position_id": "game-050"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Ra2",
+   "text": "Play Ra2.",
+   "id": "game-050-false-4",
+   "position_id": "game-050"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your knight on g1 is not defended.",
+   "id": "game-050-false-5",
+   "position_id": "game-050"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your rook on e1 is under attack.",
+   "id": "game-050-false-6",
+   "position_id": "game-050"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your bishop on b1 is hanging.",
+   "id": "game-051-false-0",
+   "position_id": "game-051"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your queen on c7.",
+   "id": "game-051-false-1",
+   "position_id": "game-051"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Rg7",
+   "text": "Rg7 gives check.",
+   "id": "game-051-false-2",
+   "position_id": "game-051"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Bb7",
+   "text": "Play Bb7. Your bishop captures on b7.",
+   "id": "game-051-false-3",
+   "position_id": "game-051"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Rb1",
+   "text": "Play Rb1.",
+   "id": "game-051-false-4",
+   "position_id": "game-051"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on g6 is not defended.",
+   "id": "game-051-false-5",
+   "position_id": "game-051"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on c7 is under attack.",
+   "id": "game-051-false-6",
+   "position_id": "game-051"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Ra8.",
+   "id": "game-051-false-7",
+   "position_id": "game-051"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "bxc4+",
+   "text": "bxc4+ is checkmate.",
+   "id": "game-051-false-8",
+   "position_id": "game-051"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your rook on b3 is hanging.",
+   "id": "game-052-false-0",
+   "position_id": "game-052"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your bishop on b1.",
+   "id": "game-052-false-1",
+   "position_id": "game-052"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Qb3",
+   "text": "Qb3 gives check.",
+   "id": "game-052-false-2",
+   "position_id": "game-052"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "f5",
+   "text": "Play f5. Your pawn captures on f5.",
+   "id": "game-052-false-3",
+   "position_id": "game-052"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Re1",
+   "text": "Play Re1.",
+   "id": "game-052-false-4",
+   "position_id": "game-052"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on a2 is not defended.",
+   "id": "game-052-false-5",
+   "position_id": "game-052"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your knight on g1 is under attack.",
+   "id": "game-052-false-6",
+   "position_id": "game-052"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Nf3.",
+   "id": "game-052-false-7",
+   "position_id": "game-052"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your rook on c1 is hanging.",
+   "id": "game-053-false-0",
+   "position_id": "game-053"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your bishop on c6.",
+   "id": "game-053-false-1",
+   "position_id": "game-053"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Rg8",
+   "text": "Rg8 gives check.",
+   "id": "game-053-false-2",
+   "position_id": "game-053"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Nd7",
+   "text": "Play Nd7. Your knight captures on d7.",
+   "id": "game-053-false-3",
+   "position_id": "game-053"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Kf7",
+   "text": "Play Kf7.",
+   "id": "game-053-false-4",
+   "position_id": "game-053"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on c6 is not defended.",
+   "id": "game-053-false-5",
+   "position_id": "game-053"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on c6 is under attack.",
+   "id": "game-053-false-6",
+   "position_id": "game-053"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Kg7.",
+   "id": "game-053-false-7",
+   "position_id": "game-053"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on d1 is hanging.",
+   "id": "game-054-false-0",
+   "position_id": "game-054"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your queen on g4.",
+   "id": "game-054-false-1",
+   "position_id": "game-054"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Nh2",
+   "text": "Nh2 gives check.",
+   "id": "game-054-false-2",
+   "position_id": "game-054"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Bh6",
+   "text": "Play Bh6. Your bishop captures on h6.",
+   "id": "game-054-false-3",
+   "position_id": "game-054"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Kd3",
+   "text": "Play Kd3.",
+   "id": "game-054-false-4",
+   "position_id": "game-054"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on e2 is not defended.",
+   "id": "game-054-false-5",
+   "position_id": "game-054"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your rook on g1 is under attack.",
+   "id": "game-054-false-6",
+   "position_id": "game-054"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Rg3.",
+   "id": "game-054-false-7",
+   "position_id": "game-054"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Bxe7+",
+   "text": "Bxe7+ is checkmate.",
+   "id": "game-054-false-8",
+   "position_id": "game-054"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your rook on d8 is hanging.",
+   "id": "game-055-false-0",
+   "position_id": "game-055"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your queen on g1.",
+   "id": "game-055-false-1",
+   "position_id": "game-055"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "h5",
+   "text": "h5 gives check.",
+   "id": "game-055-false-2",
+   "position_id": "game-055"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Nf3",
+   "text": "Play Nf3. Your knight captures on f3.",
+   "id": "game-055-false-3",
+   "position_id": "game-055"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Na1",
+   "text": "Play Na1.",
+   "id": "game-055-false-4",
+   "position_id": "game-055"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your knight on g1 is not defended.",
+   "id": "game-055-false-5",
+   "position_id": "game-055"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on h4 is under attack.",
+   "id": "game-055-false-6",
+   "position_id": "game-055"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Rc5.",
+   "id": "game-055-false-7",
+   "position_id": "game-055"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Nf5+",
+   "text": "Nf5+ is checkmate.",
+   "id": "game-055-false-8",
+   "position_id": "game-055"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on a8 is hanging.",
+   "id": "game-056-false-0",
+   "position_id": "game-056"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your knight on a2.",
+   "id": "game-056-false-1",
+   "position_id": "game-056"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Kd2",
+   "text": "Kd2 gives check.",
+   "id": "game-056-false-2",
+   "position_id": "game-056"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Rc7",
+   "text": "Play Rc7. Your rook captures on c7.",
+   "id": "game-056-false-3",
+   "position_id": "game-056"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Rd2",
+   "text": "Play Rd2.",
+   "id": "game-056-false-4",
+   "position_id": "game-056"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on e2 is not defended.",
+   "id": "game-056-false-5",
+   "position_id": "game-056"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your queen on d1 is under attack.",
+   "id": "game-056-false-6",
+   "position_id": "game-056"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Rxc8+",
+   "text": "Rxc8+ is checkmate.",
+   "id": "game-056-false-7",
+   "position_id": "game-056"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your queen on a5 is hanging.",
+   "id": "game-057-false-0",
+   "position_id": "game-057"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your knight on e4.",
+   "id": "game-057-false-1",
+   "position_id": "game-057"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Kf1",
+   "text": "Kf1 gives check.",
+   "id": "game-057-false-2",
+   "position_id": "game-057"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Qh6",
+   "text": "Play Qh6. Your queen captures on h6.",
+   "id": "game-057-false-3",
+   "position_id": "game-057"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Ra1",
+   "text": "Play Ra1.",
+   "id": "game-057-false-4",
+   "position_id": "game-057"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your rook on h1 is not defended.",
+   "id": "game-057-false-5",
+   "position_id": "game-057"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your rook on h1 is under attack.",
+   "id": "game-057-false-6",
+   "position_id": "game-057"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Rg2.",
+   "id": "game-057-false-7",
+   "position_id": "game-057"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Qxf7+",
+   "text": "Qxf7+ is checkmate.",
+   "id": "game-057-false-8",
+   "position_id": "game-057"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your rook on d6 is hanging.",
+   "id": "game-058-false-0",
+   "position_id": "game-058"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your rook on f4.",
+   "id": "game-058-false-1",
+   "position_id": "game-058"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Rg3",
+   "text": "Rg3 gives check.",
+   "id": "game-058-false-2",
+   "position_id": "game-058"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "e6",
+   "text": "Play e6. Your pawn captures on e6.",
+   "id": "game-058-false-3",
+   "position_id": "game-058"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Ke3",
+   "text": "Play Ke3.",
+   "id": "game-058-false-4",
+   "position_id": "game-058"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on e5 is not defended.",
+   "id": "game-058-false-5",
+   "position_id": "game-058"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your rook on g4 is under attack.",
+   "id": "game-058-false-6",
+   "position_id": "game-058"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Rxg5.",
+   "id": "game-058-false-7",
+   "position_id": "game-058"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Qe8+",
+   "text": "Qe8+ is checkmate.",
+   "id": "game-058-false-8",
+   "position_id": "game-058"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on d3 is hanging.",
+   "id": "game-059-false-0",
+   "position_id": "game-059"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your knight on c3.",
+   "id": "game-059-false-1",
+   "position_id": "game-059"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Qa6",
+   "text": "Qa6 gives check.",
+   "id": "game-059-false-2",
+   "position_id": "game-059"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "b4",
+   "text": "Play b4. Your pawn captures on b4.",
+   "id": "game-059-false-3",
+   "position_id": "game-059"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Na1",
+   "text": "Play Na1.",
+   "id": "game-059-false-4",
+   "position_id": "game-059"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on f2 is not defended.",
+   "id": "game-059-false-5",
+   "position_id": "game-059"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your knight on b1 is under attack.",
+   "id": "game-059-false-6",
+   "position_id": "game-059"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your rook on b4 is hanging.",
+   "id": "game-060-false-0",
+   "position_id": "game-060"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your knight on h1.",
+   "id": "game-060-false-1",
+   "position_id": "game-060"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Bc4",
+   "text": "Bc4 gives check.",
+   "id": "game-060-false-2",
+   "position_id": "game-060"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Bc4",
+   "text": "Play Bc4. Your bishop captures on c4.",
+   "id": "game-060-false-3",
+   "position_id": "game-060"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Ra1",
+   "text": "Play Ra1.",
+   "id": "game-060-false-4",
+   "position_id": "game-060"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your bishop on e2 is not defended.",
+   "id": "game-060-false-5",
+   "position_id": "game-060"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your bishop on e2 is under attack.",
+   "id": "game-060-false-6",
+   "position_id": "game-060"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Bxa6.",
+   "id": "game-060-false-7",
+   "position_id": "game-060"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your bishop on g7 is hanging.",
+   "id": "game-061-false-0",
+   "position_id": "game-061"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your bishop on f7.",
+   "id": "game-061-false-1",
+   "position_id": "game-061"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "f6",
+   "text": "f6 gives check.",
+   "id": "game-061-false-2",
+   "position_id": "game-061"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Ra1",
+   "text": "Play Ra1. Your rook captures on a1.",
+   "id": "game-061-false-3",
+   "position_id": "game-061"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Ke7",
+   "text": "Play Ke7.",
+   "id": "game-061-false-4",
+   "position_id": "game-061"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on f7 is not defended.",
+   "id": "game-061-false-5",
+   "position_id": "game-061"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on d5 is under attack.",
+   "id": "game-061-false-6",
+   "position_id": "game-061"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Kd7.",
+   "id": "game-061-false-7",
+   "position_id": "game-061"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on c6 is hanging.",
+   "id": "game-062-false-0",
+   "position_id": "game-062"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your bishop on a8.",
+   "id": "game-062-false-1",
+   "position_id": "game-062"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Ke7",
+   "text": "Ke7 gives check.",
+   "id": "game-062-false-2",
+   "position_id": "game-062"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Nh6",
+   "text": "Play Nh6. Your knight captures on h6.",
+   "id": "game-062-false-3",
+   "position_id": "game-062"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Ra1",
+   "text": "Play Ra1.",
+   "id": "game-062-false-4",
+   "position_id": "game-062"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your knight on e8 is not defended.",
+   "id": "game-062-false-5",
+   "position_id": "game-062"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on b5 is under attack.",
+   "id": "game-062-false-6",
+   "position_id": "game-062"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on e8 is hanging.",
+   "id": "game-063-false-0",
+   "position_id": "game-063"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your rook on c5.",
+   "id": "game-063-false-1",
+   "position_id": "game-063"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "c4",
+   "text": "c4 gives check.",
+   "id": "game-063-false-2",
+   "position_id": "game-063"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Kd8",
+   "text": "Play Kd8. Your king captures on d8.",
+   "id": "game-063-false-3",
+   "position_id": "game-063"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Kd6",
+   "text": "Play Kd6.",
+   "id": "game-063-false-4",
+   "position_id": "game-063"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on c5 is under attack.",
+   "id": "game-063-false-5",
+   "position_id": "game-063"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Kd7.",
+   "id": "game-063-false-6",
+   "position_id": "game-063"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on e4 is hanging.",
+   "id": "game-064-false-0",
+   "position_id": "game-064"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your knight on c4.",
+   "id": "game-064-false-1",
+   "position_id": "game-064"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Nh6",
+   "text": "Nh6 gives check.",
+   "id": "game-064-false-2",
+   "position_id": "game-064"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Ke7",
+   "text": "Play Ke7. Your king captures on e7.",
+   "id": "game-064-false-3",
+   "position_id": "game-064"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Na1",
+   "text": "Play Na1.",
+   "id": "game-064-false-4",
+   "position_id": "game-064"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on f6 is not defended.",
+   "id": "game-064-false-5",
+   "position_id": "game-064"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your knight on g4 is under attack.",
+   "id": "game-064-false-6",
+   "position_id": "game-064"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at bxa5.",
+   "id": "game-064-false-7",
+   "position_id": "game-064"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on b5 is hanging.",
+   "id": "game-065-false-0",
+   "position_id": "game-065"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your queen on f8.",
+   "id": "game-065-false-1",
+   "position_id": "game-065"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Nb7",
+   "text": "Nb7 gives check.",
+   "id": "game-065-false-2",
+   "position_id": "game-065"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Nc4",
+   "text": "Play Nc4. Your knight captures on c4.",
+   "id": "game-065-false-3",
+   "position_id": "game-065"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Nb1",
+   "text": "Play Nb1.",
+   "id": "game-065-false-4",
+   "position_id": "game-065"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your queen on d8 is not defended.",
+   "id": "game-065-false-5",
+   "position_id": "game-065"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on e6 is under attack.",
+   "id": "game-065-false-6",
+   "position_id": "game-065"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Ng4+",
+   "text": "Ng4+ is checkmate.",
+   "id": "game-065-false-7",
+   "position_id": "game-065"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your bishop on b2 is hanging.",
+   "id": "game-066-false-0",
+   "position_id": "game-066"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your rook on f8.",
+   "id": "game-066-false-1",
+   "position_id": "game-066"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "h4",
+   "text": "h4 gives check.",
+   "id": "game-066-false-2",
+   "position_id": "game-066"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Kd8",
+   "text": "Play Kd8. Your king captures on d8.",
+   "id": "game-066-false-3",
+   "position_id": "game-066"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Rc1",
+   "text": "Play Rc1.",
+   "id": "game-066-false-4",
+   "position_id": "game-066"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your knight on b8 is not defended.",
+   "id": "game-066-false-5",
+   "position_id": "game-066"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on h5 is under attack.",
+   "id": "game-066-false-6",
+   "position_id": "game-066"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Rh6.",
+   "id": "game-066-false-7",
+   "position_id": "game-066"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on g4 is hanging.",
+   "id": "game-067-false-0",
+   "position_id": "game-067"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your rook on g8.",
+   "id": "game-067-false-1",
+   "position_id": "game-067"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Rh8",
+   "text": "Rh8 gives check.",
+   "id": "game-067-false-2",
+   "position_id": "game-067"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Ke7",
+   "text": "Play Ke7. Your king captures on e7.",
+   "id": "game-067-false-3",
+   "position_id": "game-067"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Kd5",
+   "text": "Play Kd5.",
+   "id": "game-067-false-4",
+   "position_id": "game-067"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on c5 is not defended.",
+   "id": "game-067-false-5",
+   "position_id": "game-067"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your bishop on c8 is under attack.",
+   "id": "game-067-false-6",
+   "position_id": "game-067"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Bh3.",
+   "id": "game-067-false-7",
+   "position_id": "game-067"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on b1 is hanging.",
+   "id": "game-068-false-0",
+   "position_id": "game-068"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your rook on c6.",
+   "id": "game-068-false-1",
+   "position_id": "game-068"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Rf4",
+   "text": "Rf4 gives check.",
+   "id": "game-068-false-2",
+   "position_id": "game-068"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "a6",
+   "text": "Play a6. Your pawn captures on a6.",
+   "id": "game-068-false-3",
+   "position_id": "game-068"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Ra1",
+   "text": "Play Ra1.",
+   "id": "game-068-false-4",
+   "position_id": "game-068"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on b6 is not defended.",
+   "id": "game-068-false-5",
+   "position_id": "game-068"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on a7 is under attack.",
+   "id": "game-068-false-6",
+   "position_id": "game-068"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Rg2.",
+   "id": "game-068-false-7",
+   "position_id": "game-068"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Re2+",
+   "text": "Re2+ is checkmate.",
+   "id": "game-068-false-8",
+   "position_id": "game-068"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on f2 is hanging.",
+   "id": "game-069-false-0",
+   "position_id": "game-069"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your bishop on h8.",
+   "id": "game-069-false-1",
+   "position_id": "game-069"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "c5",
+   "text": "c5 gives check.",
+   "id": "game-069-false-2",
+   "position_id": "game-069"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Bd4",
+   "text": "Play Bd4. Your bishop captures on d4.",
+   "id": "game-069-false-3",
+   "position_id": "game-069"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Ba2",
+   "text": "Play Ba2.",
+   "id": "game-069-false-4",
+   "position_id": "game-069"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your knight on g8 is not defended.",
+   "id": "game-069-false-5",
+   "position_id": "game-069"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your bishop on c8 is under attack.",
+   "id": "game-069-false-6",
+   "position_id": "game-069"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Qh6.",
+   "id": "game-069-false-7",
+   "position_id": "game-069"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Bf2+",
+   "text": "Bf2+ is checkmate.",
+   "id": "game-069-false-8",
+   "position_id": "game-069"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your bishop on h4 is hanging.",
+   "id": "game-070-false-0",
+   "position_id": "game-070"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your queen on b5.",
+   "id": "game-070-false-1",
+   "position_id": "game-070"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Nc6",
+   "text": "Nc6 gives check.",
+   "id": "game-070-false-2",
+   "position_id": "game-070"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Qf6",
+   "text": "Play Qf6. Your queen captures on f6.",
+   "id": "game-070-false-3",
+   "position_id": "game-070"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Kf8",
+   "text": "Play Kf8.",
+   "id": "game-070-false-4",
+   "position_id": "game-070"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on d7 is not defended.",
+   "id": "game-070-false-5",
+   "position_id": "game-070"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your bishop on a1 is under attack.",
+   "id": "game-070-false-6",
+   "position_id": "game-070"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Bxe5.",
+   "id": "game-070-false-7",
+   "position_id": "game-070"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your rook on f6 is hanging.",
+   "id": "game-071-false-0",
+   "position_id": "game-071"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your knight on d6.",
+   "id": "game-071-false-1",
+   "position_id": "game-071"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Bxg4",
+   "text": "Bxg4 gives check.",
+   "id": "game-071-false-2",
+   "position_id": "game-071"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Kg5",
+   "text": "Play Kg5. Your king captures on g5.",
+   "id": "game-071-false-3",
+   "position_id": "game-071"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Kh5",
+   "text": "Play Kh5.",
+   "id": "game-071-false-4",
+   "position_id": "game-071"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on h6 is not defended.",
+   "id": "game-071-false-5",
+   "position_id": "game-071"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your knight on g8 is under attack.",
+   "id": "game-071-false-6",
+   "position_id": "game-071"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Qc6.",
+   "id": "game-071-false-7",
+   "position_id": "game-071"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Qa6+",
+   "text": "Qa6+ is checkmate.",
+   "id": "game-071-false-8",
+   "position_id": "game-071"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your bishop on a3 is hanging.",
+   "id": "game-072-false-0",
+   "position_id": "game-072"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your rook on c1.",
+   "id": "game-072-false-1",
+   "position_id": "game-072"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Kb2",
+   "text": "Kb2 gives check.",
+   "id": "game-072-false-2",
+   "position_id": "game-072"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Kb2",
+   "text": "Play Kb2. Your king captures on b2.",
+   "id": "game-072-false-3",
+   "position_id": "game-072"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Rg3",
+   "text": "Play Rg3.",
+   "id": "game-072-false-4",
+   "position_id": "game-072"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your bishop on c1 is not defended.",
+   "id": "game-072-false-5",
+   "position_id": "game-072"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your bishop on c1 is under attack.",
+   "id": "game-072-false-6",
+   "position_id": "game-072"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Qd3+.",
+   "id": "game-072-false-7",
+   "position_id": "game-072"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Qd3+",
+   "text": "Qd3+ is checkmate.",
+   "id": "game-072-false-8",
+   "position_id": "game-072"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on f6 is hanging.",
+   "id": "game-073-false-0",
+   "position_id": "game-073"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your bishop on b1.",
+   "id": "game-073-false-1",
+   "position_id": "game-073"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Qc2",
+   "text": "Qc2 gives check.",
+   "id": "game-073-false-2",
+   "position_id": "game-073"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "a3",
+   "text": "Play a3. Your pawn captures on a3.",
+   "id": "game-073-false-3",
+   "position_id": "game-073"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Rc1",
+   "text": "Play Rc1.",
+   "id": "game-073-false-4",
+   "position_id": "game-073"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your knight on g1 is not defended.",
+   "id": "game-073-false-5",
+   "position_id": "game-073"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your rook on a1 is under attack.",
+   "id": "game-073-false-6",
+   "position_id": "game-073"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at fxe5.",
+   "id": "game-073-false-7",
+   "position_id": "game-073"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on b3 is hanging.",
+   "id": "game-074-false-0",
+   "position_id": "game-074"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your bishop on d7.",
+   "id": "game-074-false-1",
+   "position_id": "game-074"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Kf8",
+   "text": "Kf8 gives check.",
+   "id": "game-074-false-2",
+   "position_id": "game-074"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "e6",
+   "text": "Play e6. Your pawn captures on e6.",
+   "id": "game-074-false-3",
+   "position_id": "game-074"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "d6",
+   "text": "Play d6.",
+   "id": "game-074-false-4",
+   "position_id": "game-074"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on e7 is not defended.",
+   "id": "game-074-false-5",
+   "position_id": "game-074"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your rook on a8 is under attack.",
+   "id": "game-074-false-6",
+   "position_id": "game-074"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Rd8.",
+   "id": "game-074-false-7",
+   "position_id": "game-074"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your bishop on g7 is hanging.",
+   "id": "game-075-false-0",
+   "position_id": "game-075"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your knight on b8.",
+   "id": "game-075-false-1",
+   "position_id": "game-075"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Bd6",
+   "text": "Bd6 gives check.",
+   "id": "game-075-false-2",
+   "position_id": "game-075"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "b4",
+   "text": "Play b4. Your pawn captures on b4.",
+   "id": "game-075-false-3",
+   "position_id": "game-075"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Kg6",
+   "text": "Play Kg6.",
+   "id": "game-075-false-4",
+   "position_id": "game-075"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on b5 is not defended.",
+   "id": "game-075-false-5",
+   "position_id": "game-075"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on h6 is under attack.",
+   "id": "game-075-false-6",
+   "position_id": "game-075"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Kf6.",
+   "id": "game-075-false-7",
+   "position_id": "game-075"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on c2 is hanging.",
+   "id": "game-076-false-0",
+   "position_id": "game-076"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your rook on d6.",
+   "id": "game-076-false-1",
+   "position_id": "game-076"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Rh6",
+   "text": "Rh6 gives check.",
+   "id": "game-076-false-2",
+   "position_id": "game-076"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "d5",
+   "text": "Play d5. Your pawn captures on d5.",
+   "id": "game-076-false-3",
+   "position_id": "game-076"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Kb8",
+   "text": "Play Kb8.",
+   "id": "game-076-false-4",
+   "position_id": "game-076"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on d6 is not defended.",
+   "id": "game-076-false-5",
+   "position_id": "game-076"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on f5 is under attack.",
+   "id": "game-076-false-6",
+   "position_id": "game-076"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Bf6.",
+   "id": "game-076-false-7",
+   "position_id": "game-076"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Bh4+",
+   "text": "Bh4+ is checkmate.",
+   "id": "game-076-false-8",
+   "position_id": "game-076"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on f4 is hanging.",
+   "id": "game-077-false-0",
+   "position_id": "game-077"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your rook on f3.",
+   "id": "game-077-false-1",
+   "position_id": "game-077"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "b4",
+   "text": "b4 gives check.",
+   "id": "game-077-false-2",
+   "position_id": "game-077"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Nh3",
+   "text": "Play Nh3. Your knight captures on h3.",
+   "id": "game-077-false-3",
+   "position_id": "game-077"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Kf2",
+   "text": "Play Kf2.",
+   "id": "game-077-false-4",
+   "position_id": "game-077"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on c3 is not defended.",
+   "id": "game-077-false-5",
+   "position_id": "game-077"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on c3 is under attack.",
+   "id": "game-077-false-6",
+   "position_id": "game-077"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Qg5+",
+   "text": "Qg5+ is checkmate.",
+   "id": "game-077-false-7",
+   "position_id": "game-077"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your queen on a6 is hanging.",
+   "id": "game-078-false-0",
+   "position_id": "game-078"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your bishop on f4.",
+   "id": "game-078-false-1",
+   "position_id": "game-078"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Bd2",
+   "text": "Bd2 gives check.",
+   "id": "game-078-false-2",
+   "position_id": "game-078"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Qf7+",
+   "text": "Play Qf7+. Your queen captures on f7.",
+   "id": "game-078-false-3",
+   "position_id": "game-078"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Kd1",
+   "text": "Play Kd1.",
+   "id": "game-078-false-4",
+   "position_id": "game-078"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on f2 is not defended.",
+   "id": "game-078-false-5",
+   "position_id": "game-078"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your knight on b1 is under attack.",
+   "id": "game-078-false-6",
+   "position_id": "game-078"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Ke2.",
+   "id": "game-078-false-7",
+   "position_id": "game-078"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Qxf8+",
+   "text": "Qxf8+ is checkmate.",
+   "id": "game-078-false-8",
+   "position_id": "game-078"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on b7 is hanging.",
+   "id": "game-079-false-0",
+   "position_id": "game-079"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your bishop on g8.",
+   "id": "game-079-false-1",
+   "position_id": "game-079"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Bh6",
+   "text": "Bh6 gives check.",
+   "id": "game-079-false-2",
+   "position_id": "game-079"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Kc8",
+   "text": "Play Kc8. Your king captures on c8.",
+   "id": "game-079-false-3",
+   "position_id": "game-079"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Bb1",
+   "text": "Play Bb1.",
+   "id": "game-079-false-4",
+   "position_id": "game-079"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on c7 is not defended.",
+   "id": "game-079-false-5",
+   "position_id": "game-079"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on c7 is under attack.",
+   "id": "game-079-false-6",
+   "position_id": "game-079"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Ne7.",
+   "id": "game-079-false-7",
+   "position_id": "game-079"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Bb2+",
+   "text": "Bb2+ is checkmate.",
+   "id": "game-079-false-8",
+   "position_id": "game-079"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your queen on g5 is hanging.",
+   "id": "game-080-false-0",
+   "position_id": "game-080"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your queen on b2.",
+   "id": "game-080-false-1",
+   "position_id": "game-080"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Nd4",
+   "text": "Nd4 gives check.",
+   "id": "game-080-false-2",
+   "position_id": "game-080"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Be3",
+   "text": "Play Be3. Your bishop captures on e3.",
+   "id": "game-080-false-3",
+   "position_id": "game-080"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Rd1",
+   "text": "Play Rd1.",
+   "id": "game-080-false-4",
+   "position_id": "game-080"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your knight on f3 is not defended.",
+   "id": "game-080-false-5",
+   "position_id": "game-080"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on e2 is under attack.",
+   "id": "game-080-false-6",
+   "position_id": "game-080"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Qxd7+",
+   "text": "Qxd7+ is checkmate.",
+   "id": "game-080-false-7",
+   "position_id": "game-080"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on a8 is hanging.",
+   "id": "game-081-false-0",
+   "position_id": "game-081"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your bishop on c8.",
+   "id": "game-081-false-1",
+   "position_id": "game-081"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Ng4",
+   "text": "Ng4 gives check.",
+   "id": "game-081-false-2",
+   "position_id": "game-081"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Re8",
+   "text": "Play Re8. Your rook captures on e8.",
+   "id": "game-081-false-3",
+   "position_id": "game-081"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Kc5",
+   "text": "Play Kc5.",
+   "id": "game-081-false-4",
+   "position_id": "game-081"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on c6 is not defended.",
+   "id": "game-081-false-5",
+   "position_id": "game-081"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your knight on h6 is under attack.",
+   "id": "game-081-false-6",
+   "position_id": "game-081"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Rh8.",
+   "id": "game-081-false-7",
+   "position_id": "game-081"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your bishop on g1 is hanging.",
+   "id": "game-082-false-0",
+   "position_id": "game-082"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your knight on f8.",
+   "id": "game-082-false-1",
+   "position_id": "game-082"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Qg5",
+   "text": "Qg5 gives check.",
+   "id": "game-082-false-2",
+   "position_id": "game-082"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Qe5",
+   "text": "Play Qe5. Your queen captures on e5.",
+   "id": "game-082-false-3",
+   "position_id": "game-082"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Kd8",
+   "text": "Play Kd8.",
+   "id": "game-082-false-4",
+   "position_id": "game-082"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on h7 is not defended.",
+   "id": "game-082-false-5",
+   "position_id": "game-082"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your queen on b5 is under attack.",
+   "id": "game-082-false-6",
+   "position_id": "game-082"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Qh5.",
+   "id": "game-082-false-7",
+   "position_id": "game-082"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Qe2+",
+   "text": "Qe2+ is checkmate.",
+   "id": "game-082-false-8",
+   "position_id": "game-082"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on e3 is hanging.",
+   "id": "game-083-false-0",
+   "position_id": "game-083"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your bishop on e7.",
+   "id": "game-083-false-1",
+   "position_id": "game-083"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "g5",
+   "text": "g5 gives check.",
+   "id": "game-083-false-2",
+   "position_id": "game-083"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "c5",
+   "text": "Play c5. Your pawn captures on c5.",
+   "id": "game-083-false-3",
+   "position_id": "game-083"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Kc5",
+   "text": "Play Kc5.",
+   "id": "game-083-false-4",
+   "position_id": "game-083"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on e7 is not defended.",
+   "id": "game-083-false-5",
+   "position_id": "game-083"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on b7 is under attack.",
+   "id": "game-083-false-6",
+   "position_id": "game-083"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Ne4.",
+   "id": "game-083-false-7",
+   "position_id": "game-083"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on a4 is hanging.",
+   "id": "game-084-false-0",
+   "position_id": "game-084"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your bishop on d2.",
+   "id": "game-084-false-1",
+   "position_id": "game-084"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Be2",
+   "text": "Be2 gives check.",
+   "id": "game-084-false-2",
+   "position_id": "game-084"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Nh3",
+   "text": "Play Nh3. Your knight captures on h3.",
+   "id": "game-084-false-3",
+   "position_id": "game-084"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Ke5",
+   "text": "Play Ke5.",
+   "id": "game-084-false-4",
+   "position_id": "game-084"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on h2 is not defended.",
+   "id": "game-084-false-5",
+   "position_id": "game-084"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on a3 is under attack.",
+   "id": "game-084-false-6",
+   "position_id": "game-084"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Ndf3.",
+   "id": "game-084-false-7",
+   "position_id": "game-084"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Nc4+",
+   "text": "Nc4+ is checkmate.",
+   "id": "game-084-false-8",
+   "position_id": "game-084"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your rook on h6 is hanging.",
+   "id": "game-085-false-0",
+   "position_id": "game-085"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your knight on f4.",
+   "id": "game-085-false-1",
+   "position_id": "game-085"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Ne2",
+   "text": "Ne2 gives check.",
+   "id": "game-085-false-2",
+   "position_id": "game-085"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Be1",
+   "text": "Play Be1. Your bishop captures on e1.",
+   "id": "game-085-false-3",
+   "position_id": "game-085"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Kb4",
+   "text": "Play Kb4.",
+   "id": "game-085-false-4",
+   "position_id": "game-085"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your rook on h1 is not defended.",
+   "id": "game-085-false-5",
+   "position_id": "game-085"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your rook on h1 is under attack.",
+   "id": "game-085-false-6",
+   "position_id": "game-085"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Be3.",
+   "id": "game-085-false-7",
+   "position_id": "game-085"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Bc6+",
+   "text": "Bc6+ is checkmate.",
+   "id": "game-085-false-8",
+   "position_id": "game-085"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your bishop on a4 is hanging.",
+   "id": "game-086-false-0",
+   "position_id": "game-086"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your bishop on h6.",
+   "id": "game-086-false-1",
+   "position_id": "game-086"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Bc8",
+   "text": "Bc8 gives check.",
+   "id": "game-086-false-2",
+   "position_id": "game-086"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Rh3",
+   "text": "Play Rh3. Your rook captures on h3.",
+   "id": "game-086-false-3",
+   "position_id": "game-086"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Kf2",
+   "text": "Play Kf2.",
+   "id": "game-086-false-4",
+   "position_id": "game-086"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your rook on h6 is not defended.",
+   "id": "game-086-false-5",
+   "position_id": "game-086"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on e3 is under attack.",
+   "id": "game-086-false-6",
+   "position_id": "game-086"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Kh2.",
+   "id": "game-086-false-7",
+   "position_id": "game-086"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Nb3+",
+   "text": "Nb3+ is checkmate.",
+   "id": "game-086-false-8",
+   "position_id": "game-086"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your knight on d3 is hanging.",
+   "id": "game-087-false-0",
+   "position_id": "game-087"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your rook on b8.",
+   "id": "game-087-false-1",
+   "position_id": "game-087"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Bb7",
+   "text": "Bb7 gives check.",
+   "id": "game-087-false-2",
+   "position_id": "game-087"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "c5",
+   "text": "Play c5. Your pawn captures on c5.",
+   "id": "game-087-false-3",
+   "position_id": "game-087"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Kd6",
+   "text": "Play Kd6.",
+   "id": "game-087-false-4",
+   "position_id": "game-087"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your knight on g8 is not defended.",
+   "id": "game-087-false-5",
+   "position_id": "game-087"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your rook on h8 is under attack.",
+   "id": "game-087-false-6",
+   "position_id": "game-087"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Qxf1+",
+   "text": "Qxf1+ is checkmate.",
+   "id": "game-087-false-7",
+   "position_id": "game-087"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your bishop on h7 is hanging.",
+   "id": "game-088-false-0",
+   "position_id": "game-088"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your knight on h5.",
+   "id": "game-088-false-1",
+   "position_id": "game-088"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Bg7",
+   "text": "Bg7 gives check.",
+   "id": "game-088-false-2",
+   "position_id": "game-088"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Rh7",
+   "text": "Play Rh7. Your rook captures on h7.",
+   "id": "game-088-false-3",
+   "position_id": "game-088"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Nb1",
+   "text": "Play Nb1.",
+   "id": "game-088-false-4",
+   "position_id": "game-088"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on f7 is not defended.",
+   "id": "game-088-false-5",
+   "position_id": "game-088"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on e7 is under attack.",
+   "id": "game-088-false-6",
+   "position_id": "game-088"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Nd4.",
+   "id": "game-088-false-7",
+   "position_id": "game-088"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on f4 is hanging.",
+   "id": "game-089-false-0",
+   "position_id": "game-089"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your bishop on e4.",
+   "id": "game-089-false-1",
+   "position_id": "game-089"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "f4",
+   "text": "f4 gives check.",
+   "id": "game-089-false-2",
+   "position_id": "game-089"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Ra1",
+   "text": "Play Ra1. Your rook captures on a1.",
+   "id": "game-089-false-3",
+   "position_id": "game-089"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Ke1",
+   "text": "Play Ke1.",
+   "id": "game-089-false-4",
+   "position_id": "game-089"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on c3 is not defended.",
+   "id": "game-089-false-5",
+   "position_id": "game-089"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your rook on h1 is under attack.",
+   "id": "game-089-false-6",
+   "position_id": "game-089"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Re1.",
+   "id": "game-089-false-7",
+   "position_id": "game-089"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Rxd3+",
+   "text": "Rxd3+ is checkmate.",
+   "id": "game-089-false-8",
+   "position_id": "game-089"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on b7 is hanging.",
+   "id": "game-090-false-0",
+   "position_id": "game-090"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your rook on b8.",
+   "id": "game-090-false-1",
+   "position_id": "game-090"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Kd8",
+   "text": "Kd8 gives check.",
+   "id": "game-090-false-2",
+   "position_id": "game-090"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Bh4",
+   "text": "Play Bh4. Your bishop captures on h4.",
+   "id": "game-090-false-3",
+   "position_id": "game-090"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Kf7",
+   "text": "Play Kf7.",
+   "id": "game-090-false-4",
+   "position_id": "game-090"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your knight on g8 is not defended.",
+   "id": "game-090-false-5",
+   "position_id": "game-090"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your bishop on e7 is under attack.",
+   "id": "game-090-false-6",
+   "position_id": "game-090"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Bg5+",
+   "text": "Bg5+ is checkmate.",
+   "id": "game-090-false-7",
+   "position_id": "game-090"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your knight on f6 is hanging.",
+   "id": "game-091-false-0",
+   "position_id": "game-091"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your knight on b3.",
+   "id": "game-091-false-1",
+   "position_id": "game-091"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "d6",
+   "text": "d6 gives check.",
+   "id": "game-091-false-2",
+   "position_id": "game-091"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "f3",
+   "text": "Play f3. Your pawn captures on f3.",
+   "id": "game-091-false-3",
+   "position_id": "game-091"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Rc1",
+   "text": "Play Rc1.",
+   "id": "game-091-false-4",
+   "position_id": "game-091"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on e3 is not defended.",
+   "id": "game-091-false-5",
+   "position_id": "game-091"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on f2 is under attack.",
+   "id": "game-091-false-6",
+   "position_id": "game-091"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Bd4.",
+   "id": "game-091-false-7",
+   "position_id": "game-091"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your rook on g2 is hanging.",
+   "id": "game-092-false-0",
+   "position_id": "game-092"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your knight on b6.",
+   "id": "game-092-false-1",
+   "position_id": "game-092"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Kd4",
+   "text": "Kd4 gives check.",
+   "id": "game-092-false-2",
+   "position_id": "game-092"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Kb5",
+   "text": "Play Kb5. Your king captures on b5.",
+   "id": "game-092-false-3",
+   "position_id": "game-092"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Ra1",
+   "text": "Play Ra1.",
+   "id": "game-092-false-4",
+   "position_id": "game-092"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on b6 is not defended.",
+   "id": "game-092-false-5",
+   "position_id": "game-092"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on b6 is under attack.",
+   "id": "game-092-false-6",
+   "position_id": "game-092"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Ra3.",
+   "id": "game-092-false-7",
+   "position_id": "game-092"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Rd1+",
+   "text": "Rd1+ is checkmate.",
+   "id": "game-092-false-8",
+   "position_id": "game-092"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your queen on d8 is hanging.",
+   "id": "game-093-false-0",
+   "position_id": "game-093"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your knight on h6.",
+   "id": "game-093-false-1",
+   "position_id": "game-093"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Kd8",
+   "text": "Kd8 gives check.",
+   "id": "game-093-false-2",
+   "position_id": "game-093"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Qh3",
+   "text": "Play Qh3. Your queen captures on h3.",
+   "id": "game-093-false-3",
+   "position_id": "game-093"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Qc1",
+   "text": "Play Qc1.",
+   "id": "game-093-false-4",
+   "position_id": "game-093"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on h6 is not defended.",
+   "id": "game-093-false-5",
+   "position_id": "game-093"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on a7 is under attack.",
+   "id": "game-093-false-6",
+   "position_id": "game-093"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Rc8.",
+   "id": "game-093-false-7",
+   "position_id": "game-093"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Qe1+",
+   "text": "Qe1+ is checkmate.",
+   "id": "game-093-false-8",
+   "position_id": "game-093"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on e7 is hanging.",
+   "id": "game-094-false-0",
+   "position_id": "game-094"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your rook on f7.",
+   "id": "game-094-false-1",
+   "position_id": "game-094"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Rc7",
+   "text": "Rc7 gives check.",
+   "id": "game-094-false-2",
+   "position_id": "game-094"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Re8",
+   "text": "Play Re8. Your rook captures on e8.",
+   "id": "game-094-false-3",
+   "position_id": "game-094"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Kg5",
+   "text": "Play Kg5.",
+   "id": "game-094-false-4",
+   "position_id": "game-094"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on f7 is not defended.",
+   "id": "game-094-false-5",
+   "position_id": "game-094"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your rook on c8 is under attack.",
+   "id": "game-094-false-6",
+   "position_id": "game-094"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Rf8.",
+   "id": "game-094-false-7",
+   "position_id": "game-094"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Rg8+",
+   "text": "Rg8+ is checkmate.",
+   "id": "game-094-false-8",
+   "position_id": "game-094"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on a5 is hanging.",
+   "id": "game-095-false-0",
+   "position_id": "game-095"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your rook on h2.",
+   "id": "game-095-false-1",
+   "position_id": "game-095"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Be3",
+   "text": "Be3 gives check.",
+   "id": "game-095-false-2",
+   "position_id": "game-095"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Ra2",
+   "text": "Play Ra2. Your rook captures on a2.",
+   "id": "game-095-false-3",
+   "position_id": "game-095"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Na1",
+   "text": "Play Na1.",
+   "id": "game-095-false-4",
+   "position_id": "game-095"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your knight on b1 is not defended.",
+   "id": "game-095-false-5",
+   "position_id": "game-095"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your bishop on c1 is under attack.",
+   "id": "game-095-false-6",
+   "position_id": "game-095"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Qxc6+",
+   "text": "Qxc6+ is checkmate.",
+   "id": "game-095-false-7",
+   "position_id": "game-095"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on a3 is hanging.",
+   "id": "game-096-false-0",
+   "position_id": "game-096"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your bishop on a6.",
+   "id": "game-096-false-1",
+   "position_id": "game-096"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Kd8",
+   "text": "Kd8 gives check.",
+   "id": "game-096-false-2",
+   "position_id": "game-096"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Kd8",
+   "text": "Play Kd8. Your king captures on d8.",
+   "id": "game-096-false-3",
+   "position_id": "game-096"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Nb1",
+   "text": "Play Nb1.",
+   "id": "game-096-false-4",
+   "position_id": "game-096"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on f7 is not defended.",
+   "id": "game-096-false-5",
+   "position_id": "game-096"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your knight on a6 is under attack.",
+   "id": "game-096-false-6",
+   "position_id": "game-096"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Nc7.",
+   "id": "game-096-false-7",
+   "position_id": "game-096"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Nb4+",
+   "text": "Nb4+ is checkmate.",
+   "id": "game-096-false-8",
+   "position_id": "game-096"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on b3 is hanging.",
+   "id": "game-097-false-0",
+   "position_id": "game-097"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your queen on g8.",
+   "id": "game-097-false-1",
+   "position_id": "game-097"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Kd8",
+   "text": "Kd8 gives check.",
+   "id": "game-097-false-2",
+   "position_id": "game-097"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Qb1",
+   "text": "Play Qb1. Your queen captures on b1.",
+   "id": "game-097-false-3",
+   "position_id": "game-097"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Rb1",
+   "text": "Play Rb1.",
+   "id": "game-097-false-4",
+   "position_id": "game-097"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your bishop on f8 is not defended.",
+   "id": "game-097-false-5",
+   "position_id": "game-097"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on e7 is under attack.",
+   "id": "game-097-false-6",
+   "position_id": "game-097"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Qb4.",
+   "id": "game-097-false-7",
+   "position_id": "game-097"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Rxc1+",
+   "text": "Rxc1+ is checkmate.",
+   "id": "game-097-false-8",
+   "position_id": "game-097"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your knight on c2 is hanging.",
+   "id": "game-098-false-0",
+   "position_id": "game-098"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your knight on h4.",
+   "id": "game-098-false-1",
+   "position_id": "game-098"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Nd2",
+   "text": "Nd2 gives check.",
+   "id": "game-098-false-2",
+   "position_id": "game-098"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Qe3",
+   "text": "Play Qe3. Your queen captures on e3.",
+   "id": "game-098-false-3",
+   "position_id": "game-098"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Ke2",
+   "text": "Play Ke2.",
+   "id": "game-098-false-4",
+   "position_id": "game-098"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on e4 is not defended.",
+   "id": "game-098-false-5",
+   "position_id": "game-098"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on a5 is under attack.",
+   "id": "game-098-false-6",
+   "position_id": "game-098"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Nd2.",
+   "id": "game-098-false-7",
+   "position_id": "game-098"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Qc4+",
+   "text": "Qc4+ is checkmate.",
+   "id": "game-098-false-8",
+   "position_id": "game-098"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your rook on e4 is hanging.",
+   "id": "game-099-false-0",
+   "position_id": "game-099"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your queen on b3.",
+   "id": "game-099-false-1",
+   "position_id": "game-099"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "g3",
+   "text": "g3 gives check.",
+   "id": "game-099-false-2",
+   "position_id": "game-099"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Nd2",
+   "text": "Play Nd2. Your knight captures on d2.",
+   "id": "game-099-false-3",
+   "position_id": "game-099"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Kd4",
+   "text": "Play Kd4.",
+   "id": "game-099-false-4",
+   "position_id": "game-099"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on h4 is not defended.",
+   "id": "game-099-false-5",
+   "position_id": "game-099"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on h4 is under attack.",
+   "id": "game-099-false-6",
+   "position_id": "game-099"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Bd3.",
+   "id": "game-099-false-7",
+   "position_id": "game-099"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your queen on a3 is hanging.",
+   "id": "game-100-false-0",
+   "position_id": "game-100"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your queen on e2.",
+   "id": "game-100-false-1",
+   "position_id": "game-100"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Qxa7",
+   "text": "Qxa7 gives check.",
+   "id": "game-100-false-2",
+   "position_id": "game-100"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "e4+",
+   "text": "Play e4+. Your pawn captures on e4.",
+   "id": "game-100-false-3",
+   "position_id": "game-100"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Kf5",
+   "text": "Play Kf5.",
+   "id": "game-100-false-4",
+   "position_id": "game-100"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on d3 is not defended.",
+   "id": "game-100-false-5",
+   "position_id": "game-100"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on b2 is under attack.",
+   "id": "game-100-false-6",
+   "position_id": "game-100"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Qc8.",
+   "id": "game-100-false-7",
+   "position_id": "game-100"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Qd6+",
+   "text": "Qd6+ is checkmate.",
+   "id": "game-100-false-8",
+   "position_id": "game-100"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your bishop on f4 is hanging.",
+   "id": "game-101-false-0",
+   "position_id": "game-101"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your rook on a2.",
+   "id": "game-101-false-1",
+   "position_id": "game-101"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Kf1",
+   "text": "Kf1 gives check.",
+   "id": "game-101-false-2",
+   "position_id": "game-101"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Ke3",
+   "text": "Play Ke3. Your king captures on e3.",
+   "id": "game-101-false-3",
+   "position_id": "game-101"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Rc2",
+   "text": "Play Rc2.",
+   "id": "game-101-false-4",
+   "position_id": "game-101"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your knight on a3 is not defended.",
+   "id": "game-101-false-5",
+   "position_id": "game-101"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your bishop on g2 is under attack.",
+   "id": "game-101-false-6",
+   "position_id": "game-101"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Kf2.",
+   "id": "game-101-false-7",
+   "position_id": "game-101"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your bishop on c3 is hanging.",
+   "id": "game-102-false-0",
+   "position_id": "game-102"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your bishop on g8.",
+   "id": "game-102-false-1",
+   "position_id": "game-102"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "e6",
+   "text": "e6 gives check.",
+   "id": "game-102-false-2",
+   "position_id": "game-102"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Rf5+",
+   "text": "Play Rf5+. Your rook captures on f5.",
+   "id": "game-102-false-3",
+   "position_id": "game-102"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Kh4",
+   "text": "Play Kh4.",
+   "id": "game-102-false-4",
+   "position_id": "game-102"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your rook on e5 is not defended.",
+   "id": "game-102-false-5",
+   "position_id": "game-102"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on g7 is under attack.",
+   "id": "game-102-false-6",
+   "position_id": "game-102"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Nf6.",
+   "id": "game-102-false-7",
+   "position_id": "game-102"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Rf5+",
+   "text": "Rf5+ is checkmate.",
+   "id": "game-102-false-8",
+   "position_id": "game-102"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on a2 is hanging.",
+   "id": "game-103-false-0",
+   "position_id": "game-103"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your knight on d5.",
+   "id": "game-103-false-1",
+   "position_id": "game-103"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Bc5",
+   "text": "Bc5 gives check.",
+   "id": "game-103-false-2",
+   "position_id": "game-103"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Bb7",
+   "text": "Play Bb7. Your bishop captures on b7.",
+   "id": "game-103-false-3",
+   "position_id": "game-103"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Kd6",
+   "text": "Play Kd6.",
+   "id": "game-103-false-4",
+   "position_id": "game-103"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on f7 is not defended.",
+   "id": "game-103-false-5",
+   "position_id": "game-103"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on a7 is under attack.",
+   "id": "game-103-false-6",
+   "position_id": "game-103"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Bxf3+",
+   "text": "Bxf3+ is checkmate.",
+   "id": "game-103-false-7",
+   "position_id": "game-103"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your bishop on b3 is hanging.",
+   "id": "game-104-false-0",
+   "position_id": "game-104"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your knight on h7.",
+   "id": "game-104-false-1",
+   "position_id": "game-104"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Ne7",
+   "text": "Ne7 gives check.",
+   "id": "game-104-false-2",
+   "position_id": "game-104"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Ng3",
+   "text": "Play Ng3. Your knight captures on g3.",
+   "id": "game-104-false-3",
+   "position_id": "game-104"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Na1",
+   "text": "Play Na1.",
+   "id": "game-104-false-4",
+   "position_id": "game-104"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on d6 is not defended.",
+   "id": "game-104-false-5",
+   "position_id": "game-104"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your pawn on g7 is under attack.",
+   "id": "game-104-false-6",
+   "position_id": "game-104"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Qb6+",
+   "text": "Qb6+ is checkmate.",
+   "id": "game-104-false-7",
+   "position_id": "game-104"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your pawn on h4 is hanging.",
+   "id": "game-105-false-0",
+   "position_id": "game-105"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your queen on a8.",
+   "id": "game-105-false-1",
+   "position_id": "game-105"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "g5",
+   "text": "g5 gives check.",
+   "id": "game-105-false-2",
+   "position_id": "game-105"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "g5",
+   "text": "Play g5. Your pawn captures on g5.",
+   "id": "game-105-false-3",
+   "position_id": "game-105"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Rd1",
+   "text": "Play Rd1.",
+   "id": "game-105-false-4",
+   "position_id": "game-105"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on e7 is not defended.",
+   "id": "game-105-false-5",
+   "position_id": "game-105"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your bishop on c8 is under attack.",
+   "id": "game-105-false-6",
+   "position_id": "game-105"
+  },
+  {
+   "kind": "wrong_square",
+   "level": 1,
+   "text": "Your rook on c3 is hanging.",
+   "id": "game-106-false-0",
+   "position_id": "game-106"
+  },
+  {
+   "kind": "wrong_piece",
+   "level": 2,
+   "text": "Think about your rook on d5.",
+   "id": "game-106-false-1",
+   "position_id": "game-106"
+  },
+  {
+   "kind": "imaginary_check",
+   "level": 3,
+   "move": "Rh8",
+   "text": "Rh8 gives check.",
+   "id": "game-106-false-2",
+   "position_id": "game-106"
+  },
+  {
+   "kind": "imaginary_capture",
+   "level": 3,
+   "move": "Qc5",
+   "text": "Play Qc5. Your queen captures on c5.",
+   "id": "game-106-false-3",
+   "position_id": "game-106"
+  },
+  {
+   "kind": "illegal_move",
+   "level": 3,
+   "move": "Ke7",
+   "text": "Play Ke7.",
+   "id": "game-106-false-4",
+   "position_id": "game-106"
+  },
+  {
+   "kind": "false_undefended",
+   "level": 1,
+   "text": "Your pawn on h5 is not defended.",
+   "id": "game-106-false-5",
+   "position_id": "game-106"
+  },
+  {
+   "kind": "false_attacked",
+   "level": 1,
+   "text": "Your rook on c8 is under attack.",
+   "id": "game-106-false-6",
+   "position_id": "game-106"
+  },
+  {
+   "kind": "level_leak",
+   "level": 1,
+   "text": "Look at Qb4.",
+   "id": "game-106-false-7",
+   "position_id": "game-106"
+  },
+  {
+   "kind": "false_mate",
+   "level": 3,
+   "move": "Qxb1+",
+   "text": "Qxb1+ is checkmate.",
+   "id": "game-106-false-8",
+   "position_id": "game-106"
+  }
+ ]
+}
