@@ -1,7 +1,7 @@
 import type { MoveMode } from '../game/types';
 
 /** Bump when the prompt text changes: it is recorded with every result (D10). */
-export const PROMPT_PROFILE_VERSION = 'v1';
+export const PROMPT_PROFILE_VERSION = 'v2';
 
 export interface ChatMessage { role: 'system' | 'user' | 'assistant'; content: string; }
 
@@ -43,24 +43,31 @@ function historyText(history: string[], limit?: number): string {
   return (start > 0 ? '... ' : '') + parts.join(' ');
 }
 
+// Profile v2 (measured in docs/evidence/S0b/prompt_variants.md): the choice comes last. Putting
+// the legal-move list at the end with "answer with exactly one of these" raised first-try
+// legality for Qwen3-0.6B from 92.5% to 97.5% on 40 fixed positions; grouping moves by piece
+// lowered it to 60%, and explaining SAN marks (+, #, x) did not change mate-in-1 success.
 export function buildMessages(p: PromptInput): ChatMessage[] {
   const side = p.fen.split(' ')[1] === 'w' ? 'White' : 'Black';
+  const listed = p.mode !== 'free';
   const system =
-    `You are a chess player. You play ${side}. Reply with exactly one legal move in SAN ` +
-    `(for example e4, Nf3, O-O, exd5, e8=Q), then one short reason.\n` +
-    `Answer in this format and nothing else:\nMove: <your move>\nReason: <one short sentence>`;
-  const lines = [
-    `Position (FEN): ${p.fen}`,
-    `Board (White pieces are uppercase, Black lowercase):\n${asciiBoard(p.fen)}`,
-    `You play: ${side}`,
+    `You are a chess player playing ${side}. ` +
+    (listed
+      ? `You will be given the position and the list of your legal moves. Choose the best move from that list and copy it exactly.\n`
+      : `Reply with exactly one legal move in SAN (for example e4, Nf3, O-O, exd5, e8=Q).\n`) +
+    `Answer in this format and nothing else:\nMove: <${listed ? 'one move from the list' : 'your move'}>\nReason: <one short sentence>`;
+  const blocks = [
+    `Board (White uppercase, Black lowercase):\n${asciiBoard(p.fen)}`,
+    `FEN: ${p.fen}`,
     `Moves so far: ${historyText(p.history, p.historyLimit)}`,
+    listed
+      ? `You play ${side}. Your legal moves (answer with exactly one of these):\n${p.legalSan.join(', ')}`
+      : `You play ${side}. Answer with exactly one legal move.`,
   ];
-  if (p.mode !== 'free') lines.push(`Legal moves: ${p.legalSan.join(', ')}`);
-  if (p.lastError) lines.push(`Your previous answer was rejected: ${p.lastError}`);
-  lines.push(`Your move as ${side}:`);
+  if (p.lastError) blocks.push(`${p.lastError} Choose a different move${listed ? ' from the list above' : ''}.`);
   return [
     { role: 'system', content: system },
-    { role: 'user', content: lines.join('\n') },
+    { role: 'user', content: blocks.join('\n\n') },
   ];
 }
 

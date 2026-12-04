@@ -21,7 +21,7 @@ export async function runModelTurn(o: ModelTurnOptions): Promise<Proposal> {
       parse = parseReply(reply.text, o.fen);
       if (!parse.ok && reply.finish === 'length') parse = { ok: false, error: 'cap_tokens', detail: 'the answer hit the token cap without one clear move' };
     }
-    attempts.push({ attempt, raw: reply.text, parse, latencyMs: reply.latencyMs, promptTokens: reply.promptTokens, completionTokens: reply.completionTokens });
+    attempts.push({ attempt, raw: reply.text, parse, latencyMs: reply.latencyMs, promptTokens: reply.promptTokens, completionTokens: reply.completionTokens, temperature: reply.temperature, seed: reply.seed });
     if (parse.ok) return { san: parse.san, reason: parse.reason || undefined, attempts, latencyMs: Date.now() - t0 };
     if (parse.error === 'cap_time' || parse.error === 'cap_tokens') break;
     lastError = retryMessage(parse);

@@ -39,7 +39,7 @@ export function makeModelPlayer(o: ModelPlayerOptions): Player {
     metadata: () => ({
       model_id: o.model.id, model_name: o.model.name, file: o.model.file, sha256: o.model.sha256, quant: o.model.quant,
       verified: o.model.verified, runtime: info.runtime, runtime_version: info.runtimeVersion, threads: info.threads,
-      multithread: info.multithread, n_ctx: info.nCtx, temperature: o.sampling.temperature, top_p: o.sampling.top_p,
+      multithread: info.multithread, n_ctx: info.nCtx, temperature: o.sampling.temperature, retry_temperature: o.sampling.retry_temperature ?? o.sampling.temperature, top_p: o.sampling.top_p,
       seed: o.sampling.seed, max_tokens: o.sampling.max_tokens, move_mode: o.mode, illegal_policy: o.policy,
       prompt_profile: PROMPT_PROFILE_VERSION, app_version: o.appVersion, device: o.device,
     }),
@@ -47,14 +47,20 @@ export function makeModelPlayer(o: ModelPlayerOptions): Player {
       const legalSan = ctx.legal.map((m) => m.san);
       return runModelTurn({
         fen: ctx.fen, history: ctx.history, mode: o.mode, policy: o.policy, maxRetries: o.maxRetries, rng,
-        ask: async (_attempt, lastError) => {
+        ask: async (attempt, lastError) => {
           const input = { fen: ctx.fen, history: ctx.history, mode: o.mode, legalSan, lastError };
           const fit = await fitPrompt(input, o.contextLength, o.sampling.max_tokens, count);
           const messages = fit.fits ? fit.messages : buildMessages({ ...input, historyLimit: 0 });
-          return o.runtime.chat(messages, {
-            sampling: o.sampling, timeoutMs: o.answerTimeoutMs,
+          // D6 retries: at temperature 0 the same prompt gives the same rejected move again, so a
+          // retry resamples at retry_temperature with its own fixed seed (reproducible, recorded).
+          const sampling = attempt > 1
+            ? { ...o.sampling, temperature: o.sampling.retry_temperature ?? o.sampling.temperature, seed: o.sampling.seed + attempt - 1 }
+            : o.sampling;
+          const reply = await o.runtime.chat(messages, {
+            sampling, timeoutMs: o.answerTimeoutMs,
             grammar: o.mode === 'constrained' ? moveGrammar(legalSan) : undefined,
           });
+          return { ...reply, temperature: sampling.temperature, seed: sampling.seed };
         },
       });
     },

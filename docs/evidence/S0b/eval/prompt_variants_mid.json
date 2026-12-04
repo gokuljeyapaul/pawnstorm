@@ -1,0 +1,45 @@
+{
+ "qwen3-0.6b/v1": {
+  "first_try_legal": 0.925,
+  "final_legal": 0.925,
+  "captures": 2,
+  "checks": 2,
+  "errors": {
+   "illegal": 9
+  },
+  "avg_ms_per_call": 6817
+ },
+ "qwen3-0.6b/v1t": {
+  "first_try_legal": 0.925,
+  "final_legal": 0.975,
+  "captures": 3,
+  "checks": 2,
+  "errors": {
+   "illegal": 5,
+   "wrong_side": 1
+  },
+  "avg_ms_per_call": 6859
+ },
+ "qwen3-0.6b/v2t": {
+  "first_try_legal": 0.975,
+  "final_legal": 0.975,
+  "captures": 3,
+  "checks": 4,
+  "errors": {
+   "wrong_side": 1,
+   "illegal": 2
+  },
+  "avg_ms_per_call": 6608
+ },
+ "qwen3-0.6b/v3t": {
+  "first_try_legal": 0.6,
+  "final_legal": 0.725,
+  "captures": 1,
+  "checks": 4,
+  "errors": {
+   "illegal": 33,
+   "wrong_side": 7
+  },
+  "avg_ms_per_call": 8497
+ }
+}

@@ -5,6 +5,10 @@ export interface TurnContext {
   history: string[];
   legal: { san: string; uci: string }[];
   ply: number;
+  /** every move of the game so far in UCI (including opening moves) */
+  uciHistory?: string[];
+  /** how many times the current position occurred before (0, 1, 2+) */
+  repetitions?: number;
 }
 
 export interface Proposal {
@@ -24,7 +28,7 @@ export interface Player {
   metadata(): Record<string, string | number | boolean | undefined>;
 }
 
-export interface ModelReply { text: string; finish: 'stop' | 'length' | 'timeout'; promptTokens?: number; completionTokens?: number; latencyMs: number; }
+export interface ModelReply { text: string; finish: 'stop' | 'length' | 'timeout'; promptTokens?: number; completionTokens?: number; latencyMs: number; temperature?: number; seed?: number; }
 
 export interface ModelTurnOptions {
   fen: string;

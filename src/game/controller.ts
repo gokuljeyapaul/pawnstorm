@@ -39,7 +39,9 @@ export async function playGame(o: PlayGameOptions): Promise<GameRecord> {
     const side = board.turn();
     const player = side === 'w' ? o.white : o.black;
     const fenBefore = board.fen();
-    const p = await player.propose({ fen: fenBefore, history: board.history(), legal: board.legal(), ply: rec.moves.length + 1 });
+    const key = fenBefore.split(' ').slice(0, 4).join(' ');
+    const repetitions = rec.moves.filter((m) => m.fenBefore.split(' ').slice(0, 4).join(' ') === key).length;
+    const p = await player.propose({ fen: fenBefore, history: board.history(), legal: board.legal(), ply: rec.moves.length + 1, uciHistory: rec.moves.map((m) => m.uci), repetitions });
     if (p.forfeit) {
       rec.result = side === 'w' ? '0-1' : '1-0';
       rec.termination = 'forfeit_illegal';

@@ -47,6 +47,19 @@ export class WllamaRuntime implements Runtime {
     };
   }
 
+  /** Raw completion over a text prompt (special tokens parsed), for chess-native token protocols. */
+  async complete(prompt: string, o: { max_tokens: number; temperature?: number; seed?: number; logit_bias?: Record<string, number>; logprobs?: number }) {
+    const t0 = performance.now();
+    const r = await this.w.createCompletion({ prompt, stream: false, max_tokens: o.max_tokens, temperature: o.temperature ?? 0, seed: o.seed ?? 1, logit_bias: o.logit_bias, logprobs: o.logprobs, cache_prompt: true } as never);
+    const c = r.choices[0];
+    // wllama's typings show the OpenAI logprobs shape; the runtime returns llama.cpp's shape with
+    // token ids ({ content: [{ id, logprob, top_logprobs: [{ id, logprob }] }] }), observed in probe_lfm.
+    const logprobs = c.logprobs as unknown as { content: { id: number; logprob: number; top_logprobs?: { id: number; logprob: number }[] }[] } | null;
+    return { text: c.text, logprobs, promptTokens: r.usage?.prompt_tokens, latencyMs: performance.now() - t0 };
+  }
+
+  async tokenize(text: string): Promise<number[]> { return this.w.tokenize(text, { addSpecial: false, parseSpecial: true }); }
+
   async chat(messages: ChatMessage[], o: ChatOptions): Promise<ModelReply> {
     const ac = new AbortController();
     let timedOut = false;

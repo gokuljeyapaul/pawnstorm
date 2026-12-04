@@ -86,5 +86,5 @@ export const loadPreset = (page: Page, presetId: string, opts: { threads?: numbe
 export const countPromptTokens = (page: Page, presetId: string, messages: unknown[]) => call<number>(page, 'countTokens', presetId, messages);
 export const templatedTokens = (page: Page, presetId: string, messages: unknown[]) => call<number>(page, 'templatedTokens', presetId, messages);
 export const playGames = <T>(page: Page, cfg: unknown) => call<T>(page, 'playGames', cfg);
-export const chat = <T>(page: Page, presetId: string, messages: unknown[], maxTokens?: number) => call<T>(page, 'chat', presetId, messages, maxTokens);
+export const chat = <T>(page: Page, presetId: string, messages: unknown[], maxTokens?: number, sampling?: Partial<{ temperature: number; top_p: number; seed: number }>, grammar?: string, kwargs?: Record<string, unknown>) => call<T>(page, 'chat', presetId, messages, maxTokens, sampling, grammar, kwargs);
 export const unloadPreset = (page: Page, presetId: string) => call<void>(page, 'unload', presetId);

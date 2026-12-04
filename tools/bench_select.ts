@@ -15,7 +15,8 @@ import type { LadderLevel } from '../src/players/ladder';
 import type { GameRecord } from '../src/game/types';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const OUT = path.join(ROOT, 'artifacts/bench/S0');
+const arg0 = (n: string) => { const i = process.argv.indexOf(n); return i >= 0 ? process.argv[i + 1] : undefined; };
+const OUT = path.join(ROOT, arg0('--out') ?? 'artifacts/bench/S0');
 const read = <T>(rel: string) => JSON.parse(readFileSync(path.join(ROOT, rel), 'utf8')) as T;
 const manifest = read<{ models: { id: string; name: string; file: string; params_b: number; size: number }[] }>('scripts/model_manifest.json').models;
 const openings = read<{ openings: { id: string; name: string; moves: string[] }[] }>('fixtures/openings.json').openings;
@@ -24,13 +25,24 @@ const gamesL0 = Number(arg('--games-l0') ?? 40);
 const gamesL1 = Number(arg('--games-l1') ?? 10);
 const threads = Number(arg('--threads') ?? 4);
 const only = arg('--only')?.split(',');
+// optional extra opponents to anchor strong candidates' ratings, e.g. --extra L2,L3 --games-extra 10
+const extra = (arg('--extra')?.split(',') ?? []) as string[];
+const gamesExtra = Number(arg('--games-extra') ?? 10);
 mkdirSync(OUT, { recursive: true });
 
 const log = (s: string) => { const line = `${new Date().toISOString()} ${s}`; console.log(line); writeFileSync(path.join(OUT, 'bench.log'), line + '\n', { flag: 'a' }); };
 
+/** RSS of this bench's own browser: Chromium processes descending from this Node process only. */
 function chromiumRssMb(): number {
+  const parent = new Map<number, number>();
+  const pids = readdirSync('/proc').filter((d) => /^\d+$/.test(d)).map(Number);
+  for (const pid of pids) {
+    try { parent.set(pid, Number(readFileSync(`/proc/${pid}/stat`, 'utf8').replace(/^.*\) /, '').split(' ')[1])); } catch { /* gone */ }
+  }
+  const mine = (pid: number) => { for (let p = pid, n = 0; p > 1 && n < 64; p = parent.get(p) ?? 0, n++) if (p === process.pid) return true; return false; };
   let kb = 0;
-  for (const pid of readdirSync('/proc').filter((d) => /^\d+$/.test(d))) {
+  for (const pid of pids) {
+    if (!mine(pid)) continue;
     try {
       const cmd = readFileSync(`/proc/${pid}/cmdline`, 'utf8');
       if (!/chrom/i.test(cmd)) continue;
@@ -66,8 +78,11 @@ async function runCandidate(page: import('playwright').Page, id: string) {
   const plan: { opp: string; start: number; n: number }[] = [];
   for (let i = 0; i < gamesL0 / 2; i++) plan.push({ opp: 'ladder:L0', start: i, n: 2 });
   for (let i = 0; i < gamesL1 / 2; i++) plan.push({ opp: 'ladder:L1', start: 25 + i, n: 2 });
-  const todo = plan.filter((p) => !store.batches[`${p.opp}#${p.start}`]);
+  extra.forEach((lvl, k) => { for (let i = 0; i < gamesExtra / 2; i++) plan.push({ opp: `ladder:${lvl}`, start: 30 + 5 * k + i, n: 2 }); });
+  const rssOnly = process.argv.includes('--remeasure-rss');
+  const todo = rssOnly ? [{ opp: 'ladder:L1', start: 25, n: 2 }] : plan.filter((p) => !store.batches[`${p.opp}#${p.start}`]);
   if (!todo.length) { log(`${id}: complete`); return; }
+  if (rssOnly) store.peak_rss_mb = 0;
   const t0 = Date.now();
   const info = await loadPreset(page, id, { threads });
   store.load = { ...info, load_ms: Date.now() - t0 };
@@ -76,8 +91,8 @@ async function runCandidate(page: import('playwright').Page, id: string) {
   try {
     for (const b of todo) {
       const tb = Date.now();
-      const recs = await playGames<GameRecord[]>(page, { white: `preset:${id}`, black: b.opp, games: b.n, maxPlies: 200, mode: 'listed', policy: 'benchmark', seed: (b.opp === 'ladder:L0' ? 1 : 101) + b.start, openings, openingStart: b.start, threads });
-      store.batches[`${b.opp}#${b.start}`] = recs;
+      const recs = await playGames<GameRecord[]>(page, { white: `preset:${id}`, black: b.opp, games: b.n, maxPlies: 200, mode: 'listed', policy: 'benchmark', seed: (b.opp === 'ladder:L0' ? 1 : b.opp === 'ladder:L1' ? 101 : 201) + b.start, openings, openingStart: b.start, threads });
+      if (!rssOnly) store.batches[`${b.opp}#${b.start}`] = recs;
       writeFileSync(file, JSON.stringify(store));
       log(`${id} vs ${b.opp} opening ${openings[b.start].id}: ${recs.map((r) => `${r.white.replace('model:', '')}-${r.black.replace('model:', '')} ${r.result} ${r.termination} ${r.moves.length}p`).join(' | ')} (${Math.round((Date.now() - tb) / 1000)} s)`);
     }
