@@ -2,7 +2,7 @@
 # command: npx playwright test tests/e2e/play.spec.ts tests/e2e/watch.spec.ts tests/e2e/layout.spec.ts tests/e2e/isolation.spec.ts --reporter=line --trace off
 # host: Linux 6.18.44-fc-v1252, node v22.23.5; dist-test built from bc4ebf9 in a separate worktree
 # note: the 9 passing cases are A10 layout checks of home/play/watch that the S0 placeholder page already satisfies (no board, no buttons)
-# note: after RED the insufficient-material fixture was corrected (its start position K vs K+N was already a draw; now K vs K+P, Kxd2 leaves K vs K)
+# note: after RED the test helper tests/e2e/ui.ts learned to answer Range requests (a whole 172 MB routed body exceeds the DevTools protocol and closed the page), and the insufficient-material fixture was corrected (its start position K vs K+N was already a draw; now K vs K+P, Kxd2 leaves K vs K)
 
 
 Running 26 tests using 1 worker
