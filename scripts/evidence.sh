@@ -23,7 +23,9 @@ grep -E "exit_code|^Result" "$E/e2e.log"
 
 { stamp "NEGATIVE: refusals, illegal input, fail-closed paths"
   echo '$ npx vitest run --project fast -t "illegal|wrong_side|ambiguous|empty|no_move|instructions|two_moves|refuses|unknown seat|forfeit|cap|retries|fits=false"'
-  npx vitest run --project fast --reporter=dot -t "illegal|wrong_side|ambiguous|empty|instructions|two_moves|refuses|unknown seat|forfeit|cap|retries|fits=false" 2>&1; echo "exit_code=$?"; } | scrub > "$E/negative.log"
+  npx vitest run --project fast --reporter=dot -t "illegal|wrong_side|ambiguous|empty|instructions|two_moves|refuses|unknown seat|forfeit|cap|retries|fits=false" 2>&1; echo "exit_code=$?"
+  echo; echo '$ npx playwright test tests/e2e/negative.spec.ts   # fail-closed paths in the browser app'
+  PAWNSTORM_JUNIT_DIR="$(mktemp -d)" npx playwright test tests/e2e/negative.spec.ts 2>&1; echo "exit_code=$?"; } | scrub > "$E/negative.log"
 grep -E "Tests |exit_code" "$E/negative.log"
 
 node -e '

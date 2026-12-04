@@ -1,10 +1,43 @@
 import copy from './copy.json';
+import './app/style.css';
+import { ensureIsolation } from './app/isolation';
+import { gameView } from './app/game-view';
+import { h } from './app/dom';
+import { DEFAULT_OPPONENT } from './players/preset';
 
 const app = document.getElementById('app')!;
-const h1 = document.createElement('h1');
-h1.textContent = copy.app.name;
-const p = document.createElement('p');
-p.textContent = copy.app.promise;
-const soon = document.createElement('p');
-soon.textContent = copy.home.soon;
-app.append(h1, p, soon);
+let current: { dispose(): void } | null = null;
+
+function homeView(): HTMLElement {
+  const play = h('a', { class: 'button primary', href: `#/play?opponent=${DEFAULT_OPPONENT}` }, copy.home.play);
+  const watch = h('a', { class: 'button', href: `#/watch?white=${DEFAULT_OPPONENT}&black=${DEFAULT_OPPONENT}` }, copy.home.watch);
+  return h('section', { class: 'home' },
+    h('h1', {}, copy.app.name),
+    h('p', { class: 'promise' }, copy.app.promise),
+    h('div', { class: 'cards' },
+      h('div', { class: 'card' }, h('p', {}, copy.home.play_body), play),
+      h('div', { class: 'card' }, h('p', {}, copy.home.watch_body), watch)));
+}
+
+function route() {
+  current?.dispose();
+  current = null;
+  const [path, query = ''] = location.hash.replace(/^#/, '').split('?');
+  const params = new URLSearchParams(query);
+  app.replaceChildren();
+  const header = h('header', { class: 'top' }, h('a', { href: '#/', class: 'brand' }, copy.nav.home));
+  if (path === '/play' || path === '/watch') {
+    const v = gameView(path === '/play' ? 'play' : 'watch', params);
+    current = v;
+    app.append(header, v.el);
+  } else {
+    app.append(homeView());
+  }
+  window.scrollTo(0, 0);
+}
+
+void ensureIsolation().then((reloading) => {
+  if (reloading) return;
+  window.addEventListener('hashchange', route);
+  route();
+});

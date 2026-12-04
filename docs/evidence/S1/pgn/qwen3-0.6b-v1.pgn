@@ -1,0 +1,148 @@
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.04"]
+[Round "-"]
+[White "model:qwen3-0.6b"]
+[Black "ladder:L0"]
+[Result "1/2-1/2"]
+[Termination "threefold_repetition"]
+[Opening "op-01 Ruy Lopez"]
+[WhiteModelId "qwen3-0.6b"]
+[WhiteModelName "Qwen3 0.6B"]
+[WhiteFile "Qwen3-0.6B-Q4_0.gguf"]
+[WhiteSha256 "33bcc57074ec7b6eada5a90651ee546ec0c2b271002c22baf9f1b2dd1e8f75cb"]
+[WhiteQuant "Q4_0"]
+[WhiteVerified "true"]
+[WhiteRuntime "wllama"]
+[WhiteRuntimeVersion "4.0.0"]
+[WhiteThreads "4"]
+[WhiteMultithread "true"]
+[WhiteNCtx "2048"]
+[WhiteTemperature "0"]
+[WhiteTopP "1"]
+[WhiteSeed "1"]
+[WhiteMaxTokens "48"]
+[WhiteMoveMode "listed"]
+[WhiteIllegalPolicy "benchmark"]
+[WhitePromptProfile "v1"]
+[WhiteAppVersion "0.1.0"]
+[WhiteDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[BlackBot "L0"]
+[BlackBotDescription "random legal mover"]
+[BlackSeed "1500"]
+[PawnstormGameIndex "0"]
+[PawnstormSeed "1000"]
+[PawnstormAppVersion "0.1.0"]
+[PawnstormMoveMode "listed"]
+[PawnstormIllegalPolicy "benchmark"]
+[PawnstormDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-01"]
+[PawnstormWallMs "291544"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxa6
+{I need to develop the board to support the Black king and provide a solid position for the remaining moves.}
+h5 5. Bxb7
+{Bx7 is a legal move and provides a pawn to the king, which is a common move to secure a pawn and potentially gain a position advantage.}
+Ra6 6. Bxc6
+{I need to place the bishop on the c6 square to support the king and provide a solid position.}
+Rb6 7. Bb7
+{This move provides a solid defense and opens up potential for a powerful counterattack.}
+f5 8. Bc6
+{This move provides a tactical opportunity to control the center and disrupt Black's counter-attacks.}
+Qe7 9. Bb7
+{Bb7 is a legal move that provides a pawn to the king and can be used to support the king's position.}
+Rhh6 10. Bc6
+{This move provides a solid defense and allows White to continue the game in a controlled and strategic manner.}
+Rh8 11. Bb7
+{This move provides a tactical opportunity to control the center and disrupt Black's ability to respond effectively to White's moves.}
+Rf6 12. Bc6
+{This move provides a solid defense and a potential pawn drive to the king, which is a key part of the game's strategy.}
+Qa3 13. Bb7
+{This move provides a solid pawn to the king and helps maintain the game's balance.}
+Bd6 14. Bc6
+{This move is a tactical move to open up the center and create a potential for a counterattack.}
+Qe3+ 15. Qe2
+{It is a legal move that provides a pawn to the king and a potential pawn break.}
+Qd3 16. Bb7
+{This move provides a solid pawn to the king and opens up potential for a quick counterattack.}
+Re6 17. Bc6
+{This move provides a solid defense and a potential pawn to move to the king's side, which is a strategic move to protect the king and to prevent Black from gaining an easy advantage.}
+Bb7 18. Bxb7
+{Bx7 is a legal move that provides a pawn to the king and can be used to attack the Black king.}
+Qxd2+ 19. Nfxd2 {Nf3 is not legal in this position.} h4 20. Bc6
+{I need to place my queen on the b6 square to support the black king and to prevent a potential white threat.}
+Ba3 21. Bb7
+{Bb7 is a legal move and provides a potential pawn to the king, which could be a strategic move to support the king's position.}
+Kd8 22. Bc6
+{I have a liberty to play at b6, which is a good move to continue the game.} d5
+23. Bb7
+{Bb7 is a legal move that provides a pawn to the king and can be used to develop the board effectively.}
+Bxb2 24. Bc6
+{I have a liberty to play at b6, which is a legal move and provides a potential for a pawn to attack the opponent's king.}
+Re7 25. Bb7 {Bb7 is a legal move and provides a potential pawn to the king.}
+Bd4 26. Bc6
+{This move provides a solid counter to Black's potential to dominate the board and sets up a potential threat to the Rook's position.}
+fxe4 27. Bb7
+{Bb7 is a legal move and provides a potential pawn to the king, which could be a strategic move to support the king's position.}
+Nf6 28. Bc6
+{This move provides a solid counter to Black's potential to dominate the board and sets up a potential for a powerful counterattack.}
+Nh7 29. Bb7
+{Bb7 is a legal move and provides a potential pawn to move to the opponent's side.}
+Bb6 30. Bc6
+{This move provides a solid defense and a potential pawn drive to the king, which is a strategic move to maintain control and prepare for future threats.}
+Ng5 31. Bb7 {Bb7 is a legal move and provides a potential pawn to the king.}
+Nh7 32. Bc6
+{This move provides a solid defense and a potential pawn storm, which is a key part of the game's strategy.}
+d4 33. Bb7 {Bb7 is a legal move and provides a potential pawn to the king.} Ba5
+34. Bc6
+{This move provides a solid pawn and a potential for a quick win, which is a strategic move to maintain control and prepare for future threats.}
+Bb6 35. Bb7
+{Bb7 is a legal move and provides a potential pawn to the king, which could be a strategic move to support the king's position.}
+Re6 36. Bc6
+{This move provides a solid pawn and a potential for a quick win, which is a strategic move to maintain control and prepare for future threats.}
+Re7 1/2-1/2
+
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.04"]
+[Round "-"]
+[White "model:qwen3-0.6b"]
+[Black "ladder:L1"]
+[Result "0-1"]
+[Termination "forfeit_illegal"]
+[Opening "op-26 Queen's Gambit Declined"]
+[WhiteModelId "qwen3-0.6b"]
+[WhiteModelName "Qwen3 0.6B"]
+[WhiteFile "Qwen3-0.6B-Q4_0.gguf"]
+[WhiteSha256 "33bcc57074ec7b6eada5a90651ee546ec0c2b271002c22baf9f1b2dd1e8f75cb"]
+[WhiteQuant "Q4_0"]
+[WhiteVerified "true"]
+[WhiteRuntime "wllama"]
+[WhiteRuntimeVersion "4.0.0"]
+[WhiteThreads "4"]
+[WhiteMultithread "true"]
+[WhiteNCtx "2048"]
+[WhiteTemperature "0"]
+[WhiteTopP "1"]
+[WhiteSeed "1"]
+[WhiteMaxTokens "48"]
+[WhiteMoveMode "listed"]
+[WhiteIllegalPolicy "benchmark"]
+[WhitePromptProfile "v1"]
+[WhiteAppVersion "0.1.0"]
+[WhiteDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[BlackBot "L1"]
+[BlackBotDescription "greedy: best immediate material, random tie-break"]
+[BlackSeed "126500"]
+[PawnstormGameIndex "0"]
+[PawnstormSeed "126000"]
+[PawnstormAppVersion "0.1.0"]
+[PawnstormMoveMode "listed"]
+[PawnstormIllegalPolicy "benchmark"]
+[PawnstormDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-26"]
+[PawnstormWallMs "10238"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 0-1

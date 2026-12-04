@@ -1,13 +1,98 @@
 {
-  "app": { "name": "pawnstorm", "promise": "Small models play chess in your browser. Watch them battle, beat one, or get coached by another." },
-  "states": {
-    "empty": { "title": "No models yet", "body": "Pick a bundled one or paste a link. They're hungry.", "action": "Add model" },
-    "loading": { "title": "Thinking… dramatically." },
-    "error": { "title": "That model tripped", "body": "Two illegal moves, so it forfeits. Harsh but fair.", "action": "New game" },
-    "offline": { "title": "You're offline", "body": "Downloaded models still play. New downloads wait." },
-    "not_found": { "title": "No model at that link", "body": "Check that the link points to a GGUF file." },
-    "success": { "title": "Checkmate! You beat a robot. 🏆" },
-    "confirm_destructive": { "title": "Delete this model?", "body": "It leaves this browser. You can download it again later.", "action": "Delete", "cancel": "Keep it" }
+  "app": {
+    "name": "pawnstorm",
+    "promise": "Small models play chess in your browser. Watch them battle, beat one, or get coached by another."
   },
-  "home": { "soon": "The board arrives in the next slice. The models are warming up." }
+  "states": {
+    "empty": {
+      "title": "No models yet",
+      "body": "Pick a bundled one or paste a link. They're hungry.",
+      "action": "Add model"
+    },
+    "loading": {
+      "title": "Thinking… dramatically."
+    },
+    "error": {
+      "title": "That model tripped",
+      "body": "Two illegal moves, so it forfeits. Harsh but fair.",
+      "action": "New game"
+    },
+    "offline": {
+      "title": "You're offline",
+      "body": "Downloaded models still play. New downloads wait."
+    },
+    "not_found": {
+      "title": "No model at that link",
+      "body": "Check that the link points to a GGUF file."
+    },
+    "success": {
+      "title": "Checkmate! You beat a robot. 🏆"
+    },
+    "confirm_destructive": {
+      "title": "Delete this model?",
+      "body": "It leaves this browser. You can download it again later.",
+      "action": "Delete",
+      "cancel": "Keep it"
+    }
+  },
+  "home": {
+    "play": "Play",
+    "watch": "Watch a match",
+    "play_body": "You against the default model. Tap or drag to move.",
+    "watch_body": "Two small models fight it out, reasons and all."
+  },
+  "nav": {
+    "home": "pawnstorm",
+    "back": "Home"
+  },
+  "game": {
+    "title_play": "You vs {model}",
+    "title_watch": "{white} vs {black}",
+    "you": "You",
+    "white": "White",
+    "black": "Black",
+    "loading_model": "Fetching {model}… {pct}%",
+    "verifying": "Checking the model file…",
+    "starting": "Warming up {model}…",
+    "your_turn": "Your move.",
+    "thinking": "Thinking… dramatically.",
+    "paused": "Paused.",
+    "ready_watch": "Ready when you are.",
+    "illegal": "That move is not legal here. Try another.",
+    "draw_accepted": "The model takes the draw. Handshakes all round.",
+    "draw_declined": "The model declines. It thinks it can win.",
+    "type_label": "Type a move",
+    "type_placeholder": "e4, Nf3, e7e8q",
+    "type_submit": "Move",
+    "undo": "Undo move",
+    "draw": "Offer draw",
+    "resign": "Resign game",
+    "new_game": "New game",
+    "start": "Start match",
+    "pause": "Pause match",
+    "resume": "Resume match",
+    "step": "Step once",
+    "speed": "Speed",
+    "speed_slow": "Slow",
+    "speed_normal": "Normal",
+    "speed_fast": "Fast",
+    "moves": "Moves",
+    "flagged": "moved for the model: its answers were not legal",
+    "threads_many": "Using {n} cores.",
+    "threads_one": "Running on one core. This host can't share memory between threads.",
+    "load_failed": "That model didn't load: {why}",
+    "checksum": "The download didn't match its checksum, so it was thrown away.",
+    "download_pgn": "Save PGN"
+  },
+  "result": {
+    "checkmate": "Checkmate. {winner} wins.",
+    "stalemate": "Stalemate. Nobody can move, so it's a draw.",
+    "insufficient_material": "Draw by insufficient material. Nobody can mate.",
+    "fifty_move_rule": "Draw by the 50-move rule.",
+    "threefold_repetition": "Draw by threefold repetition.",
+    "resignation": "You resigned. {winner} wins.",
+    "draw_agreed": "Draw agreed.",
+    "forfeit_illegal": "{loser} forfeits after illegal moves. {winner} wins.",
+    "adjudication_max_plies": "Draw: the game hit the move limit."
+  }
 }

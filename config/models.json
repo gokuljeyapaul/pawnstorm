@@ -147,7 +147,7 @@
         "seed": 1,
         "max_tokens": 1
       },
-      "promptProfile": "chess-tokens-v1",
+      "promptProfile": "chess-tokens-v2",
       "moveModes": [
         "constrained"
       ],

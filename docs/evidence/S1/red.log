@@ -1,0 +1,602 @@
+# S1 RED: behavioural e2e tests (A08, A09, A10, A30, A33) run against the S0b tree (bc4ebf9), before any S1 implementation
+# command: npx playwright test tests/e2e/play.spec.ts tests/e2e/watch.spec.ts tests/e2e/layout.spec.ts tests/e2e/isolation.spec.ts --reporter=line --trace off
+# host: Linux 6.18.44-fc-v1252, node v22.23.5; dist-test built from bc4ebf9 in a separate worktree
+# note: the 9 passing cases are A10 layout checks of home/play/watch that the S0 placeholder page already satisfies (no board, no buttons)
+# note: after RED the test helper tests/e2e/ui.ts learned to answer Range requests (a whole 172 MB routed body exceeds the DevTools protocol and closed the page), and the insufficient-material fixture was corrected (its start position K vs K+N was already a draw; now K vs K+P, Kxd2 leaves K vs K)
+
+
+Running 26 tests using 1 worker
+
+[1/26] [chromium] › tests/e2e/isolation.spec.ts:23:1 › A30 headerless static server: isolated after the first load via the service worker; the model runs multi-threaded
+  1) [chromium] › tests/e2e/isolation.spec.ts:23:1 › A30 headerless static server: isolated after the first load via the service worker; the model runs multi-threaded 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Timeout 30000ms exceeded while waiting on the predicate
+
+      25 |   try {
+      26 |     const { page } = await openApp(browser, `${server.url}#/play?opponent=preset:${DEFAULT_MODEL}`);
+    > 27 |     await expect.poll(() => page.evaluate(() => crossOriginIsolated), { timeout: 30_000 }).toBe(true);
+         |                                                                                            ^
+      28 |     await playOneMove(page);
+      29 |     await expect(page.getByTestId('threads')).toHaveAttribute('data-threads', /^([2-9]|\d\d+)$/);
+      30 |   } finally { await server.close(); }
+        at /home/user/pawnstorm-red/tests/e2e/isolation.spec.ts:27:92
+
+    Error Context: test-results/isolation-A30-headerless-s-a393b-e-model-runs-multi-threaded-chromium/error-context.md
+
+    Error Context: test-results/isolation-A30-headerless-s-a393b-e-model-runs-multi-threaded-chromium/error-context.md
+
+
+[2/26] [chromium] › tests/e2e/isolation.spec.ts:33:1 › A30 shim disabled: single-threaded, says so, still plays a legal move
+  2) [chromium] › tests/e2e/isolation.spec.ts:33:1 › A30 shim disabled: single-threaded, says so, still plays a legal move 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByTestId('status')
+    Expected: "human"
+    Timeout: 120000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" getByTestId('status') with timeout 120000ms
+      - waiting for getByTestId('status')
+
+
+      16 |
+      17 | async function playOneMove(page: import('@playwright/test').Page) {
+    > 18 |   await expect(page.getByTestId('status')).toHaveAttribute('data-turn', 'human', { timeout: 120_000 });
+         |                                            ^
+      19 |   await tapMove(page, 'e2', 'e4');
+      20 |   await expect.poll(() => plies(page), { timeout: 120_000 }).toBe(2);
+      21 | }
+        at playOneMove (/home/user/pawnstorm-red/tests/e2e/isolation.spec.ts:18:44)
+        at /home/user/pawnstorm-red/tests/e2e/isolation.spec.ts:37:11
+
+    Error Context: test-results/isolation-A30-shim-disable-fc718-so-still-plays-a-legal-move-chromium/error-context.md
+
+    Error Context: test-results/isolation-A30-shim-disable-fc718-so-still-plays-a-legal-move-chromium/error-context.md
+
+
+[3/26] [chromium] › tests/e2e/isolation.spec.ts:44:1 › A33 Pages build under /pawnstorm/ with no special headers: shell, service worker scope, deep link, isolation, a legal move
+  3) [chromium] › tests/e2e/isolation.spec.ts:44:1 › A33 Pages build under /pawnstorm/ with no special headers: shell, service worker scope, deep link, isolation, a legal move 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Timeout 30000ms exceeded while waiting on the predicate
+
+      50 |     const bad: string[] = [];
+      51 |     page.on('response', (r) => { if (r.status() >= 400 && !r.url().includes('favicon')) bad.push(`${r.status()} ${r.url()}`); });
+    > 52 |     await expect.poll(() => page.evaluate(() => crossOriginIsolated), { timeout: 30_000 }).toBe(true);
+         |                                                                                            ^
+      53 |     const scope = await page.evaluate(async () => (await navigator.serviceWorker.getRegistration())?.scope);
+      54 |     expect(scope).toBe(server.url);
+      55 |     await playOneMove(page);
+        at /home/user/pawnstorm-red/tests/e2e/isolation.spec.ts:52:92
+
+    Error Context: test-results/isolation-A33-Pages-build--d917c-link-isolation-a-legal-move-chromium/error-context.md
+
+    Error Context: test-results/isolation-A33-Pages-build--d917c-link-isolation-a-legal-move-chromium/error-context.md
+
+
+[4/26] [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 home at 360×800: no horizontal overflow, touch targets >= 44 px
+[5/26] [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 play at 360×800: no horizontal overflow, touch targets >= 44 px
+[6/26] [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 watch at 360×800: no horizontal overflow, touch targets >= 44 px
+[7/26] [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 result at 360×800: no horizontal overflow, touch targets >= 44 px
+  4) [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 result at 360×800: no horizontal overflow, touch targets >= 44 px 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByTestId('status')
+    Expected: "human"
+    Timeout: 120000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" getByTestId('status') with timeout 120000ms
+      - waiting for getByTestId('status')
+
+
+      24 |     await expect(page.locator('main')).toBeVisible();
+      25 |     if (name === 'result') {
+    > 26 |       await expect(page.getByTestId('status')).toHaveAttribute('data-turn', 'human', { timeout: 120_000 });
+         |                                                ^
+      27 |       await page.locator('[data-square="a1"]').click();
+      28 |       await page.locator('[data-square="a8"]').click();
+      29 |       await expect(page.getByTestId('result')).toBeVisible();
+        at /home/user/pawnstorm-red/tests/e2e/layout.spec.ts:26:48
+
+    Error Context: test-results/layout-A10-result-at-360×8-e447b-verflow-touch-targets-44-px-chromium/error-context.md
+
+    Error Context: test-results/layout-A10-result-at-360×8-e447b-verflow-touch-targets-44-px-chromium/error-context.md
+
+
+[8/26] [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 home at 390×844: no horizontal overflow, touch targets >= 44 px
+[9/26] [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 play at 390×844: no horizontal overflow, touch targets >= 44 px
+[10/26] [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 watch at 390×844: no horizontal overflow, touch targets >= 44 px
+[11/26] [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 result at 390×844: no horizontal overflow, touch targets >= 44 px
+  5) [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 result at 390×844: no horizontal overflow, touch targets >= 44 px 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByTestId('status')
+    Expected: "human"
+    Timeout: 120000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" getByTestId('status') with timeout 120000ms
+      - waiting for getByTestId('status')
+
+
+      24 |     await expect(page.locator('main')).toBeVisible();
+      25 |     if (name === 'result') {
+    > 26 |       await expect(page.getByTestId('status')).toHaveAttribute('data-turn', 'human', { timeout: 120_000 });
+         |                                                ^
+      27 |       await page.locator('[data-square="a1"]').click();
+      28 |       await page.locator('[data-square="a8"]').click();
+      29 |       await expect(page.getByTestId('result')).toBeVisible();
+        at /home/user/pawnstorm-red/tests/e2e/layout.spec.ts:26:48
+
+    Error Context: test-results/layout-A10-result-at-390×8-b6c45-verflow-touch-targets-44-px-chromium/error-context.md
+
+    Error Context: test-results/layout-A10-result-at-390×8-b6c45-verflow-touch-targets-44-px-chromium/error-context.md
+
+
+[12/26] [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 home at 1280×800: no horizontal overflow, touch targets >= 44 px
+[13/26] [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 play at 1280×800: no horizontal overflow, touch targets >= 44 px
+[14/26] [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 watch at 1280×800: no horizontal overflow, touch targets >= 44 px
+[15/26] [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 result at 1280×800: no horizontal overflow, touch targets >= 44 px
+  6) [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 result at 1280×800: no horizontal overflow, touch targets >= 44 px 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByTestId('status')
+    Expected: "human"
+    Timeout: 120000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" getByTestId('status') with timeout 120000ms
+      - waiting for getByTestId('status')
+
+
+      24 |     await expect(page.locator('main')).toBeVisible();
+      25 |     if (name === 'result') {
+    > 26 |       await expect(page.getByTestId('status')).toHaveAttribute('data-turn', 'human', { timeout: 120_000 });
+         |                                                ^
+      27 |       await page.locator('[data-square="a1"]').click();
+      28 |       await page.locator('[data-square="a8"]').click();
+      29 |       await expect(page.getByTestId('result')).toBeVisible();
+        at /home/user/pawnstorm-red/tests/e2e/layout.spec.ts:26:48
+
+    Error Context: test-results/layout-A10-result-at-1280×-729e5-verflow-touch-targets-44-px-chromium/error-context.md
+
+    Error Context: test-results/layout-A10-result-at-1280×-729e5-verflow-touch-targets-44-px-chromium/error-context.md
+
+
+[16/26] [chromium] › tests/e2e/layout.spec.ts:41:1 › A10 keyboard move entry plays a move
+  7) [chromium] › tests/e2e/layout.spec.ts:41:1 › A10 keyboard move entry plays a move ─────────────
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByTestId('status')
+    Expected: "human"
+    Timeout: 120000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" getByTestId('status') with timeout 120000ms
+      - waiting for getByTestId('status')
+
+
+      41 | test('A10 keyboard move entry plays a move', async () => {
+      42 |   const { page } = await openApp(browser, `${server.url}#/play?opponent=preset:${DEFAULT_MODEL}`, { width: 390, height: 844 });
+    > 43 |   await expect(page.getByTestId('status')).toHaveAttribute('data-turn', 'human', { timeout: 120_000 });
+         |                                            ^
+      44 |   await page.getByLabel('Type a move').fill('e4');
+      45 |   await page.getByLabel('Type a move').press('Enter');
+      46 |   await expect.poll(() => plies(page), { timeout: 120_000 }).toBe(2);
+        at /home/user/pawnstorm-red/tests/e2e/layout.spec.ts:43:44
+
+    Error Context: test-results/layout-A10-keyboard-move-entry-plays-a-move-chromium/error-context.md
+
+    Error Context: test-results/layout-A10-keyboard-move-entry-plays-a-move-chromium/error-context.md
+
+
+[17/26] [chromium] › tests/e2e/play.spec.ts:17:1 › A08 play: tap and drag moves against the real default model; the model replies with legal moves
+  8) [chromium] › tests/e2e/play.spec.ts:17:1 › A08 play: tap and drag moves against the real default model; the model replies with legal moves 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByTestId('status')
+    Expected: "human"
+    Timeout: 120000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" getByTestId('status') with timeout 120000ms
+      - waiting for getByTestId('status')
+
+
+      13 |
+      14 | const playUrl = (q = '') => `${server.url}#/play?opponent=preset:${DEFAULT_MODEL}${q}`;
+    > 15 | const waitHumanTurn = (page: import('@playwright/test').Page) => expect(page.getByTestId('status')).toHaveAttribute('data-turn', 'human', { timeout: 120_000 });
+         |                                                                                                     ^
+      16 |
+      17 | test('A08 play: tap and drag moves against the real default model; the model replies with legal moves', async () => {
+      18 |   const { page, errors } = await openApp(browser, playUrl());
+        at waitHumanTurn (/home/user/pawnstorm-red/tests/e2e/play.spec.ts:15:101)
+        at /home/user/pawnstorm-red/tests/e2e/play.spec.ts:19:9
+
+    Error Context: test-results/play-A08-play-tap-and-drag-29bca-el-replies-with-legal-moves-chromium/error-context.md
+
+    Error Context: test-results/play-A08-play-tap-and-drag-29bca-el-replies-with-legal-moves-chromium/error-context.md
+
+
+[18/26] [chromium] › tests/e2e/play.spec.ts:32:1 › A08 play: an illegal human move is refused and the board does not change
+  9) [chromium] › tests/e2e/play.spec.ts:32:1 › A08 play: an illegal human move is refused and the board does not change 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByTestId('status')
+    Expected: "human"
+    Timeout: 120000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" getByTestId('status') with timeout 120000ms
+      - waiting for getByTestId('status')
+
+
+      13 |
+      14 | const playUrl = (q = '') => `${server.url}#/play?opponent=preset:${DEFAULT_MODEL}${q}`;
+    > 15 | const waitHumanTurn = (page: import('@playwright/test').Page) => expect(page.getByTestId('status')).toHaveAttribute('data-turn', 'human', { timeout: 120_000 });
+         |                                                                                                     ^
+      16 |
+      17 | test('A08 play: tap and drag moves against the real default model; the model replies with legal moves', async () => {
+      18 |   const { page, errors } = await openApp(browser, playUrl());
+        at waitHumanTurn (/home/user/pawnstorm-red/tests/e2e/play.spec.ts:15:101)
+        at /home/user/pawnstorm-red/tests/e2e/play.spec.ts:34:9
+
+    Error Context: test-results/play-A08-play-an-illegal-h-c751e-d-the-board-does-not-change-chromium/error-context.md
+
+    Error Context: test-results/play-A08-play-an-illegal-h-c751e-d-the-board-does-not-change-chromium/error-context.md
+
+
+[19/26] [chromium] › tests/e2e/play.spec.ts:42:1 › A08 play: undo takes back your move and the reply; resign and draw offer end or answer correctly
+  10) [chromium] › tests/e2e/play.spec.ts:42:1 › A08 play: undo takes back your move and the reply; resign and draw offer end or answer correctly 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByTestId('status')
+    Expected: "human"
+    Timeout: 120000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" getByTestId('status') with timeout 120000ms
+      - waiting for getByTestId('status')
+
+
+      13 |
+      14 | const playUrl = (q = '') => `${server.url}#/play?opponent=preset:${DEFAULT_MODEL}${q}`;
+    > 15 | const waitHumanTurn = (page: import('@playwright/test').Page) => expect(page.getByTestId('status')).toHaveAttribute('data-turn', 'human', { timeout: 120_000 });
+         |                                                                                                     ^
+      16 |
+      17 | test('A08 play: tap and drag moves against the real default model; the model replies with legal moves', async () => {
+      18 |   const { page, errors } = await openApp(browser, playUrl());
+        at waitHumanTurn (/home/user/pawnstorm-red/tests/e2e/play.spec.ts:15:101)
+        at /home/user/pawnstorm-red/tests/e2e/play.spec.ts:44:9
+
+    Error Context: test-results/play-A08-play-undo-takes-b-3631f-fer-end-or-answer-correctly-chromium/error-context.md
+
+    Error Context: test-results/play-A08-play-undo-takes-b-3631f-fer-end-or-answer-correctly-chromium/error-context.md
+
+
+[20/26] [chromium] › tests/e2e/play.spec.ts:66:3 › A08 play: checkmate is announced
+  11) [chromium] › tests/e2e/play.spec.ts:66:3 › A08 play: checkmate is announced ──────────────────
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByTestId('status')
+    Expected: "human"
+    Timeout: 120000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" getByTestId('status') with timeout 120000ms
+      - waiting for getByTestId('status')
+
+
+      13 |
+      14 | const playUrl = (q = '') => `${server.url}#/play?opponent=preset:${DEFAULT_MODEL}${q}`;
+    > 15 | const waitHumanTurn = (page: import('@playwright/test').Page) => expect(page.getByTestId('status')).toHaveAttribute('data-turn', 'human', { timeout: 120_000 });
+         |                                                                                                     ^
+      16 |
+      17 | test('A08 play: tap and drag moves against the real default model; the model replies with legal moves', async () => {
+      18 |   const { page, errors } = await openApp(browser, playUrl());
+        at waitHumanTurn (/home/user/pawnstorm-red/tests/e2e/play.spec.ts:15:101)
+        at /home/user/pawnstorm-red/tests/e2e/play.spec.ts:69:11
+
+    Error Context: test-results/play-A08-play-checkmate-is-announced-chromium/error-context.md
+
+    Error Context: test-results/play-A08-play-checkmate-is-announced-chromium/error-context.md
+
+
+[21/26] [chromium] › tests/e2e/play.spec.ts:66:3 › A08 play: stalemate is announced
+  12) [chromium] › tests/e2e/play.spec.ts:66:3 › A08 play: stalemate is announced ──────────────────
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByTestId('status')
+    Expected: "human"
+    Timeout: 120000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" getByTestId('status') with timeout 120000ms
+      - waiting for getByTestId('status')
+
+
+      13 |
+      14 | const playUrl = (q = '') => `${server.url}#/play?opponent=preset:${DEFAULT_MODEL}${q}`;
+    > 15 | const waitHumanTurn = (page: import('@playwright/test').Page) => expect(page.getByTestId('status')).toHaveAttribute('data-turn', 'human', { timeout: 120_000 });
+         |                                                                                                     ^
+      16 |
+      17 | test('A08 play: tap and drag moves against the real default model; the model replies with legal moves', async () => {
+      18 |   const { page, errors } = await openApp(browser, playUrl());
+        at waitHumanTurn (/home/user/pawnstorm-red/tests/e2e/play.spec.ts:15:101)
+        at /home/user/pawnstorm-red/tests/e2e/play.spec.ts:69:11
+
+    Error Context: test-results/play-A08-play-stalemate-is-announced-chromium/error-context.md
+
+    Error Context: test-results/play-A08-play-stalemate-is-announced-chromium/error-context.md
+
+
+[22/26] [chromium] › tests/e2e/play.spec.ts:66:3 › A08 play: insufficient material is announced
+  13) [chromium] › tests/e2e/play.spec.ts:66:3 › A08 play: insufficient material is announced ──────
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByTestId('status')
+    Expected: "human"
+    Timeout: 120000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" getByTestId('status') with timeout 120000ms
+      - waiting for getByTestId('status')
+
+
+      13 |
+      14 | const playUrl = (q = '') => `${server.url}#/play?opponent=preset:${DEFAULT_MODEL}${q}`;
+    > 15 | const waitHumanTurn = (page: import('@playwright/test').Page) => expect(page.getByTestId('status')).toHaveAttribute('data-turn', 'human', { timeout: 120_000 });
+         |                                                                                                     ^
+      16 |
+      17 | test('A08 play: tap and drag moves against the real default model; the model replies with legal moves', async () => {
+      18 |   const { page, errors } = await openApp(browser, playUrl());
+        at waitHumanTurn (/home/user/pawnstorm-red/tests/e2e/play.spec.ts:15:101)
+        at /home/user/pawnstorm-red/tests/e2e/play.spec.ts:69:11
+
+    Error Context: test-results/play-A08-play-insufficient-material-is-announced-chromium/error-context.md
+
+    Error Context: test-results/play-A08-play-insufficient-material-is-announced-chromium/error-context.md
+
+
+[23/26] [chromium] › tests/e2e/play.spec.ts:66:3 › A08 play: fifty-move rule is announced
+  14) [chromium] › tests/e2e/play.spec.ts:66:3 › A08 play: fifty-move rule is announced ────────────
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByTestId('status')
+    Expected: "human"
+    Timeout: 120000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" getByTestId('status') with timeout 120000ms
+      - waiting for getByTestId('status')
+
+
+      13 |
+      14 | const playUrl = (q = '') => `${server.url}#/play?opponent=preset:${DEFAULT_MODEL}${q}`;
+    > 15 | const waitHumanTurn = (page: import('@playwright/test').Page) => expect(page.getByTestId('status')).toHaveAttribute('data-turn', 'human', { timeout: 120_000 });
+         |                                                                                                     ^
+      16 |
+      17 | test('A08 play: tap and drag moves against the real default model; the model replies with legal moves', async () => {
+      18 |   const { page, errors } = await openApp(browser, playUrl());
+        at waitHumanTurn (/home/user/pawnstorm-red/tests/e2e/play.spec.ts:15:101)
+        at /home/user/pawnstorm-red/tests/e2e/play.spec.ts:69:11
+
+    Error Context: test-results/play-A08-play-fifty-move-rule-is-announced-chromium/error-context.md
+
+    Error Context: test-results/play-A08-play-fifty-move-rule-is-announced-chromium/error-context.md
+
+
+[24/26] [chromium] › tests/e2e/play.spec.ts:66:3 › A08 play: threefold repetition is announced
+  15) [chromium] › tests/e2e/play.spec.ts:66:3 › A08 play: threefold repetition is announced ───────
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByTestId('status')
+    Expected: "human"
+    Timeout: 120000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" getByTestId('status') with timeout 120000ms
+      - waiting for getByTestId('status')
+
+
+      13 |
+      14 | const playUrl = (q = '') => `${server.url}#/play?opponent=preset:${DEFAULT_MODEL}${q}`;
+    > 15 | const waitHumanTurn = (page: import('@playwright/test').Page) => expect(page.getByTestId('status')).toHaveAttribute('data-turn', 'human', { timeout: 120_000 });
+         |                                                                                                     ^
+      16 |
+      17 | test('A08 play: tap and drag moves against the real default model; the model replies with legal moves', async () => {
+      18 |   const { page, errors } = await openApp(browser, playUrl());
+        at waitHumanTurn (/home/user/pawnstorm-red/tests/e2e/play.spec.ts:15:101)
+        at /home/user/pawnstorm-red/tests/e2e/play.spec.ts:69:11
+
+    Error Context: test-results/play-A08-play-threefold-repetition-is-announced-chromium/error-context.md
+
+    Error Context: test-results/play-A08-play-threefold-repetition-is-announced-chromium/error-context.md
+
+
+[25/26] [chromium] › tests/e2e/watch.spec.ts:13:1 › A09 watch: one model against itself is downloaded once; pause, step and speed control the game
+  16) [chromium] › tests/e2e/watch.spec.ts:13:1 › A09 watch: one model against itself is downloaded once; pause, step and speed control the game 
+
+    Test timeout of 600000ms exceeded.
+
+    Error: locator.click: Target page, context or browser has been closed
+    Call log:
+      - waiting for getByRole('button', { name: 'Start match' })
+
+
+      13 | test('A09 watch: one model against itself is downloaded once; pause, step and speed control the game', async () => {
+      14 |   const { page, counter } = await openApp(browser, `${server.url}#/watch?white=preset:${DEFAULT_MODEL}&black=preset:${DEFAULT_MODEL}&speed=fast`);
+    > 15 |   await page.getByRole('button', { name: 'Start match' }).click();
+         |                                                           ^
+      16 |   await expect.poll(() => plies(page), { timeout: 120_000 }).toBeGreaterThanOrEqual(4);
+      17 |   expect(counter.get(DEFAULT_MODEL)).toBe(1);
+      18 |   await page.getByRole('button', { name: 'Pause match' }).click();
+        at /home/user/pawnstorm-red/tests/e2e/watch.spec.ts:15:59
+
+    Error Context: test-results/watch-A09-watch-one-model--7b7c8--and-speed-control-the-game-chromium/error-context.md
+
+    Error Context: test-results/watch-A09-watch-one-model--7b7c8--and-speed-control-the-game-chromium/error-context.md
+
+
+[26/26] [chromium] › tests/e2e/watch.spec.ts:35:1 › A09 watch: a chat model explains its moves, and a fallback move after illegal replies is visibly flagged
+  17) [chromium] › tests/e2e/watch.spec.ts:35:1 › A09 watch: a chat model explains its moves, and a fallback move after illegal replies is visibly flagged 
+
+    Test timeout of 600000ms exceeded.
+
+    Error: locator.click: Target page, context or browser has been closed
+    Call log:
+      - waiting for getByRole('button', { name: 'Start match' })
+
+
+      36 |   // SmolLM2-360M replies with illegal or garbled moves often (S0 bench), so a flagged fallback appears quickly
+      37 |   const { page } = await openApp(browser, `${server.url}#/watch?white=preset:smollm2-360m&black=preset:${DEFAULT_MODEL}&speed=fast`);
+    > 38 |   await page.getByRole('button', { name: 'Start match' }).click();
+         |                                                           ^
+      39 |   await expect(page.locator('[data-testid=move-list] [data-flagged="true"]').first()).toBeVisible({ timeout: 8 * 60_000 });
+      40 |   await expect(page.locator('[data-testid=move-list] [data-flagged="true"]').first()).toContainText(/moved for the model/i);
+      41 |   const chatReasons = page.locator('[data-testid=move-list] [data-side="w"][data-reason]:not([data-flagged="true"])');
+        at /home/user/pawnstorm-red/tests/e2e/watch.spec.ts:38:59
+
+    Error Context: test-results/watch-A09-watch-a-chat-mod-43a86--replies-is-visibly-flagged-chromium/error-context.md
+
+    Error Context: test-results/watch-A09-watch-a-chat-mod-43a86--replies-is-visibly-flagged-chromium/error-context.md
+
+
+  17 failed
+    [chromium] › tests/e2e/isolation.spec.ts:23:1 › A30 headerless static server: isolated after the first load via the service worker; the model runs multi-threaded 
+    [chromium] › tests/e2e/isolation.spec.ts:33:1 › A30 shim disabled: single-threaded, says so, still plays a legal move 
+    [chromium] › tests/e2e/isolation.spec.ts:44:1 › A33 Pages build under /pawnstorm/ with no special headers: shell, service worker scope, deep link, isolation, a legal move 
+    [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 result at 360×800: no horizontal overflow, touch targets >= 44 px 
+    [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 result at 390×844: no horizontal overflow, touch targets >= 44 px 
+    [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 result at 1280×800: no horizontal overflow, touch targets >= 44 px 
+    [chromium] › tests/e2e/layout.spec.ts:41:1 › A10 keyboard move entry plays a move ──────────────
+    [chromium] › tests/e2e/play.spec.ts:17:1 › A08 play: tap and drag moves against the real default model; the model replies with legal moves 
+    [chromium] › tests/e2e/play.spec.ts:32:1 › A08 play: an illegal human move is refused and the board does not change 
+    [chromium] › tests/e2e/play.spec.ts:42:1 › A08 play: undo takes back your move and the reply; resign and draw offer end or answer correctly 
+    [chromium] › tests/e2e/play.spec.ts:66:3 › A08 play: checkmate is announced ────────────────────
+    [chromium] › tests/e2e/play.spec.ts:66:3 › A08 play: stalemate is announced ────────────────────
+    [chromium] › tests/e2e/play.spec.ts:66:3 › A08 play: insufficient material is announced ────────
+    [chromium] › tests/e2e/play.spec.ts:66:3 › A08 play: fifty-move rule is announced ──────────────
+    [chromium] › tests/e2e/play.spec.ts:66:3 › A08 play: threefold repetition is announced ─────────
+    [chromium] › tests/e2e/watch.spec.ts:13:1 › A09 watch: one model against itself is downloaded once; pause, step and speed control the game 
+    [chromium] › tests/e2e/watch.spec.ts:35:1 › A09 watch: a chat model explains its moves, and a fallback move after illegal replies is visibly flagged 
+  9 passed (47.3m)
+exit=1
+# RED (chess-token value read): npx vitest run --project fast tests/unit/chess-tokens.test.ts — 2026-12-04T14:52:15Z — 538535f (+ working tree)
+# Found in the S1 owner screenshots: every LFM move read 'about 51%' (the fallback <v:32>). The fake runtime now returns token ids only when logprobs are requested, as llama.cpp does.
+
+ RUN  v5.1.2 /home/user/pawnstorm-s1
+
+ ❯ |fast| tests/unit/chess-tokens.test.ts (5 tests | 1 failed) 37ms
+   ❯ A04 chess-token player plays only legal moves (constrained) (3)
+     × asks for the value, then the move with every legal move token (and only those) boosted 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |fast| tests/unit/chess-tokens.test.ts > A04 chess-token player plays only legal moves (constrained) > asks for the value, then the move with every legal move token (and only those) boosted
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/unit/chess-tokens.test.ts:64:60
+     62|     expect(p.san).toBe('Nf3');
+     63|     expect(calls).toHaveLength(2);
+     64|     expect(calls[1].prompt.endsWith('<v:40><|bestmove|>')).toBe(true);
+       |                                                            ^
+     65|     expect(Object.keys(calls[1].bias!)).toHaveLength(20);
+     66|     expect(p.reason).toMatch(/63%/); // <v:40> = win probability in [4…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  14:52:15
+   Duration  188ms (transform 42%, tests 38%, import 18%, worker 2%)
+
+exit_code=1
+
+# RED (real model, value read): npx playwright test tests/e2e/arena.spec.ts — 2026-12-04T14:53:20Z — without the fix in src/players/chess-tokens.ts
+[arena] g0 ply 9 white cxb5 764ms tries=1
+[arena] g0 ply 10 black Rxa2 1ms tries=0
+[arena] g0 ply 11 white Rxa2 755ms tries=1
+[arena] g0 ply 12 black h5 1ms tries=0
+[arena] g0 ply 13 white bxc6 761ms tries=1
+[arena] g0 ply 14 black dxc6 1ms tries=0
+[arena] g0 ply 15 white d4 787ms tries=1
+[arena] g0 ply 16 black Qxd4 2ms tries=0
+[arena] g0 ply 17 white Nxd4 776ms tries=1
+[arena] g0 ply 18 black exd4 1ms tries=0
+[arena] g0 ply 19 white Qxd4 745ms tries=1
+[arena] g0 ply 20 black f6 1ms tries=0
+[arena] g0 ply 20 black f6 1ms tries=0
+[arena] game 1/1 model:lfm2.5-230m-chess vs ladder:L1: 1/2-1/2 (adjudication_max_plies, 20 plies)
+
+  ✘  1 [chromium] › tests/e2e/arena.spec.ts:17:1 › A04 arena: preset:lfm2.5-230m-chess vs ladder:L1, capped at 20 plies, every move legal, D10 metadata (8.0s)
+
+
+  1) [chromium] › tests/e2e/arena.spec.ts:17:1 › A04 arena: preset:lfm2.5-230m-chess vs ladder:L1, capped at 20 plies, every move legal, D10 metadata 
+
+    Error: values read: 32
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 1
+    Received:   1
+
+      40 |     const values = new Set(modelMoves.map((m) => m.attempts?.[0]?.raw.match(/<v:(\d+)>/)?.[1]));
+      41 |     expect(values.has(undefined), 'every model move records its value token').toBe(false);
+    > 42 |     expect(values.size, `values read: ${[...values].join(',')}`).toBeGreaterThan(1);
+         |                                                                  ^
+      43 |   }
+      44 | });
+      45 |
+        at /home/user/pawnstorm-s1/tests/e2e/arena.spec.ts:42:66
+
+    Error Context: test-results/arena-A04-arena-preset-lfm-967f1-ery-move-legal-D10-metadata-chromium/error-context.md
+
+  1 failed
+    [chromium] › tests/e2e/arena.spec.ts:17:1 › A04 arena: preset:lfm2.5-230m-chess vs ladder:L1, capped at 20 plies, every move legal, D10 metadata 
+exit_code=1

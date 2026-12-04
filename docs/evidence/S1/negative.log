@@ -1,0 +1,23 @@
+# NEGATIVE: refusals, illegal input, fail-closed paths — 2026-12-04T15:21:40Z — 45eaadf (+ working tree), source digest b7d6217dfc4658fb5d5bdb71ffdcaecdaa077ecb1397148aa37542dc46989fa8
+$ npx vitest run --project fast -t "illegal|wrong_side|ambiguous|empty|no_move|instructions|two_moves|refuses|unknown seat|forfeit|cap|retries|fits=false"
+
+ RUN  v5.1.2 /home/user/pawnstorm-s1
+
+--------------------------------------------·---------------------·--·-------------------------------------------------------------------------------------------------------------------------------------------------------------------···--------···--------···--------···--------···········--------···--------···--------···--------···--------···--------···--------·-·-·-··--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------························---------------·------·------·--------------·--·-----------------------------------------------·-··········-·----·-·--···---·--
+
+ Test Files  9 passed | 1 skipped (10)
+      Tests  129 passed | 521 skipped (650)
+   Start at  15:21:40
+   Duration  1.61s (tests 84%, import 11%, transform 3%, worker 1%)
+
+exit_code=0
+
+$ npx playwright test tests/e2e/negative.spec.ts   # fail-closed paths in the browser app
+
+Running 2 tests using 1 worker
+
+  ✓  1 [chromium] › tests/e2e/negative.spec.ts:15:1 › A08 negative: a tampered model download is refused with the checksum message and is not cached (4.1s)
+  ✓  2 [chromium] › tests/e2e/negative.spec.ts:38:1 › A08 negative: an unknown preset in the link fails closed with a message (107ms)
+
+  2 passed (4.9s)
+exit_code=0

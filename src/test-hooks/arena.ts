@@ -8,8 +8,8 @@ import { playGame } from '../game/controller';
 import type { GameRecord, IllegalPolicy, MoveMode } from '../game/types';
 import { makeLadderPlayer } from '../players/ladder-player';
 import type { LadderLevel } from '../players/ladder';
-import { makeModelPlayer } from '../players/model-player';
-import { makeTokenChessPlayer, supportsChessTokens } from '../players/chess-tokens';
+import { supportsChessTokens } from '../players/chess-tokens';
+import { getPreset, makePresetPlayer, deviceString as device } from '../players/preset';
 import type { ChatMessage } from '../players/prompt';
 import type { Player } from '../players/types';
 import { WllamaRuntime } from '../runtimes/wllama';
@@ -25,12 +25,6 @@ export interface ArenaConfig {
   white: string; black: string; games: number; maxPlies: number; mode: MoveMode; policy: IllegalPolicy; seed: number;
   openings: { id: string; name: string; moves: string[] }[]; openingStart?: number; threads?: number; modelBase?: string;
   temperature?: number;
-}
-
-function device(): string {
-  const ua = navigator.userAgent.match(/(Chrome|Firefox|Safari)\/[\d.]+/)?.[0] ?? 'browser';
-  const mem = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
-  return `${navigator.hardwareConcurrency} cores${mem ? `, ${mem} GB` : ''}; ${navigator.platform}; ${ua}; isolated=${crossOriginIsolated}`;
 }
 
 async function load(presetId: string, o: { threads?: number; modelBase?: string } = {}) {
@@ -58,20 +52,7 @@ async function seat(spec: string, cfg: ArenaConfig, gameSeed: number): Promise<P
   if (kind === 'ladder') return makeLadderPlayer(id as LadderLevel, gameSeed);
   if (kind !== 'preset') throw new Error(`unknown seat ${spec}`);
   await load(id, { threads: cfg.threads, modelBase: cfg.modelBase });
-  const prof = profiles.find((p) => p.id === id)!;
-  const man = manifest.find((m) => m.id === id)!;
-  if (prof.protocol === 'chess-tokens') {
-    return makeTokenChessPlayer({
-      model: { id, name: man.name, file: man.file, sha256: man.sha256, quant: man.quant, verified: true },
-      runtime: loaded.get(id)!, policy: cfg.policy, appVersion: __APP_VERSION__, device: device(), seed: gameSeed,
-    });
-  }
-  return makeModelPlayer({
-    model: { id, name: man.name, file: man.file, sha256: man.sha256, quant: man.quant, verified: true },
-    runtime: loaded.get(id)!, sampling: { ...prof.sampling, ...(cfg.temperature !== undefined ? { temperature: cfg.temperature } : {}) },
-    contextLength: prof.contextLength, mode: cfg.mode, policy: cfg.policy, maxRetries: limits.maxRetries,
-    answerTimeoutMs: limits.answerTimeoutMs, appVersion: __APP_VERSION__, device: device(), seed: gameSeed,
-  });
+  return makePresetPlayer(getPreset(id)!, loaded.get(id)!, { policy: cfg.policy, mode: cfg.mode, appVersion: __APP_VERSION__, device: device(), seed: gameSeed, temperature: cfg.temperature });
 }
 
 async function playGames(cfg: ArenaConfig): Promise<GameRecord[]> {

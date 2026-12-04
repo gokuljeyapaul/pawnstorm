@@ -1,0 +1,52 @@
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.04"]
+[Round "-"]
+[White "model:llama3.2-1b"]
+[Black "ladder:L0"]
+[Result "0-1"]
+[Termination "forfeit_illegal"]
+[Opening "op-01 Ruy Lopez"]
+[WhiteModelId "llama3.2-1b"]
+[WhiteModelName "Llama 3.2 1B Instruct"]
+[WhiteFile "Llama-3.2-1B-Instruct-Q4_0.gguf"]
+[WhiteSha256 "fa0390e7c043f89ae1847bd6682d748041a99d4ef3de0e0b27d33b6af97a8be8"]
+[WhiteQuant "Q4_0"]
+[WhiteVerified "true"]
+[WhiteRuntime "wllama"]
+[WhiteRuntimeVersion "4.0.0"]
+[WhiteThreads "4"]
+[WhiteMultithread "true"]
+[WhiteNCtx "2048"]
+[WhiteTemperature "0"]
+[WhiteTopP "1"]
+[WhiteSeed "1"]
+[WhiteMaxTokens "48"]
+[WhiteMoveMode "listed"]
+[WhiteIllegalPolicy "benchmark"]
+[WhitePromptProfile "v1"]
+[WhiteAppVersion "0.1.0"]
+[WhiteDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[BlackBot "L0"]
+[BlackBotDescription "random legal mover"]
+[BlackSeed "1500"]
+[PawnstormGameIndex "0"]
+[PawnstormSeed "1000"]
+[PawnstormAppVersion "0.1.0"]
+[PawnstormMoveMode "listed"]
+[PawnstormIllegalPolicy "benchmark"]
+[PawnstormDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-01"]
+[PawnstormWallMs "77003"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6
+{To prepare for potential counterplay on the queenside.} f5 5. Bb5
+{To challenge Black's control of the center and prepare for potential pawn breaks.}
+Ra7 6. Bxd7+
+{This move aims to gain a strategic advantage by removing Black's central pawn and potentially creating a weakness on the queenside.}
+Ke7 7. Bxc8
+{The Black pawn on c8 is under attack and should be captured to prevent further threats.}
+Ke8 8. Bxf5
+{To challenge Black's control of the center and prepare for potential counterplay.}
+Qg5 9. Bc8 {To prepare for potential counterplay on the queenside.} Bb4 0-1

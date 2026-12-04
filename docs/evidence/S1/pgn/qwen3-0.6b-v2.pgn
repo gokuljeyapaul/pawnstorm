@@ -1,0 +1,289 @@
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.04"]
+[Round "-"]
+[White "model:qwen3-0.6b"]
+[Black "ladder:L0"]
+[Result "0-1"]
+[Termination "forfeit_illegal"]
+[Opening "op-01 Ruy Lopez"]
+[WhiteModelId "qwen3-0.6b"]
+[WhiteModelName "Qwen3 0.6B"]
+[WhiteFile "Qwen3-0.6B-Q4_0.gguf"]
+[WhiteSha256 "33bcc57074ec7b6eada5a90651ee546ec0c2b271002c22baf9f1b2dd1e8f75cb"]
+[WhiteQuant "Q4_0"]
+[WhiteVerified "true"]
+[WhiteRuntime "wllama"]
+[WhiteRuntimeVersion "4.0.0"]
+[WhiteThreads "4"]
+[WhiteMultithread "true"]
+[WhiteNCtx "2048"]
+[WhiteTemperature "0"]
+[WhiteRetryTemperature "0.8"]
+[WhiteTopP "1"]
+[WhiteSeed "1"]
+[WhiteMaxTokens "48"]
+[WhiteMoveMode "listed"]
+[WhiteIllegalPolicy "benchmark"]
+[WhitePromptProfile "v2"]
+[WhiteAppVersion "0.1.0"]
+[WhiteDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[BlackBot "L0"]
+[BlackBotDescription "random legal mover"]
+[BlackSeed "1500"]
+[PawnstormGameIndex "0"]
+[PawnstormSeed "1000"]
+[PawnstormAppVersion "0.1.0"]
+[PawnstormMoveMode "listed"]
+[PawnstormIllegalPolicy "benchmark"]
+[PawnstormDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-01"]
+[PawnstormWallMs "190644"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxa6
+{This move is a valid legal move for White, as it is a common opening move to attack the Black king and to develop the bishop.}
+h5 5. Bb5
+{This move is a valid legal move for White, as it is a standard pawn move to the opponent's b-file.}
+Ra6 6. Bxa6
+{This move is a valid legal move for White, as it is a common pawn move to attack the Black king and provide a pawn to the center.}
+Na7 7. Bb5
+{This move is a valid legal move for White, as it is a standard move in chess.}
+Rh6 8. Bc6
+{This move provides a solid pawn side for the opponent, which is a common strategy in chess to create a pawn storm and disrupt their position.}
+Qf6 9. Bb5
+{This move provides a solid pawn side for the opponent, which is a common strategy in chess to create a pawn storm and disrupt their position.}
+Bb4 10. Bc4
+{This move provides a solid pawn development and prepares for potential future threats.}
+Rg6 11. Bb5
+{This move is a legal move that provides a pawn to the king and can be used to develop the board effectively.}
+Rxg2 12. Bc4
+{This move is a valid legal move for White, as it is a valid move in the given position and is part of the list of legal moves.}
+Qe6 13. Bb5
+{This move is a valid legal move for White, as it is a common pawn move to the center and provides a potential for future development.}
+Ne7 14. Bc4
+{This move is a valid legal move for White, as it is a valid move in the current position and is part of the list of legal moves provided.}
+Rg6 15. Bb5
+{This move is a legal move for White, as it is a valid move in the given position.}
+Bd6 16. Bc4
+{This move is a valid legal move for White, as it is a valid pawn move and provides a potential pawn push.}
+Qf6 17. Bb5
+{This move is a valid legal move for White, as it is a valid move in the given position and is part of the list of legal moves.}
+Kf8 18. Bc4
+{This move is a valid legal move for White, as it is a valid move in the given position and is part of the list of possible moves.}
+Rg3 19. Bb5
+{This move is a valid legal move for White, as it is a valid move in the given position and is part of the list of legal moves.}
+Rxf3 20. Bc4
+{This move is a valid legal move for White, as it is a valid move in the given position and is part of the list of legal moves.}
+h4 21. Bb5
+{This move is a valid legal move for White, as it is a valid move in the given position.}
+Nxb5 22. Qxf3
+{The best move for White is Qxf3, which is a legal move and provides a strong pawn and potential to attack the Black king.}
+Nc6 23. Qf4
+{The best move for White is Qf4, which is a standard opening move to develop a knight and prepare for a potential attack on the opponent's king.}
+h3 24. Qf3
+{The best move for White is Qf3, which is a common and effective move to develop a knight and threaten the opponent's king.}
+Na5 25. Qf4
+{The best move for White is Qf4, which is a standard knight move to the opponent's f8, providing a potential pawn and knight threat.}
+Nc3 26. Qf5
+{This move provides a solid opening and sets up a potential pawn storm for Black.}
+Qxf5 27. a3
+{The move a3 is a valid legal move for White, as it provides a pawn to the king and can be used to develop the board effectively.}
+b5 28. f3
+{The best move from the list is f3, which is a standard opening move to develop a knight and to threaten the opponent's king.}
+Qf6 29. b4
+{This move provides a potential pawn development and can be used to create a tactical advantage.}
+Nb7 30. d4
+{This move provides a solid opening and can lead to a tactical advantage.} Qh6
+0-1
+
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.04"]
+[Round "-"]
+[White "model:qwen3-0.6b"]
+[Black "ladder:L1"]
+[Result "0-1"]
+[Termination "forfeit_illegal"]
+[Opening "op-26 Queen's Gambit Declined"]
+[WhiteModelId "qwen3-0.6b"]
+[WhiteModelName "Qwen3 0.6B"]
+[WhiteFile "Qwen3-0.6B-Q4_0.gguf"]
+[WhiteSha256 "33bcc57074ec7b6eada5a90651ee546ec0c2b271002c22baf9f1b2dd1e8f75cb"]
+[WhiteQuant "Q4_0"]
+[WhiteVerified "true"]
+[WhiteRuntime "wllama"]
+[WhiteRuntimeVersion "4.0.0"]
+[WhiteThreads "4"]
+[WhiteMultithread "true"]
+[WhiteNCtx "2048"]
+[WhiteTemperature "0"]
+[WhiteRetryTemperature "0.8"]
+[WhiteTopP "1"]
+[WhiteSeed "1"]
+[WhiteMaxTokens "48"]
+[WhiteMoveMode "listed"]
+[WhiteIllegalPolicy "benchmark"]
+[WhitePromptProfile "v2"]
+[WhiteAppVersion "0.1.0"]
+[WhiteDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[BlackBot "L1"]
+[BlackBotDescription "greedy: best immediate material, random tie-break"]
+[BlackSeed "126500"]
+[PawnstormGameIndex "0"]
+[PawnstormSeed "126000"]
+[PawnstormAppVersion "0.1.0"]
+[PawnstormMoveMode "listed"]
+[PawnstormIllegalPolicy "benchmark"]
+[PawnstormDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-26"]
+[PawnstormWallMs "619157"]
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Nxd5
+{The best move from the legal list is Nxd5, which is a standard defensive move to protect the king and potentially lead to a pawn win.}
+Nxd5 5. e4
+{This move is a valid legal move for White, as it is a standard move in chess.}
+Qd7 6. e5
+{This move is a valid legal move for White, as it is a standard move in chess.}
+Qb5 7. c5
+{This move is a valid legal move for White, as it is a standard move in chess.}
+Qxf1+ 8. Kd2
+{This move is a valid legal move for White, as it is a knight's move from d2, which is a position on the board.}
+Qxd1+ 9. Kxd1
+{This move is a valid legal move for White, as it is a knight's move to the diagonal of the king's position.}
+Bxc5 10. dxc5
+{This move is a valid legal move for White, as it is a common pawn move to the center and a potential pawn push.}
+a5 11. a4 {The best move from the list is a4, which is a legal move for White.}
+Nb4 12. g4
+{The best move from the list is g4, which is a valid legal move for White.} Nd7
+13. f4
+{The best move from the list is f4, which is a legal move and provides a strong opening opportunity for White.}
+Nxe5 14. fxe5
+{The best move from the list is fxe5, which is a standard knight move to attack the king and queen.}
+Nc2 15. b4
+{This move is a valid legal move for White, as it is a valid move in the given position and is part of the list of legal moves.}
+Nxa1 16. g5
+{The move g5 is a legal move that provides a potential pawn development and can be used to create a pawn storm or to support the king's position.}
+axb4 17. h4
+{This move is a valid legal move for White, as it is a valid move in the given position and is part of the list of legal moves provided.}
+Rxa4 18. Kd2
+{The best move from the list is Kd2, which is a valid legal move for White.}
+Kd8 19. Kd3
+{This move is a valid legal move for White, as it is a knight move to the position Kd3, which is a valid position on the board.}
+b6 20. Kd4
+{This move is a valid legal move for White, as it is a valid move in the given position.}
+bxc5+ 21. Kxc5
+{This move is a legal move that can be used to develop a knight and potentially create a pawn storm.}
+Ba6 22. Kd4
+{This move is a valid legal move for White, as it is a valid move in the given position.}
+g6 23. Kc5
+{This move is a valid legal move for White, as it is a valid move in the given position.}
+Ra5+ 24. Kc6
+{This move is a valid legal move for White, as it is a valid move in the given position.}
+Rxe5 25. Bf4
+{This move is a valid legal move for White, as it is a valid move in the given position and is part of the list of legal moves provided.}
+Rxg5 26. Bxg5+
+{This move is a valid legal move for White, as it is a valid pawn move and provides a potential pawn attack.}
+Kc8 27. Kc5
+{This move is a valid legal move for White, as it is a valid move in the given position and is part of the list of possible moves.}
+Kb7 28. Kd4
+{This move is a valid legal move for White, as it is a standard move in chess.}
+Rg8 29. Bf4
+{This move is a valid legal move for White, as it is a standard knight move to the position Bf4, which is a valid position on the board.}
+Rh8 30. Kc5
+{This move is a valid legal move for White, as it is a valid move in the current position and is part of the list of legal moves provided.}
+Bb5 31. Kd4
+{This move is a valid legal move for White, as it is a standard knight move from d4.}
+Rf8 32. Kc5
+{The best move from the list is Kc5, which is a valid legal move and provides a strong counter to Black's potential threats.}
+Ba4 33. Kd4
+{This move is a valid legal move for White, as it is a valid move in the given position and is part of a sequence of moves that continues the game.}
+Rb8 34. Kc5
+{The best move from the list is Kc5, which is a valid legal move for White.} h5
+35. Kd4
+{This move is a valid legal move for White, which is the best move to continue the game in the current position.}
+Bc6 36. Kc5
+{This move is a valid legal move for White, as it is a move that can be executed without any immediate threat.}
+Bxh1 37. Kd4
+{This move is a valid legal move for White, as it is a valid move in the given position and is part of the sequence of moves you have already played.}
+g5 38. Kc5
+{The best move from the list is Kc5, which is a valid legal move and provides a strong position for White.}
+gxf4 39. Kd4
+{This move is a valid legal move for White, as it is a valid move in the given position.}
+Bf3 40. Kc5
+{This move is a valid legal move for White, as it is a valid move in the current position.}
+Nb3+ 41. Kb5
+{The best move from the list is Kb5, as it provides the most immediate advantage and is a strategic continuation of the game.}
+Nd4+ 42. Kc5
+{This move is a valid legal move for White, as it is a valid move in the current position.}
+Nb5 43. Kc4
+{The best move from the list is Kc4, which is a valid legal move and provides a strong counter to Black's potential threats.}
+Be4 44. Kxb5
+{This move is a valid legal move for White, as it is a knight's move to the bishop's square, which is a common and effective move in chess.}
+Rd8 45. Kc5
+{This move is a valid legal move for White, as it is a position where White has a potential to develop their pieces and attack the Black king.}
+Rb8 46. Kd4
+{This move is a valid legal move for White, as it is a move that can be executed without any immediate threat.}
+e5+ 47. Kc5
+{This move is a valid legal move for White, as it is a valid move in the current position and is part of a potential sequence of moves.}
+Bb1 48. Kd5
+{This move is a valid legal move for White, as it is a move that can be executed without any immediate threat.}
+Ka8 49. Kc5
+{The best move from the list is Kc5, which is a valid legal move and aligns with the current position and potential future developments.}
+c6 50. Kxc6
+{This move is a valid legal move for White, as it is a knight's move to the square c6, which is a common and effective move in chess.}
+Rd8 51. Kb5
+{The best move from the list is Kb5, as it provides a strong and immediate threat to the opponent's king and is a strategic continuation of the game.}
+Rb8+ 52. Kc4
+{The best move from the list is Kc4, which is a valid legal move for White.}
+Bh7 53. Kc5
+{This move is a valid legal move for White, as it is a valid move in the current position.}
+f3 54. Kc6
+{This move is a valid legal move for White, as it is a valid move in the current position.}
+f6 55. Kc5
+{The best move from the list is Kc5, which is a valid legal move and provides a strong position for White.}
+Kb7 56. Kd5
+{This move is a valid legal move for White, as it is a move that can be executed without any immediate threat.}
+Rc8 57. Kd6
+{This move is a legal move that provides a pawn to the king and can be used to develop the board effectively.}
+Bg8 58. Kd7
+{This move is a valid legal move for White, as it is a valid position in the given FEN board.}
+Ba2 59. Ne2
+{Ne2 is a legal move for White, which is the best move in the given list.} fxe2
+60. Kd6
+{The best move from the list is Kd6, which is a valid legal move in the current position.}
+e1=Q 61. Kd7 {The best move from the list is Kd7.} Qxh4 62. Kd6
+{The best move from the list is Kd6.} Bf7 63. Kd7
+{The best move from the list is Kd7, which is a valid legal move in the current position.}
+Qh1 64. Kd6
+{The best move from the list is Kd6, as it is a valid legal move and provides a potential for a strong continuation of the game.}
+Ka7 65. Kd7
+{The best move from the list is Kd7, which is a valid legal move and provides a potential for a strong continuation of the game.}
+Qf1 66. Kxc8
+{This move is a valid legal move for White, as it is a knight's move to the square Kc8, which is a valid position on the board.}
+h4 67. Kd8
+{This move is a valid legal move for White, as it is a valid continuation of the game.}
+Qg2 68. Kc8
+{This move is a valid legal move for White, as it is a valid continuation of the game and provides a potential continuation path.}
+Bh5 69. Kd8
+{This move is a valid legal move for White, as it is a valid position in the game.}
+Bg4 70. Kc7
+{This move is a valid legal move for White, as it is a valid move to place the king on the c7th rank.}
+Qg3 71. Kd8
+{This move is a valid legal move for White, as it is a valid move in the given position.}
+Qh2 72. Kc7
+{This move is a valid legal move for White, as it is a valid move in the given position.}
+Bf3 73. Kd8
+{The best move from the list is Kd8, which is a valid legal move and continues the game in a promising direction.}
+Kb8 74. Kd7
+{The best move from the list is Kd7, which is a valid legal move in the current position.}
+Bh1 75. Kd8
+{This move is a valid legal move for White, as it is a valid move in the current position.}
+Qd2+ 76. Ke8 {The best move from the list is Ke8.} Bg2 77. Kf8
+{The best move from the list is Kf8, which is a valid legal move for White.}
+Be4 78. Kf7
+{It is a legal move and is one of the remaining moves from the list provided.}
+Bg6+ 79. Kf8
+{This move is a valid legal move for White, as it is a valid continuation of the game.}
+Qb2 80. Kg8 {The best move from the list is Kg8.} Ka8 0-1

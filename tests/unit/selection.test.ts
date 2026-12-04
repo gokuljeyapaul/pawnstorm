@@ -1,14 +1,14 @@
 // A05 — player selection evidence: every candidate within D1 and the ladder played under D10
 // rules; results, ratings with CIs, illegal-move rates, latency and memory recorded; the ship
-// rule applied correctly in docs/evidence/S0b/model_selection.md (S0b re-ran the selection with
-// prompt profile v2, resampling retries and the chess-token protocol; S0's v1 rows are kept).
+// rule applied correctly in docs/evidence/S1/model_selection.md (S0b re-ran the selection with
+// prompt profile v2, resampling retries and the chess-token protocol; S0's v1 rows are kept; S1 re-ran the chess-token model as v2, reading its value token).
 // The games themselves are the building host's `bench` run: tools/bench_select.ts.
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { ROOT, loadJson } from './fixtures';
 
-const DIR = 'docs/evidence/S0b';
+const DIR = 'docs/evidence/S1';
 const evalPath = `${DIR}/eval/model_selection.json`;
 interface Side { games: number; wins: number; draws: number; losses: number; score: number | null; }
 interface Cand { id: string; prompt_profile: string; move_mode: string; current: boolean; params_b: number; file_mb: number; vs_L0: Side; vs_L1: Side; overall: Side; illegal_before_retries: number | null; model_turns: number; latency_ms_p50: number; latency_ms_p95: number; peak_rss_mb: number; threads: number; meets_ship_rule: boolean; }

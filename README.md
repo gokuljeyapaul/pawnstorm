@@ -15,6 +15,20 @@ Pick a bundled model, paste a Hugging Face GGUF link, load a local file or point
 | Ledger | [docs/status.md](docs/status.md) |
 | Runner mechanics | [docs/runners/](docs/runners/) |
 
+## In the browser
+
+Open the live site, or run it locally with `npm run dev`.
+
+- **Play** a game against the default model by tapping or dragging pieces, or by typing a move (`e4`, `Nf3`, `e7e8q`). Undo, offer a draw, resign, or save the PGN.
+- **Watch** two models play, with pause, step once and speed controls. Each model move shows the model's reason.
+
+Deep links:
+
+- `#/play?opponent=preset:<id>[&human=b][&fen=<FEN>]`
+- `#/watch?white=preset:<id>&black=preset:<id>[&speed=slow|normal|fast]`
+
+The first game downloads the model from Hugging Face. The app checks the file against its pinned sha256 and keeps it in the browser's cache.
+
 ## Commands
 
 ```bash
@@ -33,7 +47,7 @@ npm run arena -- --white preset:qwen3-0.6b --black ladder:L1 --games 2          
 npm run arena -- --white ladder:L3 --black ladder:L0 --games 4
 ```
 
-Seats are `preset:<id>` (pinned models in `scripts/model_manifest.json`) or `ladder:L0`..`L3` (built-in bots: random, greedy, minimax depth 2, alpha-beta depth 3). Each game prints its PGN (with the model, file sha256, runtime, threads, sampling, seed, move mode and prompt profile as headers), the result and every illegal reply. How the default opponent was chosen: [`docs/evidence/S0b/model_selection.md`](docs/evidence/S0b/model_selection.md) (S0's first, prompt-v1-only run: [`docs/evidence/S0/model_selection.md`](docs/evidence/S0/model_selection.md)).
+Seats are `preset:<id>` (pinned models in `scripts/model_manifest.json`) or `ladder:L0`..`L3` (built-in bots: random, greedy, minimax depth 2, alpha-beta depth 3). Each game prints its PGN (with the model, file sha256, runtime, threads, sampling, seed, move mode and prompt profile as headers), the result and every illegal reply. How the default opponent was chosen: [`docs/evidence/S1/model_selection.md`](docs/evidence/S1/model_selection.md) (earlier runs: [S0](docs/evidence/S0/model_selection.md), [S0b](docs/evidence/S0b/model_selection.md)).
 
 **Two kinds of small model.** General chat SLMs (Qwen, SmolLM2, Gemma) get the board as text and answer `Move: …` with a short reason; at ≤ 1B parameters they pick legal moves but barely better than at random ([prompt probe](docs/evidence/S0b/prompt_variants.md)). Chess-trained SLMs such as **LFM2.5-230M-Chess** read the position as chess tokens and choose one legal move token themselves (nothing in pawnstorm searches for them); they play real chess.
 

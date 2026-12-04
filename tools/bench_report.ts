@@ -1,6 +1,6 @@
 // Turns the selection bench into committed evidence: <EV>/eval/model_selection.json, sample PGNs
 // and <EV>/model_selection.md. Reads every bench folder given (default: S0 = prompt v1 + the
-// chess-token model, S0b = prompt v2 re-runs); one row per model and prompt profile.
+// chess-token model v1, S0b = prompt v2 re-runs, S1 = chess-token v2 re-run); one row per model and prompt profile.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
@@ -10,9 +10,9 @@ import type { GameRecord } from '../src/game/types';
 import { illegalStats } from './bench_stats';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const BENCHES = ['artifacts/bench/S0', 'artifacts/bench/S0b'].map((d) => path.join(ROOT, d));
+const BENCHES = ['artifacts/bench/S0', 'artifacts/bench/S0b', 'artifacts/bench/S1'].map((d) => path.join(ROOT, d));
 const BENCH = BENCHES[0];
-const EV = path.join(ROOT, 'docs/evidence/S0b');
+const EV = path.join(ROOT, 'docs/evidence/S1');
 const profiles = JSON.parse(readFileSync(path.join(ROOT, 'config/models.json'), 'utf8')).profiles as { id: string; promptProfile: string }[];
 const read = <T>(p: string) => JSON.parse(readFileSync(p, 'utf8')) as T;
 const manifest = read<{ models: { id: string; name: string; file: string; params_b: number; size: number; quant: string; license: string; sha256: string; repo: string; revision: string }[] }>(path.join(ROOT, 'scripts/model_manifest.json')).models;

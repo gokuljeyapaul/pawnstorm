@@ -1,0 +1,150 @@
+<testsuites id="" name="" tests="29" failures="0" skipped="0" errors="0" time="166.562726">
+<testsuite name="arena.spec.ts" timestamp="2026-12-04T15:17:53.936Z" hostname="chromium" tests="1" failures="0" skipped="0" time="7.49" errors="0">
+<testcase name="A04 arena: preset:lfm2.5-230m-chess vs ladder:L1, capped at 20 plies, every move legal, D10 metadata" classname="arena.spec.ts" time="7.49">
+<system-out>
+<![CDATA[
+=== Game 1/1: model:lfm2.5-230m-chess vs ladder:L1 — op-01 Ruy Lopez
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.04"]
+[Round "-"]
+[White "model:lfm2.5-230m-chess"]
+[Black "ladder:L1"]
+[Result "1/2-1/2"]
+[Termination "adjudication_max_plies"]
+[Opening "op-01 Ruy Lopez"]
+[WhiteModelId "lfm2.5-230m-chess"]
+[WhiteModelName "LFM2.5 230M Chess"]
+[WhiteFile "LFM2.5-230M-Chess.Q5_K_M.gguf"]
+[WhiteSha256 "d9951f640ea38f1c52a2969f6cdfe1d8dc436065fb7cb4279e9e45a84100c57b"]
+[WhiteQuant "Q5_K_M"]
+[WhiteVerified "true"]
+[WhiteRuntime "wllama"]
+[WhiteRuntimeVersion "4.0.0"]
+[WhiteThreads "2"]
+[WhiteMultithread "true"]
+[WhiteNCtx "256"]
+[WhiteTemperature "0"]
+[WhiteTopP "1"]
+[WhiteSeed "1000"]
+[WhiteMaxTokens "1"]
+[WhiteMoveMode "constrained"]
+[WhiteIllegalPolicy "casual"]
+[WhitePromptProfile "chess-tokens-v2"]
+[WhiteAppVersion "0.1.0"]
+[WhiteDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[BlackBot "L1"]
+[BlackBotDescription "greedy: best immediate material, random tie-break"]
+[BlackSeed "1500"]
+[PawnstormGameIndex "0"]
+[PawnstormSeed "1000"]
+[PawnstormAppVersion "0.1.0"]
+[PawnstormMoveMode "listed"]
+[PawnstormIllegalPolicy "casual"]
+[PawnstormDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[PawnstormMaxPlies "20"]
+[PawnstormOpening "op-01"]
+[PawnstormWallMs "5475"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. c4 {I rate my winning chances at about 49%.}
+axb5 5. cxb5 {I rate my winning chances at about 24%.} Rxa2 6. Rxa2
+{I rate my winning chances at about 54%.} h5 7. bxc6
+{I rate my winning chances at about 82%.} dxc6 8. Nxe5
+{I rate my winning chances at about 85%.} Qxd2+ 9. Kxd2
+{I rate my winning chances at about 98%.} Bh3 10. gxh3
+{I rate my winning chances at about 98%.} f5 1/2-1/2
+
+Result: 1/2-1/2 (adjudication_max_plies, 20 plies)
+Illegal moves: 0 — model:lfm2.5-230m-chess: 0 illegal/unparseable replies over 7 turns (first-try failures 0, flagged moves 0)
+
+Total illegal moves: 0
+
+[arena] loaded lfm2.5-230m-chess in 1126 ms
+[arena] g0 ply 7 white c4 938ms tries=1
+[arena] g0 ply 8 black axb5 7ms tries=0
+[arena] g0 ply 9 white cxb5 774ms tries=1
+[arena] g0 ply 10 black Rxa2 2ms tries=0
+[arena] g0 ply 11 white Rxa2 744ms tries=1
+[arena] g0 ply 12 black h5 1ms tries=0
+[arena] g0 ply 13 white bxc6 742ms tries=1
+[arena] g0 ply 14 black dxc6 1ms tries=0
+[arena] g0 ply 15 white Nxe5 734ms tries=1
+[arena] g0 ply 16 black Qxd2+ 2ms tries=0
+[arena] g0 ply 17 white Kxd2 722ms tries=1
+[arena] g0 ply 18 black Bh3 1ms tries=0
+[arena] g0 ply 19 white gxh3 702ms tries=1
+[arena] g0 ply 20 black f5 0ms tries=0
+[arena] g0 ply 20 black f5 0ms tries=0
+[arena] game 1/1 model:lfm2.5-230m-chess vs ladder:L1: 1/2-1/2 (adjudication_max_plies, 20 plies)
+
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="isolation.spec.ts" timestamp="2026-12-04T15:17:53.936Z" hostname="chromium" tests="3" failures="0" skipped="0" time="20.354" errors="0">
+<testcase name="A30 headerless static server: isolated after the first load via the service worker; the model runs multi-threaded" classname="isolation.spec.ts" time="6.661">
+</testcase>
+<testcase name="A30 shim disabled: single-threaded, says so, still plays a legal move" classname="isolation.spec.ts" time="7.149">
+</testcase>
+<testcase name="A33 Pages build under /pawnstorm/ with no special headers: shell, service worker scope, deep link, isolation, a legal move" classname="isolation.spec.ts" time="6.544">
+</testcase>
+</testsuite>
+<testsuite name="layout.spec.ts" timestamp="2026-12-04T15:17:53.936Z" hostname="chromium" tests="13" failures="0" skipped="0" time="43.14" errors="0">
+<testcase name="A10 home at 360×800: no horizontal overflow, touch targets &gt;= 44 px" classname="layout.spec.ts" time="0.112">
+</testcase>
+<testcase name="A10 play at 360×800: no horizontal overflow, touch targets &gt;= 44 px" classname="layout.spec.ts" time="0.942">
+</testcase>
+<testcase name="A10 watch at 360×800: no horizontal overflow, touch targets &gt;= 44 px" classname="layout.spec.ts" time="1.91">
+</testcase>
+<testcase name="A10 result at 360×800: no horizontal overflow, touch targets &gt;= 44 px" classname="layout.spec.ts" time="8.606">
+</testcase>
+<testcase name="A10 home at 390×844: no horizontal overflow, touch targets &gt;= 44 px" classname="layout.spec.ts" time="0.108">
+</testcase>
+<testcase name="A10 play at 390×844: no horizontal overflow, touch targets &gt;= 44 px" classname="layout.spec.ts" time="0.723">
+</testcase>
+<testcase name="A10 watch at 390×844: no horizontal overflow, touch targets &gt;= 44 px" classname="layout.spec.ts" time="1.777">
+</testcase>
+<testcase name="A10 result at 390×844: no horizontal overflow, touch targets &gt;= 44 px" classname="layout.spec.ts" time="9.235">
+</testcase>
+<testcase name="A10 home at 1280×800: no horizontal overflow, touch targets &gt;= 44 px" classname="layout.spec.ts" time="0.106">
+</testcase>
+<testcase name="A10 play at 1280×800: no horizontal overflow, touch targets &gt;= 44 px" classname="layout.spec.ts" time="0.689">
+</testcase>
+<testcase name="A10 watch at 1280×800: no horizontal overflow, touch targets &gt;= 44 px" classname="layout.spec.ts" time="3.091">
+</testcase>
+<testcase name="A10 result at 1280×800: no horizontal overflow, touch targets &gt;= 44 px" classname="layout.spec.ts" time="7.995">
+</testcase>
+<testcase name="A10 keyboard move entry plays a move" classname="layout.spec.ts" time="7.846">
+</testcase>
+</testsuite>
+<testsuite name="negative.spec.ts" timestamp="2026-12-04T15:17:53.936Z" hostname="chromium" tests="2" failures="0" skipped="0" time="4.353" errors="0">
+<testcase name="A08 negative: a tampered model download is refused with the checksum message and is not cached" classname="negative.spec.ts" time="4.207">
+</testcase>
+<testcase name="A08 negative: an unknown preset in the link fails closed with a message" classname="negative.spec.ts" time="0.146">
+</testcase>
+</testsuite>
+<testsuite name="play.spec.ts" timestamp="2026-12-04T15:17:53.936Z" hostname="chromium" tests="8" failures="0" skipped="0" time="51.19" errors="0">
+<testcase name="A08 play: tap and drag moves against the real default model; the model replies with legal moves" classname="play.spec.ts" time="9.277">
+</testcase>
+<testcase name="A08 play: an illegal human move is refused and the board does not change" classname="play.spec.ts" time="5.962">
+</testcase>
+<testcase name="A08 play: undo takes back your move and the reply; resign and draw offer end or answer correctly" classname="play.spec.ts" time="6.88">
+</testcase>
+<testcase name="A08 play: checkmate is announced" classname="play.spec.ts" time="5.936">
+</testcase>
+<testcase name="A08 play: stalemate is announced" classname="play.spec.ts" time="5.802">
+</testcase>
+<testcase name="A08 play: insufficient material is announced" classname="play.spec.ts" time="5.803">
+</testcase>
+<testcase name="A08 play: fifty-move rule is announced" classname="play.spec.ts" time="5.724">
+</testcase>
+<testcase name="A08 play: threefold repetition is announced" classname="play.spec.ts" time="5.806">
+</testcase>
+</testsuite>
+<testsuite name="watch.spec.ts" timestamp="2026-12-04T15:17:53.936Z" hostname="chromium" tests="2" failures="0" skipped="0" time="37.689" errors="0">
+<testcase name="A09 watch: one model against itself is downloaded once; pause, step and speed control the game" classname="watch.spec.ts" time="14.755">
+</testcase>
+<testcase name="A09 watch: a chat model explains its moves, and a fallback move after illegal replies is visibly flagged" classname="watch.spec.ts" time="22.934">
+</testcase>
+</testsuite>
+</testsuites>

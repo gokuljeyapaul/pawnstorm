@@ -54,7 +54,7 @@
         "player",
         "coach"
       ],
-      "ci": false
+      "ci": true
     },
     {
       "id": "gemma3-1b",
