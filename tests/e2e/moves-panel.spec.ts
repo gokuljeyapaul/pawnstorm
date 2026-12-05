@@ -46,3 +46,18 @@ test('A10 moves accordion: closed while you play, the page does not grow, the he
   await expect(page.getByTestId('move-list').locator('li').first()).toBeVisible();
   await page.close();
 });
+
+test('A10 phone board: edge to edge, starting right under the header', async () => {
+  for (const width of [360, 390]) {
+    const page = await browser.newPage({ viewport: { width, height: 800 } });
+    await page.goto(`${server.url}#/play?opponent=ladder:L0`);
+    await expect(page.getByTestId('status')).toHaveAttribute('data-turn', 'human', { timeout: 30_000 });
+    const box = (await page.getByTestId('board').boundingBox())!;
+    expect(Math.round(box.width), `board width at ${width}px`).toBe(width);
+    expect(Math.round(box.x)).toBe(0);
+    const headerBottom = await page.locator('header').evaluate((e) => e.getBoundingClientRect().bottom);
+    expect(box.y - headerBottom, 'space between the header and the board').toBeLessThanOrEqual(40);
+    await expect(page.locator('h1')).toBeVisible(); // the title (who you play) stays, just smaller
+    await page.close();
+  }
+});

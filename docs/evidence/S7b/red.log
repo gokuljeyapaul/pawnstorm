@@ -75,3 +75,24 @@ after 8 plies: page 1203 px
 after 10 plies: page 1251 px
 after 12 plies: page 1251 px
 exit=0
+
+# S7b RED (bigger phone board, owner request) — 2026-12-05T20:11:48Z, dist built from 86a7146 + the new test
+$ npx playwright test tests/e2e/moves-panel.spec.ts -g "phone board"
+Running 1 test using 1 worker
+[1/1] [chromium] › tests/e2e/moves-panel.spec.ts:50:1 › A10 phone board: edge to edge, starting right under the header
+  1) [chromium] › tests/e2e/moves-panel.spec.ts:50:1 › A10 phone board: edge to edge, starting right under the header 
+    Error: board width at 360px
+    expect(received).toBe(expected) // Object.is equality
+    Expected: 360
+    Received: 352
+      54 |     await expect(page.getByTestId('status')).toHaveAttribute('data-turn', 'human', { timeout: 30_000 });
+      55 |     const box = (await page.getByTestId('board').boundingBox())!;
+    > 56 |     expect(Math.round(box.width), `board width at ${width}px`).toBe(width);
+         |                                                                ^
+      57 |     expect(Math.round(box.x)).toBe(0);
+      58 |     const headerBottom = await page.locator('header').evaluate((e) => e.getBoundingClientRect().bottom);
+      59 |     expect(box.y - headerBottom, 'space between the header and the board').toBeLessThanOrEqual(40);
+        at /home/user/pawnstorm/tests/e2e/moves-panel.spec.ts:56:64
+  1 failed
+    [chromium] › tests/e2e/moves-panel.spec.ts:50:1 › A10 phone board: edge to edge, starting right under the header 
+exit=1
