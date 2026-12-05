@@ -22,13 +22,15 @@ grep -E "Tests |passed|failed|exit_code" "$E/green.log" | tail -8
 grep -E "exit_code|^Result" "$E/e2e.log"
 
 { stamp "NEGATIVE: refusals, illegal input, fail-closed paths"
-  echo '$ npx vitest run --project fast -t "illegal|wrong_side|ambiguous|empty|no_move|instructions|two_moves|refuses|unknown seat|forfeit|cap|retries|fits=false|local-only|redirect|unreachable|not GGUF|cut short|larger than the limit|unsupported|fails|catches every|falls back|refused|refuses a"'
-  npx vitest run --project fast --reporter=dot -t "illegal|wrong_side|ambiguous|empty|instructions|two_moves|refuses|unknown seat|forfeit|cap|retries|fits=false|local-only|redirect|unreachable|not GGUF|cut short|larger than the limit|unsupported|fails|catches every|falls back|refused|refuses a" 2>&1; echo "exit_code=$?"
-  echo; echo '$ npx playwright test tests/e2e/negative.spec.ts tests/e2e/models.spec.ts tests/e2e/guided.spec.ts -g "negative|refus"   # fail-closed paths in the browser app'
-  PAWNSTORM_JUNIT_DIR="$(mktemp -d)" npx playwright test tests/e2e/negative.spec.ts tests/e2e/models.spec.ts tests/e2e/guided.spec.ts -g "negative|refus" 2>&1; echo "exit_code=$?"; } | scrub > "$E/negative.log"
+  echo '$ npx vitest run --project fast -t "illegal|wrong_side|ambiguous|empty|no_move|instructions|two_moves|refuses|unknown seat|forfeit|cap|retries|fits=false|local-only|redirect|unreachable|not GGUF|cut short|larger than the limit|unsupported|fails|catches every|falls back|refused|refuses a|telemetry|test hooks|reference engine|server or API"'
+  npx vitest run --project fast --reporter=dot -t "illegal|wrong_side|ambiguous|empty|instructions|two_moves|refuses|unknown seat|forfeit|cap|retries|fits=false|local-only|redirect|unreachable|not GGUF|cut short|larger than the limit|unsupported|fails|catches every|falls back|refused|refuses a|telemetry|test hooks|reference engine|server or API" 2>&1; echo "exit_code=$?"
+  echo; echo '$ npx playwright test tests/e2e/negative.spec.ts tests/e2e/models.spec.ts tests/e2e/guided.spec.ts tests/e2e/offline.spec.ts -g "negative|refus"   # fail-closed paths in the browser app'
+  PAWNSTORM_JUNIT_DIR="$(mktemp -d)" npx playwright test tests/e2e/negative.spec.ts tests/e2e/models.spec.ts tests/e2e/guided.spec.ts tests/e2e/offline.spec.ts -g "negative|refus" 2>&1; echo "exit_code=$?"; } | scrub > "$E/negative.log"
 grep -E "Tests |exit_code" "$E/negative.log"
 
-node -e '
+# the hosts the pinned presets actually download from (huggingface.co redirects; D16 CSP connect-src)
+HOSTS="$(python3 -c "import json;[print(m['repo'],m['revision'],m['file']) for m in json.load(open('scripts/model_manifest.json'))['models']]" | while read -r r v f; do curl -sI --max-time 20 "https://huggingface.co/$r/resolve/$v/$f" | tr -d '\r' | sed -n 's#^[Ll]ocation: \(https://[^/]*\).*#\1#p'; done | sort -u | paste -sd, -)"
+DOWNLOAD_HOSTS="https://huggingface.co,${HOSTS}" node -e '
 const fs=require("fs");const lock=JSON.parse(fs.readFileSync("package-lock.json","utf8"));
 const v=n=>lock.packages["node_modules/"+n]?.version;
 const {execSync}=require("child_process");
@@ -36,5 +38,6 @@ let chromium="?";try{chromium=execSync("node -e \"require(\x27playwright\x27).ch
 const out={resolved:new Date().toISOString(),node:process.version,npm:execSync("npm -v").toString().trim(),chromium,
  packages:Object.fromEntries(["chess.js","@wllama/wllama","vite","vitest","typescript","@playwright/test","playwright","tsx","eslint","typescript-eslint"].map(n=>[n,v(n)])),
  python:execSync("python3 --version").toString().trim(),fixture_oracle:"python-chess 1.11.2 (host-only, .cache/pyenv)",
+ model_download_hosts:(process.env.DOWNLOAD_HOSTS||"").split(",").filter(Boolean),csp_connect_src:"self https://huggingface.co https://*.hf.co http: (vite.config.ts CSP)",
  models:JSON.parse(fs.readFileSync("scripts/model_manifest.json","utf8")).models.map(m=>({id:m.id,repo:m.repo,revision:m.revision,file:m.file,sha256:m.sha256}))};
 fs.writeFileSync(process.argv[1]+"/versions.json",JSON.stringify(out,null,1)+"\n");console.log("versions.json written")' "$E"

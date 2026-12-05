@@ -71,3 +71,18 @@ test('A24 offline: after one visit, play, watch, guided and arena work with the 
   expect(errors).toEqual([]);
   await ctx.close();
 });
+
+test('A24 negative: offline, a model that was never downloaded fails closed with a visible message', async () => {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  await routeModels(ctx);
+  const page = await ctx.newPage();
+  await page.goto(server.url); // one online visit keeps the app shell, but no model is downloaded
+  await expect(page.getByRole('link', { name: 'Play' }).first()).toBeVisible();
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await goOffline(ctx);
+  await page.goto(`${server.url}#/play?opponent=preset:smollm2-360m`);
+  await expect(page.getByTestId('offline')).toBeVisible();
+  await expect(page.getByTestId('status')).toHaveAttribute('data-turn', 'error', { timeout: 60_000 });
+  await expect(page.getByTestId('notice')).not.toBeEmpty();
+  await ctx.close();
+});
