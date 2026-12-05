@@ -202,4 +202,61 @@ Total illegal moves: 0
   ✓   9 [chromium] › tests/e2e/guided.spec.ts:91:1 › A17 negative: a coach model that does not load fails closed: a visible notice, and hints come from board rules (7.7s)
   ✘  10 [chromium] › tests/e2e/isolation.spec.ts:23:1 › A30 headerless static server: isolated after the first load via the service worker; the model runs multi-threaded (199ms)
   ✓  11 [chromium] › tests/e2e/isolation.spec.ts:33:1 › A30 shim disabled: single-threaded, says so, still plays a legal move (10.2s)
-  ✓  12 [chromium] › tests/e2e/isolation.spec.ts:44:1 › A33 Pages build under /pawnstorm/ with no special headers: shell, service worker scope, deep link
+  ✓  12 [chromium] › tests/e2e/isolation.spec.ts:44:1 › A33 Pages build under /pawnstorm/ with no special headers: shell, service worker scope, deep link, isolation, a legal move (9.9s)
+  ✓  13 [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 home at 360×800: no horizontal overflow, touch targets >= 44 px (167ms)
+  ✓  14 [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 play at 360×800: no horizontal overflow, touch targets >= 44 px (1.9s)
+  ✓  15 [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 watch at 360×800: no horizontal overflow, touch targets >= 44 px (2.0s)
+  ✓  16 [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 result at 360×800: no horizontal overflow, touch targets >= 44 px (11.3s)
+  ✓  17 [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 home at 390×844: no horizontal overflow, touch targets >= 44 px (193ms)
+  ✓  18 [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 play at 390×844: no horizontal overflow, touch targets >= 44 px (889ms)
+  ✓  19 [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 watch at 390×844: no horizontal overflow, touch targets >= 44 px (4.8s)
+  ✓  20 [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 result at 390×844: no horizontal overflow, touch targets >= 44 px (10.1s)
+  ✓  21 [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 home at 1280×800: no horizontal overflow, touch targets >= 44 px (180ms)
+  ✓  22 [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 play at 1280×800: no horizontal overflow, touch targets >= 44 px (1.5s)
+  ✓  23 [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 watch at 1280×800: no horizontal overflow, touch targets >= 44 px (1.5s)
+  ✓  24 [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 result at 1280×800: no horizontal overflow, touch targets >= 44 px (12.6s)
+  ✓  25 [chromium] › tests/e2e/layout.spec.ts:41:1 › A10 keyboard move entry plays a move (10.1s)
+  ✓  26 [chromium] › tests/e2e/models.spec.ts:70:1 › A12 add from a Hugging Face link: sha256 shown, template and context read from the file and overridable, unverified, plays in every seat (40.4s)
+  ✓  27 [chromium] › tests/e2e/models.spec.ts:104:1 › A12 refusals from a link: a public non-Hugging-Face URL, a page that is not GGUF, and a model over the size limit (refused before downloading it) (362ms)
+  ✓  28 [chromium] › tests/e2e/models.spec.ts:126:1 › A12 add from a local file: sha256 shown, kept in this browser (still there after a reload), plays with no download (19.5s)
+  ✓  29 [chromium] › tests/e2e/models.spec.ts:144:1 › A12 refusals from a local file: not a GGUF file, and a file cut short (412ms)
+  ✓  30 [chromium] › tests/e2e/models.spec.ts:164:3 › A14 local model server › A14 a local OpenAI-compatible server (real pinned GGUF) plays a game through the endpoint adapter; public addresses are refused before any request (25.5s)
+  ✓  31 [chromium] › tests/e2e/negative.spec.ts:15:1 › A08 negative: a tampered model download is refused with the checksum message and is not cached (4.6s)
+  ✓  32 [chromium] › tests/e2e/negative.spec.ts:38:1 › A08 negative: an unknown preset in the link fails closed with a message (151ms)
+  ✓  33 [chromium] › tests/e2e/offline.spec.ts:25:1 › A24 offline: after one visit, play, watch, guided and arena work with the network blocked, and no request leaves the browser (46.4s)
+  ✓  34 [chromium] › tests/e2e/offline.spec.ts:75:1 › A24 negative: offline, a model that was never downloaded fails closed with a visible message (378ms)
+  ✓  35 [chromium] › tests/e2e/play.spec.ts:17:1 › A08 play: tap and drag moves against the real default model; the model replies with legal moves (11.4s)
+  ✓  36 [chromium] › tests/e2e/play.spec.ts:32:1 › A08 play: an illegal human move is refused and the board does not change (7.8s)
+  ✓  37 [chromium] › tests/e2e/play.spec.ts:42:1 › A08 play: undo takes back your move and the reply; resign and draw offer end or answer correctly (9.5s)
+  ✓  38 [chromium] › tests/e2e/play.spec.ts:66:3 › A08 play: checkmate is announced (8.1s)
+  ✓  39 [chromium] › tests/e2e/play.spec.ts:66:3 › A08 play: stalemate is announced (8.6s)
+  ✓  40 [chromium] › tests/e2e/play.spec.ts:66:3 › A08 play: insufficient material is announced (8.3s)
+  ✓  41 [chromium] › tests/e2e/play.spec.ts:66:3 › A08 play: fifty-move rule is announced (8.6s)
+  ✓  42 [chromium] › tests/e2e/play.spec.ts:66:3 › A08 play: threefold repetition is announced (7.4s)
+  ✓  43 [chromium] › tests/e2e/static.spec.ts:18:1 › A29 the production build on a plain static server: watch, play, guided and a tournament; every request goes to the site or Hugging Face (28.7s)
+  ✓  44 [chromium] › tests/e2e/watch.spec.ts:13:1 › A09 watch: one model against itself is downloaded once; pause, step and speed control the game (18.6s)
+  ✓  45 [chromium] › tests/e2e/watch.spec.ts:35:1 › A09 watch: a chat model explains its moves, and a fallback move after illegal replies is visibly flagged (28.2s)
+
+
+  1) [chromium] › tests/e2e/isolation.spec.ts:23:1 › A30 headerless static server: isolated after the first load via the service worker; the model runs multi-threaded 
+
+    Error: page.evaluate: Execution context was destroyed, most likely because of a navigation
+
+      25 |   try {
+      26 |     const { page } = await openApp(browser, `${server.url}#/play?opponent=preset:${DEFAULT_MODEL}`);
+    > 27 |     await expect.poll(() => page.evaluate(() => crossOriginIsolated), { timeout: 30_000 }).toBe(true);
+         |                                  ^
+      28 |     await playOneMove(page);
+      29 |     await expect(page.getByTestId('threads')).toHaveAttribute('data-threads', /^([2-9]|\d\d+)$/);
+      30 |   } finally { await server.close(); }
+        at expect.poll.timeout (/home/user/pawnstorm/tests/e2e/isolation.spec.ts:27:34)
+        at /home/user/pawnstorm/tests/e2e/isolation.spec.ts:27:5
+
+    Error Context: test-results/isolation-A30-headerless-s-a393b-e-model-runs-multi-threaded-chromium/error-context.md
+
+    Error Context: test-results/isolation-A30-headerless-s-a393b-e-model-runs-multi-threaded-chromium/error-context.md
+
+  1 failed
+    [chromium] › tests/e2e/isolation.spec.ts:23:1 › A30 headerless static server: isolated after the first load via the service worker; the model runs multi-threaded 
+  44 passed (9.8m)
+exit_code=1

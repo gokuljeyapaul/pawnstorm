@@ -24,7 +24,7 @@ test('A30 headerless static server: isolated after the first load via the servic
   const server: Served = await startServer({ headers: 'none' });
   try {
     const { page } = await openApp(browser, `${server.url}#/play?opponent=preset:${DEFAULT_MODEL}`);
-    await expect.poll(() => page.evaluate(() => crossOriginIsolated), { timeout: 30_000 }).toBe(true);
+    await expect.poll(() => page.evaluate(() => crossOriginIsolated).catch(() => false), { timeout: 30_000 }).toBe(true); // the one-time reload may land mid-check
     await playOneMove(page);
     await expect(page.getByTestId('threads')).toHaveAttribute('data-threads', /^([2-9]|\d\d+)$/);
   } finally { await server.close(); }
@@ -49,7 +49,7 @@ test('A33 Pages build under /pawnstorm/ with no special headers: shell, service 
     const { page } = await openApp(browser, `${server.url}#/play?opponent=preset:${DEFAULT_MODEL}`);
     const bad: string[] = [];
     page.on('response', (r) => { if (r.status() >= 400 && !r.url().includes('favicon')) bad.push(`${r.status()} ${r.url()}`); });
-    await expect.poll(() => page.evaluate(() => crossOriginIsolated), { timeout: 30_000 }).toBe(true);
+    await expect.poll(() => page.evaluate(() => crossOriginIsolated).catch(() => false), { timeout: 30_000 }).toBe(true); // the one-time reload may land mid-check
     const scope = await page.evaluate(async () => (await navigator.serviceWorker.getRegistration())?.scope);
     expect(scope).toBe(server.url);
     await playOneMove(page);
