@@ -1,0 +1,27 @@
+# NEGATIVE: refusals, illegal input, fail-closed paths — 2026-12-05T08:39:39Z — cb6f387 (+ working tree), source digest c591d4faf01769e01ae88b1a57764d5f295a97813a57d39adfbfdce44e236cf4
+$ npx vitest run --project fast -t "illegal|wrong_side|ambiguous|empty|no_move|instructions|two_moves|refuses|unknown seat|forfeit|cap|retries|fits=false|local-only|redirect|unreachable|not GGUF|cut short|larger than the limit|unsupported|fails|catches every|falls back|refused|refuses a"
+
+ RUN  v5.1.2 /home/user/pawnstorm
+
+---------------·--·-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------·---·-------·-------------------··---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------··------·--·-·--·---------------------------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------························---------------·------·------·--····---·--········-·-·-·········································--------------·--·-----------------------------------------------·-··········-················-····-------·-·------··········---------------------------------------------------------------------------------------------------------------------·---··--
+
+ Test Files  16 passed | 4 skipped (20)
+      Tests  213 passed | 931 skipped (1144)
+   Start at  08:39:40
+   Duration  18.75s (tests 97%, import 2%, transform 1%)
+
+exit_code=0
+
+$ npx playwright test tests/e2e/negative.spec.ts tests/e2e/models.spec.ts tests/e2e/guided.spec.ts -g "negative|refus"   # fail-closed paths in the browser app
+
+Running 6 tests using 1 worker
+
+  ✓  1 [chromium] › tests/e2e/guided.spec.ts:91:1 › A17 negative: a coach model that does not load fails closed: a visible notice, and hints come from board rules (6.9s)
+  ✓  2 [chromium] › tests/e2e/models.spec.ts:104:1 › A12 refusals from a link: a public non-Hugging-Face URL, a page that is not GGUF, and a model over the size limit (refused before downloading it) (432ms)
+  ✓  3 [chromium] › tests/e2e/models.spec.ts:144:1 › A12 refusals from a local file: not a GGUF file, and a file cut short (381ms)
+  ✓  4 [chromium] › tests/e2e/models.spec.ts:164:3 › A14 local model server › A14 a local OpenAI-compatible server (real pinned GGUF) plays a game through the endpoint adapter; public addresses are refused before any request (26.5s)
+  ✓  5 [chromium] › tests/e2e/negative.spec.ts:15:1 › A08 negative: a tampered model download is refused with the checksum message and is not cached (4.5s)
+  ✓  6 [chromium] › tests/e2e/negative.spec.ts:38:1 › A08 negative: an unknown preset in the link fails closed with a message (156ms)
+
+  6 passed (42.7s)
+exit_code=0
