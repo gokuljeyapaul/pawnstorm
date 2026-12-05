@@ -23,13 +23,6 @@
    "sha256": "7671c0c304e6ce5a7fc577bcb12aba01e2c155cc2efd29b2213c95b18edaf6ed",
    "license": "Apache-2.0"
   },
-  "puzzles_qwen3-0.6b": {
-   "repo": "unsloth/Qwen3-0.6B-GGUF",
-   "revision": "50968a4468ef4233ed78cd7c3de230dd1d61a56b",
-   "file": "Qwen3-0.6B-Q4_0.gguf",
-   "sha256": "33bcc57074ec7b6eada5a90651ee546ec0c2b271002c22baf9f1b2dd1e8f75cb",
-   "license": "Apache-2.0"
-  },
   "puzzles_gemma3-1b": {
    "repo": "bartowski/google_gemma-3-1b-it-GGUF",
    "revision": "116f76234503685a98f572982177b11d44ec8ff1",
@@ -43,6 +36,13 @@
    "file": "Llama-3.2-1B-Instruct-Q4_0.gguf",
    "sha256": "fa0390e7c043f89ae1847bd6682d748041a99d4ef3de0e0b27d33b6af97a8be8",
    "license": "Llama 3.2 Community License"
+  },
+  "puzzles_qwen3-0.6b": {
+   "repo": "unsloth/Qwen3-0.6B-GGUF",
+   "revision": "50968a4468ef4233ed78cd7c3de230dd1d61a56b",
+   "file": "Qwen3-0.6B-Q4_0.gguf",
+   "sha256": "33bcc57074ec7b6eada5a90651ee546ec0c2b271002c22baf9f1b2dd1e8f75cb",
+   "license": "Apache-2.0"
   }
  },
  "acceptance": {
@@ -50,7 +50,7 @@
    "junit": [
     "docs/evidence/S4/junit/host.xml::A19"
    ],
-   "notes": "Round-robin schedule (colours swapped, openings in order, seeded), standings and Bradley\u2013Terry ratings with 95% CIs match an independent numpy reference (tools/gen_tournament_fixtures.py) within 0.5 points on 4 fixture cases; ratings hidden below 40 games / 2 opponents; resumable in chunks with identical fingerprint."
+   "notes": "Round-robin schedule (colours swapped, openings in order, seeded), standings and Bradley\u2013Terry ratings with 95% CIs match an independent numpy reference (tools/gen_tournament_fixtures.py) within 0.5 points on 4 fixture cases; ratings hidden below 40 games / 2 opponents; resumable in chunks with identical fingerprint. A group of players that won every game against the rest is reported unbounded (found by the bench: L2 and LFM2.5-230M-Chess scored 32/32 against the other four)."
   },
   "A20": {
    "junit": [
@@ -77,7 +77,7 @@
    "junit": [
     "docs/evidence/S4/junit/host.xml::A23"
    ],
-   "notes": "FILLED BY REPORT"
+   "notes": "Stockfish 16 at depth 12 (GPL-3, building host only, never bundled) over all 120 bench tournament games: average centipawn loss and blunder rate (>= 300 cp) per player, recorded with engine version and depth in docs/evidence/S4/eval/move_quality.json. LFM2.5-230M-Chess 73.9 ACPL, 7.2% blunders (L1 53.4/6.1%, L2 66.3/5.2%, L0 178.8/21.6%, Qwen2.5-0.5B 281.3/32.5%, SmolLM2-360M 147.0/12.5% over only 56 moves)."
   },
   "A08": {
    "junit": [
@@ -190,5 +190,14 @@
    "evidence": "(run after summary)"
   }
  },
- "limitations": []
+ "limitations": [
+  "Bench tournament (6 players, 8 games per pairing, 120 games): ladder:L2 and LFM2.5-230M-Chess both scored 36/40 and won every game against the other four, so the tournament cannot give them a finite ladder rating; the S1 ladder bench rates LFM at 601 (95% CI 426-776).",
+  "Puzzles (320, Lichess CC0): LFM2.5-230M-Chess solves 10.0% first move / 2.8% full line; the chat SLMs 2.5-7.5% / 0-0.9%; ladder baselines L1 20.3%, L2 53.1%, L3 82.8%. No SLM matches the L2 bot on puzzles.",
+  "The chat SLMs Qwen3-0.6B, Gemma 3 1B and Llama 3.2 1B are in the puzzle bench but not the tournament (CPU time); S0b measured them against the ladder.",
+  "Move quality uses Stockfish on the building host only (GPL-3, never bundled); SmolLM2-360M's figure rests on 56 moves because it forfeited every game.",
+  "The real-model reproducibility and puzzle test (host-slow) takes about 6 minutes in CI.",
+  "The resume tests (tournament and puzzles in chunks) were written after RED, when the bench needed resuming; red.log says so. The group-unbounded rating test has its own RED (red.log addendum).",
+  "One shared 4-thread cloud CPU: speeds are indicative only.",
+  "Screens are plain UI-kit styling; personality and polish land in S6."
+ ]
 }
