@@ -1,0 +1,13 @@
+{
+  "cell": "models-downloading-desktop-dark",
+  "screen": "models",
+  "path": "/models",
+  "state": "downloading",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "scheme": "dark",
+  "profile": "full",
+  "violations": []
+}

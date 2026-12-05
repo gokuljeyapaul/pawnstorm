@@ -9,7 +9,7 @@ export const MODEL_CACHE = 'pawnstorm-models-v1';
 const CHUNK = 32 * 1024 * 1024;
 export type LoadProgress = { phase: 'download' | 'verify' | 'load'; loaded: number; total: number };
 export class ModelLoadError extends Error {
-  constructor(readonly code: 'unknown' | 'http' | 'checksum' | 'protocol' | 'load', message: string) { super(message); }
+  constructor(readonly code: 'unknown' | 'http' | 'checksum' | 'protocol' | 'load' | 'out_of_memory', message: string) { super(message); }
 }
 
 const loaded = new Map<string, Promise<{ preset: Preset; runtime: WllamaRuntime }>>();
@@ -24,16 +24,25 @@ export function loadPreset(id: string, onProgress?: (p: LoadProgress) => void) {
   return p;
 }
 
+/** the browser ran out of memory for the model (allocation failed, or the runtime's heap could not grow) */
+export function isOutOfMemory(e: unknown): boolean {
+  return /out of memory|array buffer allocation failed|cannot allocate|memory access out of bounds|failed to grow|could not allocate|\bOOM\b/i.test(String((e as Error)?.message ?? e));
+}
+
 async function doLoad(id: string, onProgress?: (p: LoadProgress) => void) {
   const preset = getPreset(id);
   if (!preset) throw new ModelLoadError('unknown', `unknown preset ${id}`);
-  const bytes = await fetchVerified(preset, onProgress);
+  let bytes: Awaited<ReturnType<typeof fetchVerified>>;
+  try { bytes = await fetchVerified(preset, onProgress); } catch (e) {
+    if (isOutOfMemory(e)) throw new ModelLoadError('out_of_memory', String((e as Error)?.message ?? e));
+    throw e;
+  }
   onProgress?.({ phase: 'load', loaded: 0, total: 1 });
   let runtime: WllamaRuntime;
   try {
     runtime = await WllamaRuntime.fromBlob(new Blob([bytes]), { nCtx: preset.profile.contextLength, seed: preset.profile.sampling.seed, chatTemplateKwargs: preset.profile.chatTemplateKwargs });
   } catch (e) {
-    throw new ModelLoadError('load', String((e as Error)?.message ?? e));
+    throw new ModelLoadError(isOutOfMemory(e) ? 'out_of_memory' : 'load', String((e as Error)?.message ?? e));
   }
   if (preset.profile.protocol === 'chess-tokens' && !(await supportsChessTokens(runtime))) {
     await runtime.unload();

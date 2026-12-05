@@ -7,7 +7,7 @@ import { chromium } from 'playwright';
 import { readFileSync, statSync, openSync, readSync, closeSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { startServer, tapMove, plies } from './ui';
+import { startServer, tapMove, plies, openAddModel } from './ui';
 import { startOaiServer, type OaiServer } from '../../tools/oai_server';
 import type { Served } from '../../tools/harness';
 
@@ -49,6 +49,7 @@ async function modelsPage() {
   await routeHf(ctx, served);
   const page = await ctx.newPage();
   await page.goto(`${site.url}#/models`);
+  await openAddModel(page);
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   return { ctx, page, served };
 }
@@ -93,6 +94,7 @@ test('A12 add from a Hugging Face link: sha256 shown, template and context read 
 
   // both seats in watch (the same model, loaded once)
   await page.goto(`${site.url}#/models`);
+  await openAddModel(page);
   await item(page, 'SmolLM2 from a link').getByRole('link', { name: 'Watch' }).click();
   await page.getByRole('button', { name: 'Start match' }).click({ timeout: 180_000 });
   await expect.poll(() => plies(page), { timeout: 240_000 }).toBeGreaterThanOrEqual(2);

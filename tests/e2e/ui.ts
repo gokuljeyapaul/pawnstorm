@@ -65,3 +65,15 @@ export async function dragMove(page: Page, from: string, to: string) {
 /** The position the app shows, as FEN (exposed on the board element for tests and screen readers). */
 export const fen = (page: Page) => page.locator('[data-testid=board]').getAttribute('data-fen');
 export const plies = async (page: Page) => Number(await page.locator('[data-testid=board]').getAttribute('data-plies'));
+
+/** The models screen keeps its add form behind the "Add model" button (S6): open it. */
+export async function openAddModel(page: Page) {
+  const panel = page.locator('details.add-panel');
+  if (!(await panel.evaluate((d) => (d as HTMLDetailsElement).open))) await panel.locator('summary').click();
+}
+
+/** Open a disclosure (details[data-testid=<id>]) if it is closed; clicking it again would close it. */
+export async function openDetails(page: Page, testid: string) {
+  const d = page.getByTestId(testid);
+  if (!(await d.evaluate((el) => (el as HTMLDetailsElement).open))) await d.locator('summary').first().click();
+}

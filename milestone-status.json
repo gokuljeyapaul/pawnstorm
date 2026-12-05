@@ -1,393 +1,448 @@
 {
-  "schema_version": "1.0",
-  "project": "pawnstorm",
-  "phase": "BUILDING",
-  "current_slice": "S5",
-  "owner_decisions": {
-    "product_inference": "local CPU only: in-browser or loopback/LAN model server; open-weight presets pinned per project",
-    "builder": "Claude in a Claude Code cloud session (build-time only; docs/runners/claude-cloud.md). Hermes via Ollama Cloud remains an alternative runner.",
-    "default_opponent": "preset:lfm2.5-230m-chess (chess-tokens-v2, re-benched in S1) in constrained mode: the owner accepted constrained mode for chess-native models in #13 (2026-12-05)",
-    "default_coach": "rules (deterministic hints): no coach SLM met the S3 ship rule (docs/evidence/S3/coach_selection.md); coach SLMs are selectable as experimental coaches"
+ "schema_version": "1.0",
+ "project": "pawnstorm",
+ "phase": "BUILDING",
+ "current_slice": "S6",
+ "owner_decisions": {
+  "product_inference": "local CPU only: in-browser or loopback/LAN model server; open-weight presets pinned per project",
+  "builder": "Claude in a Claude Code cloud session (build-time only; docs/runners/claude-cloud.md). Hermes via Ollama Cloud remains an alternative runner.",
+  "default_opponent": "preset:lfm2.5-230m-chess (chess-tokens-v2, re-benched in S1) in constrained mode: the owner accepted constrained mode for chess-native models in #13 (2026-12-05)",
+  "default_coach": "rules (deterministic hints): no coach SLM met the S3 ship rule (docs/evidence/S3/coach_selection.md); coach SLMs are selectable as experimental coaches"
+ },
+ "slices": {
+  "S0": {
+   "feature": "Legal chess core, ladder bots, real-model arena CLI, measured default opponent",
+   "issue": 2,
+   "branch": "feature/pawnstorm/S0-legal-chess",
+   "state": "MERGED",
+   "pr": "https://github.com/gokuljeyapaul/pawnstorm/pull/12",
+   "merge_sha": "69466bd",
+   "acceptance": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07"
+   ],
+   "evidence": "docs/evidence/S0/",
+   "owner_visual": {
+    "O01": "PENDING_OWNER"
+   },
+   "limitations": [
+    "No SLM within D1 met the ship rule (best: qwen3-0.6b, 0.5/40 vs L0); the default opponent is ladder:L1 and every SLM is labelled experimental.",
+    "Llama-3.2-1B is outside D1 (1.24B params) and was benched for 4 games only; a full run is deferred to the S4 tournament.",
+    "Bench latency was measured on a shared 4-thread cloud CPU and may be affected by concurrent load.",
+    "Model latency on phones is not measured until the owner's device runs.",
+    "ui-build / ui-validate skills are not installed; UI checks per A31/A32 will be implemented in-repo (S6)."
+   ]
   },
-  "slices": {
-    "S0": {
-      "feature": "Legal chess core, ladder bots, real-model arena CLI, measured default opponent",
-      "issue": 2,
-      "branch": "feature/pawnstorm/S0-legal-chess",
-      "state": "MERGED",
-      "pr": "https://github.com/gokuljeyapaul/pawnstorm/pull/12",
-      "merge_sha": "69466bd",
-      "acceptance": [
-        "A01",
-        "A02",
-        "A03",
-        "A04",
-        "A05",
-        "A06",
-        "A07"
-      ],
-      "evidence": "docs/evidence/S0/",
-      "owner_visual": {
-        "O01": "PENDING_OWNER"
-      },
-      "limitations": [
-        "No SLM within D1 met the ship rule (best: qwen3-0.6b, 0.5/40 vs L0); the default opponent is ladder:L1 and every SLM is labelled experimental.",
-        "Llama-3.2-1B is outside D1 (1.24B params) and was benched for 4 games only; a full run is deferred to the S4 tournament.",
-        "Bench latency was measured on a shared 4-thread cloud CPU and may be affected by concurrent load.",
-        "Model latency on phones is not measured until the owner's device runs.",
-        "ui-build / ui-validate skills are not installed; UI checks per A31/A32 will be implemented in-repo (S6)."
-      ]
-    },
-    "S0b": {
-      "feature": "SLMs that play: chess-token SLM (LFM2.5-230M-Chess) as the measured default opponent, prompt v2, resampled retries",
-      "issue": 2,
-      "branch": "feature/pawnstorm/S0b-slm-play",
-      "state": "MERGED",
-      "pr": "https://github.com/gokuljeyapaul/pawnstorm/pull/14",
-      "merge_sha": "3559ac5",
-      "acceptance": [
-        "A03",
-        "A04",
-        "A05",
-        "A07"
-      ],
-      "evidence": "docs/evidence/S0b/",
-      "owner_visual": {
-        "O01": "PENDING_OWNER"
-      },
-      "limitations": [
-        "The default opponent is measured in constrained mode (legal-move tokens masked); the plan's ship rule names listed mode. Raised to the owner as needs-decision; reverting to ladder:L1 is one line in config/models.json.",
-        "Qwen3-0.6B with prompt v2 played 10 games vs L0 and 4 vs L1 (partial sample, about 9 s per move, games of 100-200 plies); not eligible under 40 games. Full run deferred to the S4 tournament.",
-        "Qwen3 thinking mode never finished its reasoning within 1,024 tokens (9/9 attempts, 905 s per position); not pursued.",
-        "Llama-3.2-1B stays outside D1 and was benched for 4 games only (S0).",
-        "Bench latency measured on a shared 4-thread cloud CPU; phone latency waits for the owner's device runs."
-      ]
-    },
-    "S1": {
-      "feature": "Watch and play in the browser, phone-first: real SLMs in Chromium, verified model downloads, service-worker isolation shim, GitHub Pages",
-      "issue": 3,
-      "branch": "feature/pawnstorm/S1-watch-and-play",
-      "state": "MERGED",
-      "pr": "https://github.com/gokuljeyapaul/pawnstorm/pull/15",
-      "merge_sha": "01373fe",
-      "acceptance": [
-        "A08",
-        "A09",
-        "A10",
-        "A11",
-        "A30",
-        "A33",
-        "A04",
-        "A05"
-      ],
-      "evidence": "docs/evidence/S1/",
-      "owner_visual": {
-        "O02": "PENDING_OWNER"
-      },
-      "limitations": [
-        "Promotion by tap or drag always makes a queen; underpromotion works by typing the move (e7e8n).",
-        "A11 (owner's phone) is NOT_RUN; the local model server path lands in S2.",
-        "The strict CSP (D16, A26) and the test-hook-free production check come in S5.",
-        "ui-validate / ui-build are not installed here; A10 layout is checked by in-repo Playwright tests, and personality polish is S6.",
-        "The live Pages smoke (A33 on the real site, a game against the smallest preset downloaded from Hugging Face) runs in the pages workflow after merge.",
-        "The default opponent stays measured in constrained mode pending the owner's answer in #13."
-      ]
-    },
-    "S2": {
-      "feature": "Plug and play: add a model from a Hugging Face link, a file on this device, or a model server on your own machine or network; any model takes any seat",
-      "issue": 4,
-      "branch": "feature/pawnstorm/S2-plug-and-play",
-      "state": "MERGED",
-      "pr": "https://github.com/gokuljeyapaul/pawnstorm/pull/16",
-      "merge_sha": "02d8344fea7b2cd158c46d35cb1613c5f848c232",
-      "acceptance": [
-        "A12",
-        "A13",
-        "A14",
-        "A15",
-        "A08",
-        "A09",
-        "A10",
-        "A30",
-        "A33"
-      ],
-      "evidence": "docs/evidence/S2/",
-      "owner_visual": {
-        "O03": "PENDING_OWNER"
-      },
-      "limitations": [
-        "Model server names other than localhost are refused: a browser cannot resolve DNS to prove a name is local, so the user enters the address as a number (fails closed).",
-        "From the https Pages site, a plain-http model server elsewhere on the LAN is blocked by the browser as mixed content; localhost works (Chromium may ask to allow local network access). Documented in the README.",
-        "The endpoint runtime estimates prompt tokens (about 3 characters per token, an over-estimate): an OpenAI-compatible API exposes no tokenizer.",
-        "Adding a model reads the whole file into memory to hash it; very large files on phones may run out of memory (the phone memory warning lands with S5/S6).",
-        "A save racing the next add (seen while taking the O03 screenshots) is fixed by disabling the add controls while busy; an e2e test could not reproduce the race deterministically, so no test covers it.",
-        "User models are unverified until they have benchmark results on this device (S4).",
-        "Screens are plain UI-kit styling; personality and polish land in S6."
-      ]
-    },
-    "S3": {
-      "feature": "Guided games: a coach (rule-based by default, or any SLM) gives level 1-3 hints that are checked against the board before they are shown, and flags blunders; the default coach is chosen by measurement",
-      "issue": 5,
-      "branch": "feature/pawnstorm/S3-guided-coach",
-      "state": "MERGED",
-      "pr": "https://github.com/gokuljeyapaul/pawnstorm/pull/17",
-      "merge_sha": "396ff9b",
-      "acceptance": [
-        "A16",
-        "A17",
-        "A18",
-        "A08",
-        "A09",
-        "A10",
-        "A30",
-        "A12",
-        "A13",
-        "A14",
-        "A15",
-        "A33"
-      ],
-      "evidence": "docs/evidence/S3/",
-      "owner_visual": {
-        "O04": "PENDING_OWNER"
-      },
-      "limitations": [
-        "No coach SLM meets the ship rule: the best chat SLM (SmolLM2-360M) has 92.0% of fixture hints verified (bar 95%), and every SLM coach's learner scores below the rules coach's (rules 9.5/40; SLMs 1-3/20). The rules coach is the default; SLM coaches are experimental.",
-        "SLM hints that fail the verifier fall back to the deterministic hint, so a weak coach SLM still shows only true hints, but slowly (2-8 s per hint on a 4-thread cloud CPU).",
-        "The verifier checks facts it can compute (pieces, squares, moves, check, capture, attacked, defended, hanging, material); evaluation words are refused rather than checked, so some true but evaluative hints fall back.",
-        "20 learner games per coach SLM and 40 per baseline: the intervals are wide and shown.",
-        "LFM2.5-230M-Chess cannot write sentences: as a coach it picks the move and the words come from board facts.",
-        "Llama 3.2 1B (1.24B parameters) is outside D1: measured but cannot ship.",
-        "Screens are plain UI-kit styling; personality and polish land in S6."
-      ]
-    },
-    "S4": {
-      "feature": "The Arena: round-robin tournaments of models and bots from the browser with live standings, ladder-anchored ratings, illegal-move rates and speed; puzzles with accuracy per theme; fingerprinted, reproducible results on a leaderboard with filters and PGN, JSON and text export",
-      "issue": 6,
-      "branch": "feature/pawnstorm/S4-arena",
-      "state": "MERGED",
-      "pr": "https://github.com/gokuljeyapaul/pawnstorm/pull/18",
-      "merge_sha": "5dc0871",
-      "acceptance": [
-        "A19",
-        "A20",
-        "A21",
-        "A22",
-        "A23",
-        "A08",
-        "A09",
-        "A10",
-        "A30",
-        "A12",
-        "A13",
-        "A14",
-        "A15",
-        "A16",
-        "A17",
-        "A18",
-        "A33"
-      ],
-      "evidence": "docs/evidence/S4/",
-      "owner_visual": {
-        "O05": "PENDING_OWNER"
-      },
-      "limitations": [
-        "Bench tournament (6 players, 8 games per pairing, 120 games): ladder:L2 and LFM2.5-230M-Chess both scored 36/40 and won every game against the other four, so the tournament cannot give them a finite ladder rating; the S1 ladder bench rates LFM at 601 (95% CI 426-776).",
-        "Puzzles (320, Lichess CC0): LFM2.5-230M-Chess solves 10.0% first move / 2.8% full line; the chat SLMs 2.5-7.5% / 0-0.9%; ladder baselines L1 20.3%, L2 53.1%, L3 82.8%. No SLM matches the L2 bot on puzzles.",
-        "The chat SLMs Qwen3-0.6B, Gemma 3 1B and Llama 3.2 1B are in the puzzle bench but not the tournament (CPU time); S0b measured them against the ladder.",
-        "Move quality uses Stockfish on the building host only (GPL-3, never bundled); SmolLM2-360M's figure rests on 56 moves because it forfeited every game.",
-        "The real-model reproducibility and puzzle test (host-slow) takes about 6 minutes in CI.",
-        "The resume tests (tournament and puzzles in chunks) were written after RED, when the bench needed resuming; red.log says so. The group-unbounded rating test has its own RED (red.log addendum).",
-        "One shared 4-thread cloud CPU: speeds are indicative only.",
-        "Screens are plain UI-kit styling; personality and polish land in S6."
-      ]
-    },
-    "S5": {
-      "feature": "Browser only, offline and private: the production build runs every mode from a plain static server, works offline after one visit, keeps everything on this device with per-item delete and Clear all data, strict CSP, privacy/build audit and docs/HOSTING.md",
-      "issue": 7,
-      "branch": "feature/pawnstorm/S5-offline-privacy",
-      "state": "READY_FOR_MERGE",
-      "pr": null,
-      "merge_sha": null,
-      "acceptance": [
-        "A24",
-        "A25",
-        "A26",
-        "A29",
-        "A08",
-        "A09",
-        "A10",
-        "A30",
-        "A12",
-        "A13",
-        "A14",
-        "A15",
-        "A16",
-        "A17",
-        "A18",
-        "A19",
-        "A20",
-        "A21",
-        "A22",
-        "A23",
-        "A33"
-      ],
-      "evidence": "docs/evidence/S5/",
-      "owner_visual": {},
-      "limitations": [
-        "CSP cannot name private IP ranges, so connect-src admits plain http: for local model servers; the app itself connects only to loopback or private LAN addresses (D4), and on an https site the browser blocks plain http except loopback.",
-        "'Keep downloaded models' keeps the bundled presets' files; your own added models (profiles and files) are cleared with everything else.",
-        "After a new deploy, visitors get the new version on the load after it was fetched in the background (usually the second visit).",
-        "Offline and data tests run in headless Chromium only; other browsers are not tested.",
-        "A29 passed before the implementation too (it guards that the CSP and offline cache keep the browser-only path working); red.log shows it.",
-        "Screens are plain UI-kit styling; personality and polish land in S6."
-      ]
-    }
+  "S0b": {
+   "feature": "SLMs that play: chess-token SLM (LFM2.5-230M-Chess) as the measured default opponent, prompt v2, resampled retries",
+   "issue": 2,
+   "branch": "feature/pawnstorm/S0b-slm-play",
+   "state": "MERGED",
+   "pr": "https://github.com/gokuljeyapaul/pawnstorm/pull/14",
+   "merge_sha": "3559ac5",
+   "acceptance": [
+    "A03",
+    "A04",
+    "A05",
+    "A07"
+   ],
+   "evidence": "docs/evidence/S0b/",
+   "owner_visual": {
+    "O01": "PENDING_OWNER"
+   },
+   "limitations": [
+    "The default opponent is measured in constrained mode (legal-move tokens masked); the plan's ship rule names listed mode. Raised to the owner as needs-decision; reverting to ladder:L1 is one line in config/models.json.",
+    "Qwen3-0.6B with prompt v2 played 10 games vs L0 and 4 vs L1 (partial sample, about 9 s per move, games of 100-200 plies); not eligible under 40 games. Full run deferred to the S4 tournament.",
+    "Qwen3 thinking mode never finished its reasoning within 1,024 tokens (9/9 attempts, 905 s per position); not pursued.",
+    "Llama-3.2-1B stays outside D1 and was benched for 4 games only (S0).",
+    "Bench latency measured on a shared 4-thread cloud CPU; phone latency waits for the owner's device runs."
+   ]
   },
-  "acceptance": {
-    "A01": {
-      "status": "PASS",
-      "slice": "S0",
-      "tests": 8
-    },
-    "A02": {
-      "status": "PASS",
-      "slice": "S0",
-      "tests": 171
-    },
-    "A03": {
-      "status": "PASS",
-      "slice": "S0b",
-      "tests": 326
-    },
-    "A04": {
-      "status": "PASS",
-      "slice": "S1",
-      "tests": 6
-    },
-    "A05": {
-      "status": "PASS",
-      "slice": "S1",
-      "tests": 9
-    },
-    "A06": {
-      "status": "PASS",
-      "slice": "S0",
-      "tests": 44
-    },
-    "A07": {
-      "status": "PASS",
-      "slice": "S0b",
-      "tests": 86
-    },
-    "A08": {
-      "status": "PASS",
-      "slice": "S1",
-      "tests": 10
-    },
-    "A09": {
-      "status": "PASS",
-      "slice": "S1",
-      "tests": 2
-    },
-    "A10": {
-      "status": "PASS",
-      "slice": "S1",
-      "tests": 13
-    },
-    "A11": {
-      "status": "NOT_RUN",
-      "slice": "S1",
-      "tests": 0
-    },
-    "A12": {
-      "status": "PASS",
-      "slice": "S2",
-      "tests": 13
-    },
-    "A13": {
-      "status": "PASS",
-      "slice": "S2",
-      "tests": 41
-    },
-    "A14": {
-      "status": "PASS",
-      "slice": "S2",
-      "tests": 1
-    },
-    "A15": {
-      "status": "PASS",
-      "slice": "S2",
-      "tests": 19
-    },
-    "A30": {
-      "status": "PASS",
-      "slice": "S1",
-      "tests": 2
-    },
-    "A33": {
-      "status": "PASS",
-      "slice": "S1",
-      "tests": 1
-    },
-    "A16": {
-      "status": "PASS",
-      "slice": "S3",
-      "tests": 364
-    },
-    "A17": {
-      "status": "PASS",
-      "slice": "S3",
-      "tests": 4
-    },
-    "A18": {
-      "status": "PASS",
-      "slice": "S3",
-      "tests": 8
-    },
-    "A19": {
-      "status": "PASS",
-      "slice": "S4",
-      "tests": 26
-    },
-    "A20": {
-      "status": "PASS",
-      "slice": "S4",
-      "tests": 7
-    },
-    "A21": {
-      "status": "PASS",
-      "slice": "S4",
-      "tests": 12
-    },
-    "A22": {
-      "status": "PASS",
-      "slice": "S4",
-      "tests": 7
-    },
-    "A23": {
-      "status": "PASS",
-      "slice": "S4",
-      "tests": 4
-    },
-    "A24": {
-      "status": "PASS",
-      "slice": "S5",
-      "tests": 2
-    },
-    "A25": {
-      "status": "PASS",
-      "slice": "S5",
-      "tests": 2
-    },
-    "A26": {
-      "status": "PASS",
-      "slice": "S5",
-      "tests": 6
-    },
-    "A29": {
-      "status": "PASS",
-      "slice": "S5",
-      "tests": 3
-    }
+  "S1": {
+   "feature": "Watch and play in the browser, phone-first: real SLMs in Chromium, verified model downloads, service-worker isolation shim, GitHub Pages",
+   "issue": 3,
+   "branch": "feature/pawnstorm/S1-watch-and-play",
+   "state": "MERGED",
+   "pr": "https://github.com/gokuljeyapaul/pawnstorm/pull/15",
+   "merge_sha": "01373fe",
+   "acceptance": [
+    "A08",
+    "A09",
+    "A10",
+    "A11",
+    "A30",
+    "A33",
+    "A04",
+    "A05"
+   ],
+   "evidence": "docs/evidence/S1/",
+   "owner_visual": {
+    "O02": "PENDING_OWNER"
+   },
+   "limitations": [
+    "Promotion by tap or drag always makes a queen; underpromotion works by typing the move (e7e8n).",
+    "A11 (owner's phone) is NOT_RUN; the local model server path lands in S2.",
+    "The strict CSP (D16, A26) and the test-hook-free production check come in S5.",
+    "ui-validate / ui-build are not installed here; A10 layout is checked by in-repo Playwright tests, and personality polish is S6.",
+    "The live Pages smoke (A33 on the real site, a game against the smallest preset downloaded from Hugging Face) runs in the pages workflow after merge.",
+    "The default opponent stays measured in constrained mode pending the owner's answer in #13."
+   ]
+  },
+  "S2": {
+   "feature": "Plug and play: add a model from a Hugging Face link, a file on this device, or a model server on your own machine or network; any model takes any seat",
+   "issue": 4,
+   "branch": "feature/pawnstorm/S2-plug-and-play",
+   "state": "MERGED",
+   "pr": "https://github.com/gokuljeyapaul/pawnstorm/pull/16",
+   "merge_sha": "02d8344fea7b2cd158c46d35cb1613c5f848c232",
+   "acceptance": [
+    "A12",
+    "A13",
+    "A14",
+    "A15",
+    "A08",
+    "A09",
+    "A10",
+    "A30",
+    "A33"
+   ],
+   "evidence": "docs/evidence/S2/",
+   "owner_visual": {
+    "O03": "PENDING_OWNER"
+   },
+   "limitations": [
+    "Model server names other than localhost are refused: a browser cannot resolve DNS to prove a name is local, so the user enters the address as a number (fails closed).",
+    "From the https Pages site, a plain-http model server elsewhere on the LAN is blocked by the browser as mixed content; localhost works (Chromium may ask to allow local network access). Documented in the README.",
+    "The endpoint runtime estimates prompt tokens (about 3 characters per token, an over-estimate): an OpenAI-compatible API exposes no tokenizer.",
+    "Adding a model reads the whole file into memory to hash it; very large files on phones may run out of memory (the phone memory warning lands with S5/S6).",
+    "A save racing the next add (seen while taking the O03 screenshots) is fixed by disabling the add controls while busy; an e2e test could not reproduce the race deterministically, so no test covers it.",
+    "User models are unverified until they have benchmark results on this device (S4).",
+    "Screens are plain UI-kit styling; personality and polish land in S6."
+   ]
+  },
+  "S3": {
+   "feature": "Guided games: a coach (rule-based by default, or any SLM) gives level 1-3 hints that are checked against the board before they are shown, and flags blunders; the default coach is chosen by measurement",
+   "issue": 5,
+   "branch": "feature/pawnstorm/S3-guided-coach",
+   "state": "MERGED",
+   "pr": "https://github.com/gokuljeyapaul/pawnstorm/pull/17",
+   "merge_sha": "396ff9b",
+   "acceptance": [
+    "A16",
+    "A17",
+    "A18",
+    "A08",
+    "A09",
+    "A10",
+    "A30",
+    "A12",
+    "A13",
+    "A14",
+    "A15",
+    "A33"
+   ],
+   "evidence": "docs/evidence/S3/",
+   "owner_visual": {
+    "O04": "PENDING_OWNER"
+   },
+   "limitations": [
+    "No coach SLM meets the ship rule: the best chat SLM (SmolLM2-360M) has 92.0% of fixture hints verified (bar 95%), and every SLM coach's learner scores below the rules coach's (rules 9.5/40; SLMs 1-3/20). The rules coach is the default; SLM coaches are experimental.",
+    "SLM hints that fail the verifier fall back to the deterministic hint, so a weak coach SLM still shows only true hints, but slowly (2-8 s per hint on a 4-thread cloud CPU).",
+    "The verifier checks facts it can compute (pieces, squares, moves, check, capture, attacked, defended, hanging, material); evaluation words are refused rather than checked, so some true but evaluative hints fall back.",
+    "20 learner games per coach SLM and 40 per baseline: the intervals are wide and shown.",
+    "LFM2.5-230M-Chess cannot write sentences: as a coach it picks the move and the words come from board facts.",
+    "Llama 3.2 1B (1.24B parameters) is outside D1: measured but cannot ship.",
+    "Screens are plain UI-kit styling; personality and polish land in S6."
+   ]
+  },
+  "S4": {
+   "feature": "The Arena: round-robin tournaments of models and bots from the browser with live standings, ladder-anchored ratings, illegal-move rates and speed; puzzles with accuracy per theme; fingerprinted, reproducible results on a leaderboard with filters and PGN, JSON and text export",
+   "issue": 6,
+   "branch": "feature/pawnstorm/S4-arena",
+   "state": "MERGED",
+   "pr": "https://github.com/gokuljeyapaul/pawnstorm/pull/18",
+   "merge_sha": "5dc0871",
+   "acceptance": [
+    "A19",
+    "A20",
+    "A21",
+    "A22",
+    "A23",
+    "A08",
+    "A09",
+    "A10",
+    "A30",
+    "A12",
+    "A13",
+    "A14",
+    "A15",
+    "A16",
+    "A17",
+    "A18",
+    "A33"
+   ],
+   "evidence": "docs/evidence/S4/",
+   "owner_visual": {
+    "O05": "PENDING_OWNER"
+   },
+   "limitations": [
+    "Bench tournament (6 players, 8 games per pairing, 120 games): ladder:L2 and LFM2.5-230M-Chess both scored 36/40 and won every game against the other four, so the tournament cannot give them a finite ladder rating; the S1 ladder bench rates LFM at 601 (95% CI 426-776).",
+    "Puzzles (320, Lichess CC0): LFM2.5-230M-Chess solves 10.0% first move / 2.8% full line; the chat SLMs 2.5-7.5% / 0-0.9%; ladder baselines L1 20.3%, L2 53.1%, L3 82.8%. No SLM matches the L2 bot on puzzles.",
+    "The chat SLMs Qwen3-0.6B, Gemma 3 1B and Llama 3.2 1B are in the puzzle bench but not the tournament (CPU time); S0b measured them against the ladder.",
+    "Move quality uses Stockfish on the building host only (GPL-3, never bundled); SmolLM2-360M's figure rests on 56 moves because it forfeited every game.",
+    "The real-model reproducibility and puzzle test (host-slow) takes about 6 minutes in CI.",
+    "The resume tests (tournament and puzzles in chunks) were written after RED, when the bench needed resuming; red.log says so. The group-unbounded rating test has its own RED (red.log addendum).",
+    "One shared 4-thread cloud CPU: speeds are indicative only.",
+    "Screens are plain UI-kit styling; personality and polish land in S6."
+   ]
+  },
+  "S5": {
+   "feature": "Browser only, offline and private: the production build runs every mode from a plain static server, works offline after one visit, keeps everything on this device with per-item delete and Clear all data, strict CSP, privacy/build audit and docs/HOSTING.md",
+   "issue": 7,
+   "branch": "feature/pawnstorm/S5-offline-privacy",
+   "state": "MERGED",
+   "pr": "https://github.com/gokuljeyapaul/pawnstorm/pull/19",
+   "merge_sha": "83d4baf",
+   "acceptance": [
+    "A24",
+    "A25",
+    "A26",
+    "A29",
+    "A08",
+    "A09",
+    "A10",
+    "A30",
+    "A12",
+    "A13",
+    "A14",
+    "A15",
+    "A16",
+    "A17",
+    "A18",
+    "A19",
+    "A20",
+    "A21",
+    "A22",
+    "A23",
+    "A33"
+   ],
+   "evidence": "docs/evidence/S5/",
+   "owner_visual": {},
+   "limitations": [
+    "CSP cannot name private IP ranges, so connect-src admits plain http: for local model servers; the app itself connects only to loopback or private LAN addresses (D4), and on an https site the browser blocks plain http except loopback.",
+    "'Keep downloaded models' keeps the bundled presets' files; your own added models (profiles and files) are cleared with everything else.",
+    "After a new deploy, visitors get the new version on the load after it was fetched in the background (usually the second visit).",
+    "Offline and data tests run in headless Chromium only; other browsers are not tested.",
+    "A29 passed before the implementation too (it guards that the CSP and offline cache keep the browser-only path working); red.log shows it.",
+    "Screens were plain UI-kit styling at S5; personality and polish landed in S6."
+   ]
+  },
+  "S6": {
+   "feature": "The pawnstorm personality on every screen: kit-only colour, type and spacing from personality.json, one primary action per screen, cheeky honest copy from one copy file, internal details behind 'How this works', and an in-browser design checker (ui-validate) that passes every screen in every state on phone and desktop, light and dark",
+   "issue": 8,
+   "branch": "feature/pawnstorm/S6-ui-personality",
+   "state": "READY_FOR_MERGE",
+   "pr": null,
+   "merge_sha": null,
+   "acceptance": [
+    "A31",
+    "A32",
+    "A24",
+    "A25",
+    "A26",
+    "A29",
+    "A08",
+    "A09",
+    "A10",
+    "A30",
+    "A12",
+    "A13",
+    "A14",
+    "A15",
+    "A16",
+    "A17",
+    "A18",
+    "A19",
+    "A20",
+    "A21",
+    "A22",
+    "A23",
+    "A33"
+   ],
+   "evidence": "docs/evidence/S6/",
+   "owner_visual": {
+    "O07": "docs/evidence/S6/owner/gallery.md (pending owner tick)"
+   },
+   "limitations": [
+    "ui-validate is in-repo (tests/ui/validator.ts): the atina-skills ui-validate tool is not installed on this builder. It measures the personality.json rules and is calibrated by a self-test with one seeded mistake per check; elegance is the owner's call (O07).",
+    "States are audited at 390x844 and 1280x800 only (the plan's two sizes); A10 separately checks 360x800 for overflow and 44 px targets on play, watch and results.",
+    "Some states are reached with scripted fixture seats in test builds (a model that never answers, one that only answers nonsense, one that runs out of memory, an honest and a fibbing coach); the components around them (session, model player, verifier, views) are the real ones.",
+    "PERSONALITY.md 6 'error' body says 'Two illegal moves, so it forfeits'; the app allows two retries, so a model forfeits after three unreadable answers under the benchmark policy (games use the casual policy and never forfeit). The game screen therefore shows the title 'That model tripped' with an exact line, not that body; the copy file keeps the approved string. Owner to decide whether to change the wording.",
+    "Out-of-memory detection matches the browser's and runtime's allocation-failure messages; an engine that fails differently shows the general 'didn't load' message.",
+    "Share results uses the system share sheet where the browser has one, otherwise copies text to the clipboard."
+   ]
   }
+ },
+ "acceptance": {
+  "A01": {
+   "status": "PASS",
+   "slice": "S0",
+   "tests": 8
+  },
+  "A02": {
+   "status": "PASS",
+   "slice": "S0",
+   "tests": 171
+  },
+  "A03": {
+   "status": "PASS",
+   "slice": "S0b",
+   "tests": 326
+  },
+  "A04": {
+   "status": "PASS",
+   "slice": "S1",
+   "tests": 6
+  },
+  "A05": {
+   "status": "PASS",
+   "slice": "S1",
+   "tests": 9
+  },
+  "A06": {
+   "status": "PASS",
+   "slice": "S0",
+   "tests": 44
+  },
+  "A07": {
+   "status": "PASS",
+   "slice": "S0b",
+   "tests": 86
+  },
+  "A08": {
+   "status": "PASS",
+   "slice": "S1",
+   "tests": 10
+  },
+  "A09": {
+   "status": "PASS",
+   "slice": "S1",
+   "tests": 2
+  },
+  "A10": {
+   "status": "PASS",
+   "slice": "S1",
+   "tests": 13
+  },
+  "A11": {
+   "status": "NOT_RUN",
+   "slice": "S1",
+   "tests": 0
+  },
+  "A12": {
+   "status": "PASS",
+   "slice": "S2",
+   "tests": 13
+  },
+  "A13": {
+   "status": "PASS",
+   "slice": "S2",
+   "tests": 41
+  },
+  "A14": {
+   "status": "PASS",
+   "slice": "S2",
+   "tests": 1
+  },
+  "A15": {
+   "status": "PASS",
+   "slice": "S2",
+   "tests": 19
+  },
+  "A30": {
+   "status": "PASS",
+   "slice": "S1",
+   "tests": 2
+  },
+  "A33": {
+   "status": "PASS",
+   "slice": "S1",
+   "tests": 1
+  },
+  "A16": {
+   "status": "PASS",
+   "slice": "S3",
+   "tests": 364
+  },
+  "A17": {
+   "status": "PASS",
+   "slice": "S3",
+   "tests": 4
+  },
+  "A18": {
+   "status": "PASS",
+   "slice": "S3",
+   "tests": 8
+  },
+  "A19": {
+   "status": "PASS",
+   "slice": "S4",
+   "tests": 26
+  },
+  "A20": {
+   "status": "PASS",
+   "slice": "S4",
+   "tests": 7
+  },
+  "A21": {
+   "status": "PASS",
+   "slice": "S4",
+   "tests": 12
+  },
+  "A22": {
+   "status": "PASS",
+   "slice": "S4",
+   "tests": 7
+  },
+  "A23": {
+   "status": "PASS",
+   "slice": "S4",
+   "tests": 4
+  },
+  "A24": {
+   "status": "PASS",
+   "slice": "S5",
+   "tests": 2
+  },
+  "A25": {
+   "status": "PASS",
+   "slice": "S5",
+   "tests": 2
+  },
+  "A26": {
+   "status": "PASS",
+   "slice": "S5",
+   "tests": 6
+  },
+  "A29": {
+   "status": "PASS",
+   "slice": "S5",
+   "tests": 3
+  },
+  "A31": {
+   "status": "PASS",
+   "slice": "S6",
+   "tests": 94
+  },
+  "A32": {
+   "status": "PASS",
+   "slice": "S6",
+   "tests": 8
+  }
+ }
 }

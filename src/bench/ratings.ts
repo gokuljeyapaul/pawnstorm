@@ -16,6 +16,8 @@ export interface Rating {
   /** D9: shown only with >= minGames games against >= minOpponents opponents */
   shown: boolean;
   note?: string;
+  /** why a player has no number, for the UI: unbeaten, scoreless, or not linked to the anchor */
+  why?: 'won' | 'lost' | 'unlinked';
 }
 
 export interface FitOptions { anchor?: string; minGames?: number; minOpponents?: number; maxIter?: number; }
@@ -125,7 +127,7 @@ export function fitRatings(games: GameResult[], o: FitOptions = {}): Rating[] {
   return players.map((p, i) => {
     const shown = played[i] >= minGames && opp[i].size >= minOpp;
     const base = { player: p, games: played[i], opponents: opp[i].size, score: played[i] ? W[i] / played[i] : 0, shown };
-    if (!bounded[i]) return { ...base, rating: null, ci95: null, note: unboundedNote(i) };
+    if (!bounded[i]) { const note = unboundedNote(i); return { ...base, rating: null, ci95: null, note, why: note.startsWith('won') ? 'won' as const : note.startsWith('lost') ? 'lost' as const : 'unlinked' as const }; }
     const r = theta[i] * SCALE;
     if (i === a) return { ...base, rating: 0, ci95: [0, 0] as [number, number], note: 'anchor' };
     const k = free.indexOf(i);

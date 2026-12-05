@@ -14,8 +14,14 @@ import { COACH_PROMPT_VERSION, COACH_SAMPLING, modelCoach, moveCoach, rulesCoach
 
 export interface LoadedSeat { label: string; threads: number | null; make(seed: number): Player }
 
+/** test builds only: names of the scripted fixture seats (src/test-hooks/fixtures.ts) */
+export const fixtureLabels = new Map<string, string>();
+/** test builds only: fixture seats the arena offers (the ?ui-state= hook fills it) */
+export const arenaFixtures: string[] = [];
+
 export function seatLabel(spec: string, you: string): string {
   if (spec === 'human') return you;
+  if (__TEST_HOOKS__ && fixtureLabels.has(spec)) return fixtureLabels.get(spec)!;
   if (spec.startsWith(USER_PREFIX)) return getUserModel(spec.slice(USER_PREFIX.length))?.name ?? spec.slice(USER_PREFIX.length);
   if (spec.startsWith('ladder:')) return `Ladder ${spec.slice(7)}`;
   return getPreset(spec.replace(/^preset:/, ''))?.file.id ?? spec.replace(/^preset:/, '');
@@ -25,6 +31,7 @@ export function seatLabel(spec: string, you: string): string {
 export async function loadSeat(spec: string, onProgress: (p: LoadProgress) => void, o: { policy?: IllegalPolicy; mode?: MoveMode } = {}): Promise<LoadedSeat> {
   const policy = o.policy ?? 'casual';
   const common = { appVersion: __APP_VERSION__, device: deviceString() };
+  if (__TEST_HOOKS__ && spec.startsWith('fixture:')) return (await import('../test-hooks/fixtures')).fixtureSeat(spec, policy);
   if (/^ladder:L[0-3]$/.test(spec)) {
     const level = spec.slice(7) as LadderLevel;
     return { label: seatLabel(spec, ''), threads: null, make: (seed) => makeLadderPlayer(level, seed) };
@@ -55,6 +62,7 @@ export async function loadSeat(spec: string, onProgress: (p: LoadProgress) => vo
 
 export function coachLabel(spec: string): string {
   if (spec === 'rules') return copy.coach.rules;
+  if (__TEST_HOOKS__ && fixtureLabels.has(spec)) return fixtureLabels.get(spec)!;
   if (spec.startsWith(USER_PREFIX)) return getUserModel(spec.slice(USER_PREFIX.length))?.name ?? spec.slice(USER_PREFIX.length);
   return getPreset(spec.replace(/^preset:/, ''))?.profile.name ?? spec.replace(/^preset:/, '');
 }
@@ -62,6 +70,7 @@ export function coachLabel(spec: string): string {
 /** The coach for guided mode: `rules` (deterministic hints), `preset:<id>` or `user:<id>`. */
 export async function loadCoach(spec: string, onProgress: (p: LoadProgress) => void): Promise<Coach> {
   if (spec === 'rules') return rulesCoach(copy.coach.rules);
+  if (__TEST_HOOKS__ && spec.startsWith('fixture:')) return (await import('../test-hooks/fixtures')).fixtureCoach(spec);
   const o = { sampling: COACH_SAMPLING, timeoutMs: limits.answerTimeoutMs };
   if (spec.startsWith(USER_PREFIX)) {
     const { runtime } = await loadUserModel(spec.slice(USER_PREFIX.length), (phase) => onProgress({ phase, loaded: 0, total: 1 }));

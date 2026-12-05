@@ -13,6 +13,7 @@ import { listUserModels, newId, removeUserModel, saveUserModel, sha256Hex, USER_
 import { deletePresetDownload, isPresetCached } from './models';
 
 const M = copy.models;
+const BT = copy.buttons;
 const SAMPLING = { temperature: 0, top_p: 1, seed: 1, max_tokens: 48, retry_temperature: 0.8 };
 const DEFAULT_CTX = 2048;
 
@@ -26,7 +27,7 @@ export function modelsView(): { el: HTMLElement; dispose(): void } {
   const progress = h('p', { class: 'status', 'data-testid': 'add-progress', 'aria-live': 'polite' }, '');
   const saved = h('p', { class: 'status', 'data-testid': 'saved', 'aria-live': 'polite' }, '');
   const reviewBox = h('div', { class: 'card review', 'data-testid': 'review', hidden: '' });
-  const list = h('ul', { class: 'model-list', 'data-testid': 'model-list' });
+  const list = h('ul', { class: 'model-list', 'data-testid': 'bundled-models' });
   let busy = false;
   let disposed = false;
 
@@ -36,7 +37,7 @@ export function modelsView(): { el: HTMLElement; dispose(): void } {
 
   // --- Hugging Face link
   const hfInput = h('input', { id: 'hf-url', type: 'url', inputmode: 'url', autocomplete: 'off', spellcheck: 'false', placeholder: M.hf_placeholder }) as HTMLInputElement;
-  const hfForm = h('form', { class: 'add-row' }, h('label', { for: 'hf-url' }, M.hf_label), hfInput, button(M.hf_submit, () => {}, { type: 'submit' })) as HTMLFormElement;
+  const hfForm = h('form', { class: 'add-row' }, h('label', { for: 'hf-url' }, M.hf_label), hfInput, button(BT.check_link, () => {}, { type: 'submit' })) as HTMLFormElement;
   hfForm.addEventListener('submit', (e) => { e.preventDefault(); void run(async () => {
     const url = parseHfLink(hfInput.value);
     if (!url) return fail(M.bad_link);
@@ -58,7 +59,7 @@ export function modelsView(): { el: HTMLElement; dispose(): void } {
 
   // --- model server
   const serverInput = h('input', { id: 'server-url', type: 'url', inputmode: 'url', autocomplete: 'off', spellcheck: 'false', placeholder: M.server_placeholder }) as HTMLInputElement;
-  const serverForm = h('form', { class: 'add-row' }, h('label', { for: 'server-url' }, M.server_label), serverInput, button(M.server_submit, () => {}, { type: 'submit' }), h('p', { class: 'muted' }, M.server_help)) as HTMLFormElement;
+  const serverForm = h('form', { class: 'add-row' }, h('label', { for: 'server-url' }, M.server_label), serverInput, button(BT.connect, () => {}, { type: 'submit' }), h('p', { class: 'muted' }, M.server_help)) as HTMLFormElement;
   serverForm.addEventListener('submit', (e) => { e.preventDefault(); void run(async () => {
     const c = checkEndpoint(serverInput.value); // checked here, before anything is sent
     if (!c.ok) return fail(c.message);
@@ -72,7 +73,7 @@ export function modelsView(): { el: HTMLElement; dispose(): void } {
   const setBusy = (b: boolean) => { busy = b; addSet.disabled = b; };
   async function run(f: () => Promise<void>) {
     if (busy) return;
-    setBusy(true); clear();
+    setBusy(true); clear(); addPanel.open = true; emptyNote.hidden = true;
     try { await f(); } catch (e) { fail(String((e as Error)?.message ?? e)); } finally { setBusy(false); }
   }
 
@@ -103,8 +104,9 @@ export function modelsView(): { el: HTMLElement; dispose(): void } {
       tpl = h('textarea', { id: 'chat-template', rows: '5', spellcheck: 'false' }) as HTMLTextAreaElement;
       tpl.value = p.meta.chatTemplate ?? '';
       rows.push(
-        h('p', {}, `${M.sha256}: `, h('code', { 'data-testid': 'sha256' }, sha)),
-        h('p', {}, `${M.size}: ${formatBytes(size)}`),
+        h('details', { class: 'how', 'data-how': '' }, h('summary', {}, copy.how.title),
+          h('p', {}, fill(copy.how.sha256, { sha: '' }), h('code', { 'data-testid': 'sha256' }, sha)),
+          h('p', {}, fill(copy.how.size, { size: formatBytes(size) }))),
         h('p', { 'data-testid': 'trained-context' }, p.meta.contextLength ? fill(M.trained_context, { n: p.meta.contextLength }) : ''),
         h('label', { for: 'context' }, M.context_label), ctx,
         h('label', { for: 'chat-template' }, M.template_label), tpl,
@@ -127,8 +129,8 @@ export function modelsView(): { el: HTMLElement; dispose(): void } {
     });
     const check = validateProfile(draft());
     if (check.ok && check.unsupportedModes.length) rows.push(h('p', { class: 'muted', 'data-testid': 'unsupported' }, M.unsupported));
-    const saveBtn = button(M.save, () => void run2(), { class: 'primary' });
-    const cancel = button(M.cancel, () => clear());
+    const saveBtn = button(BT.save_model, () => void run2(), { class: 'primary' });
+    const cancel = button(BT.cancel, () => clear());
     rows.push(h('div', { class: 'controls' }, saveBtn, cancel));
     reviewBox.replaceChildren(...rows);
     reviewBox.hidden = false;
@@ -150,49 +152,60 @@ export function modelsView(): { el: HTMLElement; dispose(): void } {
 
   function modelItem(id: string, name: string, badge: string, detail: string, seat: string, onRemove?: () => void) {
     const li = h('li', { 'data-model-id': id },
-      h('span', { class: 'model-name' }, name),
-      h('span', { class: `badge${badge === M.unverified ? ' unverified' : ''}`, 'data-testid': 'badge' }, badge),
-      h('span', { class: 'muted' }, detail),
-      h('span', { class: 'model-actions' },
-        h('a', { class: 'button', href: `#/play?opponent=${encodeURIComponent(seat)}` }, M.play),
-        h('a', { class: 'button', href: `#/watch?white=${encodeURIComponent(seat)}&black=${encodeURIComponent(seat)}` }, M.watch),
-        h('a', { class: 'button', href: `#/coach?opponent=${encodeURIComponent(DEFAULT_OPPONENT)}&coach=${encodeURIComponent(seat)}` }, M.coach),
-        onRemove ? button(M.remove, onRemove) : ''));
+      h('div', { class: 'model-head' },
+        h('span', { class: 'model-name' }, name),
+        h('span', { class: `badge${badge === M.unverified ? ' unverified' : ''}`, 'data-testid': 'badge' }, badge),
+        h('span', { class: 'muted' }, detail)),
+      h('div', { class: 'model-actions' },
+        h('a', { class: 'button', href: `#/play?opponent=${encodeURIComponent(seat)}` }, BT.model_play),
+        h('a', { class: 'button', href: `#/watch?white=${encodeURIComponent(seat)}&black=${encodeURIComponent(seat)}` }, BT.model_watch),
+        h('a', { class: 'button', href: `#/coach?opponent=${encodeURIComponent(DEFAULT_OPPONENT)}&coach=${encodeURIComponent(seat)}` }, BT.model_coach),
+        onRemove ? button(BT.remove, onRemove, { class: 'danger' }) : ''));
     return li;
   }
 
   function renderList() {
     const mine = listUserModels();
-    const items: HTMLElement[] = mine.map((p) => modelItem(p.id, p.name, M.unverified,
+    mineList.replaceChildren(...mine.map((p) => modelItem(p.id, p.name, M.unverified,
       p.source.type === 'hf' ? M.source_hf : p.source.type === 'file' ? M.source_file : M.source_endpoint, `${USER_PREFIX}${p.id}`,
-      () => { if (confirm(fill(M.remove_confirm, { name: p.name }))) void removeUserModel(p.id).then(renderList); }));
-    const presets = presetIds().map((id) => { const pr = getPreset(id)!; const li = modelItem(id, pr.profile.name, M.bundled, formatBytes(pr.file.size), `preset:${id}`); items.push(li); return [id, li] as const; });
-    list.replaceChildren(...items);
+      () => { if (confirm(fill(M.remove_confirm, { name: p.name }))) void removeUserModel(p.id).then(renderList); })));
+    const presets = presetIds().map((id) => { const pr = getPreset(id)!; return [id, modelItem(id, pr.profile.name, M.bundled, formatBytes(pr.file.size), `preset:${id}`)] as const; });
+    list.replaceChildren(...presets.map(([, li]) => li));
+    files.replaceChildren(...presetIds().map((id) => { const pr = getPreset(id)!; return h('li', {}, fill(copy.how.preset_file, { name: pr.profile.name, path: [pr.file.repo, pr.file.file].join('/') }), ' · ', h('code', {}, pr.file.sha256)); }));
     // a downloaded preset can be deleted from this browser on its own (A25)
     for (const [id, li] of presets) {
       void isPresetCached(id).then((cached) => {
         if (!cached || disposed) return;
         const actions = li.querySelector('.model-actions')!;
-        const del = button(M.delete_download, () => {
+        const del = button(BT.delete_download, () => {
           if (!confirm(`${copy.states.confirm_destructive.title}\n${copy.states.confirm_destructive.body}`)) return;
           void deletePresetDownload(id).then(() => { del.remove(); mark.remove(); });
-        });
+        }, { class: 'danger' });
         const mark = h('span', { class: 'badge', 'data-testid': 'downloaded' }, M.downloaded);
         li.querySelector('[data-testid=badge]')!.after(mark);
         actions.append(del);
       });
     }
-    emptyNote.hidden = mine.length > 0;
-    if (root.dataset.state !== 'error') setState(mine.length ? 'list' : 'empty');
+    emptyNote.hidden = mine.length > 0 || addPanel.open;
+    mineList.hidden = mine.length === 0;
+    if (root.dataset.state !== 'error' && root.dataset.state !== 'downloading') setState(mine.length ? 'list' : 'empty');
   }
 
-  const emptyNote = h('p', { class: 'muted', 'data-testid': 'empty' }, M.empty);
+  // the empty state (PERSONALITY §6): no models of your own yet
+  const emptyNote = h('div', { class: 'card empty-state', 'data-testid': 'empty' }, h('h3', {}, copy.states.empty.title), h('p', {}, copy.states.empty.body));
+  const mineList = h('ul', { class: 'model-list', 'data-testid': 'my-models' });
+  const files = h('ul', { class: 'ratings-list' });
   const addSet = h('fieldset', { class: 'plain' }, hfForm, fileRow, serverForm) as HTMLFieldSetElement;
+  const addPanel = h('details', { class: 'add-panel' },
+    h('summary', { class: 'button primary' }, BT.add_model),
+    h('div', { class: 'card add' }, h('p', {}, M.add_body), addSet, progress, error, saved)) as HTMLDetailsElement;
+  addPanel.addEventListener('toggle', () => { emptyNote.hidden = listUserModels().length > 0 || addPanel.open; });
   root.append(
     h('h1', {}, M.title),
-    h('div', { class: 'card add' }, h('h2', {}, M.add_title), h('p', {}, M.add_body), addSet, progress, error, saved),
+    addPanel,
     reviewBox,
-    h('h2', {}, M.list_title), emptyNote, list,
+    h('div', { 'data-testid': 'model-list' }, h('h2', {}, M.list_title), emptyNote, mineList, h('h2', {}, M.bundled_title), list),
+    h('details', { class: 'how', 'data-how': '' }, h('summary', {}, copy.how.title), files),
   );
   renderList();
   return { el: root, dispose() { disposed = true; } };

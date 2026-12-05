@@ -6,7 +6,7 @@ import { test, expect, type Browser, type Page } from '@playwright/test';
 import { chromium } from 'playwright';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { startServer, routeModels, tapMove, plies, DEFAULT_MODEL } from './ui';
+import { startServer, routeModels, tapMove, plies, DEFAULT_MODEL, openAddModel, openDetails } from './ui';
 import type { Served } from '../../tools/harness';
 
 let browser: Browser; let server: Served;
@@ -67,6 +67,7 @@ async function smallTournament(page: Page, seed: string) {
   for (const box of await page.locator('input[name=player]').all()) await box.uncheck();
   for (const p of ['ladder:L0', 'ladder:L1']) await page.locator(`input[name=player][value="${p}"]`).check();
   await page.locator('#max-plies').fill('20');
+  await openDetails(page, 'more-settings');
   await page.locator('#seed').fill(seed);
   await page.getByRole('button', { name: 'Start tournament' }).click();
   await expect(page.getByTestId('arena-status')).toHaveAttribute('data-state', 'done', { timeout: 120_000 });
@@ -94,6 +95,7 @@ test('A25 removing one game, one benchmark run or one model removes only that on
   await smallTournament(page, '1');
   await smallTournament(page, '2');
   await page.goto(`${server.url}#/models`);
+  await openAddModel(page);
   await page.getByLabel('Model file on this device').setInputFiles(SMOL_PATH);
   await expect(page.getByTestId('review')).toBeVisible({ timeout: 180_000 });
   await page.getByLabel('Name').fill('Mine from disk');
@@ -120,6 +122,7 @@ test('A25 removing one game, one benchmark run or one model removes only that on
 
   // your own model: its file goes, the downloaded preset stays
   await page.goto(`${server.url}#/models`);
+  await openAddModel(page);
   await page.getByTestId('model-list').locator('li', { hasText: 'Mine from disk' }).getByRole('button', { name: 'Remove' }).click();
   await expect(page.getByTestId('model-list').locator('li', { hasText: 'Mine from disk' })).toHaveCount(0);
   let s = await stores(page);
@@ -147,6 +150,7 @@ test('A25 "Clear all data" keeps downloaded models when asked, empties everythin
   await playAndResign(page);
   await smallTournament(page, '3');
   await page.goto(`${server.url}#/models`);
+  await openAddModel(page);
   await page.getByLabel('Model file on this device').setInputFiles(SMOL_PATH);
   await expect(page.getByTestId('review')).toBeVisible({ timeout: 180_000 });
   await page.getByRole('button', { name: 'Save model' }).click();

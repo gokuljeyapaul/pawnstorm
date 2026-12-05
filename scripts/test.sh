@@ -10,6 +10,7 @@ export PAWNSTORM_JUNIT_DIR="$J"
 python3 scripts/plan_lint.py --self-test
 python3 scripts/plan_lint.py
 python3 scripts/verify_evidence.py --self-test
+.cache/py/bin/python -m pytest -q tests/copy --junitxml="$J/copy.xml"
 npm run -s typecheck
 npm run -s lint
 npx vitest run --project fast --reporter=default --reporter=junit --outputFile.junit="$J/host.xml"

@@ -1,0 +1,13 @@
+{
+  "cell": "models-empty-desktop-dark",
+  "screen": "models",
+  "path": "/models",
+  "state": "empty",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "scheme": "dark",
+  "profile": "full",
+  "violations": []
+}
