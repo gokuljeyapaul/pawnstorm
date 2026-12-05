@@ -3,6 +3,7 @@ import './app/style.css';
 import { ensureIsolation } from './app/isolation';
 import { gameView } from './app/game-view';
 import { modelsView } from './app/models-view';
+import { arenaView, leaderboardView } from './app/arena-view';
 import { h } from './app/dom';
 import { DEFAULT_COACH, DEFAULT_OPPONENT } from './players/preset';
 
@@ -19,6 +20,7 @@ function homeView(): HTMLElement {
       h('div', { class: 'card' }, h('p', {}, copy.home.play_body), play),
       h('div', { class: 'card' }, h('p', {}, copy.home.guided_body), h('a', { class: 'button', href: `#/coach?opponent=${DEFAULT_OPPONENT}&coach=${DEFAULT_COACH}` }, copy.home.guided)),
       h('div', { class: 'card' }, h('p', {}, copy.home.watch_body), watch),
+      h('div', { class: 'card' }, h('p', {}, copy.home.arena_body), h('a', { class: 'button', href: '#/arena' }, copy.home.arena)),
       h('div', { class: 'card' }, h('p', {}, copy.home.models_body), h('a', { class: 'button', href: '#/models' }, copy.home.models))));
 }
 
@@ -32,6 +34,11 @@ function route() {
   if (path === '/play' || path === '/watch' || path === '/coach') {
     const v = gameView(path === '/play' ? 'play' : path === '/coach' ? 'guided' : 'watch', params);
     current = v;
+    app.append(header, v.el);
+  } else if (path === '/arena' || path === '/leaderboard') {
+    const v = path === '/arena' ? arenaView() : leaderboardView();
+    current = v;
+    header.append(h('a', { href: path === '/arena' ? '#/leaderboard' : '#/arena' }, path === '/arena' ? copy.nav.leaderboard : copy.nav.arena));
     app.append(header, v.el);
   } else if (path === '/models') {
     const v = modelsView();

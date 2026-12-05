@@ -10,6 +10,9 @@ import { makeLadderPlayer } from '../src/players/ladder-player';
 import type { LadderLevel } from '../src/players/ladder';
 import { loadLimits } from '../src/config/limits';
 import { illegalStats } from './bench_stats';
+import { runTournament, type TournamentResult, type TournamentSettings } from '../src/bench/tournament';
+import { parsePuzzles, runPuzzles, type PuzzleResult } from '../src/bench/puzzles';
+import { summaryText } from '../src/bench/export';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const read = <T>(rel: string) => JSON.parse(readFileSync(path.join(ROOT, rel), 'utf8')) as T;
@@ -20,6 +23,8 @@ const limits = loadLimits(read('config/limits.json'));
 const USAGE = `pawnstorm arena — play games headlessly (real models in headless Chromium)
 
 Usage: npm run arena -- --white <seat> --black <seat> [options]
+       npm run arena -- --tournament --players <seat,seat,...> [--games-per-pair <even n>] [options]
+       npm run arena -- --puzzles --player <seat> [--set ci|all] [options]
 
 Seats:
   preset:<id>      a pinned preset model (${manifest.map((m) => m.id).join(', ')})
@@ -35,6 +40,11 @@ Options:
   --threads <n>        inference threads (default: all cores when cross-origin isolated)
   --temperature <t>    override the profile temperature (default: profile, 0)
   --json <file>        write the game records (with every model attempt) as JSON
+                       (--tournament / --puzzles: the whole result, as the app stores it)
+
+Tournament and puzzles (D10): a round-robin with colours swapped over the opening suite, or the
+fixed Lichess puzzle subset; prints the same plain-text summary the app exports. The illegal-move
+policy is benchmark (forfeit) unless --policy says otherwise.
   --quiet              print only results, not per-move progress
   --help               show this help
 
@@ -61,6 +71,7 @@ function checkSeat(s: string | undefined, label: string): string {
 
 async function main() {
   if (has('--help') || has('-h')) { process.stdout.write(USAGE); return; }
+  if (has('--tournament') || has('--puzzles')) return bench();
   const white = checkSeat(arg('--white'), 'white');
   const black = checkSeat(arg('--black'), 'black');
   const games = Number(arg('--games') ?? 2);
@@ -131,6 +142,49 @@ async function main() {
     console.log(`Illegal moves: ${parts.reduce((n, p) => n + Number(p.split(': ')[1].split(' ')[0]), 0)}${parts.length ? ' — ' + parts.join('; ') : ''}`);
   });
   console.log(`\nTotal illegal moves: ${totalIllegal}`);
+}
+
+async function bench() {
+  const seats = has('--tournament') ? (arg('--players') ?? '').split(',').filter(Boolean) : [arg('--player') ?? ''];
+  seats.forEach((x, i) => checkSeat(x, `player ${i + 1}`));
+  const mode = (arg('--mode') ?? 'listed') as MoveMode;
+  const policy = (arg('--policy') ?? 'benchmark') as IllegalPolicy;
+  const seed = Number(arg('--seed') ?? 1);
+  const threads = arg('--threads') ? Number(arg('--threads')) : undefined;
+  const quiet = has('--quiet');
+  let result: TournamentResult | PuzzleResult;
+  if (has('--tournament')) {
+    const s: TournamentSettings = { players: seats, gamesPerPair: Number(arg('--games-per-pair') ?? 2), openings, openingStart: Number(arg('--opening-start') ?? 0), seed, maxPlies: Number(arg('--max-plies') ?? limits.maxPlies), mode, policy };
+    if (seats.length < 2) fail('--tournament needs at least two --players');
+    if (s.gamesPerPair % 2) fail('--games-per-pair must be even (colours are swapped)');
+    if (seats.every((x) => x.startsWith('ladder:'))) {
+      result = await runTournament(s, { makePlayer: async (spec, sd) => makeLadderPlayer(spec.slice(7) as LadderLevel, sd), onGame: (r) => { if (!quiet) console.error(`game ${r.games.length}: ${r.games.at(-1)!.white} vs ${r.games.at(-1)!.black} ${r.games.at(-1)!.result}`); } });
+    } else result = await inBrowser<TournamentResult>('tournament', { ...s, threads }, quiet);
+  } else {
+    const set = (arg('--set') ?? 'ci') as 'ci' | 'all';
+    const text = readFileSync(path.join(ROOT, 'fixtures/puzzles.jsonl'), 'utf8');
+    if (seats[0].startsWith('ladder:')) {
+      const list = parsePuzzles(text).filter((p) => set === 'all' || p.ci);
+      result = await runPuzzles(set, list, seats[0], async (sd) => makeLadderPlayer(seats[0].slice(7) as LadderLevel, sd), { seed, mode: 'bot' });
+    } else result = await inBrowser<PuzzleResult>('puzzles', { player: seats[0], set, jsonl: text, threads, seed, mode: has('--mode') ? mode : undefined }, quiet);
+  }
+  const out = arg('--json');
+  if (out) writeFileSync(out, JSON.stringify(result, null, 1));
+  process.stdout.write(summaryText(result));
+}
+
+async function inBrowser<T>(fn: string, a: unknown, quiet: boolean): Promise<T> {
+  for (const m of manifest) if (JSON.stringify(a).includes(`preset:${m.id}`) && !existsSync(path.join(ROOT, '.cache/models', m.file))) fail(`model ${m.id} is not cached in .cache/models/ — run: bash scripts/setup.sh`, 3);
+  if (!existsSync(path.join(ROOT, 'dist-test/arena.html'))) execFileSync('npx', ['vite', 'build', '--mode', 'test', '--outDir', 'dist-test', '--emptyOutDir', '--logLevel', 'error'], { cwd: ROOT, stdio: 'inherit' });
+  const { chromium } = await import('playwright');
+  const { serve, openArena } = await import('./harness');
+  const server = await serve({ root: 'dist-test', headers: 'coop-coep' });
+  const browser = await chromium.launch();
+  try {
+    const page = await openArena(browser, server.url, (l) => { if (!quiet || !l.includes(' ply ')) console.error(l); });
+    if (!page) fail('the arena page did not start (is dist-test/ a test build?)', 4);
+    return await page.evaluate(([f, x]) => (window as unknown as { __pawnstorm: Record<string, (y: unknown) => Promise<unknown>> }).__pawnstorm[f](x), [fn, a] as const) as T;
+  } finally { await browser.close(); await server.close(); }
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });

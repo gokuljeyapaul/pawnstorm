@@ -1,0 +1,46 @@
+{
+ "source": "https://huggingface.co/datasets/Lichess/chess-puzzles",
+ "publisher": "Lichess (lichess.org open database, puzzles)",
+ "license": "CC0-1.0",
+ "revision": "461725966ea46898ec6481372a6326de3281bfbd",
+ "file": "data/train-00000-of-00003.parquet",
+ "file_sha256": "5352e3bff4d6163851c07a0cc922b1ff72875cc6f75d994bdfc3272a37ca9e87",
+ "dataset_last_modified": "2026-10-07",
+ "selected_by": "tools/gen_puzzles.py",
+ "seed": "pawnstorm-puzzles-1",
+ "filter": "rating deviation <= 90, popularity >= 80, plays >= 1000",
+ "themes": [
+  "mateIn1",
+  "mateIn2",
+  "hangingPiece",
+  "fork",
+  "pin",
+  "skewer",
+  "discoveredAttack",
+  "backRankMate",
+  "promotion",
+  "trappedPiece"
+ ],
+ "bands": [
+  [
+   600,
+   1000
+  ],
+  [
+   1000,
+   1400
+  ],
+  [
+   1400,
+   1800
+  ],
+  [
+   1800,
+   2200
+  ]
+ ],
+ "per_theme_per_band": 8,
+ "count": 320,
+ "ci_count": 20,
+ "puzzle_url": "https://lichess.org/training/<id>"
+}

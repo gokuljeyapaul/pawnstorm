@@ -3,8 +3,8 @@
 ## Current status
 
 - **Phase:** `BUILDING`. Builder: Claude in a Claude Code cloud session (`docs/runners/claude-cloud.md`); Hermes remains an alternative runner.
-- **Current slice:** S3: guided games with a verified coach.
-- **Next required action:** merge S3 when `ci / verify` is green, verify `main` (ci, plus the Pages deploy and live smoke), then start S4 (#6). The owner's answer in #13 (constrained vs listed mode for the default) may switch the default opponent back to `ladder:L1`.
+- **Current slice:** S4: arena, tournaments, puzzles and the leaderboard.
+- **Next required action:** merge S4 when `ci / verify` is green, verify `main` (ci, plus the Pages deploy and live smoke), then start S5 (#7). The owner settled #13 (2026-12-05): the default opponent stays LFM2.5-230M-Chess in constrained mode.
 
 ## Slice overview
 
@@ -14,15 +14,29 @@
 | S0b | A 230M-parameter chess-trained SLM (LFM2.5-230M-Chess) plays real chess in the browser: 95% vs L0, 90% vs L1, ladder rating 566 (95% CI 388–743); it is the measured default opponent | MERGED | [#14](https://github.com/gokuljeyapaul/pawnstorm/pull/14), `3559ac5` | `docs/evidence/S0b/` |
 | S1 | In the browser (phone or laptop), watch two SLMs play with their reasons shown, or play the default model by tap, drag or typing. It runs multi-threaded from a static host and is live on GitHub Pages | MERGED | [#15](https://github.com/gokuljeyapaul/pawnstorm/pull/15), `01373fe` | `docs/evidence/S1/` |
 | S2 | Add your own model from a Hugging Face link, a file on this device, or a model server on your own machine or network (anything else is refused); it is checked, saved, labelled unverified, and can take any seat | MERGED | [#16](https://github.com/gokuljeyapaul/pawnstorm/pull/16), `02d8344` | `docs/evidence/S2/` |
-| S3 | Guided games: ask for a hint at level 1, 2 or 3 and get flagged when you blunder. Every coach hint is checked against the board before it is shown, otherwise the board-rules hint appears. The default coach was chosen by measurement: no SLM beat the board rules, so `rules` ships and SLM coaches are experimental | READY_FOR_MERGE | see PR (closes #5) | `docs/evidence/S3/` |
-| S4 | see plan | NOT_STARTED | - | - |
+| S3 | Guided games: ask for a hint at level 1, 2 or 3 and get flagged when you blunder. Every coach hint is checked against the board before it is shown, otherwise the board-rules hint appears. The default coach was chosen by measurement: no SLM beat the board rules, so `rules` ships and SLM coaches are experimental | MERGED | [#17](https://github.com/gokuljeyapaul/pawnstorm/pull/17), `396ff9b` | `docs/evidence/S3/` |
+| S4 | The Arena: run a round-robin tournament of models and bots from the browser with live standings, ladder-anchored ratings, illegal-move rates and speed; run a model on 320 Lichess puzzles with accuracy per theme; every result is fingerprinted, reproducible and kept on a leaderboard with filters and PGN, JSON and text export | READY_FOR_MERGE | see PR (closes #6) | `docs/evidence/S4/` |
 | S5 | see plan | NOT_STARTED | - | - |
 | S6 | see plan | NOT_STARTED | - | - |
 | S7 | see plan | NOT_STARTED | - | - |
 
+## S4: arena, tournaments, puzzles and the leaderboard
+
+- **Branch:** `feature/pawnstorm/S4-arena` (closes #6).
+- **Acceptance:** statuses in `docs/evidence/S4/summary.json`. A19 (Vitest against an independent numpy Bradley–Terry reference), A20 and A21 (Vitest plus the real pinned model), A22 (real Chromium), A23 (Stockfish on the building host); A08–A10, A30, A12–A18 and A33 re-run.
+- **App:**
+  - `#/arena`: pick models and bots, games per pairing, max plies, seed and move mode; live standings, ratings (shown from 40 games against 2 or more opponents), illegal replies per turn and ms per move. The same screen runs a model on the CI puzzle subset (20) or the full set (320), with first-move and full-line accuracy per theme.
+  - `#/leaderboard`: every stored result (IndexedDB, on this device only), filtered by kind, move mode and player; export PGN, JSON or a plain-text summary.
+  - Every result carries a fingerprint (sha256 of settings and games, timings excluded); re-running with the same model files, settings and seed reproduces it.
+  - CLI: `npm run arena -- --tournament --players a,b,c --games-per-pair N` and `npm run arena -- --puzzles --player X --set ci|all`.
+- **Bench (`docs/evidence/S4/arena_bench.md`):** 120-game tournament (L0, L1, L2, LFM2.5-230M-Chess, SmolLM2-360M, Qwen2.5-0.5B): L2 and LFM 36/40 each, L1 20, L0 19, Qwen2.5 9 (18 forfeits), SmolLM2 0 (40 forfeits). Puzzles first move / full line: LFM 10.0% / 2.8%, chat SLMs 2.5–7.5% / 0–0.9%, L1 20.3%, L2 53.1%, L3 82.8%. Stockfish depth 12: LFM 73.9 average centipawn loss, 7.2% blunders.
+- **Fixed by the bench:** a group of players that won every game against the rest (here L2 and LFM) now has no finite rating instead of an artifact (RED in `red.log`).
+- **Limitations:** see `milestone-status.json`.
+- **Owner-visual:** O05 is `docs/evidence/S4/owner/` (arena standings, puzzle report and leaderboard, phone and desktop, light and dark) and `docs/evidence/S4/owner/bench-tournament-summary.txt`.
+
 ## S3: guided games with a verified coach
 
-- **Branch:** `feature/pawnstorm/S3-guided-coach` (closes #5).
+- **Branch:** `feature/pawnstorm/S3-guided-coach` (closes #5, merged in #17).
 - **Acceptance:** statuses in `docs/evidence/S3/summary.json`. A16 (Vitest against an independent python-chess oracle), A17 (real Chromium, real models) and A18 (coach selection bench); A08, A09, A10, A30, A12–A15 and A33 re-run.
 - **App:**
   - `#/coach?opponent=…&coach=rules|preset:…|user:…` (home card "Get coached"; "Coach me" on the Models screen).

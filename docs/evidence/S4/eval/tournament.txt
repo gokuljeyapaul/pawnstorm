@@ -1,0 +1,36 @@
+pawnstorm tournament, 2026-12-05T03:17:51.479Z
+Players: ladder:L0, ladder:L1, ladder:L2, preset:lfm2.5-230m-chess, preset:smollm2-360m, preset:qwen2.5-0.5b
+120 games of 120: 8 per pairing with colours swapped, openings from #1 of the suite, max 200 plies, move mode listed, illegal-move policy benchmark, seed 2026
+Fingerprint: 68f113b42e04d445ee0bae7ed359e7f4bc6956ca48a38c02e770bc10108c9976
+
+Standings
+  player                    points  won  drawn  lost  games
+  ladder:L2                 36      34   4      2     40
+  preset:lfm2.5-230m-chess  36      34   4      2     40
+  ladder:L1                 20      16   8      16    40
+  ladder:L0                 19      16   6      18    40
+  preset:qwen2.5-0.5b       9       8    2      30    40
+  preset:smollm2-360m       0       0    0      40    40
+
+Ratings (Bradley–Terry, 95% interval; ladder-anchored: relative to ladder:L0 = 0, on this app's ladder only)
+  ladder:L0                 0 (0 to 0)
+  ladder:L1                 39 (-190 to 268)
+  ladder:L2                 no finite rating: won every game against ladder:L0's group: unbounded above it
+  preset:lfm2.5-230m-chess  no finite rating: won every game against ladder:L0's group: unbounded above it
+  preset:qwen2.5-0.5b       -452 (-819 to -85)
+  preset:smollm2-360m       no finite rating: lost every game: below the ladder, unbounded
+
+Illegal or unparseable replies and speed
+  ladder:L0                 0/1134 turns (0%), 0 forfeits
+  ladder:L1                 0/1303 turns (0%), 0 forfeits
+  ladder:L2                 0/620 turns (0%), 0 forfeits
+  preset:lfm2.5-230m-chess  0/769 turns (0%), 0 forfeits, 532 ms per move
+  preset:qwen2.5-0.5b       49/738 turns (7%), 18 forfeits, 5071 ms per move
+  preset:smollm2-360m       63/96 turns (66%), 40 forfeits, 4539 ms per move
+
+Models
+  model:lfm2.5-230m-chess: model_id lfm2.5-230m-chess, sha256 d9951f640ea38f1c52a2969f6cdfe1d8dc436065fb7cb4279e9e45a84100c57b, quant Q5_K_M, runtime wllama, runtime_version 4.0.0, threads 4, temperature 0, top_p 1, seed 2026111500, max_tokens 1, move_mode constrained, prompt_profile chess-tokens-v2
+  model:smollm2-360m: model_id smollm2-360m, sha256 c3608933eb6e5763b87f769bda40c204dc158333668c7af214644fe39da58627, quant Q4_0, runtime wllama, runtime_version 4.0.0, threads 4, temperature 0, top_p 1, seed 1, max_tokens 48, move_mode listed, prompt_profile v2
+  model:qwen2.5-0.5b: model_id qwen2.5-0.5b, sha256 7671c0c304e6ce5a7fc577bcb12aba01e2c155cc2efd29b2213c95b18edaf6ed, quant Q4_0, runtime wllama, runtime_version 4.0.0, threads 4, temperature 0, top_p 1, seed 1, max_tokens 48, move_mode listed, prompt_profile v2
+
+App 0.1.0, device 4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true
