@@ -58,7 +58,11 @@ label.check { display: flex; align-items: center; gap: calc(var(--space) * 2); m
 .notice.error, .notice.blunder { background: var(--danger-soft); }
 .status { font-weight: 600; margin: 0 0 calc(var(--space) * 3); }
 .badge { display: inline-flex; align-items: center; font-size: var(--text-12); font-weight: 700; padding: 0 calc(var(--space) * 2); border-radius: 999px; background: var(--surface-2); color: var(--text); }
-.badge.unverified { background: var(--accent-soft); }
+.badge.unverified, .badge.experimental { background: var(--accent-soft); }
+.model-head .size { white-space: nowrap; }
+@media (max-width: 479px) { [data-testid=bundled-models] .model-head .size { display: none; } }
+.field-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 calc(var(--space) * 4); }
+.check-text { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space) calc(var(--space) * 2); }
 details > summary { cursor: pointer; display: flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--accent); }
 details.how { margin: 0 0 calc(var(--space) * 4); }
 details.how > summary { font-size: var(--text-14); }

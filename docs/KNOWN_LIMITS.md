@@ -6,7 +6,7 @@ What pawnstorm does not do, or does only partly, with the measured numbers behin
 
 - **The default opponent is `lfm2.5-230m-chess`** (LFM2.5-230M-Chess, 230M parameters, 172 MB). It was chosen by measurement: it scored 97.5% in 40 games against the L0 ladder bot and 90.0% in 10 against L1 ([model selection](evidence/S1/model_selection.md)).
   - It always chooses among legal-move tokens (`constrained` mode), while the plan's ship rule names `listed` mode. The owner accepted this deviation (issue #13). Reverting to `ladder:L1` is one line in `config/models.json`.
-- **The general chat models are much weaker.** In the 120-game tournament, Qwen2.5-0.5B scored 9 of 40 points, with 6.6% illegal replies per turn and 18 forfeits. SmolLM2-360M scored 0 of 40, with 65.6% illegal replies per turn, and forfeited every game ([arena bench](evidence/S4/arena_bench.md)). They stay selectable as "experimental".
+- **The general chat models are much weaker.** In the 120-game tournament, Qwen2.5-0.5B scored 9 of 40 points, with 6.6% illegal replies per turn and 18 forfeits. SmolLM2-360M scored 0 of 40, with 65.6% illegal replies per turn, and forfeited every game ([arena bench](evidence/S4/arena_bench.md)). They stay selectable, and the app labels them "Experimental" with a one-line warning on the Models and Arena screens. The chess-trained model is labelled "Plays chess".
 - **No small model matches the L2 bot on puzzles.** On 320 Lichess puzzles, LFM2.5-230M-Chess finds the first move 10.0% of the time, against 53.1% for the L2 bot. The chat models score 2.5–7.5% ([arena bench](evidence/S4/arena_bench.md)).
 - **Illegal moves are counted and published, never hidden.**
   - A model that gives no legal move after two retries forfeits under the benchmark policy.

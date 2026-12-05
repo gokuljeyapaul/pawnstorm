@@ -15,19 +15,19 @@ const profiles = (JSON.parse(readFileSync('config/models.json', 'utf8')) as { pr
 const chat = profiles.filter((p) => p.protocol !== 'chess-tokens').map((p) => p.id);
 const chess = profiles.filter((p) => p.protocol === 'chess-tokens').map((p) => p.id);
 
-test('chat models are labelled Experimental on the Models screen, the chess-trained model is not', async () => {
+test('A05 ship rule in the app: chat models are labelled Experimental on the Models screen, the chess-trained model is not', async () => {
   expect(chat.length).toBeGreaterThan(0);
   expect(chess.length).toBeGreaterThan(0);
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   await page.goto(`${server.url}#/models`);
   const list = page.getByTestId('bundled-models');
-  for (const id of chat) await expect(list.locator(`li[data-model-id="${id}"] [data-testid=kind]`), id).toHaveText('Experimental');
-  for (const id of chess) await expect(list.locator(`li[data-model-id="${id}"] [data-testid=kind]`), id).toHaveText('Plays chess');
+  for (const id of chat) await expect(list.locator(`li[data-model-id="${id}"] [data-testid=badge]`), id).toHaveText('Experimental');
+  for (const id of chess) await expect(list.locator(`li[data-model-id="${id}"] [data-testid=badge]`), id).toHaveText('Plays chess');
   await expect(page.getByTestId('model-note')).toContainText(/illegal/i);
   await page.close();
 });
 
-test('the Arena marks chat models as experimental and says why', async () => {
+test('A05 ship rule in the app: the Arena marks chat models as experimental and says why', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   await page.goto(`${server.url}#/arena`);
   for (const id of chat) await expect(page.locator(`label[for="p-preset:${id}"]`), id).toContainText('Experimental');
