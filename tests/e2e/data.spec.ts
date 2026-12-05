@@ -53,6 +53,7 @@ async function stores(page: Page) {
 const modelFiles = (s: Awaited<ReturnType<typeof stores>>) => Object.entries(s.caches).filter(([k]) => /model/i.test(k)).reduce((a, [, n]) => a + n, 0);
 
 async function playAndResign(page: Page) {
+  await page.goto(`${server.url}#/`); // via home: opening the same game link again would not start a new game
   await page.goto(`${server.url}#/play?opponent=${P}`);
   await humanTurn(page);
   await tapMove(page, 'e2', 'e4');

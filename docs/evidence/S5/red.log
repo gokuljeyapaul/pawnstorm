@@ -1,0 +1,175 @@
+# RED — 2026-12-05T09:36:42Z — 5dc0871 (+ working tree): S5 behavioural tests before the implementation
+$ npx vitest run --project fast tests/unit/audit.test.ts
+
+ RUN  v5.1.2 /home/user/pawnstorm
+
+ ❯ |fast| tests/unit/audit.test.ts (8 tests | 2 failed) 35ms
+   ❯ A26 production build audit (6)
+     × has a strict Content-Security-Policy: self by default, no eval, no plugins, no framing 5ms
+     × connect-src allows only this site, the Hugging Face download hosts and local model servers (D4, D16) 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |fast| tests/unit/audit.test.ts > A26 production build audit > has a strict Content-Security-Policy: self by default, no eval, no plugins, no framing
+AssertionError: expected undefined to deeply equal [ '\'self\'' ]
+
+- Expected:
+[
+  "'self'",
+]
+
++ Received:
+undefined
+
+ ❯ tests/unit/audit.test.ts:41:34
+     39|   it('has a strict Content-Security-Policy: self by default, no eval, …
+     40|     const p = csp();
+     41|     expect(p.get('default-src')).toEqual(["'self'"]);
+       |                                  ^
+     42|     expect(p.get('object-src')).toEqual(["'none'"]);
+     43|     expect(p.get('base-uri')).toEqual(["'self'"]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |fast| tests/unit/audit.test.ts > A26 production build audit > connect-src allows only this site, the Hugging Face download hosts and local model servers (D4, D16)
+AssertionError: expected [] to include '\'self\''
+ ❯ tests/unit/audit.test.ts:54:21
+     52|   it('connect-src allows only this site, the Hugging Face download hos…
+     53|     const connect = csp().get('connect-src') ?? [];
+     54|     expect(connect).toContain("'self'");
+       |                     ^
+     55|     expect(connect).toContain('https://huggingface.co');
+     56|     const remote = connect.filter((s) => /^(https|wss):/.test(s) || s …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed (8)
+   Start at  09:36:42
+   Duration  180ms (tests 60%, import 22%, transform 11%, worker 7%)
+
+exit_code=1
+
+$ npx playwright test tests/e2e/offline.spec.ts tests/e2e/data.spec.ts tests/e2e/static.spec.ts --trace off
+
+Running 4 tests using 1 worker
+
+  ✘  1 [chromium] › tests/e2e/data.spec.ts:85:1 › A25 removing one game, one benchmark run or one model removes only that one (4.2m)
+  ✘  2 [chromium] › tests/e2e/data.spec.ts:139:1 › A25 "Clear all data" keeps downloaded models when asked, empties everything otherwise, and the next load is a fresh install (15.0m)
+  ✘  3 [chromium] › tests/e2e/offline.spec.ts:25:1 › A24 offline: after one visit, play, watch, guided and arena work with the network blocked, and no request leaves the browser (9.8s)
+  ✓  4 [chromium] › tests/e2e/static.spec.ts:18:1 › A29 the production build on a plain static server: watch, play, guided and a tournament; every request goes to the site or Hugging Face (30.2s)
+
+
+  1) [chromium] › tests/e2e/data.spec.ts:85:1 › A25 removing one game, one benchmark run or one model removes only that one 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  getByTestId('status')
+    Expected: "human"
+    Received: "over"
+    Timeout:  240000ms
+
+    Call log:
+      - Expect "toHaveAttribute" getByTestId('status') with timeout 240000ms
+      - waiting for getByTestId('status')
+        481 × locator resolved to <p class="status" data-turn="over" aria-live="polite" data-testid="status"></p>
+            - unexpected value "over"
+
+
+      18 | const SMOL_PATH = path.join('.cache/models', manifest.models.find((m) => m.id === 'smollm2-360m')!.file);
+      19 | const P = `preset:${DEFAULT_MODEL}`;
+    > 20 | const humanTurn = (page: Page) => expect(page.getByTestId('status')).toHaveAttribute('data-turn', 'human', { timeout: 240_000 });
+         |                                                                      ^
+      21 |
+      22 | /** What this site has stored, read from inside the page. */
+      23 | async function stores(page: Page) {
+        at humanTurn (/home/user/pawnstorm/tests/e2e/data.spec.ts:20:70)
+        at playAndResign (/home/user/pawnstorm/tests/e2e/data.spec.ts:57:9)
+        at /home/user/pawnstorm/tests/e2e/data.spec.ts:92:3
+
+    Error Context: test-results/data-A25-removing-one-game-ab389-model-removes-only-that-one-chromium/error-context.md
+
+    Error Context: test-results/data-A25-removing-one-game-ab389-model-removes-only-that-one-chromium/error-context.md
+
+  2) [chromium] › tests/e2e/data.spec.ts:139:1 › A25 "Clear all data" keeps downloaded models when asked, empties everything otherwise, and the next load is a fresh install 
+
+    Test timeout of 900000ms exceeded.
+
+    Error: locator.click: Target page, context or browser has been closed
+    Call log:
+      - waiting for getByText('Settings')
+
+
+      73 | async function clearAll(page: Page, keepModels: boolean) {
+      74 |   await page.goto(server.url);
+    > 75 |   await page.getByText('Settings').click();
+         |                                    ^
+      76 |   const keep = page.getByLabel('Keep downloaded models');
+      77 |   if (keepModels) await keep.check(); else await keep.uncheck();
+      78 |   let message = '';
+        at clearAll (/home/user/pawnstorm/tests/e2e/data.spec.ts:75:36)
+        at /home/user/pawnstorm/tests/e2e/data.spec.ts:156:15
+
+    Error Context: test-results/data-A25-Clear-all-data-ke-a9ac4-ext-load-is-a-fresh-install-chromium/error-context.md
+
+    Error Context: test-results/data-A25-Clear-all-data-ke-a9ac4-ext-load-is-a-fresh-install-chromium/error-context.md
+
+  3) [chromium] › tests/e2e/offline.spec.ts:25:1 › A24 offline: after one visit, play, watch, guided and arena work with the network blocked, and no request leaves the browser 
+
+    Error: page.goto: net::ERR_FAILED at http://127.0.0.1:36505/
+    Call log:
+      - navigating to "http://127.0.0.1:36505/", waiting until "load"
+
+
+      41 |
+      42 |   // a fresh load of the app with the network off: it says so, and every mode still works
+    > 43 |   await page.goto(server.url);
+         |              ^
+      44 |   await expect(page.getByTestId('offline')).toContainText("You're offline", { timeout: 30_000 });
+      45 |
+      46 |   await page.goto(`${server.url}#/play?opponent=${P}`);
+        at /home/user/pawnstorm/tests/e2e/offline.spec.ts:43:14
+
+    Error Context: test-results/offline-A24-offline-after--6d4ed--request-leaves-the-browser-chromium/error-context.md
+
+    Error Context: test-results/offline-A24-offline-after--6d4ed--request-leaves-the-browser-chromium/error-context.md
+
+  3 failed
+    [chromium] › tests/e2e/data.spec.ts:85:1 › A25 removing one game, one benchmark run or one model removes only that one 
+    [chromium] › tests/e2e/data.spec.ts:139:1 › A25 "Clear all data" keeps downloaded models when asked, empties everything otherwise, and the next load is a fresh install 
+    [chromium] › tests/e2e/offline.spec.ts:25:1 › A24 offline: after one visit, play, watch, guided and arena work with the network blocked, and no request leaves the browser 
+  1 passed (19.9m)
+exit_code=1
+
+# RED addendum — 2026-12-05T09:57:01Z: the first A25 test above failed on a test bug (a second game opened at the same link stays on the resigned game), not on missing behaviour. Fixed the test (go via home); re-run against the same pre-implementation build:
+$ npx playwright test tests/e2e/data.spec.ts -g "removing one" --trace off
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › tests/e2e/data.spec.ts:86:1 › A25 removing one game, one benchmark run or one model removes only that one (13.7s)
+
+
+  1) [chromium] › tests/e2e/data.spec.ts:86:1 › A25 removing one game, one benchmark run or one model removes only that one 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 4
+    Received: 2
+
+      102 |
+      103 |   const before = await stores(page);
+    > 104 |   expect(before.results).toBe(4); // two saved games, two tournaments
+          |                          ^
+      105 |   expect(before.opfs.length).toBe(1);
+      106 |   expect(modelFiles(before)).toBe(1);
+      107 |
+        at /home/user/pawnstorm/tests/e2e/data.spec.ts:104:26
+
+    Error Context: test-results/data-A25-removing-one-game-ab389-model-removes-only-that-one-chromium/error-context.md
+
+    Error Context: test-results/data-A25-removing-one-game-ab389-model-removes-only-that-one-chromium/error-context.md
+
+  1 failed
+    [chromium] › tests/e2e/data.spec.ts:86:1 › A25 removing one game, one benchmark run or one model removes only that one 
+exit_code=1
