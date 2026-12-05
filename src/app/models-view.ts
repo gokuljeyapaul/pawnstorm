@@ -6,7 +6,7 @@ import { parseGguf, formatBytes, type GgufMeta } from '../models/gguf';
 import { checkEndpoint, EndpointRuntime } from '../models/endpoint';
 import { validateProfile, type ModelProfile, type ProfileSource } from '../models/profile';
 import { PROMPT_PROFILE_VERSION } from '../players/prompt';
-import { presetIds, getPreset, limits, DEFAULT_OPPONENT } from '../players/preset';
+import { presetIds, getPreset, limits, DEFAULT_OPPONENT, isChessTrained } from '../players/preset';
 import { button, fill, h } from './dom';
 import { downloadHf, parseHfLink } from './hf';
 import { listUserModels, newId, removeUserModel, saveUserModel, sha256Hex, USER_PREFIX } from './user-models';
@@ -154,8 +154,8 @@ export function modelsView(): { el: HTMLElement; dispose(): void } {
     const li = h('li', { 'data-model-id': id },
       h('div', { class: 'model-head' },
         h('span', { class: 'model-name' }, name),
-        h('span', { class: `badge${badge === M.unverified ? ' unverified' : ''}`, 'data-testid': 'badge' }, badge),
-        h('span', { class: 'muted' }, detail)),
+        h('span', { class: `badge${badge === M.unverified ? ' unverified' : badge === M.experimental ? ' experimental' : ''}`, 'data-testid': 'badge' }, badge),
+        h('span', { class: 'muted size' }, detail)),
       h('div', { class: 'model-actions' },
         h('a', { class: 'button', href: `#/play?opponent=${encodeURIComponent(seat)}` }, BT.model_play),
         h('a', { class: 'button', href: `#/watch?white=${encodeURIComponent(seat)}&black=${encodeURIComponent(seat)}` }, BT.model_watch),
@@ -169,12 +169,12 @@ export function modelsView(): { el: HTMLElement; dispose(): void } {
     mineList.replaceChildren(...mine.map((p) => modelItem(p.id, p.name, M.unverified,
       p.source.type === 'hf' ? M.source_hf : p.source.type === 'file' ? M.source_file : M.source_endpoint, `${USER_PREFIX}${p.id}`,
       () => { if (confirm(fill(M.remove_confirm, { name: p.name }))) void removeUserModel(p.id).then(renderList); })));
-    const presets = presetIds().map((id) => { const pr = getPreset(id)!; return [id, modelItem(id, pr.profile.name, M.bundled, formatBytes(pr.file.size), `preset:${id}`)] as const; });
+    const presets = presetIds().map((id) => { const pr = getPreset(id)!; return [id, modelItem(id, pr.profile.name, isChessTrained(id) ? M.plays_chess : M.experimental, formatBytes(pr.file.size), `preset:${id}`)] as const; });
     list.replaceChildren(...presets.map(([, li]) => li));
     const notices: Record<string, string> = copy.how.model_notice;
     files.replaceChildren(...presetIds().map((id) => {
       const pr = getPreset(id)!;
-      return h('li', { 'data-model-id': id }, fill(copy.how.preset_file, { name: pr.profile.name, path: [pr.file.repo, pr.file.file].join('/') }), ' · ', h('code', {}, pr.file.sha256),
+      return h('li', { 'data-model-id': id }, fill(copy.how.preset_file, { name: pr.profile.name, path: [pr.file.repo, pr.file.file].join('/') }), ' · ', formatBytes(pr.file.size), ' · ', h('code', {}, pr.file.sha256),
         ' · ', fill(copy.how.license, { license: pr.file.license ?? '' }), notices[id] ? ` · ${notices[id]}` : '');
     }));
     // a downloaded preset can be deleted from this browser on its own (A25)
@@ -213,7 +213,7 @@ export function modelsView(): { el: HTMLElement; dispose(): void } {
     h('h1', {}, M.title),
     addPanel,
     reviewBox,
-    h('div', { 'data-testid': 'model-list' }, mineTitle, emptyNote, mineList, h('h2', {}, M.bundled_title), list),
+    h('div', { 'data-testid': 'model-list' }, mineTitle, emptyNote, mineList, h('h2', {}, M.bundled_title), h('p', { class: 'muted', 'data-testid': 'model-note' }, M.kind_note), list),
     h('details', { class: 'how', 'data-how': '', 'data-testid': 'model-files' }, h('summary', {}, copy.how.title), files),
   );
   renderList();

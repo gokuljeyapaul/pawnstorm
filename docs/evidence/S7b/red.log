@@ -1,0 +1,98 @@
+# S7b RED — 2026-12-05T19:29:31Z, tree e387d3a (main after the S7 closeout) + the new test only; dist built from that tree
+$ npx playwright test tests/e2e/model-labels.spec.ts --timeout 60000
+    expect(locator).toHaveText(expected) failed
+    Locator: getByTestId('bundled-models').locator('li[data-model-id="qwen2.5-0.5b"] [data-testid=kind]')
+    Expected: "Experimental"
+    Timeout: 5000ms
+    Error: element(s) not found
+    Call log:
+      - qwen2.5-0.5b getByTestId('bundled-models').locator('li[data-model-id="qwen2.5-0.5b"] [data-testid=kind]') with timeout 5000ms
+      - waiting for getByTestId('bundled-models').locator('li[data-model-id="qwen2.5-0.5b"] [data-testid=kind]')
+      22 |   await page.goto(`${server.url}#/models`);
+      23 |   const list = page.getByTestId('bundled-models');
+    > 24 |   for (const id of chat) await expect(list.locator(`li[data-model-id="${id}"] [data-testid=kind]`), id).toHaveText('Experimental');
+         |                                                                                                         ^
+      25 |   for (const id of chess) await expect(list.locator(`li[data-model-id="${id}"] [data-testid=kind]`), id).toHaveText('Plays chess');
+      26 |   await expect(page.getByTestId('model-note')).toContainText(/illegal/i);
+      27 |   await page.close();
+        at /home/user/pawnstorm/tests/e2e/model-labels.spec.ts:24:105
+[2/2] [chromium] › tests/e2e/model-labels.spec.ts:30:1 › the Arena marks chat models as experimental and says why
+  2) [chromium] › tests/e2e/model-labels.spec.ts:30:1 › the Arena marks chat models as experimental and says why 
+    Error: qwen2.5-0.5b
+    expect(locator).toContainText(expected) failed
+    Locator: locator('label[for="p-preset:qwen2.5-0.5b"]')
+    Expected substring: "Experimental"
+    Received string:    " qwen2.5-0.5b"
+    Timeout: 5000ms
+    Call log:
+      - qwen2.5-0.5b locator('label[for="p-preset:qwen2.5-0.5b"]') with timeout 5000ms
+      - waiting for locator('label[for="p-preset:qwen2.5-0.5b"]')
+        11 × locator resolved to <label class="check" for="p-preset:qwen2.5-0.5b">…</label>
+           - unexpected value " qwen2.5-0.5b"
+      31 |   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+      32 |   await page.goto(`${server.url}#/arena`);
+    > 33 |   for (const id of chat) await expect(page.locator(`label[for="p-preset:${id}"]`), id).toContainText('Experimental');
+         |                                                                                        ^
+      34 |   for (const id of chess) await expect(page.locator(`label[for="p-preset:${id}"]`), id).not.toContainText('Experimental');
+      35 |   await expect(page.getByTestId('arena-model-note')).toContainText(/illegal/i);
+      36 |   await page.close();
+        at /home/user/pawnstorm/tests/e2e/model-labels.spec.ts:33:88
+  2 failed
+    [chromium] › tests/e2e/model-labels.spec.ts:18:1 › chat models are labelled Experimental on the Models screen, the chess-trained model is not 
+    [chromium] › tests/e2e/model-labels.spec.ts:30:1 › the Arena marks chat models as experimental and says why 
+exit=1
+
+# S7b RED (moves accordion, owner request) — 2026-12-05T19:42:47Z, dist built from 0bcb425 (labels done, no accordion) + the new test
+$ npx playwright test tests/e2e/moves-panel.spec.ts --timeout 120000
+Running 1 test using 1 worker
+[1/1] [chromium] › tests/e2e/moves-panel.spec.ts:14:1 › moves accordion: closed while you play, the page does not grow, the header shows the last move
+  1) [chromium] › tests/e2e/moves-panel.spec.ts:14:1 › moves accordion: closed while you play, the page does not grow, the header shows the last move 
+    Error: expect(locator).toBeVisible() failed
+    Locator: getByTestId('moves')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+    Call log:
+      - Expect "toBeVisible" getByTestId('moves') with timeout 5000ms
+      - waiting for getByTestId('moves')
+      18 |   await human();
+      19 |   const panel = page.getByTestId('moves');
+    > 20 |   await expect(panel).toBeVisible();
+         |                       ^
+      21 |   expect(await panel.evaluate((d) => (d as HTMLDetailsElement).open), 'closed by default').toBe(false);
+      22 |
+      23 |   await tapMove(page, 'e2', 'e4');
+        at /home/user/pawnstorm/tests/e2e/moves-panel.spec.ts:20:23
+  1 failed
+    [chromium] › tests/e2e/moves-panel.spec.ts:14:1 › moves accordion: closed while you play, the page does not grow, the header shows the last move 
+exit=1
+
+$ (probe) page height on a 390x844 phone as you play against ladder:L0, same dist
+after 2 plies: page 999 px
+after 4 plies: page 1067 px
+after 6 plies: page 1135 px
+after 8 plies: page 1203 px
+after 10 plies: page 1251 px
+after 12 plies: page 1251 px
+exit=0
+
+# S7b RED (bigger phone board, owner request) — 2026-12-05T20:11:48Z, dist built from 86a7146 + the new test
+$ npx playwright test tests/e2e/moves-panel.spec.ts -g "phone board"
+Running 1 test using 1 worker
+[1/1] [chromium] › tests/e2e/moves-panel.spec.ts:50:1 › A10 phone board: edge to edge, starting right under the header
+  1) [chromium] › tests/e2e/moves-panel.spec.ts:50:1 › A10 phone board: edge to edge, starting right under the header 
+    Error: board width at 360px
+    expect(received).toBe(expected) // Object.is equality
+    Expected: 360
+    Received: 352
+      54 |     await expect(page.getByTestId('status')).toHaveAttribute('data-turn', 'human', { timeout: 30_000 });
+      55 |     const box = (await page.getByTestId('board').boundingBox())!;
+    > 56 |     expect(Math.round(box.width), `board width at ${width}px`).toBe(width);
+         |                                                                ^
+      57 |     expect(Math.round(box.x)).toBe(0);
+      58 |     const headerBottom = await page.locator('header').evaluate((e) => e.getBoundingClientRect().bottom);
+      59 |     expect(box.y - headerBottom, 'space between the header and the board').toBeLessThanOrEqual(40);
+        at /home/user/pawnstorm/tests/e2e/moves-panel.spec.ts:56:64
+  1 failed
+    [chromium] › tests/e2e/moves-panel.spec.ts:50:1 › A10 phone board: edge to edge, starting right under the header 
+exit=1

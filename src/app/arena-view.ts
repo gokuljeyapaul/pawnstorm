@@ -8,7 +8,7 @@ import puzzlesText from '../../fixtures/puzzles.jsonl?raw';
 import { button, fill, h } from './dom';
 import { arenaFixtures, loadSeat, seatLabel, type LoadedSeat } from './seats';
 import { listUserModels, USER_PREFIX } from './user-models';
-import { presetIds, DEFAULT_OPPONENT } from '../players/preset';
+import { presetIds, DEFAULT_OPPONENT, isChessTrained } from '../players/preset';
 import { runTournament, schedule, MIN_GAMES, tournamentRatings, type TournamentResult, type TournamentSettings } from '../bench/tournament';
 import { parsePuzzles, runPuzzles, type PuzzleResult } from '../bench/puzzles';
 import { exportJson, exportPgn, summaryText, type BenchResult } from '../bench/export';
@@ -101,7 +101,8 @@ export function arenaView(): { el: HTMLElement; dispose(): void } {
   const boxes = allPlayers().map((spec) => {
     const input = h('input', { type: 'checkbox', name: 'player', value: spec, id: `p-${spec}` }) as HTMLInputElement;
     input.checked = spec === 'ladder:L0' || spec === 'ladder:L1' || spec === DEFAULT_OPPONENT;
-    return h('label', { class: 'check', for: `p-${spec}` }, input, ` ${label(spec)}`);
+    const experimental = spec.startsWith('preset:') && !isChessTrained(spec.slice('preset:'.length));
+    return h('label', { class: 'check', for: `p-${spec}` }, input, h('span', { class: 'check-text' }, label(spec), experimental ? h('span', { class: 'badge experimental' }, copy.models.experimental) : ''));
   });
   const gpp = h('input', { id: 'games-per-pair', type: 'number', min: '2', step: '2', value: '2', inputmode: 'numeric' }) as HTMLInputElement;
   const plies = h('input', { id: 'max-plies', type: 'number', min: '10', max: '200', value: '200', inputmode: 'numeric' }) as HTMLInputElement;
@@ -177,8 +178,8 @@ export function arenaView(): { el: HTMLElement; dispose(): void } {
 
   root.append(
     h('form', { class: 'card arena-form' },
-      h('fieldset', {}, h('legend', {}, A.players), h('div', { class: 'checks' }, ...boxes)),
-      field('games-per-pair', A.games_per_pair, gpp), field('max-plies', A.max_plies, plies),
+      h('fieldset', {}, h('legend', {}, A.players), h('div', { class: 'checks' }, ...boxes), h('p', { class: 'muted', 'data-testid': 'arena-model-note' }, A.model_note)),
+      h('div', { class: 'field-row' }, field('games-per-pair', A.games_per_pair, gpp), field('max-plies', A.max_plies, plies)),
       h('details', { class: 'more-settings', 'data-testid': 'more-settings' }, h('summary', {}, A.more_settings), h('p', { class: 'muted' }, A.intro), field('seed', A.seed, seed), field('move-mode', A.mode, mode)),
       h('div', { class: 'actions' }, start, stop)),
     status, progress, loading, live,

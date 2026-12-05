@@ -2,7 +2,7 @@
 // and speed; each move shows the model's reason in its own words; a flagged fallback move is marked.
 import { test, expect, type Browser } from '@playwright/test';
 import { chromium } from 'playwright';
-import { startServer, openApp, plies, DEFAULT_MODEL } from './ui';
+import { startServer, openApp, plies, DEFAULT_MODEL, openDetails } from './ui';
 import type { Served } from '../../tools/harness';
 
 let browser: Browser; let server: Served;
@@ -36,6 +36,7 @@ test('A09 watch: a chat model explains its moves, and a fallback move after ille
   // SmolLM2-360M replies with illegal or garbled moves often (S0 bench), so a flagged fallback appears quickly
   const { page } = await openApp(browser, `${server.url}#/watch?white=preset:smollm2-360m&black=preset:${DEFAULT_MODEL}&speed=fast`);
   await page.getByRole('button', { name: 'Start match' }).click();
+  await openDetails(page, 'moves'); // the move list is an accordion, closed by default
   await expect(page.locator('[data-testid=move-list] [data-flagged="true"]').first()).toBeVisible({ timeout: 8 * 60_000 });
   await expect(page.locator('[data-testid=move-list] [data-flagged="true"]').first()).toContainText(/moved for the model/i);
   const chatReasons = page.locator('[data-testid=move-list] [data-side="w"][data-reason]:not([data-flagged="true"])');

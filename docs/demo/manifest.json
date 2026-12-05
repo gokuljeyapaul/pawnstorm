@@ -1,10 +1,10 @@
 {
  "file": "docs/demo/pawnstorm-demo.mp4",
- "sha256": "1921b4d29e439848ee42b91d2d01d428fb5b9fed0d579fc7eac1fcd6476454d3",
- "bytes": 1087792,
+ "sha256": "24c21c9e4af7fb4994dc3106a1ccf3b001b4eee525ae60188bb4aabb33d6cdd9",
+ "bytes": 1147417,
  "width": 1280,
  "height": 720,
- "seconds": 128.9,
+ "seconds": 127.7,
  "codec": "H.264 (libx264, CRF 30), 25 fps, no audio",
  "sped_up": false,
  "edited": "none: one continuous take, converted from the browser recording",
@@ -43,27 +43,27 @@
   },
   {
    "part": "play",
-   "start": 39,
+   "start": 37.7,
    "shows": "You play White against the default model, tapping one square, then another."
   },
   {
    "part": "guided",
-   "start": 46.6,
+   "start": 45.1,
    "shows": "Get coached: each press of \"Get a hint\" goes one level deeper, and every hint is checked against the board."
   },
   {
    "part": "plug in a model",
-   "start": 57.7,
+   "start": 56.1,
    "shows": "Plug in a model: a GGUF file from this device (SmolLM2 360M Instruct) is read, checked and saved, labelled unverified."
   },
   {
    "part": "tournament",
-   "start": 66.6,
+   "start": 65,
    "shows": "A small round-robin: the default model against two ladder bots, every game recorded with its model files and seed."
   },
   {
    "part": "leaderboard",
-   "start": 118.3,
+   "start": 117.1,
    "shows": "The leaderboard: points, illegal-move rates and ladder-anchored ratings with 95% ranges, plus how they are worked out."
   }
  ]

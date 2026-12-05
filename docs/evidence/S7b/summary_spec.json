@@ -1,0 +1,229 @@
+{
+ "slice": "S7b",
+ "runner": "claude-cloud",
+ "models": {
+  "opponent": {
+   "repo": "mradermacher/LFM2.5-230M-Chess-GGUF",
+   "revision": "04c020ebef1109bb7d65aed77bf1d7b6e626cc4b",
+   "file": "LFM2.5-230M-Chess.Q5_K_M.gguf",
+   "sha256": "d9951f640ea38f1c52a2969f6cdfe1d8dc436065fb7cb4279e9e45a84100c57b",
+   "license": "LFM Open License v1.0 (lfm1.0)"
+  },
+  "own_model_file_in_A25": {
+   "repo": "bartowski/SmolLM2-360M-Instruct-GGUF",
+   "revision": "7be6f65f1db715fe5dc5a4634c0d459b4eed42ec",
+   "file": "SmolLM2-360M-Instruct-Q4_0.gguf",
+   "sha256": "c3608933eb6e5763b87f769bda40c204dc158333668c7af214644fe39da58627",
+   "license": "Apache-2.0"
+  }
+ },
+ "acceptance": {
+  "A05": {
+   "junit": [
+    "docs/evidence/S7b/junit/chromium.xml::A05"
+   ],
+   "notes": "The ship rule's consequence, shown in the app: the general chat models (Qwen2.5, Qwen3, SmolLM2, Gemma 3, Llama 3.2) are labelled 'Experimental' with a one-line warning (weak chess, often illegal moves) on the Models and Arena screens, and the chess-trained model is labelled 'Plays chess'. The measurements themselves are A05 in S0/S0b/S1 (docs/evidence/S1/model_selection.md) and the S4 arena bench."
+  },
+  "A27": {
+   "junit": [
+    "docs/evidence/S7b/junit/conformance.xml::test_audit",
+    "docs/evidence/S7b/junit/conformance.xml::test_inventory",
+    "docs/evidence/S7b/junit/conformance.xml::test_reference_engine",
+    "docs/evidence/S7b/junit/conformance.xml::test_seeded",
+    "docs/evidence/S7b/junit/conformance.xml::test_the_untouched",
+    "docs/evidence/S7b/junit/chromium.xml::A27"
+   ],
+   "notes": "scripts/license_audit.py inventories every npm package from package-lock.json (2 bundled, the rest development-only), the llama.cpp code inside the wllama WebAssembly file, the 6 models, artwork/fonts (none shipped: Unicode pieces and system fonts), the opening suite and the Lichess CC0 puzzle data, and lists Stockfish and python-chess as bench-only. It writes docs/LICENSES.md and fails on 8 seeded violations: a copyleft package in the bundle, a package with no license, Stockfish in dist/, Stockfish as a dependency, a model without a license check, share-alike artwork, an unattributed build file and a puzzle source with a non-free license. In the app, each bundled model shows its license (and 'Built with Llama' for Llama) under How this works, and adding a model says its license is yours to check."
+  },
+  "A28": {
+   "junit": [
+    "docs/evidence/S7b/junit/conformance.xml::test_demo"
+   ],
+   "notes": "docs/demo/pawnstorm-demo.mp4, recorded by tools/record_demo.ts from the production build in real Chromium with the real pinned models (default LFM2.5-230M-Chess; SmolLM2-360M as the plugged-in file): watch, play, guided, plug in a model, tournament and leaderboard in one continuous take, nothing sped up. The test reads the MP4 container itself: 1280x720 H.264, 1.1 MB (limit 15 MB), and the manifest's sha256, size, length and chapters match."
+  },
+  "A31": {
+   "junit": [
+    "docs/evidence/S7b/junit/chromium.xml::A31",
+    "docs/evidence/S7b/junit/host.xml::tokens and c"
+   ],
+   "notes": "Regression re-run in S7b."
+  },
+  "A32": {
+   "junit": [
+    "docs/evidence/S7b/junit/copy.xml::test_",
+    "docs/evidence/S7b/junit/host.xml::A26 producti"
+   ],
+   "notes": "Regression re-run in S7b."
+  },
+  "A24": {
+   "junit": [
+    "docs/evidence/S7b/junit/chromium.xml::A24"
+   ],
+   "notes": "Regression re-run in S7b."
+  },
+  "A25": {
+   "junit": [
+    "docs/evidence/S7b/junit/chromium.xml::A25"
+   ],
+   "notes": "Regression re-run in S7b."
+  },
+  "A26": {
+   "junit": [
+    "docs/evidence/S7b/junit/host.xml::A26"
+   ],
+   "notes": "Regression re-run in S7b."
+  },
+  "A29": {
+   "junit": [
+    "docs/evidence/S7b/junit/chromium.xml::A29",
+    "docs/evidence/S7b/junit/host.xml::A29"
+   ],
+   "notes": "Regression re-run in S7b."
+  },
+  "A08": {
+   "junit": [
+    "docs/evidence/S7b/junit/chromium.xml::A08"
+   ],
+   "notes": "Regression re-run in S7b."
+  },
+  "A09": {
+   "junit": [
+    "docs/evidence/S7b/junit/chromium.xml::A09"
+   ],
+   "notes": "Regression re-run in S7b."
+  },
+  "A10": {
+   "junit": [
+    "docs/evidence/S7b/junit/chromium.xml::A10"
+   ],
+   "notes": "Re-run, plus the owner's request: the move list is an accordion, closed by default, whose header shows the move count and the last move; on a 390x844 phone the page no longer grows as you play (before: 999 px after 2 plies to 1251 px after 10, red.log) and the board stays put (tests/e2e/moves-panel.spec.ts). Also on request: on phones the board runs edge to edge (360 and 390 px wide = the full screen; before 352/382) and starts right under the header (the game title stays, at 16 px)."
+  },
+  "A30": {
+   "junit": [
+    "docs/evidence/S7b/junit/chromium.xml::A30"
+   ],
+   "notes": "Regression re-run in S7b."
+  },
+  "A12": {
+   "junit": [
+    "docs/evidence/S7b/junit/chromium.xml::A12",
+    "docs/evidence/S7b/junit/host.xml::A12"
+   ],
+   "notes": "Regression re-run in S7b."
+  },
+  "A13": {
+   "junit": [
+    "docs/evidence/S7b/junit/host.xml::A13"
+   ],
+   "notes": "Regression re-run in S7b."
+  },
+  "A14": {
+   "junit": [
+    "docs/evidence/S7b/junit/chromium.xml::A14"
+   ],
+   "notes": "Regression re-run in S7b."
+  },
+  "A15": {
+   "junit": [
+    "docs/evidence/S7b/junit/host.xml::A15"
+   ],
+   "notes": "Regression re-run in S7b."
+  },
+  "A16": {
+   "junit": [
+    "docs/evidence/S7b/junit/host.xml::A16"
+   ],
+   "notes": "Regression re-run in S7b."
+  },
+  "A17": {
+   "junit": [
+    "docs/evidence/S7b/junit/chromium.xml::A17"
+   ],
+   "notes": "Regression re-run in S7b."
+  },
+  "A18": {
+   "junit": [
+    "docs/evidence/S7b/junit/host.xml::A18"
+   ],
+   "notes": "Regression re-run in S7b."
+  },
+  "A19": {
+   "junit": [
+    "docs/evidence/S7b/junit/host.xml::A19"
+   ],
+   "notes": "Regression re-run in S7b."
+  },
+  "A20": {
+   "junit": [
+    "docs/evidence/S7b/junit/host.xml::A20",
+    "docs/evidence/S7b/junit/host-slow.xml::A20"
+   ],
+   "notes": "Regression re-run in S7b."
+  },
+  "A21": {
+   "junit": [
+    "docs/evidence/S7b/junit/host.xml::A21",
+    "docs/evidence/S7b/junit/host-slow.xml::A21"
+   ],
+   "notes": "Regression re-run in S7b."
+  },
+  "A22": {
+   "junit": [
+    "docs/evidence/S7b/junit/chromium.xml::A22",
+    "docs/evidence/S7b/junit/host.xml::A22"
+   ],
+   "notes": "Regression re-run in S7b."
+  },
+  "A23": {
+   "junit": [
+    "docs/evidence/S7b/junit/host.xml::A23"
+   ],
+   "notes": "Regression re-run in S7b."
+  },
+  "A33": {
+   "junit": [
+    "docs/evidence/S7b/junit/chromium.xml::A33"
+   ],
+   "notes": "Regression re-run in S7b."
+  }
+ },
+ "commands": {
+  "red": {
+   "command": "npx playwright test tests/e2e/model-labels.spec.ts --timeout 60000; npx playwright test tests/e2e/moves-panel.spec.ts --timeout 120000; npx playwright test tests/e2e/moves-panel.spec.ts -g \"phone board\"",
+   "exit_code": 1,
+   "evidence": "docs/evidence/S7b/red.log"
+  },
+  "green": {
+   "command": "bash scripts/test.sh",
+   "exit_code": 0,
+   "evidence": "docs/evidence/S7b/green.log"
+  },
+  "e2e": {
+   "command": "npm run arena -- --white preset:lfm2.5-230m-chess --black ladder:L1 --games 2 --quiet; bash scripts/demo.sh",
+   "exit_code": 0,
+   "evidence": "docs/evidence/S7b/e2e.log"
+  },
+  "negative": {
+   "command": "(S5/S6 negatives) + .cache/py/bin/python -m pytest -v tests/conformance/test_licenses.py -k seeded",
+   "exit_code": 0,
+   "evidence": "docs/evidence/S7b/negative.log"
+  },
+  "demo_video": {
+   "command": "npm run build && npx tsx tools/record_demo.ts",
+   "exit_code": 0,
+   "evidence": "docs/demo/manifest.json"
+  },
+  "license_audit": {
+   "command": "python3 scripts/license_audit.py",
+   "exit_code": 0,
+   "evidence": "docs/LICENSES.md"
+  }
+ },
+ "limitations": [
+  "On phones (under 480 px wide) the bundled models' download size moves from the card header to 'How this works', so the 'Experimental' label fits on one line; the size still shows on wider screens and in the add/download flow.",
+  "The label is decided by the model's protocol: chess-token models are 'Plays chess', every chat model is 'Experimental'. A future chat model that measures well would need its own label rule.",
+  "The red.log tests used a separate 'kind' badge; GREEN shows the kind in the existing badge instead (it replaced 'Bundled', which the section heading already says), so the test's selector moved from data-testid=kind to data-testid=badge. The assertions are unchanged.",
+  "The move list starts closed in every mode, including watch, where the models' reasons live; the header always shows the latest move, and one tap opens the list.",
+  "On phones the board has no side margin and no rounded corners, and the game title is set at 16 px; with very long model names the title can take two lines."
+ ]
+}
