@@ -1,0 +1,262 @@
+# RED — S6 UI/UX personality (A31, A32) — 2026-12-05T13:04:33Z — tests written before the implementation; run against the pre-S6 source and test build (git b52eace)
+
+## 1. ui-validate over every screen x state x phone/desktop x light/dark (A31), pre-S6 build (dist-test)
+# every cell fails on missing behaviour: the ?ui-state= hook does not exist, so no screen can be put in its listed states; the calibration self-test passes (the validator itself works)
+$ npx playwright test tests/e2e/ui-audit.spec.ts
+  ✘   1 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate home-default-phone-light (30.1s)
+  ✘   2 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate home-default-phone-dark (30.1s)
+  ✘   3 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate home-default-desktop-light (30.1s)
+  ✘   4 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate home-default-desktop-dark (30.1s)
+  ✘   5 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate home-first_run-phone-light (30.2s)
+  ✘   6 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate home-first_run-phone-dark (30.2s)
+  ✘   7 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate home-first_run-desktop-light (30.1s)
+  ✘   8 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate home-first_run-desktop-dark (30.2s)
+  ✘   9 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate game-human_turn-phone-light (30.2s)
+  ✘  10 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate game-human_turn-phone-dark (30.1s)
+  ✘  11 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate game-human_turn-desktop-light (30.1s)
+  ✘  12 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate game-human_turn-desktop-dark (30.2s)
+  ✘  13 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate game-model_thinking-phone-light (30.2s)
+  ✘  14 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate game-model_thinking-phone-dark (30.1s)
+  ✘  15 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate game-model_thinking-desktop-light (30.1s)
+  ✘  16 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate game-model_thinking-desktop-dark (30.1s)
+  ✘  17 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate game-illegal_retry-phone-light (30.1s)
+  ✘  18 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate game-illegal_retry-phone-dark (30.1s)
+  ✘  19 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate game-illegal_retry-desktop-light (30.1s)
+  ✘  20 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate game-illegal_retry-desktop-dark (30.1s)
+  ✘  21 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate game-checkmate-phone-light (30.1s)
+  ✘  22 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate game-checkmate-phone-dark (30.2s)
+  ✘  23 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate game-checkmate-desktop-light (30.2s)
+  ✘  24 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate game-checkmate-desktop-dark (30.2s)
+  ✘  25 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate game-forfeit-phone-light (30.2s)
+  ✘  26 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate game-forfeit-phone-dark (30.2s)
+  ✘  27 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate game-forfeit-desktop-light (30.2s)
+  ✘  28 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate game-forfeit-desktop-dark (30.2s)
+  ✘  29 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate game-out_of_memory-phone-light (30.1s)
+  ✘  30 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate game-out_of_memory-phone-dark (30.1s)
+  ✘  31 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate game-out_of_memory-desktop-light (30.1s)
+  ✘  32 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate game-out_of_memory-desktop-dark (30.2s)
+  ✘  33 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate coach-hint-phone-light (30.2s)
+  ✘  34 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate coach-hint-phone-dark (30.2s)
+  ✘  35 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate coach-hint-desktop-light (30.2s)
+  ✘  36 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate coach-hint-desktop-dark (30.2s)
+  ✘  37 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate coach-verified_hint-phone-light (30.1s)
+  ✘  38 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate coach-verified_hint-phone-dark (30.2s)
+  ✘  39 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate coach-verified_hint-desktop-light (30.1s)
+  ✘  40 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate coach-verified_hint-desktop-dark (30.2s)
+  ✘  41 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate coach-rejected_hint-phone-light (30.1s)
+  ✘  42 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate coach-rejected_hint-phone-dark (30.2s)
+  ✘  43 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate coach-rejected_hint-desktop-light (30.1s)
+  ✘  44 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate coach-rejected_hint-desktop-dark (30.2s)
+  ✘  45 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate models-empty-phone-light (30.2s)
+  ✘  46 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate models-empty-phone-dark (30.2s)
+  ✘  47 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate models-empty-desktop-light (30.2s)
+  ✘  48 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate models-empty-desktop-dark (30.2s)
+  ✘  49 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate models-list-phone-light (30.2s)
+  ✘  50 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate models-list-phone-dark (30.1s)
+  ✘  51 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate models-list-desktop-light (30.1s)
+  ✘  52 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate models-list-desktop-dark (30.1s)
+  ✘  53 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate models-downloading-phone-light (30.1s)
+  ✘  54 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate models-downloading-phone-dark (30.2s)
+  ✘  55 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate models-downloading-desktop-light (30.1s)
+  ✘  56 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate models-downloading-desktop-dark (30.1s)
+  ✘  57 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate models-error-phone-light (30.1s)
+  ✘  58 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate models-error-phone-dark (30.1s)
+# (continued: the first run stopped at the 30-minute background limit after 58 tests; the remaining tests, same build)
+$ npx playwright test tests/e2e/ui-audit.spec.ts -g 'models-error-desktop|ui-validate arena|ui-validate leaderboard|focus ring|calibration'
+  ✘   1 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate models-error-desktop-light (30.6s)
+  ✘   2 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate models-error-desktop-dark (30.1s)
+  ✘   3 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate arena-empty-phone-light (30.1s)
+  ✘   4 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate arena-empty-phone-dark (30.1s)
+  ✘   5 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate arena-empty-desktop-light (30.2s)
+  ✘   6 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate arena-empty-desktop-dark (30.1s)
+  ✘   7 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate arena-running-phone-light (30.1s)
+  ✘   8 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate arena-running-phone-dark (30.2s)
+  ✘   9 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate arena-running-desktop-light (30.2s)
+  ✘  10 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate arena-running-desktop-dark (30.1s)
+  ✘  11 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate arena-results-phone-light (30.1s)
+  ✘  12 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate arena-results-phone-dark (30.1s)
+  ✘  13 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate arena-results-desktop-light (30.1s)
+  ✘  14 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate arena-results-desktop-dark (30.1s)
+  ✘  15 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate leaderboard-empty-phone-light (30.1s)
+  ✘  16 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate leaderboard-empty-phone-dark (30.1s)
+  ✘  17 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate leaderboard-empty-desktop-light (30.2s)
+  ✘  18 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate leaderboard-empty-desktop-dark (30.1s)
+  ✘  19 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate leaderboard-ratings-phone-light (30.2s)
+  ✘  20 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate leaderboard-ratings-phone-dark (30.2s)
+  ✘  21 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate leaderboard-ratings-desktop-light (30.2s)
+  ✘  22 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate leaderboard-ratings-desktop-dark (30.1s)
+  ✘  23 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate leaderboard-full-phone-light (30.2s)
+  ✘  24 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate leaderboard-full-phone-dark (30.1s)
+  ✘  25 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate leaderboard-full-desktop-light (30.1s)
+  ✘  26 [chromium] › tests/e2e/ui-audit.spec.ts:53:9 › A31 ui-validate leaderboard-full-desktop-dark (30.1s)
+  ✘  27 [chromium] › tests/e2e/ui-audit.spec.ts:68:3 › A31 every tab stop shows a focus ring: home (30.2s)
+  ✘  28 [chromium] › tests/e2e/ui-audit.spec.ts:68:3 › A31 every tab stop shows a focus ring: game (30.2s)
+  ✘  29 [chromium] › tests/e2e/ui-audit.spec.ts:68:3 › A31 every tab stop shows a focus ring: coach (30.1s)
+  ✘  30 [chromium] › tests/e2e/ui-audit.spec.ts:68:3 › A31 every tab stop shows a focus ring: models (30.2s)
+  ✘  31 [chromium] › tests/e2e/ui-audit.spec.ts:68:3 › A31 every tab stop shows a focus ring: arena (30.1s)
+  ✘  32 [chromium] › tests/e2e/ui-audit.spec.ts:68:3 › A31 every tab stop shows a focus ring: leaderboard (30.1s)
+  ✓  33 [chromium] › tests/e2e/ui-audit.spec.ts:77:1 › A31 calibration self-test: a clean page passes and every seeded mistake is caught (470ms)
+    expect(locator).toHaveAttribute(expected) failed
+    expect(locator).toHaveAttribute(expected) failed
+    expect(locator).toHaveAttribute(expected) failed
+    expect(locator).toHaveAttribute(expected) failed
+    expect(locator).toHaveAttribute(expected) failed
+    expect(locator).toHaveAttribute(expected) failed
+    expect(locator).toHaveAttribute(expected) failed
+    expect(locator).toHaveAttribute(expected) failed
+    expect(locator).toHaveAttribute(expected) failed
+    expect(locator).toHaveAttribute(expected) failed
+    expect(locator).toHaveAttribute(expected) failed
+    expect(locator).toHaveAttribute(expected) failed
+    expect(locator).toHaveAttribute(expected) failed
+    expect(locator).toHaveAttribute(expected) failed
+    expect(locator).toHaveAttribute(expected) failed
+    expect(locator).toHaveAttribute(expected) failed
+    expect(locator).toHaveAttribute(expected) failed
+    expect(locator).toHaveAttribute(expected) failed
+    expect(locator).toHaveAttribute(expected) failed
+    expect(locator).toHaveAttribute(expected) failed
+    expect(locator).toHaveAttribute(expected) failed
+    expect(locator).toHaveAttribute(expected) failed
+    expect(locator).toHaveAttribute(expected) failed
+    expect(locator).toHaveAttribute(expected) failed
+    expect(locator).toHaveAttribute(expected) failed
+    expect(locator).toHaveAttribute(expected) failed
+    expect(locator).toHaveAttribute(expected) failed
+    expect(locator).toHaveAttribute(expected) failed
+    expect(locator).toHaveAttribute(expected) failed
+    expect(locator).toHaveAttribute(expected) failed
+    expect(locator).toHaveAttribute(expected) failed
+    expect(locator).toHaveAttribute(expected) failed
+  32 failed
+  1 passed (16.5m)
+exit=1
+
+# a sample failure (identical in every cell):
+
+## 2. what ui-validate finds on the pre-S6 screens as they are (no hook; tools/ui_audit_now.ts)
+$ npx tsx tools/ui_audit_now.ts dist-test <phone light | desktop dark> <the six screens>
+#/ (phone, light): 1 violation(s) {"spacing":1}
+#/play?opponent=ladder:L0 (phone, light): 74 violation(s) {"spacing":1,"colour":32,"type":32,"clipping":1,"contrast":8}
+#/coach?opponent=ladder:L0&coach=rules (phone, light): 74 violation(s) {"spacing":1,"colour":32,"type":32,"clipping":1,"contrast":8}
+#/models (phone, light): 29 violation(s) {"primary":1,"spacing":16,"colour":6,"type":6}
+#/arena (phone, light): 6 violation(s) {"spacing":3,"colour":1,"target":1,"repeat":1}
+#/leaderboard (phone, light): 9 violation(s) {"primary":1,"spacing":7,"target":1}
+#/ (desktop, dark): 1 violation(s) {"spacing":1}
+#/play?opponent=ladder:L0 (desktop, dark): 146 violation(s) {"spacing":1,"colour":96,"type":32,"clipping":1,"contrast":16}
+#/coach?opponent=ladder:L0&coach=rules (desktop, dark): 146 violation(s) {"spacing":1,"colour":96,"type":32,"clipping":1,"contrast":16}
+#/models (desktop, dark): 35 violation(s) {"primary":1,"spacing":16,"colour":12,"type":6}
+#/arena (desktop, dark): 5 violation(s) {"spacing":3,"colour":1,"repeat":1}
+#/leaderboard (desktop, dark): 8 violation(s) {"primary":1,"spacing":7}
+
+## 3. copy audit (A32) and tokens/colour-literal scan (A31), on the pre-S6 source
+$ .cache/py/bin/python -m pytest -q tests/copy   # A32 copy audit, on the pre-S6 source
+                if re.search(r"(?<![\w-])" + re.escape(w).replace(r"\-", "[-–]") + r"(?![\w-])", s, re.I)]
+>       assert hits == []
+E       AssertionError: assert [('arena.rati...adley-Terry')] == []
+E         
+E         Left contains one more item: ('arena.ratings_note', 'Bradley-Terry')
+E         Use -v to get more diff
+tests/copy/test_copy_audit.py:63: AssertionError
+________________ test_no_internal_detail_outside_how_this_works ________________
+    def test_no_internal_detail_outside_how_this_works():
+        hits = [(".".join(p), why, s) for p, s in VISIBLE for pat, why in LEAK if re.search(pat, s, re.I)]
+>       assert hits == []
+E       AssertionError: assert [('game.threa...en threads.')] == []
+E         
+E         Left contains 2 more items, first extra item: ('game.threads_many', 'runtime detail', 'Using {n} cores.')
+E         Use -v to get more diff
+tests/copy/test_copy_audit.py:68: AssertionError
+___________________________ test_sentences_are_short ___________________________
+    def test_sentences_are_short():
+        long = []
+        for p, s in VISIBLE:
+            for sentence in re.split(r"(?<=[.!?…])\s+", s):
+                if len(words(sentence)) > V["max_sentence_words"]:
+                    long.append((".".join(p), len(words(sentence)), sentence))
+>       assert long == []
+E       AssertionError: assert [('home.arena...ur network.')] == []
+E         
+E         Left contains 2 more items, first extra item: ('home.arena_body', 17, 'Put models and bots through a round-robin or the puzzle set, and compare them on the leaderboard.')
+E         Use -v to get more diff
+tests/copy/test_copy_audit.py:77: AssertionError
+_________________ test_buttons_are_short_and_start_with_a_verb _________________
+    def test_buttons_are_short_and_start_with_a_verb():
+        buttons = COPY.get("buttons", {})
+>       assert buttons, "copy.json has a `buttons` group holding every button label"
+E       AssertionError: copy.json has a `buttons` group holding every button label
+E       assert {}
+tests/copy/test_copy_audit.py:82: AssertionError
+___________________ test_app_source_spells_no_visible_string ___________________
+    def test_app_source_spells_no_visible_string():
+        """Visible text comes from copy.json: no English text literal as an element child or textContent."""
+        pat = re.compile(r"""(?:textContent\s*=\s*|h\(\s*'[a-z0-9]+'\s*,\s*\{[^{}]*\}\s*,\s*)(['`])([^'`]*[A-Za-z]{2,}[^'`]*\s[^'`]*)\1""")
+        hits = []
+        for f in sorted((ROOT / "src").rglob("*.ts")):
+            if "test-hooks" in f.parts:
+                continue
+            for i, line in enumerate(f.read_text().splitlines(), 1):
+                for m in pat.finditer(line):
+                    hits.append(f"{f.relative_to(ROOT)}:{i}: {m.group(2)[:60]}")
+>       assert hits == []
+E       AssertionError: assert ['src/app/mod...Bytes(size)}'] == []
+E         
+E         Left contains 2 more items, first extra item: 'src/app/models-view.ts:106: ${M.sha256}: '
+E         Use -v to get more diff
+tests/copy/test_copy_audit.py:106: AssertionError
+=========================== short test summary info ============================
+FAILED tests/copy/test_copy_audit.py::test_no_banned_word_anywhere - Assertio...
+FAILED tests/copy/test_copy_audit.py::test_no_internal_detail_outside_how_this_works
+FAILED tests/copy/test_copy_audit.py::test_sentences_are_short - AssertionErr...
+FAILED tests/copy/test_copy_audit.py::test_buttons_are_short_and_start_with_a_verb
+FAILED tests/copy/test_copy_audit.py::test_app_source_spells_no_visible_string
+5 failed, 2 passed in 0.06s
+exit_code=1
+
+$ npx vitest run --project fast tests/unit/tokens.test.ts   # A31 tokens + colour-literal scan, on the pre-S6 source
++   "src/app/style.css:4: #efe6fd",
++   "src/app/style.css:4: #b42318",
++   "src/app/style.css:4: #fdecea",
++   "src/app/style.css:4: #1f7a4d",
++   "src/app/style.css:5: #eeeaf6",
++   "src/app/style.css:5: #9d8cc4",
++   "src/app/style.css:13: #14111c",
++   "src/app/style.css:13: #1c1826",
++   "src/app/style.css:13: #262132",
++   "src/app/style.css:13: #eeeaf6",
++   "src/app/style.css:13: #aaa2bd",
++   "src/app/style.css:13: #352f45",
++   "src/app/style.css:14: #c4a5ff",
++   "src/app/style.css:14: #1a0f33",
++   "src/app/style.css:14: #2c2147",
++   "src/app/style.css:14: #ff8a80",
++   "src/app/style.css:14: #3a1d1d",
++   "src/app/style.css:14: #6fd39b",
++   "src/app/style.css:15: #3a3350",
++   "src/app/style.css:15: #241f33",
++   "src/app/style.css:47: #1e1a28",
++   "src/app/style.css:49: #ffffff",
++   "src/app/style.css:49: #1e1a28",
++   "src/app/style.css:49: #1e1a28",
++   "src/app/style.css:50: #f4f1fa",
++   "src/app/style.css:50: #f4f1fa",
++   "src/app/style.css:78: #ccc",
++ ]
+
+ ❯ tests/unit/tokens.test.ts:42:18
+     40|       });
+     41|     }
+     42|     expect(hits).toEqual([]);
+       |                  ^
+     43|   });
+     44| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  12:47:57
+   Duration  257ms (transform 54%, tests 25%, import 16%, worker 5%)
+
+exit_code=1

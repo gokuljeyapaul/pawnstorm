@@ -1,6 +1,6 @@
 // Calibration pages for the in-repo ui-validate (A31): one clean page that must pass with zero
 // violations, and seeded pages that must each be caught by the named check.
-import personality from '../../docs/personality.json';
+import personality from '../../docs/personality.json' with { type: 'json' };
 
 const pal = personality.palette.light;
 const font = personality.type.stacks[0];
@@ -14,7 +14,8 @@ const base = `
   button, a.button { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 8px 16px; border-radius: 12px;
     border: 1px solid ${pal.border}; background: ${pal.surface}; color: ${pal.text}; font: inherit; font-size: 16px; text-decoration: none; }
   .primary { background: ${pal.accent}; color: ${pal['accent-text']}; border-color: ${pal.accent}; }
-  button:focus-visible, a:focus-visible { outline: 3px solid ${pal.accent}; outline-offset: 2px; }
+  summary { display: flex; align-items: center; min-height: 44px; }
+  button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid ${pal.accent}; outline-offset: 2px; }
 `;
 const page = (body: string, css = '') => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>${base}${css}</style></head><body><main>${body}</main></body></html>`;
 

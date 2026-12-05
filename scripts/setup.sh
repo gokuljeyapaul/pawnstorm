@@ -8,6 +8,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 bash scripts/preflight.sh build
 npm ci --no-audit --no-fund
 if [ -n "${CI:-}" ]; then npx playwright install --with-deps chromium; else npx playwright install chromium; fi
+python3 -m venv .cache/py && .cache/py/bin/pip install -q --disable-pip-version-check -r requirements-dev.txt   # pinned pytest for the copy audit (A32)
 MODELS="${PAWNSTORM_MODELS:-${CI:+ci}}"
 if [ "$MODELS" = ci ]; then NODE_USE_ENV_PROXY=1 node --no-warnings scripts/fetch_models.mjs --ci
 else NODE_USE_ENV_PROXY=1 node --no-warnings scripts/fetch_models.mjs; fi
