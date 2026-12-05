@@ -12,4 +12,5 @@ MODELS="${PAWNSTORM_MODELS:-${CI:+ci}}"
 if [ "$MODELS" = ci ]; then NODE_USE_ENV_PROXY=1 node --no-warnings scripts/fetch_models.mjs --ci
 else NODE_USE_ENV_PROXY=1 node --no-warnings scripts/fetch_models.mjs; fi
 npx vite build --mode test --outDir dist-test --emptyOutDir --logLevel warn
+npx vite build --outDir dist --emptyOutDir --logLevel warn   # the production build (S5 audit, offline and browser-only tests)
 echo "setup OK"
