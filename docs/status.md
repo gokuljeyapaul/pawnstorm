@@ -35,7 +35,7 @@
   - The audit fails on: a copyleft or unlicensed package in the bundle; the reference engine in `dist/` or `package.json`; a model without a license check; share-alike artwork; a build file the inventory does not explain; a non-free puzzle source; or a stale `LICENSES.md`.
 - **In the app:** the Models screen's "How this works" lists each bundled model's license with the notice its terms ask for ("Built with Llama", the Gemma use policy, the LFM revenue limit). The add form says that models you add are yours to check.
 - **Known limits:** [`docs/KNOWN_LIMITS.md`](KNOWN_LIMITS.md) covers model strength, ratings, the coach, speed and devices, model servers, licenses and testing, with the measured numbers and links to the reports.
-- **Demo:** [`docs/demo/pawnstorm-demo.mp4`](demo/pawnstorm-demo.mp4) (1280×720 H.264, about 2 minutes, 1.1 MB), with its [manifest](demo/manifest.json).
+- **Demo:** [`docs/demo/pawnstorm-demo.mp4`](demo/pawnstorm-demo.mp4) (1280×720 H.264, about 2 minutes, 1.0 MB), with its [manifest](demo/manifest.json).
   - It shows watch, play, guided, plug in a model, tournament and leaderboard in one continuous take, with nothing sped up.
   - It was recorded by `tools/record_demo.ts` from the production build in Chromium, with the real pinned models.
 - **Limitations:** see `milestone-status.json`.

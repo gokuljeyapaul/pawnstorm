@@ -1,14 +1,14 @@
-# NEGATIVE: refusals, illegal input, fail-closed paths — 2026-12-05T15:48:46Z — f4030fb (+ working tree), source digest 7a1263c147597aaf50509fa776ff153cd5bfad339c6b49bb77fd69ca779afc99
+# NEGATIVE: refusals, illegal input, fail-closed paths — 2026-12-05T17:04:14Z — 3733fef (+ working tree), source digest a62350d18c8dc6e2a4b13f8da88f350e4c2029f35adba0e750838e4730a4c82b
 $ npx vitest run --project fast -t "illegal|wrong_side|ambiguous|empty|no_move|instructions|two_moves|refuses|unknown seat|forfeit|cap|retries|fits=false|local-only|redirect|unreachable|not GGUF|cut short|larger than the limit|unsupported|fails|catches every|falls back|refused|refuses a|telemetry|test hooks|reference engine|server or API"
 
  RUN  v5.1.2 /home/user/pawnstorm
 
------------------------------------------------------------·--·-----------------------------------------------------------------------------------------------------------------------------------------------------------·---·---·------·----·-------------------··-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------··-·--·---------------------------···--------···--------···--------···--------···--------···--------····--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------························---------------·------·------··--····---·········································-·······-·-·-···-----------------·--·-----------------------------------------------·-··········---·····---····----·-·--·-················-···········---------------------------------------------------------------------------------------------------------------------·---··--
+-----------------------------------------------------------·--·-----------------------------------------------------------------------------------------------------------------------------------------------------------·---·---·------·---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------·----·-------------------··--------·-·--·---------------------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------························---------------·------·------··--····---·················································-·-·---------------·--·-----------------------------------------------·-··········-···------·····----················-·----·-·--···············---------------------------------------------------------------------------------------------------------------------·---··--
 
  Test Files  18 passed | 4 skipped (22)
       Tests  223 passed | 932 skipped (1155)
-   Start at  15:48:47
-   Duration  20.78s (tests 97%, import 2%, transform 1%)
+   Start at  17:04:15
+   Duration  19.78s (tests 97%, import 2%, transform 1%)
 
 exit_code=0
 
@@ -16,22 +16,22 @@ $ npx playwright test tests/e2e/negative.spec.ts tests/e2e/models.spec.ts tests/
 
 Running 7 tests using 1 worker
 
-  ✓  1 [chromium] › tests/e2e/guided.spec.ts:91:1 › A17 negative: a coach model that does not load fails closed: a visible notice, and hints come from board rules (7.2s)
-  ✓  2 [chromium] › tests/e2e/models.spec.ts:106:1 › A12 refusals from a link: a public non-Hugging-Face URL, a page that is not GGUF, and a model over the size limit (refused before downloading it) (538ms)
-  ✓  3 [chromium] › tests/e2e/models.spec.ts:146:1 › A12 refusals from a local file: not a GGUF file, and a file cut short (624ms)
-  ✓  4 [chromium] › tests/e2e/models.spec.ts:166:3 › A14 local model server › A14 a local OpenAI-compatible server (real pinned GGUF) plays a game through the endpoint adapter; public addresses are refused before any request (27.6s)
-  ✓  5 [chromium] › tests/e2e/negative.spec.ts:15:1 › A08 negative: a tampered model download is refused with the checksum message and is not cached (4.7s)
-  ✓  6 [chromium] › tests/e2e/negative.spec.ts:38:1 › A08 negative: an unknown preset in the link fails closed with a message (198ms)
-  ✓  7 [chromium] › tests/e2e/offline.spec.ts:75:1 › A24 negative: offline, a model that was never downloaded fails closed with a visible message (412ms)
+  ✓  1 [chromium] › tests/e2e/guided.spec.ts:91:1 › A17 negative: a coach model that does not load fails closed: a visible notice, and hints come from board rules (8.1s)
+  ✓  2 [chromium] › tests/e2e/models.spec.ts:106:1 › A12 refusals from a link: a public non-Hugging-Face URL, a page that is not GGUF, and a model over the size limit (refused before downloading it) (549ms)
+  ✓  3 [chromium] › tests/e2e/models.spec.ts:146:1 › A12 refusals from a local file: not a GGUF file, and a file cut short (690ms)
+  ✓  4 [chromium] › tests/e2e/models.spec.ts:166:3 › A14 local model server › A14 a local OpenAI-compatible server (real pinned GGUF) plays a game through the endpoint adapter; public addresses are refused before any request (28.7s)
+  ✓  5 [chromium] › tests/e2e/negative.spec.ts:15:1 › A08 negative: a tampered model download is refused with the checksum message and is not cached (4.8s)
+  ✓  6 [chromium] › tests/e2e/negative.spec.ts:38:1 › A08 negative: an unknown preset in the link fails closed with a message (212ms)
+  ✓  7 [chromium] › tests/e2e/offline.spec.ts:75:1 › A24 negative: offline, a model that was never downloaded fails closed with a visible message (414ms)
 
-  7 passed (45.1s)
+  7 passed (47.3s)
 exit_code=0
 
 $ npx playwright test tests/e2e/ui-audit.spec.ts -g calibration   # ui-validate catches each seeded design mistake (S6+)
 
 Running 1 test using 1 worker
 
-  ✓  1 [chromium] › tests/e2e/ui-audit.spec.ts:79:1 › A31 calibration self-test: a clean page passes and every seeded mistake is caught (430ms)
+  ✓  1 [chromium] › tests/e2e/ui-audit.spec.ts:79:1 › A31 calibration self-test: a clean page passes and every seeded mistake is caught (439ms)
 
   1 passed (1.3s)
 exit_code=0
@@ -51,5 +51,5 @@ tests/conformance/test_licenses.py::test_seeded_share_alike_artwork_is_caught PA
 tests/conformance/test_licenses.py::test_seeded_unattributed_build_file_is_caught PASSED [ 87%]
 tests/conformance/test_licenses.py::test_seeded_puzzle_source_with_an_unknown_license_is_caught PASSED [100%]
 
-======================= 8 passed, 5 deselected in 0.45s ========================
+======================= 8 passed, 5 deselected in 0.57s ========================
 exit_code=0

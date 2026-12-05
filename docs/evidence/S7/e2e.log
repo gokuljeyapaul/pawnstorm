@@ -1,6 +1,6 @@
-# E2E/DEMO: uncapped observable result + scripts/demo.sh — 2026-12-05T15:47:25Z — f4030fb (+ working tree), source digest 7a1263c147597aaf50509fa776ff153cd5bfad339c6b49bb77fd69ca779afc99
+# E2E/DEMO: uncapped observable result + scripts/demo.sh — 2026-12-05T17:02:54Z — 3733fef (+ working tree), source digest a62350d18c8dc6e2a4b13f8da88f350e4c2029f35adba0e750838e4730a4c82b
 $ npm run arena -- --white preset:lfm2.5-230m-chess --black ladder:L1 --games 2 --quiet
-[arena] loaded lfm2.5-230m-chess in 1575 ms
+[arena] loaded lfm2.5-230m-chess in 1482 ms
 [arena] game 1/2 model:lfm2.5-230m-chess vs ladder:L1: 1-0 (checkmate, 41 plies)
 [arena] game 2/2 ladder:L1 vs model:lfm2.5-230m-chess: 0-1 (checkmate, 80 plies)
 
@@ -45,7 +45,7 @@ $ npm run arena -- --white preset:lfm2.5-230m-chess --black ladder:L1 --games 2 
 [PawnstormDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
 [PawnstormMaxPlies "200"]
 [PawnstormOpening "op-01"]
-[PawnstormWallMs "19965"]
+[PawnstormWallMs "18937"]
 
 1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. c4 {I rate my winning chances at about 49%.}
 axb5 5. cxb5 {I rate my winning chances at about 24%.} Rxa2 6. Rxa2
@@ -110,7 +110,7 @@ Illegal moves: 0 — model:lfm2.5-230m-chess: 0 illegal/unparseable replies over
 [PawnstormDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
 [PawnstormMaxPlies "200"]
 [PawnstormOpening "op-01"]
-[PawnstormWallMs "38561"]
+[PawnstormWallMs "38629"]
 
 1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6 Bd6
 {I rate my winning chances at about 49%.} 5. Bxb7 Bxb7
@@ -158,7 +158,7 @@ Total illegal moves: 0
 exit_code=0
 
 $ bash scripts/demo.sh
-[arena] loaded lfm2.5-230m-chess in 1492 ms
+[arena] loaded lfm2.5-230m-chess in 1780 ms
 [arena] game 1/2 model:lfm2.5-230m-chess vs ladder:L1: 1/2-1/2 (adjudication_max_plies, 20 plies)
 [arena] game 2/2 ladder:L1 vs model:lfm2.5-230m-chess: 1/2-1/2 (adjudication_max_plies, 20 plies)
 
@@ -203,7 +203,7 @@ $ bash scripts/demo.sh
 [PawnstormDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
 [PawnstormMaxPlies "20"]
 [PawnstormOpening "op-01"]
-[PawnstormWallMs "8051"]
+[PawnstormWallMs "7815"]
 
 1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. c4 {I rate my winning chances at about 49%.}
 axb5 5. cxb5 {I rate my winning chances at about 24%.} Rxa2 6. Rxa2
@@ -257,7 +257,7 @@ Illegal moves: 0 — model:lfm2.5-230m-chess: 0 illegal/unparseable replies over
 [PawnstormDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
 [PawnstormMaxPlies "20"]
 [PawnstormOpening "op-01"]
-[PawnstormWallMs "7721"]
+[PawnstormWallMs "7518"]
 
 1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6 Bd6
 {I rate my winning chances at about 49%.} 5. Bxb7 Bxb7
