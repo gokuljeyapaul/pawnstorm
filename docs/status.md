@@ -3,7 +3,7 @@
 ## Current status
 
 - **Phase:** `BUILDING`. Builder: Claude in a Claude Code cloud session (`docs/runners/claude-cloud.md`); Hermes remains an alternative runner.
-- **Current slice:** S7b, a follow-up the owner asked for: the app now tells players that the chat models are weak ("Experimental" labels and a one-line warning).
+- **Current slice:** none open. The last follow-up, S7b (weak-model labels, move-list accordion, edge-to-edge phone board), merged as [#23](https://github.com/gokuljeyapaul/pawnstorm/pull/23) (`d5afc7d`); `main` CI and the Pages deploy + live smoke are green.
 - **Next required action (owner):** confirm the owner-visual items O01–O07 in their issues (`O0n ok` / `O0n no: <why>`), and decide the open questions: pawnstorm's license (#11) and the PERSONALITY §6 error wording (raised on #8). The phase becomes `COMPLETE` once every O row is confirmed.
 
 ## Slice overview
@@ -19,7 +19,7 @@
 | S5 | Works offline after one visit, keeps everything on your device, and lets you delete any one game, result or model, or clear all data; the production build runs every mode from a plain static server, with a strict CSP and a committed privacy/build audit and `docs/HOSTING.md` | MERGED | [#19](https://github.com/gokuljeyapaul/pawnstorm/pull/19), `83d4baf` | `docs/evidence/S5/` |
 | S6 | Every screen has the pawnstorm look and voice: violet kit colours, type and spacing only from `personality.json`, one obvious main action, cheeky but honest copy from one file, internals behind "How this works"; an in-browser design checker passes every screen in every state, phone and desktop, light and dark | MERGED | [#20](https://github.com/gokuljeyapaul/pawnstorm/pull/20), `b75d5d7` | `docs/evidence/S6/` |
 | S7 | The license inventory (every package, model, artwork and data source; the reference engine bench-only) is generated and audited with seeded violations; each bundled model shows its license in the app; `docs/KNOWN_LIMITS.md` states the limits with measured numbers; a 720p demo video of the finished app, recorded from the production build with real models, is in the repo | MERGED | [#21](https://github.com/gokuljeyapaul/pawnstorm/pull/21), `b534d32` | `docs/evidence/S7/` |
-| S7b | The app tells the player what the measurements found: chat models are labelled "Experimental" with a one-line warning (weak chess, often illegal moves) on the Models and Arena screens; the chess-trained model is labelled "Plays chess". The game's move list is an accordion, so the page stops growing as you play | READY_FOR_MERGE | see PR | `docs/evidence/S7b/` |
+| S7b | The app tells the player what the measurements found: chat models are labelled "Experimental" with a one-line warning (weak chess, often illegal moves) on the Models and Arena screens; the chess-trained model is labelled "Plays chess". The game's move list is an accordion, so the page stops growing as you play | MERGED | [#23](https://github.com/gokuljeyapaul/pawnstorm/pull/23), `d5afc7d` | `docs/evidence/S7b/` |
 
 ## S7b: telling the player which models are weak, and a move list that stays out of the way
 

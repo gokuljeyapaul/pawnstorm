@@ -347,9 +347,9 @@
    "feature": "The finding told to the player: general chat SLMs are labelled 'Experimental' with a one-line warning (weak chess, often illegal moves) on the Models and Arena screens; the chess-trained model is labelled 'Plays chess'; the game's move list is an accordion (closed by default, header shows the count and last move) so the page stops growing as you play; on phones the board runs edge to edge and starts right under the header",
    "issue": null,
    "branch": "feature/pawnstorm/S7b-model-labels",
-   "state": "READY_FOR_MERGE",
-   "pr": null,
-   "merge_sha": null,
+   "state": "MERGED",
+   "pr": "https://github.com/gokuljeyapaul/pawnstorm/pull/23",
+   "merge_sha": "d5afc7da1c3440f4290fc91b3049c6df2d7f650d",
    "acceptance": [
     "A05",
     "A27",
