@@ -32,7 +32,8 @@ for (const vp of viewports) for (const [name, hash] of screens) {
     expect(overflow).toBeLessThanOrEqual(0);
     const small = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('button, a, select, input, [data-square]')]
       .filter((el) => el.offsetParent !== null)
-      .map((el) => { const r = el.getBoundingClientRect(); return { el: el.getAttribute('data-square') ?? el.textContent?.trim() ?? el.tagName, w: r.width, h: r.height }; })
+      // a checkbox or radio is tapped through its label, so the label is the target (as in ui-validate)
+      .map((el) => { const r = (el.matches('input[type=checkbox], input[type=radio]') ? el.closest('label') ?? el : el).getBoundingClientRect(); return { el: el.getAttribute('data-square') ?? el.textContent?.trim() ?? el.tagName, w: r.width, h: r.height }; })
       .filter((r) => r.w < 44 || r.h < 44));
     expect(small).toEqual([]);
   });

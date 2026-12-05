@@ -34,7 +34,7 @@ test('A08 play: an illegal human move is refused and the board does not change',
   await waitHumanTurn(page);
   const before = await fen(page);
   await tapMove(page, 'e2', 'e5');
-  await expect(page.getByTestId('notice')).toContainText(/not legal/i);
+  await expect(page.getByTestId('notice')).toContainText(/illegal move/i);
   expect(await fen(page)).toBe(before);
   expect(await plies(page)).toBe(0);
 });

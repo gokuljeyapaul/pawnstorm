@@ -6,7 +6,7 @@ import { test, expect, type Browser, type Page } from '@playwright/test';
 import { chromium } from 'playwright';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { startServer, routeModels, tapMove, plies, DEFAULT_MODEL, openAddModel } from './ui';
+import { startServer, routeModels, tapMove, plies, DEFAULT_MODEL, openAddModel, openDetails } from './ui';
 import type { Served } from '../../tools/harness';
 
 let browser: Browser; let server: Served;
@@ -67,7 +67,7 @@ async function smallTournament(page: Page, seed: string) {
   for (const box of await page.locator('input[name=player]').all()) await box.uncheck();
   for (const p of ['ladder:L0', 'ladder:L1']) await page.locator(`input[name=player][value="${p}"]`).check();
   await page.locator('#max-plies').fill('20');
-  await page.getByTestId('more-settings').locator('summary').click();
+  await openDetails(page, 'more-settings');
   await page.locator('#seed').fill(seed);
   await page.getByRole('button', { name: 'Start tournament' }).click();
   await expect(page.getByTestId('arena-status')).toHaveAttribute('data-state', 'done', { timeout: 120_000 });
