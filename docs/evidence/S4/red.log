@@ -1,0 +1,852 @@
+# S4 RED (host): npx vitest run --project fast tests/unit/{tournament,puzzles,reproduce,export,move-quality}.test.ts — 2026-12-05T02:52:03Z — on main 396ff9b (+ working tree: fixtures from the independent oracles, tests, and src/bench skeletons that compile but do nothing yet)
+
+ RUN  v5.1.2 /home/user/pawnstorm
+
+ ❯ |fast| tests/unit/puzzles.test.ts (10 tests | 7 failed) 18ms
+   ❯ A21 puzzle fixtures: a fixed, sourced Lichess subset (3)
+     × has >= 300 puzzles, the CI subset is small, every theme is covered 6ms
+   ❯ A21 scoring matches the gold answers (2)
+     × all 238 gold cases (solution, wrong first, wrong second, first only, no answer, illegal, alternative mate) 5ms
+   ❯ A21 a player is walked through each puzzle line (3)
+     × the player sees the position after the opponent's setting move, then after each reply 1ms
+     × a wrong move ends the line: first wrong means neither score, later wrong means first only 1ms
+     × a forfeit (no legal move after retries) scores nothing and is recorded 0ms
+   ❯ A21 accuracy per theme (2)
+     × counts first-move and full-line accuracy in total and per theme 1ms
+     × a run over the CI subset with a perfect scripted solver scores 100% in every theme, with a fingerprint 1ms
+ ❯ |fast| tests/unit/reproduce.test.ts (6 tests | 5 failed) 16ms
+   ❯ A20 result fingerprint (5)
+     × canonical JSON sorts keys, so key order never changes the fingerprint 8ms
+     × is a sha256 and is the same for the same settings and games 2ms
+     × changing any recorded model setting changes it (D10 keys) 1ms
+     × changing any tournament or run setting, a move, or the result changes it 1ms
+   ❯ A20 re-running a seeded 4-game benchmark reproduces it (ladder bots) (1)
+     × identical PGNs, results and fingerprint; a different seed gives a different fingerprint 3ms
+ ❯ |fast| tests/unit/tournament.test.ts (21 tests | 20 failed) 32ms
+   ❯ A19 round-robin schedule (5)
+     × every pairing plays gamesPerPair games: n(n-1)/2 pairings 10ms
+     × colours are swapped: each player has white in half its games against each opponent 1ms
+     × each opening of a pairing is played once with each colour, taken in order from the suite 1ms
+     × seeds are deterministic and distinct per game, and the schedule is the same every time 2ms
+     × refuses an odd number of games per pair (colours could not be swapped) and fewer than two players 1ms
+   ❯ A19 standings and ratings match the reference computation (13)
+     × ladder-and-models: standings (points, wins, draws, losses) in order 2ms
+     × ladder-and-models: Bradley–Terry ratings and 95% intervals within 0.5 points, anchor ladder:L0 1ms
+     × ladder-and-models: a rating is shown only with >= 40 games against >= 2 opponents 0ms
+     × no-ladder-anchor: standings (points, wins, draws, losses) in order 1ms
+     × no-ladder-anchor: Bradley–Terry ratings and 95% intervals within 0.5 points, anchor preset:x 1ms
+     × no-ladder-anchor: a rating is shown only with >= 40 games against >= 2 opponents 0ms
+     × one-player-wins-everything: standings (points, wins, draws, losses) in order 1ms
+     × one-player-wins-everything: Bradley–Terry ratings and 95% intervals within 0.5 points, anchor ladder:L0 1ms
+     × one-player-wins-everything: a rating is shown only with >= 40 games against >= 2 opponents 0ms
+     × too-few-games: standings (points, wins, draws, losses) in order 1ms
+     × too-few-games: Bradley–Terry ratings and 95% intervals within 0.5 points, anchor ladder:L0 2ms
+     × too-few-games: a rating is shown only with >= 40 games against >= 2 opponents 0ms
+   ❯ A19 a tournament runs end to end (ladder bots, seeded) (2)
+     × plays every scheduled game, reports standings, ratings and per-player stats, and is complete 1ms
+     × stopping early keeps the finished games and marks the result incomplete 0ms
+   ❯ A19 per-player illegal-move rate and speed (1)
+     × counts illegal or unparseable replies per model turn, forfeits, and mean ms per move; bots have no rate 0ms
+ ❯ |fast| tests/unit/export.test.ts (5 tests | 5 failed) 13ms
+   ❯ A22 exports match the stored result (4)
+     × PGN: one game per stored game, same players, results and moves, with the D10 run headers 8ms
+     × JSON: parses back to exactly the stored result 1ms
+     × text: standings with points, every rating hidden below the minimum game count, illegal rates, fingerprint, never FIDE 1ms
+     × text for a puzzle run: total and per-theme first-move and full-line accuracy 1ms
+   ❯ A22 result store (1)
+     × saves, lists newest first, reads back and deletes results 1ms
+ ❯ |fast| tests/unit/move-quality.test.ts (4 tests | 3 failed) 9ms
+   ❯ A23 move quality from the reference engine (4)
+     × the eval file is committed 5ms
+     × records the engine name, version and depth, and that the engine is host-only 1ms
+     × every model in the bench tournament has an average centipawn loss and a blunder rate consistent with its counts 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 40 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |fast| tests/unit/export.test.ts > A22 exports match the stored result > PGN: one game per stored game, same players, results and moves, with the D10 run headers
+AssertionError: expected [ '' ] to have a length of +0 but got 1
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/unit/export.test.ts:23:19
+     21|     const pgn = exportPgn(r);
+     22|     const games = pgn.trim().split(/\n\n(?=\[Event )/);
+     23|     expect(games).toHaveLength(r.games.length);
+       |                   ^
+     24|     games.forEach((text, i) => {
+     25|       const p = fromPgn(text);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/37]⎯
+
+ FAIL  |fast| tests/unit/export.test.ts > A22 exports match the stored result > JSON: parses back to exactly the stored result
+SyntaxError: Unexpected end of JSON input
+ ❯ tests/unit/export.test.ts:36:17
+     34|   it('JSON: parses back to exactly the stored result', async () => {
+     35|     const r = await tour();
+     36|     expect(JSON.parse(exportJson(r))).toEqual(JSON.parse(JSON.stringif…
+       |                 ^
+     37|   });
+     38|   it('text: standings with points, every rating hidden below the minim…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/37]⎯
+
+ FAIL  |fast| tests/unit/export.test.ts > A22 exports match the stored result > text: standings with points, every rating hidden below the minimum game count, illegal rates, fingerprint, never FIDE
+AssertionError: expected '' to match /rating hidden: \d+ games? \(needs 40\)/
+
+- Expected:
+/rating hidden: \d+ games? \(needs 40\)/
+
++ Received:
+""
+
+ ❯ tests/unit/export.test.ts:43:15
+     41|     for (const s of r.standings) expect(t).toMatch(new RegExp(`${s.pla…
+     42|     expect(t).toContain(r.fingerprint);
+     43|     expect(t).toMatch(/rating hidden: \d+ games? \(needs 40\)/);
+       |               ^
+     44|     expect(t).toContain(`${r.games.length} games`);
+     45|     expect(t).not.toMatch(/FIDE|Elo/);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/37]⎯
+
+ FAIL  |fast| tests/unit/export.test.ts > A22 exports match the stored result > text for a puzzle run: total and per-theme first-move and full-line accuracy
+AssertionError: expected '' to contain 'preset:x'
+
+- Expected
++ Received
+
+- preset:x
+
+ ❯ tests/unit/export.test.ts:55:15
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/37]⎯
+
+ FAIL  |fast| tests/unit/export.test.ts > A22 result store > saves, lists newest first, reads back and deletes results
+RangeError: Invalid time value
+ ❯ tests/unit/export.test.ts:67:88
+     65|   it('saves, lists newest first, reads back and deletes results', asyn…
+     66|     const a = await tour();
+     67|     const b = { ...a, id: a.id + '-b', created: new Date(Date.parse(a.…
+       |                                                                                        ^
+     68|     await saveResult(a); await saveResult(b);
+     69|     const list = await listResults();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/37]⎯
+
+ FAIL  |fast| tests/unit/move-quality.test.ts > A23 move quality from the reference engine > the eval file is committed
+AssertionError: /home/user/pawnstorm/docs/evidence/S4/eval/move_quality.json: expected null not to be null
+ ❯ tests/unit/move-quality.test.ts:14:64
+     12|
+     13| describe('A23 move quality from the reference engine', () => {
+     14|   it('the eval file is committed', () => { expect(q, file).not.toBeNul…
+       |                                                                ^
+     15|   it('records the engine name, version and depth, and that the engine …
+     16|     expect(q!.engine.name).toBe('Stockfish');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/37]⎯
+
+ FAIL  |fast| tests/unit/move-quality.test.ts > A23 move quality from the reference engine > records the engine name, version and depth, and that the engine is host-only
+TypeError: Cannot read properties of null (reading 'engine')
+ ❯ tests/unit/move-quality.test.ts:16:15
+     14|   it('the eval file is committed', () => { expect(q, file).not.toBeNul…
+     15|   it('records the engine name, version and depth, and that the engine …
+     16|     expect(q!.engine.name).toBe('Stockfish');
+       |               ^
+     17|     expect(q!.engine.version).toMatch(/\d/);
+     18|     expect(q!.engine.depth).toBeGreaterThanOrEqual(10);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/37]⎯
+
+ FAIL  |fast| tests/unit/move-quality.test.ts > A23 move quality from the reference engine > every model in the bench tournament has an average centipawn loss and a blunder rate consistent with its counts
+TypeError: Cannot read properties of null (reading 'players')
+ ❯ tests/unit/move-quality.test.ts:23:23
+     21|   });
+     22|   it('every model in the bench tournament has an average centipawn los…
+     23|     const models = q!.players.filter((r) => r.player.startsWith('model…
+       |                       ^
+     24|     expect(models.length).toBeGreaterThanOrEqual(2);
+     25|     for (const r of q!.players) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/37]⎯
+
+ FAIL  |fast| tests/unit/puzzles.test.ts > A21 puzzle fixtures: a fixed, sourced Lichess subset > has >= 300 puzzles, the CI subset is small, every theme is covered
+AssertionError: expected 0 to be greater than or equal to 300
+ ❯ tests/unit/puzzles.test.ts:36:28
+     34| describe('A21 puzzle fixtures: a fixed, sourced Lichess subset', () =>…
+     35|   it('has >= 300 puzzles, the CI subset is small, every theme is cover…
+     36|     expect(puzzles.length).toBeGreaterThanOrEqual(300);
+       |                            ^
+     37|     expect(puzzles.length).toBe(source.count);
+     38|     const ci = puzzles.filter((p) => p.ci);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/37]⎯
+
+ FAIL  |fast| tests/unit/puzzles.test.ts > A21 scoring matches the gold answers > all 238 gold cases (solution, wrong first, wrong second, first only, no answer, illegal, alternative mate)
+AssertionError: 6YKbe solution g6h7: expected { first: false, full: false } to deeply equal { first: true, full: true }
+
+- Expected
++ Received
+
+  {
+-   "first": true,
+-   "full": true,
++   "first": false,
++   "full": false,
+  }
+
+ ❯ tests/unit/puzzles.test.ts:66:127
+     64|   it(`all ${gold.length} gold cases (solution, wrong first, wrong seco…
+     65|     expect(new Set(gold.map((c) => c.case))).toEqual(new Set(['solutio…
+     66|     for (const c of gold) expect(scorePuzzle(byId.get(c.puzzle)!, c.an…
+       |                                                                                                                               ^
+     67|   });
+     68|   it('the solution scores full on every puzzle', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/37]⎯
+
+ FAIL  |fast| tests/unit/puzzles.test.ts > A21 a player is walked through each puzzle line > the player sees the position after the opponent's setting move, then after each reply
+TypeError: Cannot read properties of undefined (reading 'moves')
+ ❯ solution tests/unit/puzzles.test.ts:32:35
+     30|   };
+     31| }
+     32| const solution = (p: Puzzle) => p.moves.filter((_, i) => i % 2 === 1);
+       |                                   ^
+     33|
+     34| describe('A21 puzzle fixtures: a fixed, sourced Lichess subset', () =>…
+ ❯ tests/unit/puzzles.test.ts:76:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/37]⎯
+
+ FAIL  |fast| tests/unit/puzzles.test.ts > A21 a player is walked through each puzzle line > a wrong move ends the line: first wrong means neither score, later wrong means first only
+TypeError: Cannot read properties of undefined (reading 'fen')
+ ❯ tests/unit/puzzles.test.ts:85:27
+     83|   });
+     84|   it('a wrong move ends the line: first wrong means neither score, lat…
+     85|     const b = new Board(p.fen); b.play(p.moves[0]);
+       |                           ^
+     86|     const wrong = b.legal().map((m) => m.uci).find((u) => scorePuzzle(…
+     87|     const a1 = await solvePuzzle(p, scripted([wrong]));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/37]⎯
+
+ FAIL  |fast| tests/unit/puzzles.test.ts > A21 a player is walked through each puzzle line > a forfeit (no legal move after retries) scores nothing and is recorded
+TypeError: Cannot read properties of undefined (reading 'id')
+ ❯ solvePuzzle src/bench/puzzles.ts:27:18
+     25| export function scorePuzzle(_p: Puzzle, _answers: string[]): PuzzleSco…
+     26| export async function solvePuzzle(p: Puzzle, _player: Player): Promise…
+     27|   return { id: p.id, theme: p.theme, rating: p.rating, answers: [], fi…
+       |                  ^
+     28| }
+     29| export function puzzleReport(_attempts: PuzzleAttempt[]): PuzzleReport…
+ ❯ tests/unit/puzzles.test.ts:95:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/37]⎯
+
+ FAIL  |fast| tests/unit/puzzles.test.ts > A21 accuracy per theme > counts first-move and full-line accuracy in total and per theme
+AssertionError: expected { n: +0, first: +0, full: +0, …(2) } to deeply equal { n: 4, first: 2, full: 1, …(2) }
+
+- Expected
++ Received
+
+  {
+-   "first": 2,
+-   "firstRate": 0.5,
+-   "full": 1,
+-   "fullRate": 0.25,
+-   "n": 4,
++   "first": 0,
++   "firstRate": 0,
++   "full": 0,
++   "fullRate": 0,
++   "n": 0,
+  }
+
+ ❯ tests/unit/puzzles.test.ts:109:21
+    107|     ];
+    108|     const r = puzzleReport(at);
+    109|     expect(r.total).toEqual({ n: 4, first: 2, full: 1, firstRate: 0.5,…
+       |                     ^
+    110|     expect(r.byTheme.fork).toEqual({ n: 2, first: 2, full: 1, firstRat…
+    111|     expect(r.byTheme.pin).toEqual({ n: 2, first: 0, full: 0, firstRate…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/37]⎯
+
+ FAIL  |fast| tests/unit/puzzles.test.ts > A21 accuracy per theme > a run over the CI subset with a perfect scripted solver scores 100% in every theme, with a fingerprint
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/unit/puzzles.test.ts:122:24
+    120|     });
+    121|     const r = await runPuzzles('ci', ci, 'model:oracle', async (_seed,…
+    122|     expect(r.complete).toBe(true);
+       |                        ^
+    123|     expect(r.attempts).toHaveLength(ci.length);
+    124|     expect(r.report.total.firstRate).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/37]⎯
+
+ FAIL  |fast| tests/unit/reproduce.test.ts > A20 result fingerprint > canonical JSON sorts keys, so key order never changes the fingerprint
+AssertionError: expected '' to be '{"a":[2,{"c":4,"d":3}],"b":1}' // Object.is equality
+
+- Expected
++ Received
+
+- {"a":[2,{"c":4,"d":3}],"b":1}
+
+ ❯ tests/unit/reproduce.test.ts:28:57
+     26| describe('A20 result fingerprint', () => {
+     27|   it('canonical JSON sorts keys, so key order never changes the finger…
+     28|     expect(canonical({ b: 1, a: [2, { d: 3, c: 4 }] })).toBe('{"a":[2,…
+       |                                                         ^
+     29|     expect(await resultFingerprint({ ...settings }, [game()])).toBe(aw…
+     30|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/37]⎯
+
+ FAIL  |fast| tests/unit/reproduce.test.ts > A20 result fingerprint > is a sha256 and is the same for the same settings and games
+AssertionError: expected '' to match /^[0-9a-f]{64}$/
+
+- Expected:
+/^[0-9a-f]{64}$/
+
++ Received:
+""
+
+ ❯ tests/unit/reproduce.test.ts:33:15
+     31|   it('is a sha256 and is the same for the same settings and games', as…
+     32|     const a = await resultFingerprint(settings, [game()]);
+     33|     expect(a).toMatch(/^[0-9a-f]{64}$/);
+       |               ^
+     34|     expect(await resultFingerprint(settings, [game()])).toBe(a);
+     35|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/37]⎯
+
+ FAIL  |fast| tests/unit/reproduce.test.ts > A20 result fingerprint > changing any recorded model setting changes it (D10 keys)
+AssertionError: model_id: expected '' not to be '' // Object.is equality
+ ❯ tests/unit/reproduce.test.ts:46:61
+     44|     for (const [k, v] of Object.entries(changes)) {
+     45|       const g = game(); g.metadata.white[k] = v;
+     46|       expect(await resultFingerprint(settings, [g]), k).not.toBe(a);
+       |                                                             ^
+     47|     }
+     48|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/37]⎯
+
+ FAIL  |fast| tests/unit/reproduce.test.ts > A20 result fingerprint > changing any tournament or run setting, a move, or the result changes it
+AssertionError: gamesPerPair: expected '' not to be '' // Object.is equality
+ ❯ tests/unit/reproduce.test.ts:52:81
+     50|     const a = await resultFingerprint(settings, [game()]);
+     51|     for (const [k, v] of Object.entries({ gamesPerPair: 4, seed: 2, ma…
+     52|       expect(await resultFingerprint({ ...settings, [k]: v }, [game()]…
+       |                                                                                 ^
+     53|     }
+     54|     for (const [k, v] of Object.entries({ seed: 1001, max_plies: 100, …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/37]⎯
+
+ FAIL  |fast| tests/unit/reproduce.test.ts > A20 re-running a seeded 4-game benchmark reproduces it (ladder bots) > identical PGNs, results and fingerprint; a different seed gives a different fingerprint
+AssertionError: expected [] to have a length of 4 but got +0
+
+- Expected
++ Received
+
+- 4
++ 0
+
+ ❯ tests/unit/reproduce.test.ts:71:21
+     69|     const a = await runTournament(s, { makePlayer: make, run: { date: …
+     70|     const b = await runTournament(s, { makePlayer: make, run: { date: …
+     71|     expect(a.games).toHaveLength(4);
+       |                     ^
+     72|     expect(b.games.map(toPgn)).toEqual(a.games.map(toPgn));
+     73|     expect(b.games.map((g) => g.result)).toEqual(a.games.map((g) => g.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/37]⎯
+
+ FAIL  |fast| tests/unit/tournament.test.ts > A19 round-robin schedule > every pairing plays gamesPerPair games: n(n-1)/2 pairings
+AssertionError: expected [] to have a length of 24 but got +0
+
+- Expected
++ Received
+
+- 24
++ 0
+
+ ❯ tests/unit/tournament.test.ts:20:19
+     18|   const pairs = schedule(base);
+     19|   it('every pairing plays gamesPerPair games: n(n-1)/2 pairings', () =…
+     20|     expect(pairs).toHaveLength(6 * 4);
+       |                   ^
+     21|     const per = new Map<string, number>();
+     22|     for (const p of pairs) { const k = [p.white, p.black].sort().join(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/37]⎯
+
+ FAIL  |fast| tests/unit/tournament.test.ts > A19 round-robin schedule > colours are swapped: each player has white in half its games against each opponent
+AssertionError: ladder:L0 white vs ladder:L1: expected [] to have a length of 2 but got +0
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ tests/unit/tournament.test.ts:29:89
+     27|     for (const a of base.players) for (const b of base.players) {
+     28|       if (a === b) continue;
+     29|       expect(pairs.filter((p) => p.white === a && p.black === b), `${a…
+       |                                                                                         ^
+     30|     }
+     31|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/37]⎯
+
+ FAIL  |fast| tests/unit/tournament.test.ts > A19 round-robin schedule > each opening of a pairing is played once with each colour, taken in order from the suite
+TypeError: Cannot read properties of undefined (reading 'opening')
+ ❯ tests/unit/tournament.test.ts:41:21
+     39|       for (const whites of ids.values()) expect(whites.size).toBe(2);
+     40|     }
+     41|     expect(pairs[0].opening!.id).toBe(openings[3].id);
+       |                     ^
+     42|   });
+     43|   it('seeds are deterministic and distinct per game, and the schedule …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/37]⎯
+
+ FAIL  |fast| tests/unit/tournament.test.ts > A19 round-robin schedule > seeds are deterministic and distinct per game, and the schedule is the same every time
+AssertionError: expected [] to not deeply equal []
+
+Compared values have no visual difference.
+
+ ❯ tests/unit/tournament.test.ts:46:67
+     44|     expect(new Set(pairs.map((p) => p.seed)).size).toBe(pairs.length);
+     45|     expect(schedule(base)).toEqual(pairs);
+     46|     expect(schedule({ ...base, seed: 8 }).map((p) => p.seed)).not.toEq…
+       |                                                                   ^
+     47|   });
+     48|   it('refuses an odd number of games per pair (colours could not be sw…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/37]⎯
+
+ FAIL  |fast| tests/unit/tournament.test.ts > A19 round-robin schedule > refuses an odd number of games per pair (colours could not be swapped) and fewer than two players
+AssertionError: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ tests/unit/tournament.test.ts:49:58
+     47|   });
+     48|   it('refuses an odd number of games per pair (colours could not be sw…
+     49|     expect(() => schedule({ ...base, gamesPerPair: 3 })).toThrow(/even…
+       |                                                          ^
+     50|     expect(() => schedule({ ...base, players: ['ladder:L0'] })).toThro…
+     51|     expect(() => schedule({ ...base, players: ['ladder:L0', 'ladder:L0…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/37]⎯
+
+ FAIL  |fast| tests/unit/tournament.test.ts > A19 standings and ratings match the reference computation > ladder-and-models: standings (points, wins, draws, losses) in order
+AssertionError: expected [] to deeply equal [ { player: 'ladder:L2', …(5) }, …(4) ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "draws": 12,
+-     "games": 80,
+-     "losses": 8,
+-     "player": "ladder:L2",
+-     "points": 66,
+-     "wins": 60,
+-   },
+-   {
+-     "draws": 13,
+-     "games": 80,
+-     "losses": 23,
+-     "player": "preset:b",
+-     "points": 50.5,
+-     "wins": 44,
+-   },
+-   {
+-     "draws": 13,
+-     "games": 80,
+-     "losses": 37,
+-     "player": "ladder:L1",
+-     "points": 36.5,
+-     "wins": 30,
+-   },
+-   {
+-     "draws": 8,
+-     "games": 80,
+-     "losses": 49,
+-     "player": "preset:a",
+-     "points": 27,
+-     "wins": 23,
+-   },
+-   {
+-     "draws": 12,
+-     "games": 80,
+-     "losses": 54,
+-     "player": "ladder:L0",
+-     "points": 20,
+-     "wins": 14,
+-   },
+- ]
++ []
+
+ ❯ tests/unit/tournament.test.ts:58:34
+     56|   for (const c of ref.cases) {
+     57|     it(`${c.name}: standings (points, wins, draws, losses) in order`, …
+     58|       expect(standings(c.games)).toEqual(c.standings);
+       |                                  ^
+     59|     });
+     60|     it(`${c.name}: Bradley–Terry ratings and 95% intervals within 0.5 …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/37]⎯
+
+ FAIL  |fast| tests/unit/tournament.test.ts > A19 standings and ratings match the reference computation > ladder-and-models: Bradley–Terry ratings and 95% intervals within 0.5 points, anchor ladder:L0
+AssertionError: expected [] to deeply equal [ 'ladder:L0', 'ladder:L1', …(3) ]
+
+- Expected
++ Received
+
+- [
+-   "ladder:L0",
+-   "ladder:L1",
+-   "ladder:L2",
+-   "preset:a",
+-   "preset:b",
+- ]
++ []
+
+ ❯ tests/unit/tournament.test.ts:62:47
+     60|     it(`${c.name}: Bradley–Terry ratings and 95% intervals within 0.5 …
+     61|       const got = tournamentRatings(c.games);
+     62|       expect(got.map((r) => r.player).sort()).toEqual(c.ratings.map((r…
+       |                                               ^
+     63|       for (const want of c.ratings) {
+     64|         const r = got.find((x) => x.player === want.player)!;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/37]⎯
+
+ FAIL  |fast| tests/unit/tournament.test.ts > A19 standings and ratings match the reference computation > ladder-and-models: a rating is shown only with >= 40 games against >= 2 opponents
+ FAIL  |fast| tests/unit/tournament.test.ts > A19 standings and ratings match the reference computation > no-ladder-anchor: a rating is shown only with >= 40 games against >= 2 opponents
+ FAIL  |fast| tests/unit/tournament.test.ts > A19 standings and ratings match the reference computation > one-player-wins-everything: a rating is shown only with >= 40 games against >= 2 opponents
+ FAIL  |fast| tests/unit/tournament.test.ts > A19 standings and ratings match the reference computation > too-few-games: a rating is shown only with >= 40 games against >= 2 opponents
+TypeError: Cannot read properties of undefined (reading 'shown')
+ ❯ tests/unit/tournament.test.ts:76:85
+     74|     it(`${c.name}: a rating is shown only with >= ${ref.min_games} gam…
+     75|       const got = tournamentRatings(c.games);
+     76|       for (const want of c.ratings) expect(got.find((x) => x.player ==…
+       |                                                                                     ^
+     77|     });
+     78|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/37]⎯
+
+ FAIL  |fast| tests/unit/tournament.test.ts > A19 standings and ratings match the reference computation > no-ladder-anchor: standings (points, wins, draws, losses) in order
+AssertionError: expected [] to deeply equal [ { player: 'preset:z', …(5) }, …(2) ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "draws": 4,
+-     "games": 48,
+-     "losses": 13,
+-     "player": "preset:z",
+-     "points": 33,
+-     "wins": 31,
+-   },
+-   {
+-     "draws": 7,
+-     "games": 48,
+-     "losses": 20,
+-     "player": "preset:y",
+-     "points": 24.5,
+-     "wins": 21,
+-   },
+-   {
+-     "draws": 5,
+-     "games": 48,
+-     "losses": 31,
+-     "player": "preset:x",
+-     "points": 14.5,
+-     "wins": 12,
+-   },
+- ]
++ []
+
+ ❯ tests/unit/tournament.test.ts:58:34
+     56|   for (const c of ref.cases) {
+     57|     it(`${c.name}: standings (points, wins, draws, losses) in order`, …
+     58|       expect(standings(c.games)).toEqual(c.standings);
+       |                                  ^
+     59|     });
+     60|     it(`${c.name}: Bradley–Terry ratings and 95% intervals within 0.5 …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/37]⎯
+
+ FAIL  |fast| tests/unit/tournament.test.ts > A19 standings and ratings match the reference computation > no-ladder-anchor: Bradley–Terry ratings and 95% intervals within 0.5 points, anchor preset:x
+AssertionError: expected [] to deeply equal [ 'preset:x', 'preset:y', 'preset:z' ]
+
+- Expected
++ Received
+
+- [
+-   "preset:x",
+-   "preset:y",
+-   "preset:z",
+- ]
++ []
+
+ ❯ tests/unit/tournament.test.ts:62:47
+     60|     it(`${c.name}: Bradley–Terry ratings and 95% intervals within 0.5 …
+     61|       const got = tournamentRatings(c.games);
+     62|       expect(got.map((r) => r.player).sort()).toEqual(c.ratings.map((r…
+       |                                               ^
+     63|       for (const want of c.ratings) {
+     64|         const r = got.find((x) => x.player === want.player)!;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/37]⎯
+
+ FAIL  |fast| tests/unit/tournament.test.ts > A19 standings and ratings match the reference computation > one-player-wins-everything: standings (points, wins, draws, losses) in order
+AssertionError: expected [] to deeply equal [ …(4) ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "draws": 0,
+-     "games": 60,
+-     "losses": 0,
+-     "player": "preset:strong",
+-     "points": 60,
+-     "wins": 60,
+-   },
+-   {
+-     "draws": 0,
+-     "games": 60,
+-     "losses": 28,
+-     "player": "preset:c",
+-     "points": 32,
+-     "wins": 32,
+-   },
+-   {
+-     "draws": 0,
+-     "games": 60,
+-     "losses": 40,
+-     "player": "ladder:L1",
+-     "points": 20,
+-     "wins": 20,
+-   },
+-   {
+-     "draws": 0,
+-     "games": 60,
+-     "losses": 52,
+-     "player": "ladder:L0",
+-     "points": 8,
+-     "wins": 8,
+-   },
+- ]
++ []
+
+ ❯ tests/unit/tournament.test.ts:58:34
+     56|   for (const c of ref.cases) {
+     57|     it(`${c.name}: standings (points, wins, draws, losses) in order`, …
+     58|       expect(standings(c.games)).toEqual(c.standings);
+       |                                  ^
+     59|     });
+     60|     it(`${c.name}: Bradley–Terry ratings and 95% intervals within 0.5 …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/37]⎯
+
+ FAIL  |fast| tests/unit/tournament.test.ts > A19 standings and ratings match the reference computation > one-player-wins-everything: Bradley–Terry ratings and 95% intervals within 0.5 points, anchor ladder:L0
+AssertionError: expected [] to deeply equal [ 'ladder:L0', 'ladder:L1', …(2) ]
+
+- Expected
++ Received
+
+- [
+-   "ladder:L0",
+-   "ladder:L1",
+-   "preset:c",
+-   "preset:strong",
+- ]
++ []
+
+ ❯ tests/unit/tournament.test.ts:62:47
+     60|     it(`${c.name}: Bradley–Terry ratings and 95% intervals within 0.5 …
+     61|       const got = tournamentRatings(c.games);
+     62|       expect(got.map((r) => r.player).sort()).toEqual(c.ratings.map((r…
+       |                                               ^
+     63|       for (const want of c.ratings) {
+     64|         const r = got.find((x) => x.player === want.player)!;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/37]⎯
+
+ FAIL  |fast| tests/unit/tournament.test.ts > A19 standings and ratings match the reference computation > too-few-games: standings (points, wins, draws, losses) in order
+AssertionError: expected [] to deeply equal [ { player: 'ladder:L1', …(5) }, …(2) ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "draws": 2,
+-     "games": 8,
+-     "losses": 0,
+-     "player": "ladder:L1",
+-     "points": 7,
+-     "wins": 6,
+-   },
+-   {
+-     "draws": 1,
+-     "games": 8,
+-     "losses": 4,
+-     "player": "ladder:L0",
+-     "points": 3.5,
+-     "wins": 3,
+-   },
+-   {
+-     "draws": 1,
+-     "games": 8,
+-     "losses": 6,
+-     "player": "preset:d",
+-     "points": 1.5,
+-     "wins": 1,
+-   },
+- ]
++ []
+
+ ❯ tests/unit/tournament.test.ts:58:34
+     56|   for (const c of ref.cases) {
+     57|     it(`${c.name}: standings (points, wins, draws, losses) in order`, …
+     58|       expect(standings(c.games)).toEqual(c.standings);
+       |                                  ^
+     59|     });
+     60|     it(`${c.name}: Bradley–Terry ratings and 95% intervals within 0.5 …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/37]⎯
+
+ FAIL  |fast| tests/unit/tournament.test.ts > A19 standings and ratings match the reference computation > too-few-games: Bradley–Terry ratings and 95% intervals within 0.5 points, anchor ladder:L0
+AssertionError: expected [] to deeply equal [ Array(3) ]
+
+- Expected
++ Received
+
+- [
+-   "ladder:L0",
+-   "ladder:L1",
+-   "preset:d",
+- ]
++ []
+
+ ❯ tests/unit/tournament.test.ts:62:47
+     60|     it(`${c.name}: Bradley–Terry ratings and 95% intervals within 0.5 …
+     61|       const got = tournamentRatings(c.games);
+     62|       expect(got.map((r) => r.player).sort()).toEqual(c.ratings.map((r…
+       |                                               ^
+     63|       for (const want of c.ratings) {
+     64|         const r = got.find((x) => x.player === want.player)!;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/37]⎯
+
+ FAIL  |fast| tests/unit/tournament.test.ts > A19 a tournament runs end to end (ladder bots, seeded) > plays every scheduled game, reports standings, ratings and per-player stats, and is complete
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/unit/tournament.test.ts:90:24
+     88|     const seen: number[] = [];
+     89|     const r = await runTournament(s, { makePlayer: make, onGame: (p) =…
+     90|     expect(r.complete).toBe(true);
+       |                        ^
+     91|     expect(r.games).toHaveLength(6);
+     92|     expect(seen).toEqual([1, 2, 3, 4, 5, 6]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/37]⎯
+
+ FAIL  |fast| tests/unit/tournament.test.ts > A19 a tournament runs end to end (ladder bots, seeded) > stopping early keeps the finished games and marks the result incomplete
+AssertionError: expected [] to have a length of 2 but got +0
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ tests/unit/tournament.test.ts:108:21
+    106|     const r = await runTournament(s, { makePlayer: make, signal: ac.si…
+    107|     expect(r.complete).toBe(false);
+    108|     expect(r.games).toHaveLength(2);
+       |                     ^
+    109|   });
+    110| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/37]⎯
+
+ FAIL  |fast| tests/unit/tournament.test.ts > A19 per-player illegal-move rate and speed > counts illegal or unparseable replies per model turn, forfeits, and mean ms per move; bots have no rate
+TypeError: Cannot read properties of undefined (reading 'turns')
+ ❯ tests/unit/tournament.test.ts:129:14
+    127|     const a = st.find((x) => x.player === 'model:a')!;
+    128|     // turns: 3 moves + 1 forfeited turn; illegal replies: 1 (retried)…
+    129|     expect(a.turns).toBe(4);
+       |              ^
+    130|     expect(a.illegal).toBe(3);
+    131|     expect(a.illegalRate).toBeCloseTo(3 / 4, 9);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/37]⎯
+
+
+ Test Files  5 failed (5)
+      Tests  40 failed | 6 passed (46)
+   Start at  02:52:04
+   Duration  421ms (transform 53%, import 27%, tests 16%, worker 3%)
+
+exit_code=1
+
+# S4 RED (web): npx playwright test tests/e2e/arena-ui.spec.ts --timeout 120000 — 2026-12-05T02:52:14Z — the test build with no arena screen yet (#/arena shows the home page)
+Running 2 tests using 1 worker
+  ✘  1 [chromium] › tests/e2e/arena-ui.spec.ts:34:1 › A22 arena: a small tournament from the browser with live standings, then the leaderboard with filters and matching exports (15.0m)
+  -  2 [chromium] › tests/e2e/arena-ui.spec.ts:95:1 › A22 arena: the default model runs the CI puzzle subset from the browser; accuracy per theme is shown and stored
+  1) [chromium] › tests/e2e/arena-ui.spec.ts:34:1 › A22 arena: a small tournament from the browser with live standings, then the leaderboard with filters and matching exports 
+    Test timeout of 900000ms exceeded.
+    Error: locator.check: Test ended.
+    Call log:
+      - waiting for locator('input[name=player][value="ladder:L0"]')
+      37 |   // pick the players: two ladder bots and the default model
+      38 |   for (const box of await page.locator('input[name=player]').all()) await box.uncheck();
+    > 39 |   for (const p of ['ladder:L0', 'ladder:L1', `preset:${DEFAULT_MODEL}`]) await page.locator(`input[name=player][value="${p}"]`).check();
+         |                                                                                                                                 ^
+      40 |   await page.locator('#games-per-pair').fill('2');
+      41 |   await page.locator('#max-plies').fill('30');
+      42 |   await page.locator('#seed').fill('9');
+        at /home/user/pawnstorm/tests/e2e/arena-ui.spec.ts:39:129
+    Error Context: test-results/arena-ui-A22-arena-a-small-b71c8-ilters-and-matching-exports-chromium/error-context.md
+    Error Context: test-results/arena-ui-A22-arena-a-small-b71c8-ilters-and-matching-exports-chromium/error-context.md
+  1 failed
+    [chromium] › tests/e2e/arena-ui.spec.ts:34:1 › A22 arena: a small tournament from the browser with live standings, then the leaderboard with filters and matching exports 
+  1 did not run
+exit_code=1

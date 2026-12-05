@@ -1,0 +1,2359 @@
+{
+ "model": "Bradley-Terry, 400-point logistic scale, draws = half a win, anchor fixed at 0, 95% CI from the observed Fisher information",
+ "min_games": 40,
+ "min_opponents": 2,
+ "generator": "tools/gen_tournament_fixtures.py (numpy Newton; independent of src/bench/)",
+ "cases": [
+  {
+   "name": "ladder-and-models",
+   "games_per_pair": 20,
+   "games": [
+    {
+     "white": "ladder:L0",
+     "black": "ladder:L1",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "ladder:L1",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "ladder:L1",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "ladder:L0",
+     "score": 0.5
+    },
+    {
+     "white": "ladder:L0",
+     "black": "ladder:L1",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "ladder:L1",
+     "score": 0.5
+    },
+    {
+     "white": "ladder:L1",
+     "black": "ladder:L0",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "ladder:L1",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "ladder:L1",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "ladder:L1",
+     "score": 0.5
+    },
+    {
+     "white": "ladder:L1",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "ladder:L1",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "ladder:L1",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "ladder:L0",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "ladder:L2",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L2",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "ladder:L2",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L2",
+     "black": "ladder:L0",
+     "score": 0.5
+    },
+    {
+     "white": "ladder:L0",
+     "black": "ladder:L2",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L2",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "ladder:L2",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L2",
+     "black": "ladder:L0",
+     "score": 0.5
+    },
+    {
+     "white": "ladder:L0",
+     "black": "ladder:L2",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L2",
+     "black": "ladder:L0",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "ladder:L2",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L2",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "ladder:L2",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L2",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "ladder:L2",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L2",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "ladder:L2",
+     "score": 0.5
+    },
+    {
+     "white": "ladder:L2",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "ladder:L2",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L2",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "preset:a",
+     "score": 0.5
+    },
+    {
+     "white": "preset:a",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "preset:a",
+     "score": 1.0
+    },
+    {
+     "white": "preset:a",
+     "black": "ladder:L0",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "preset:a",
+     "score": 0.0
+    },
+    {
+     "white": "preset:a",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "preset:a",
+     "score": 0.0
+    },
+    {
+     "white": "preset:a",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "preset:a",
+     "score": 1.0
+    },
+    {
+     "white": "preset:a",
+     "black": "ladder:L0",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "preset:a",
+     "score": 1.0
+    },
+    {
+     "white": "preset:a",
+     "black": "ladder:L0",
+     "score": 0.5
+    },
+    {
+     "white": "ladder:L0",
+     "black": "preset:a",
+     "score": 0.5
+    },
+    {
+     "white": "preset:a",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "preset:a",
+     "score": 0.0
+    },
+    {
+     "white": "preset:a",
+     "black": "ladder:L0",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "preset:a",
+     "score": 0.0
+    },
+    {
+     "white": "preset:a",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "preset:a",
+     "score": 0.0
+    },
+    {
+     "white": "preset:a",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "preset:b",
+     "score": 0.0
+    },
+    {
+     "white": "preset:b",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "preset:b",
+     "score": 0.0
+    },
+    {
+     "white": "preset:b",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "preset:b",
+     "score": 0.5
+    },
+    {
+     "white": "preset:b",
+     "black": "ladder:L0",
+     "score": 0.5
+    },
+    {
+     "white": "ladder:L0",
+     "black": "preset:b",
+     "score": 0.0
+    },
+    {
+     "white": "preset:b",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "preset:b",
+     "score": 0.0
+    },
+    {
+     "white": "preset:b",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "preset:b",
+     "score": 1.0
+    },
+    {
+     "white": "preset:b",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "preset:b",
+     "score": 0.0
+    },
+    {
+     "white": "preset:b",
+     "black": "ladder:L0",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "preset:b",
+     "score": 1.0
+    },
+    {
+     "white": "preset:b",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "preset:b",
+     "score": 0.5
+    },
+    {
+     "white": "preset:b",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "preset:b",
+     "score": 0.0
+    },
+    {
+     "white": "preset:b",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "ladder:L2",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L2",
+     "black": "ladder:L1",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "ladder:L2",
+     "score": 0.5
+    },
+    {
+     "white": "ladder:L2",
+     "black": "ladder:L1",
+     "score": 0.5
+    },
+    {
+     "white": "ladder:L1",
+     "black": "ladder:L2",
+     "score": 0.5
+    },
+    {
+     "white": "ladder:L2",
+     "black": "ladder:L1",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "ladder:L2",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L2",
+     "black": "ladder:L1",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "ladder:L2",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L2",
+     "black": "ladder:L1",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "ladder:L2",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L2",
+     "black": "ladder:L1",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "ladder:L2",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L2",
+     "black": "ladder:L1",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "ladder:L2",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L2",
+     "black": "ladder:L1",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "ladder:L2",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L2",
+     "black": "ladder:L1",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "ladder:L2",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L2",
+     "black": "ladder:L1",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "preset:a",
+     "score": 0.0
+    },
+    {
+     "white": "preset:a",
+     "black": "ladder:L1",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "preset:a",
+     "score": 0.0
+    },
+    {
+     "white": "preset:a",
+     "black": "ladder:L1",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "preset:a",
+     "score": 1.0
+    },
+    {
+     "white": "preset:a",
+     "black": "ladder:L1",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "preset:a",
+     "score": 1.0
+    },
+    {
+     "white": "preset:a",
+     "black": "ladder:L1",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "preset:a",
+     "score": 1.0
+    },
+    {
+     "white": "preset:a",
+     "black": "ladder:L1",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "preset:a",
+     "score": 0.5
+    },
+    {
+     "white": "preset:a",
+     "black": "ladder:L1",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "preset:a",
+     "score": 1.0
+    },
+    {
+     "white": "preset:a",
+     "black": "ladder:L1",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "preset:a",
+     "score": 0.0
+    },
+    {
+     "white": "preset:a",
+     "black": "ladder:L1",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "preset:a",
+     "score": 1.0
+    },
+    {
+     "white": "preset:a",
+     "black": "ladder:L1",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "preset:a",
+     "score": 1.0
+    },
+    {
+     "white": "preset:a",
+     "black": "ladder:L1",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "preset:b",
+     "score": 0.5
+    },
+    {
+     "white": "preset:b",
+     "black": "ladder:L1",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "preset:b",
+     "score": 0.0
+    },
+    {
+     "white": "preset:b",
+     "black": "ladder:L1",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "preset:b",
+     "score": 0.0
+    },
+    {
+     "white": "preset:b",
+     "black": "ladder:L1",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "preset:b",
+     "score": 0.0
+    },
+    {
+     "white": "preset:b",
+     "black": "ladder:L1",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "preset:b",
+     "score": 0.0
+    },
+    {
+     "white": "preset:b",
+     "black": "ladder:L1",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "preset:b",
+     "score": 0.5
+    },
+    {
+     "white": "preset:b",
+     "black": "ladder:L1",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "preset:b",
+     "score": 0.0
+    },
+    {
+     "white": "preset:b",
+     "black": "ladder:L1",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "preset:b",
+     "score": 0.5
+    },
+    {
+     "white": "preset:b",
+     "black": "ladder:L1",
+     "score": 0.5
+    },
+    {
+     "white": "ladder:L1",
+     "black": "preset:b",
+     "score": 1.0
+    },
+    {
+     "white": "preset:b",
+     "black": "ladder:L1",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "preset:b",
+     "score": 0.5
+    },
+    {
+     "white": "preset:b",
+     "black": "ladder:L1",
+     "score": 0.5
+    },
+    {
+     "white": "ladder:L2",
+     "black": "preset:a",
+     "score": 1.0
+    },
+    {
+     "white": "preset:a",
+     "black": "ladder:L2",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L2",
+     "black": "preset:a",
+     "score": 0.0
+    },
+    {
+     "white": "preset:a",
+     "black": "ladder:L2",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L2",
+     "black": "preset:a",
+     "score": 1.0
+    },
+    {
+     "white": "preset:a",
+     "black": "ladder:L2",
+     "score": 0.5
+    },
+    {
+     "white": "ladder:L2",
+     "black": "preset:a",
+     "score": 1.0
+    },
+    {
+     "white": "preset:a",
+     "black": "ladder:L2",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L2",
+     "black": "preset:a",
+     "score": 1.0
+    },
+    {
+     "white": "preset:a",
+     "black": "ladder:L2",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L2",
+     "black": "preset:a",
+     "score": 1.0
+    },
+    {
+     "white": "preset:a",
+     "black": "ladder:L2",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L2",
+     "black": "preset:a",
+     "score": 0.5
+    },
+    {
+     "white": "preset:a",
+     "black": "ladder:L2",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L2",
+     "black": "preset:a",
+     "score": 0.5
+    },
+    {
+     "white": "preset:a",
+     "black": "ladder:L2",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L2",
+     "black": "preset:a",
+     "score": 1.0
+    },
+    {
+     "white": "preset:a",
+     "black": "ladder:L2",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L2",
+     "black": "preset:a",
+     "score": 0.0
+    },
+    {
+     "white": "preset:a",
+     "black": "ladder:L2",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L2",
+     "black": "preset:b",
+     "score": 1.0
+    },
+    {
+     "white": "preset:b",
+     "black": "ladder:L2",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L2",
+     "black": "preset:b",
+     "score": 1.0
+    },
+    {
+     "white": "preset:b",
+     "black": "ladder:L2",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L2",
+     "black": "preset:b",
+     "score": 1.0
+    },
+    {
+     "white": "preset:b",
+     "black": "ladder:L2",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L2",
+     "black": "preset:b",
+     "score": 0.0
+    },
+    {
+     "white": "preset:b",
+     "black": "ladder:L2",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L2",
+     "black": "preset:b",
+     "score": 1.0
+    },
+    {
+     "white": "preset:b",
+     "black": "ladder:L2",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L2",
+     "black": "preset:b",
+     "score": 0.5
+    },
+    {
+     "white": "preset:b",
+     "black": "ladder:L2",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L2",
+     "black": "preset:b",
+     "score": 1.0
+    },
+    {
+     "white": "preset:b",
+     "black": "ladder:L2",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L2",
+     "black": "preset:b",
+     "score": 0.5
+    },
+    {
+     "white": "preset:b",
+     "black": "ladder:L2",
+     "score": 0.5
+    },
+    {
+     "white": "ladder:L2",
+     "black": "preset:b",
+     "score": 1.0
+    },
+    {
+     "white": "preset:b",
+     "black": "ladder:L2",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L2",
+     "black": "preset:b",
+     "score": 1.0
+    },
+    {
+     "white": "preset:b",
+     "black": "ladder:L2",
+     "score": 1.0
+    },
+    {
+     "white": "preset:a",
+     "black": "preset:b",
+     "score": 0.0
+    },
+    {
+     "white": "preset:b",
+     "black": "preset:a",
+     "score": 1.0
+    },
+    {
+     "white": "preset:a",
+     "black": "preset:b",
+     "score": 0.0
+    },
+    {
+     "white": "preset:b",
+     "black": "preset:a",
+     "score": 1.0
+    },
+    {
+     "white": "preset:a",
+     "black": "preset:b",
+     "score": 0.0
+    },
+    {
+     "white": "preset:b",
+     "black": "preset:a",
+     "score": 0.0
+    },
+    {
+     "white": "preset:a",
+     "black": "preset:b",
+     "score": 0.0
+    },
+    {
+     "white": "preset:b",
+     "black": "preset:a",
+     "score": 1.0
+    },
+    {
+     "white": "preset:a",
+     "black": "preset:b",
+     "score": 0.0
+    },
+    {
+     "white": "preset:b",
+     "black": "preset:a",
+     "score": 1.0
+    },
+    {
+     "white": "preset:a",
+     "black": "preset:b",
+     "score": 1.0
+    },
+    {
+     "white": "preset:b",
+     "black": "preset:a",
+     "score": 1.0
+    },
+    {
+     "white": "preset:a",
+     "black": "preset:b",
+     "score": 0.0
+    },
+    {
+     "white": "preset:b",
+     "black": "preset:a",
+     "score": 1.0
+    },
+    {
+     "white": "preset:a",
+     "black": "preset:b",
+     "score": 1.0
+    },
+    {
+     "white": "preset:b",
+     "black": "preset:a",
+     "score": 1.0
+    },
+    {
+     "white": "preset:a",
+     "black": "preset:b",
+     "score": 0.0
+    },
+    {
+     "white": "preset:b",
+     "black": "preset:a",
+     "score": 1.0
+    },
+    {
+     "white": "preset:a",
+     "black": "preset:b",
+     "score": 0.5
+    },
+    {
+     "white": "preset:b",
+     "black": "preset:a",
+     "score": 0.0
+    }
+   ],
+   "standings": [
+    {
+     "player": "ladder:L2",
+     "games": 80,
+     "points": 66.0,
+     "wins": 60,
+     "draws": 12,
+     "losses": 8
+    },
+    {
+     "player": "preset:b",
+     "games": 80,
+     "points": 50.5,
+     "wins": 44,
+     "draws": 13,
+     "losses": 23
+    },
+    {
+     "player": "ladder:L1",
+     "games": 80,
+     "points": 36.5,
+     "wins": 30,
+     "draws": 13,
+     "losses": 37
+    },
+    {
+     "player": "preset:a",
+     "games": 80,
+     "points": 27.0,
+     "wins": 23,
+     "draws": 8,
+     "losses": 49
+    },
+    {
+     "player": "ladder:L0",
+     "games": 80,
+     "points": 20.0,
+     "wins": 14,
+     "draws": 12,
+     "losses": 54
+    }
+   ],
+   "anchor": "ladder:L0",
+   "ratings": [
+    {
+     "player": "ladder:L0",
+     "games": 80,
+     "score": 0.25,
+     "shown": true,
+     "rating": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "anchor": true
+    },
+    {
+     "player": "ladder:L1",
+     "games": 80,
+     "score": 0.45625,
+     "shown": true,
+     "rating": 139.7578391225154,
+     "ci95": [
+      29.842081124801794,
+      249.67359712022903
+     ]
+    },
+    {
+     "player": "ladder:L2",
+     "games": 80,
+     "score": 0.825,
+     "shown": true,
+     "rating": 400.0798165394642,
+     "ci95": [
+      269.9974564739874,
+      530.162176604941
+     ]
+    },
+    {
+     "player": "preset:a",
+     "games": 80,
+     "score": 0.3375,
+     "shown": true,
+     "rating": 61.64057450440203,
+     "ci95": [
+      -47.58024916016647,
+      170.86139816897054
+     ]
+    },
+    {
+     "player": "preset:b",
+     "games": 80,
+     "score": 0.63125,
+     "shown": true,
+     "rating": 254.3229789578541,
+     "ci95": [
+      138.81589923705383,
+      369.8300586786544
+     ]
+    }
+   ]
+  },
+  {
+   "name": "no-ladder-anchor",
+   "games_per_pair": 24,
+   "games": [
+    {
+     "white": "preset:x",
+     "black": "preset:y",
+     "score": 0.0
+    },
+    {
+     "white": "preset:y",
+     "black": "preset:x",
+     "score": 1.0
+    },
+    {
+     "white": "preset:x",
+     "black": "preset:y",
+     "score": 0.5
+    },
+    {
+     "white": "preset:y",
+     "black": "preset:x",
+     "score": 1.0
+    },
+    {
+     "white": "preset:x",
+     "black": "preset:y",
+     "score": 0.0
+    },
+    {
+     "white": "preset:y",
+     "black": "preset:x",
+     "score": 1.0
+    },
+    {
+     "white": "preset:x",
+     "black": "preset:y",
+     "score": 1.0
+    },
+    {
+     "white": "preset:y",
+     "black": "preset:x",
+     "score": 1.0
+    },
+    {
+     "white": "preset:x",
+     "black": "preset:y",
+     "score": 1.0
+    },
+    {
+     "white": "preset:y",
+     "black": "preset:x",
+     "score": 1.0
+    },
+    {
+     "white": "preset:x",
+     "black": "preset:y",
+     "score": 1.0
+    },
+    {
+     "white": "preset:y",
+     "black": "preset:x",
+     "score": 0.0
+    },
+    {
+     "white": "preset:x",
+     "black": "preset:y",
+     "score": 0.5
+    },
+    {
+     "white": "preset:y",
+     "black": "preset:x",
+     "score": 0.5
+    },
+    {
+     "white": "preset:x",
+     "black": "preset:y",
+     "score": 0.0
+    },
+    {
+     "white": "preset:y",
+     "black": "preset:x",
+     "score": 0.5
+    },
+    {
+     "white": "preset:x",
+     "black": "preset:y",
+     "score": 0.0
+    },
+    {
+     "white": "preset:y",
+     "black": "preset:x",
+     "score": 1.0
+    },
+    {
+     "white": "preset:x",
+     "black": "preset:y",
+     "score": 1.0
+    },
+    {
+     "white": "preset:y",
+     "black": "preset:x",
+     "score": 1.0
+    },
+    {
+     "white": "preset:x",
+     "black": "preset:y",
+     "score": 1.0
+    },
+    {
+     "white": "preset:y",
+     "black": "preset:x",
+     "score": 0.0
+    },
+    {
+     "white": "preset:x",
+     "black": "preset:y",
+     "score": 0.0
+    },
+    {
+     "white": "preset:y",
+     "black": "preset:x",
+     "score": 1.0
+    },
+    {
+     "white": "preset:x",
+     "black": "preset:z",
+     "score": 1.0
+    },
+    {
+     "white": "preset:z",
+     "black": "preset:x",
+     "score": 0.0
+    },
+    {
+     "white": "preset:x",
+     "black": "preset:z",
+     "score": 0.0
+    },
+    {
+     "white": "preset:z",
+     "black": "preset:x",
+     "score": 1.0
+    },
+    {
+     "white": "preset:x",
+     "black": "preset:z",
+     "score": 0.0
+    },
+    {
+     "white": "preset:z",
+     "black": "preset:x",
+     "score": 1.0
+    },
+    {
+     "white": "preset:x",
+     "black": "preset:z",
+     "score": 0.0
+    },
+    {
+     "white": "preset:z",
+     "black": "preset:x",
+     "score": 1.0
+    },
+    {
+     "white": "preset:x",
+     "black": "preset:z",
+     "score": 0.5
+    },
+    {
+     "white": "preset:z",
+     "black": "preset:x",
+     "score": 1.0
+    },
+    {
+     "white": "preset:x",
+     "black": "preset:z",
+     "score": 0.0
+    },
+    {
+     "white": "preset:z",
+     "black": "preset:x",
+     "score": 1.0
+    },
+    {
+     "white": "preset:x",
+     "black": "preset:z",
+     "score": 1.0
+    },
+    {
+     "white": "preset:z",
+     "black": "preset:x",
+     "score": 1.0
+    },
+    {
+     "white": "preset:x",
+     "black": "preset:z",
+     "score": 1.0
+    },
+    {
+     "white": "preset:z",
+     "black": "preset:x",
+     "score": 1.0
+    },
+    {
+     "white": "preset:x",
+     "black": "preset:z",
+     "score": 1.0
+    },
+    {
+     "white": "preset:z",
+     "black": "preset:x",
+     "score": 1.0
+    },
+    {
+     "white": "preset:x",
+     "black": "preset:z",
+     "score": 0.0
+    },
+    {
+     "white": "preset:z",
+     "black": "preset:x",
+     "score": 1.0
+    },
+    {
+     "white": "preset:x",
+     "black": "preset:z",
+     "score": 0.0
+    },
+    {
+     "white": "preset:z",
+     "black": "preset:x",
+     "score": 1.0
+    },
+    {
+     "white": "preset:x",
+     "black": "preset:z",
+     "score": 0.0
+    },
+    {
+     "white": "preset:z",
+     "black": "preset:x",
+     "score": 1.0
+    },
+    {
+     "white": "preset:y",
+     "black": "preset:z",
+     "score": 0.0
+    },
+    {
+     "white": "preset:z",
+     "black": "preset:y",
+     "score": 1.0
+    },
+    {
+     "white": "preset:y",
+     "black": "preset:z",
+     "score": 0.5
+    },
+    {
+     "white": "preset:z",
+     "black": "preset:y",
+     "score": 0.5
+    },
+    {
+     "white": "preset:y",
+     "black": "preset:z",
+     "score": 0.0
+    },
+    {
+     "white": "preset:z",
+     "black": "preset:y",
+     "score": 1.0
+    },
+    {
+     "white": "preset:y",
+     "black": "preset:z",
+     "score": 0.5
+    },
+    {
+     "white": "preset:z",
+     "black": "preset:y",
+     "score": 0.0
+    },
+    {
+     "white": "preset:y",
+     "black": "preset:z",
+     "score": 0.0
+    },
+    {
+     "white": "preset:z",
+     "black": "preset:y",
+     "score": 1.0
+    },
+    {
+     "white": "preset:y",
+     "black": "preset:z",
+     "score": 0.0
+    },
+    {
+     "white": "preset:z",
+     "black": "preset:y",
+     "score": 0.0
+    },
+    {
+     "white": "preset:y",
+     "black": "preset:z",
+     "score": 1.0
+    },
+    {
+     "white": "preset:z",
+     "black": "preset:y",
+     "score": 0.0
+    },
+    {
+     "white": "preset:y",
+     "black": "preset:z",
+     "score": 0.0
+    },
+    {
+     "white": "preset:z",
+     "black": "preset:y",
+     "score": 1.0
+    },
+    {
+     "white": "preset:y",
+     "black": "preset:z",
+     "score": 1.0
+    },
+    {
+     "white": "preset:z",
+     "black": "preset:y",
+     "score": 1.0
+    },
+    {
+     "white": "preset:y",
+     "black": "preset:z",
+     "score": 0.0
+    },
+    {
+     "white": "preset:z",
+     "black": "preset:y",
+     "score": 0.0
+    },
+    {
+     "white": "preset:y",
+     "black": "preset:z",
+     "score": 0.0
+    },
+    {
+     "white": "preset:z",
+     "black": "preset:y",
+     "score": 0.0
+    },
+    {
+     "white": "preset:y",
+     "black": "preset:z",
+     "score": 0.0
+    },
+    {
+     "white": "preset:z",
+     "black": "preset:y",
+     "score": 0.0
+    }
+   ],
+   "standings": [
+    {
+     "player": "preset:z",
+     "games": 48,
+     "points": 33.0,
+     "wins": 31,
+     "draws": 4,
+     "losses": 13
+    },
+    {
+     "player": "preset:y",
+     "games": 48,
+     "points": 24.5,
+     "wins": 21,
+     "draws": 7,
+     "losses": 20
+    },
+    {
+     "player": "preset:x",
+     "games": 48,
+     "points": 14.5,
+     "wins": 12,
+     "draws": 5,
+     "losses": 31
+    }
+   ],
+   "anchor": "preset:x",
+   "ratings": [
+    {
+     "player": "preset:x",
+     "games": 48,
+     "score": 0.3020833333333333,
+     "shown": true,
+     "rating": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "anchor": true
+    },
+    {
+     "player": "preset:y",
+     "games": 48,
+     "score": 0.5104166666666666,
+     "shown": true,
+     "rating": 103.65967124346867,
+     "ci95": [
+      -16.76797193788954,
+      224.08731442482687
+     ]
+    },
+    {
+     "player": "preset:z",
+     "games": 48,
+     "score": 0.6875,
+     "shown": true,
+     "rating": 191.71064949329363,
+     "ci95": [
+      65.4317194256588,
+      317.98957956092846
+     ]
+    }
+   ]
+  },
+  {
+   "name": "one-player-wins-everything",
+   "games_per_pair": 20,
+   "games": [
+    {
+     "white": "ladder:L0",
+     "black": "ladder:L1",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "ladder:L0",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "ladder:L1",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "ladder:L1",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "ladder:L1",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "ladder:L1",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "ladder:L0",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "ladder:L1",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "ladder:L1",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "ladder:L0",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "ladder:L1",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "ladder:L1",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "ladder:L1",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "preset:strong",
+     "score": 0.0
+    },
+    {
+     "white": "preset:strong",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "preset:strong",
+     "score": 0.0
+    },
+    {
+     "white": "preset:strong",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "preset:strong",
+     "score": 0.0
+    },
+    {
+     "white": "preset:strong",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "preset:strong",
+     "score": 0.0
+    },
+    {
+     "white": "preset:strong",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "preset:strong",
+     "score": 0.0
+    },
+    {
+     "white": "preset:strong",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "preset:strong",
+     "score": 0.0
+    },
+    {
+     "white": "preset:strong",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "preset:strong",
+     "score": 0.0
+    },
+    {
+     "white": "preset:strong",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "preset:strong",
+     "score": 0.0
+    },
+    {
+     "white": "preset:strong",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "preset:strong",
+     "score": 0.0
+    },
+    {
+     "white": "preset:strong",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "preset:strong",
+     "score": 0.0
+    },
+    {
+     "white": "preset:strong",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "preset:c",
+     "score": 0.0
+    },
+    {
+     "white": "preset:c",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "preset:c",
+     "score": 0.0
+    },
+    {
+     "white": "preset:c",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "preset:c",
+     "score": 0.0
+    },
+    {
+     "white": "preset:c",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "preset:c",
+     "score": 0.0
+    },
+    {
+     "white": "preset:c",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "preset:c",
+     "score": 0.0
+    },
+    {
+     "white": "preset:c",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "preset:c",
+     "score": 1.0
+    },
+    {
+     "white": "preset:c",
+     "black": "ladder:L0",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "preset:c",
+     "score": 0.0
+    },
+    {
+     "white": "preset:c",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "preset:c",
+     "score": 0.0
+    },
+    {
+     "white": "preset:c",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "preset:c",
+     "score": 0.0
+    },
+    {
+     "white": "preset:c",
+     "black": "ladder:L0",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "preset:c",
+     "score": 0.0
+    },
+    {
+     "white": "preset:c",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "preset:strong",
+     "score": 0.0
+    },
+    {
+     "white": "preset:strong",
+     "black": "ladder:L1",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "preset:strong",
+     "score": 0.0
+    },
+    {
+     "white": "preset:strong",
+     "black": "ladder:L1",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "preset:strong",
+     "score": 0.0
+    },
+    {
+     "white": "preset:strong",
+     "black": "ladder:L1",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "preset:strong",
+     "score": 0.0
+    },
+    {
+     "white": "preset:strong",
+     "black": "ladder:L1",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "preset:strong",
+     "score": 0.0
+    },
+    {
+     "white": "preset:strong",
+     "black": "ladder:L1",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "preset:strong",
+     "score": 0.0
+    },
+    {
+     "white": "preset:strong",
+     "black": "ladder:L1",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "preset:strong",
+     "score": 0.0
+    },
+    {
+     "white": "preset:strong",
+     "black": "ladder:L1",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "preset:strong",
+     "score": 0.0
+    },
+    {
+     "white": "preset:strong",
+     "black": "ladder:L1",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "preset:strong",
+     "score": 0.0
+    },
+    {
+     "white": "preset:strong",
+     "black": "ladder:L1",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "preset:strong",
+     "score": 0.0
+    },
+    {
+     "white": "preset:strong",
+     "black": "ladder:L1",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "preset:c",
+     "score": 0.0
+    },
+    {
+     "white": "preset:c",
+     "black": "ladder:L1",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "preset:c",
+     "score": 0.0
+    },
+    {
+     "white": "preset:c",
+     "black": "ladder:L1",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "preset:c",
+     "score": 1.0
+    },
+    {
+     "white": "preset:c",
+     "black": "ladder:L1",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "preset:c",
+     "score": 0.0
+    },
+    {
+     "white": "preset:c",
+     "black": "ladder:L1",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "preset:c",
+     "score": 0.0
+    },
+    {
+     "white": "preset:c",
+     "black": "ladder:L1",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "preset:c",
+     "score": 0.0
+    },
+    {
+     "white": "preset:c",
+     "black": "ladder:L1",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "preset:c",
+     "score": 0.0
+    },
+    {
+     "white": "preset:c",
+     "black": "ladder:L1",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "preset:c",
+     "score": 0.0
+    },
+    {
+     "white": "preset:c",
+     "black": "ladder:L1",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "preset:c",
+     "score": 0.0
+    },
+    {
+     "white": "preset:c",
+     "black": "ladder:L1",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "preset:c",
+     "score": 1.0
+    },
+    {
+     "white": "preset:c",
+     "black": "ladder:L1",
+     "score": 1.0
+    },
+    {
+     "white": "preset:strong",
+     "black": "preset:c",
+     "score": 1.0
+    },
+    {
+     "white": "preset:c",
+     "black": "preset:strong",
+     "score": 0.0
+    },
+    {
+     "white": "preset:strong",
+     "black": "preset:c",
+     "score": 1.0
+    },
+    {
+     "white": "preset:c",
+     "black": "preset:strong",
+     "score": 0.0
+    },
+    {
+     "white": "preset:strong",
+     "black": "preset:c",
+     "score": 1.0
+    },
+    {
+     "white": "preset:c",
+     "black": "preset:strong",
+     "score": 0.0
+    },
+    {
+     "white": "preset:strong",
+     "black": "preset:c",
+     "score": 1.0
+    },
+    {
+     "white": "preset:c",
+     "black": "preset:strong",
+     "score": 0.0
+    },
+    {
+     "white": "preset:strong",
+     "black": "preset:c",
+     "score": 1.0
+    },
+    {
+     "white": "preset:c",
+     "black": "preset:strong",
+     "score": 0.0
+    },
+    {
+     "white": "preset:strong",
+     "black": "preset:c",
+     "score": 1.0
+    },
+    {
+     "white": "preset:c",
+     "black": "preset:strong",
+     "score": 0.0
+    },
+    {
+     "white": "preset:strong",
+     "black": "preset:c",
+     "score": 1.0
+    },
+    {
+     "white": "preset:c",
+     "black": "preset:strong",
+     "score": 0.0
+    },
+    {
+     "white": "preset:strong",
+     "black": "preset:c",
+     "score": 1.0
+    },
+    {
+     "white": "preset:c",
+     "black": "preset:strong",
+     "score": 0.0
+    },
+    {
+     "white": "preset:strong",
+     "black": "preset:c",
+     "score": 1.0
+    },
+    {
+     "white": "preset:c",
+     "black": "preset:strong",
+     "score": 0.0
+    },
+    {
+     "white": "preset:strong",
+     "black": "preset:c",
+     "score": 1.0
+    },
+    {
+     "white": "preset:c",
+     "black": "preset:strong",
+     "score": 0.0
+    }
+   ],
+   "standings": [
+    {
+     "player": "preset:strong",
+     "games": 60,
+     "points": 60.0,
+     "wins": 60,
+     "draws": 0,
+     "losses": 0
+    },
+    {
+     "player": "preset:c",
+     "games": 60,
+     "points": 32.0,
+     "wins": 32,
+     "draws": 0,
+     "losses": 28
+    },
+    {
+     "player": "ladder:L1",
+     "games": 60,
+     "points": 20.0,
+     "wins": 20,
+     "draws": 0,
+     "losses": 40
+    },
+    {
+     "player": "ladder:L0",
+     "games": 60,
+     "points": 8.0,
+     "wins": 8,
+     "draws": 0,
+     "losses": 52
+    }
+   ],
+   "anchor": "ladder:L0",
+   "ratings": [
+    {
+     "player": "ladder:L0",
+     "games": 60,
+     "score": 0.13333333333333333,
+     "shown": true,
+     "rating": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "anchor": true
+    },
+    {
+     "player": "ladder:L1",
+     "games": 60,
+     "score": 0.3333333333333333,
+     "shown": true,
+     "rating": 168.7254330946249,
+     "ci95": [
+      22.18463365012994,
+      315.26623253911987
+     ]
+    },
+    {
+     "player": "preset:c",
+     "games": 60,
+     "score": 0.5333333333333333,
+     "shown": true,
+     "rating": 337.4508661892498,
+     "ci95": [
+      171.01559801808452,
+      503.88613436041504
+     ]
+    },
+    {
+     "player": "preset:strong",
+     "games": 60,
+     "score": 1.0,
+     "shown": true,
+     "rating": null,
+     "ci95": null,
+     "unbounded": "won every game"
+    }
+   ]
+  },
+  {
+   "name": "too-few-games",
+   "games_per_pair": 4,
+   "games": [
+    {
+     "white": "ladder:L0",
+     "black": "ladder:L1",
+     "score": 0.5
+    },
+    {
+     "white": "ladder:L1",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "ladder:L1",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "preset:d",
+     "score": 1.0
+    },
+    {
+     "white": "preset:d",
+     "black": "ladder:L0",
+     "score": 1.0
+    },
+    {
+     "white": "ladder:L0",
+     "black": "preset:d",
+     "score": 1.0
+    },
+    {
+     "white": "preset:d",
+     "black": "ladder:L0",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "preset:d",
+     "score": 1.0
+    },
+    {
+     "white": "preset:d",
+     "black": "ladder:L1",
+     "score": 0.0
+    },
+    {
+     "white": "ladder:L1",
+     "black": "preset:d",
+     "score": 0.5
+    },
+    {
+     "white": "preset:d",
+     "black": "ladder:L1",
+     "score": 0.0
+    }
+   ],
+   "standings": [
+    {
+     "player": "ladder:L1",
+     "games": 8,
+     "points": 7.0,
+     "wins": 6,
+     "draws": 2,
+     "losses": 0
+    },
+    {
+     "player": "ladder:L0",
+     "games": 8,
+     "points": 3.5,
+     "wins": 3,
+     "draws": 1,
+     "losses": 4
+    },
+    {
+     "player": "preset:d",
+     "games": 8,
+     "points": 1.5,
+     "wins": 1,
+     "draws": 1,
+     "losses": 6
+    }
+   ],
+   "anchor": "ladder:L0",
+   "ratings": [
+    {
+     "player": "ladder:L0",
+     "games": 8,
+     "score": 0.4375,
+     "shown": false,
+     "rating": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "anchor": true
+    },
+    {
+     "player": "ladder:L1",
+     "games": 8,
+     "score": 0.875,
+     "shown": false,
+     "rating": 274.75279197641635,
+     "ci95": [
+      -110.18939651376996,
+      659.6949804666026
+     ]
+    },
+    {
+     "player": "preset:d",
+     "games": 8,
+     "score": 0.1875,
+     "shown": false,
+     "rating": -150.87232572491794,
+     "ci95": [
+      -487.07363425037363,
+      185.32898280053777
+     ]
+    }
+   ]
+  }
+ ]
+}

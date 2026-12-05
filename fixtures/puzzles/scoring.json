@@ -1,0 +1,2801 @@
+{
+ "rule": "moves[0] sets the puzzle; the solver plays moves[1], moves[3], ...; a solver move is correct if it is the solution move or checkmates; first = first solver move correct; full = every solver move correct",
+ "cases": [
+  {
+   "puzzle": "6YKbe",
+   "case": "solution",
+   "answers": [
+    "g6h7"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "6YKbe",
+   "case": "wrong_first",
+   "answers": [
+    "a1a2"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "6YKbe",
+   "case": "no_answer",
+   "answers": [],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "6YKbe",
+   "case": "illegal_first",
+   "answers": [
+    "a1a1"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "GWoFt",
+   "case": "solution",
+   "answers": [
+    "f5f3"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "GWoFt",
+   "case": "wrong_first",
+   "answers": [
+    "d6a3"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "GWoFt",
+   "case": "no_answer",
+   "answers": [],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "GWoFt",
+   "case": "illegal_first",
+   "answers": [
+    "a1a1"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "4Sx0u",
+   "case": "solution",
+   "answers": [
+    "f7f6"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "4Sx0u",
+   "case": "wrong_first",
+   "answers": [
+    "a2a3"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "4Sx0u",
+   "case": "no_answer",
+   "answers": [],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "4Sx0u",
+   "case": "illegal_first",
+   "answers": [
+    "a1a1"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "C3eGq",
+   "case": "solution",
+   "answers": [
+    "g6g4"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "C3eGq",
+   "case": "wrong_first",
+   "answers": [
+    "c3a3"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "C3eGq",
+   "case": "no_answer",
+   "answers": [],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "C3eGq",
+   "case": "illegal_first",
+   "answers": [
+    "a1a1"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "IkANe",
+   "case": "solution",
+   "answers": [
+    "b8b2",
+    "e3c2"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "IkANe",
+   "case": "wrong_first",
+   "answers": [
+    "b8a8",
+    "e3c2"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "IkANe",
+   "case": "no_answer",
+   "answers": [],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "IkANe",
+   "case": "illegal_first",
+   "answers": [
+    "a1a1",
+    "e3c2"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "IkANe",
+   "case": "wrong_second",
+   "answers": [
+    "b8b2",
+    "b2a2"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "IkANe",
+   "case": "first_only",
+   "answers": [
+    "b8b2"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "5a7Ik",
+   "case": "solution",
+   "answers": [
+    "d4f3",
+    "g3h2"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "5a7Ik",
+   "case": "wrong_first",
+   "answers": [
+    "a6a5",
+    "g3h2"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "5a7Ik",
+   "case": "no_answer",
+   "answers": [],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "5a7Ik",
+   "case": "illegal_first",
+   "answers": [
+    "a1a1",
+    "g3h2"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "5a7Ik",
+   "case": "wrong_second",
+   "answers": [
+    "d4f3",
+    "a6a5"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "5a7Ik",
+   "case": "first_only",
+   "answers": [
+    "d4f3"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "1sreU",
+   "case": "solution",
+   "answers": [
+    "c2f2",
+    "f2e1"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "1sreU",
+   "case": "wrong_first",
+   "answers": [
+    "a7a5",
+    "f2e1"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "1sreU",
+   "case": "no_answer",
+   "answers": [],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "1sreU",
+   "case": "illegal_first",
+   "answers": [
+    "a1a1",
+    "f2e1"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "1sreU",
+   "case": "wrong_second",
+   "answers": [
+    "c2f2",
+    "a7a5"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "1sreU",
+   "case": "first_only",
+   "answers": [
+    "c2f2"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "7BlNR",
+   "case": "solution",
+   "answers": [
+    "h2g3",
+    "f8f3"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "7BlNR",
+   "case": "wrong_first",
+   "answers": [
+    "a7a5",
+    "f8f3"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "7BlNR",
+   "case": "no_answer",
+   "answers": [],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "7BlNR",
+   "case": "illegal_first",
+   "answers": [
+    "a1a1",
+    "f8f3"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "7BlNR",
+   "case": "wrong_second",
+   "answers": [
+    "h2g3",
+    "a7a5"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "7BlNR",
+   "case": "first_only",
+   "answers": [
+    "h2g3"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "2X2GB",
+   "case": "solution",
+   "answers": [
+    "b7c6",
+    "c6b7",
+    "a6a7"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "2X2GB",
+   "case": "wrong_first",
+   "answers": [
+    "b7a7",
+    "c6b7",
+    "a6a7"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "2X2GB",
+   "case": "no_answer",
+   "answers": [],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "2X2GB",
+   "case": "illegal_first",
+   "answers": [
+    "a1a1",
+    "c6b7",
+    "a6a7"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "2X2GB",
+   "case": "wrong_second",
+   "answers": [
+    "b7c6",
+    "a6a7",
+    "a6a7"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "2X2GB",
+   "case": "first_only",
+   "answers": [
+    "b7c6"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "IRaRU",
+   "case": "solution",
+   "answers": [
+    "d3e1",
+    "e1d3",
+    "e2e1q"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "IRaRU",
+   "case": "wrong_first",
+   "answers": [
+    "d3b2",
+    "e1d3",
+    "e2e1q"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "IRaRU",
+   "case": "no_answer",
+   "answers": [],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "IRaRU",
+   "case": "illegal_first",
+   "answers": [
+    "a1a1",
+    "e1d3",
+    "e2e1q"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "IRaRU",
+   "case": "wrong_second",
+   "answers": [
+    "d3e1",
+    "e1c2",
+    "e2e1q"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "IRaRU",
+   "case": "first_only",
+   "answers": [
+    "d3e1"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "5nNUv",
+   "case": "solution",
+   "answers": [
+    "h5f5",
+    "f5e4"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "5nNUv",
+   "case": "wrong_first",
+   "answers": [
+    "a2a3",
+    "f5e4"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "5nNUv",
+   "case": "no_answer",
+   "answers": [],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "5nNUv",
+   "case": "illegal_first",
+   "answers": [
+    "a1a1",
+    "f5e4"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "5nNUv",
+   "case": "wrong_second",
+   "answers": [
+    "h5f5",
+    "a2a3"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "5nNUv",
+   "case": "first_only",
+   "answers": [
+    "h5f5"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "IYvUL",
+   "case": "solution",
+   "answers": [
+    "c5c4",
+    "d8d5",
+    "d5d1"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "IYvUL",
+   "case": "wrong_first",
+   "answers": [
+    "a6a5",
+    "d8d5",
+    "d5d1"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "IYvUL",
+   "case": "no_answer",
+   "answers": [],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "IYvUL",
+   "case": "illegal_first",
+   "answers": [
+    "a1a1",
+    "d8d5",
+    "d5d1"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "IYvUL",
+   "case": "wrong_second",
+   "answers": [
+    "c5c4",
+    "a6a5",
+    "d5d1"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "IYvUL",
+   "case": "first_only",
+   "answers": [
+    "c5c4"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "EHTvc",
+   "case": "solution",
+   "answers": [
+    "d5c7",
+    "c1c7"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "EHTvc",
+   "case": "wrong_first",
+   "answers": [
+    "a2a3",
+    "c1c7"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "EHTvc",
+   "case": "no_answer",
+   "answers": [],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "EHTvc",
+   "case": "illegal_first",
+   "answers": [
+    "a1a1",
+    "c1c7"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "EHTvc",
+   "case": "wrong_second",
+   "answers": [
+    "d5c7",
+    "a2a3"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "EHTvc",
+   "case": "first_only",
+   "answers": [
+    "d5c7"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "9anWZ",
+   "case": "solution",
+   "answers": [
+    "d8a5",
+    "a5b5"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "9anWZ",
+   "case": "wrong_first",
+   "answers": [
+    "a7a5",
+    "a5b5"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "9anWZ",
+   "case": "no_answer",
+   "answers": [],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "9anWZ",
+   "case": "illegal_first",
+   "answers": [
+    "a1a1",
+    "a5b5"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "9anWZ",
+   "case": "wrong_second",
+   "answers": [
+    "d8a5",
+    "a5a3"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "9anWZ",
+   "case": "first_only",
+   "answers": [
+    "d8a5"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "048Ua",
+   "case": "solution",
+   "answers": [
+    "c5f2",
+    "e8e1"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "048Ua",
+   "case": "wrong_first",
+   "answers": [
+    "a7a5",
+    "e8e1"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "048Ua",
+   "case": "no_answer",
+   "answers": [],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "048Ua",
+   "case": "illegal_first",
+   "answers": [
+    "a1a1",
+    "e8e1"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "048Ua",
+   "case": "wrong_second",
+   "answers": [
+    "c5f2",
+    "a7a5"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "048Ua",
+   "case": "first_only",
+   "answers": [
+    "c5f2"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "4Dl7t",
+   "case": "solution",
+   "answers": [
+    "f7f8",
+    "e5d7",
+    "d7f8"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "4Dl7t",
+   "case": "wrong_first",
+   "answers": [
+    "a2a3",
+    "e5d7",
+    "d7f8"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "4Dl7t",
+   "case": "no_answer",
+   "answers": [],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "4Dl7t",
+   "case": "illegal_first",
+   "answers": [
+    "a1a1",
+    "e5d7",
+    "d7f8"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "4Dl7t",
+   "case": "wrong_second",
+   "answers": [
+    "f7f8",
+    "a2a3",
+    "d7f8"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "4Dl7t",
+   "case": "first_only",
+   "answers": [
+    "f7f8"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "AQYXK",
+   "case": "solution",
+   "answers": [
+    "e7b4",
+    "b4c3"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "AQYXK",
+   "case": "wrong_first",
+   "answers": [
+    "a6a7",
+    "b4c3"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "AQYXK",
+   "case": "no_answer",
+   "answers": [],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "AQYXK",
+   "case": "illegal_first",
+   "answers": [
+    "a1a1",
+    "b4c3"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "AQYXK",
+   "case": "wrong_second",
+   "answers": [
+    "e7b4",
+    "a6a7"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "AQYXK",
+   "case": "first_only",
+   "answers": [
+    "e7b4"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "JILcC",
+   "case": "solution",
+   "answers": [
+    "d5f6",
+    "d7d8",
+    "d8g8"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "JILcC",
+   "case": "wrong_first",
+   "answers": [
+    "b2a3",
+    "d7d8",
+    "d8g8"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "JILcC",
+   "case": "no_answer",
+   "answers": [],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "JILcC",
+   "case": "illegal_first",
+   "answers": [
+    "a1a1",
+    "d7d8",
+    "d8g8"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "JILcC",
+   "case": "wrong_second",
+   "answers": [
+    "d5f6",
+    "b2a3",
+    "d8g8"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "JILcC",
+   "case": "first_only",
+   "answers": [
+    "d5f6"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "514YF",
+   "case": "solution",
+   "answers": [
+    "d1d7",
+    "c3f3",
+    "g2f3"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "514YF",
+   "case": "wrong_first",
+   "answers": [
+    "a2a3",
+    "c3f3",
+    "g2f3"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "514YF",
+   "case": "no_answer",
+   "answers": [],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "514YF",
+   "case": "illegal_first",
+   "answers": [
+    "a1a1",
+    "c3f3",
+    "g2f3"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "514YF",
+   "case": "wrong_second",
+   "answers": [
+    "d1d7",
+    "a2a3",
+    "g2f3"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "514YF",
+   "case": "first_only",
+   "answers": [
+    "d1d7"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "JtB3W",
+   "case": "solution",
+   "answers": [
+    "e4f6",
+    "f3g5",
+    "g5f7"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "JtB3W",
+   "case": "wrong_first",
+   "answers": [
+    "a5a6",
+    "f3g5",
+    "g5f7"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "JtB3W",
+   "case": "no_answer",
+   "answers": [],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "JtB3W",
+   "case": "illegal_first",
+   "answers": [
+    "a1a1",
+    "f3g5",
+    "g5f7"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "JtB3W",
+   "case": "wrong_second",
+   "answers": [
+    "e4f6",
+    "a5a6",
+    "g5f7"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "JtB3W",
+   "case": "first_only",
+   "answers": [
+    "e4f6"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "5BgKT",
+   "case": "solution",
+   "answers": [
+    "f2f4",
+    "f4a4"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "5BgKT",
+   "case": "wrong_first",
+   "answers": [
+    "f2a2",
+    "f4a4"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "5BgKT",
+   "case": "no_answer",
+   "answers": [],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "5BgKT",
+   "case": "illegal_first",
+   "answers": [
+    "a1a1",
+    "f4a4"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "5BgKT",
+   "case": "wrong_second",
+   "answers": [
+    "f2f4",
+    "f4b4"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "5BgKT",
+   "case": "first_only",
+   "answers": [
+    "f2f4"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "BdNxH",
+   "case": "solution",
+   "answers": [
+    "b5c5",
+    "e1b1",
+    "b1b7",
+    "b7f7"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "BdNxH",
+   "case": "wrong_first",
+   "answers": [
+    "a6b7",
+    "e1b1",
+    "b1b7",
+    "b7f7"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "BdNxH",
+   "case": "no_answer",
+   "answers": [],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "BdNxH",
+   "case": "illegal_first",
+   "answers": [
+    "a1a1",
+    "e1b1",
+    "b1b7",
+    "b7f7"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "BdNxH",
+   "case": "wrong_second",
+   "answers": [
+    "b5c5",
+    "a6b5",
+    "b1b7",
+    "b7f7"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "BdNxH",
+   "case": "first_only",
+   "answers": [
+    "b5c5"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "9iAVR",
+   "case": "solution",
+   "answers": [
+    "d4c3",
+    "d8d2",
+    "f8f2",
+    "f2a2"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "9iAVR",
+   "case": "wrong_first",
+   "answers": [
+    "a6a5",
+    "d8d2",
+    "f8f2",
+    "f2a2"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "9iAVR",
+   "case": "no_answer",
+   "answers": [],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "9iAVR",
+   "case": "illegal_first",
+   "answers": [
+    "a1a1",
+    "d8d2",
+    "f8f2",
+    "f2a2"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "9iAVR",
+   "case": "wrong_second",
+   "answers": [
+    "d4c3",
+    "a6a5",
+    "f8f2",
+    "f2a2"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "9iAVR",
+   "case": "first_only",
+   "answers": [
+    "d4c3"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "1B4Hj",
+   "case": "solution",
+   "answers": [
+    "e6g6",
+    "h1h8",
+    "h8a8"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "1B4Hj",
+   "case": "wrong_first",
+   "answers": [
+    "a2a3",
+    "h1h8",
+    "h8a8"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "1B4Hj",
+   "case": "no_answer",
+   "answers": [],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "1B4Hj",
+   "case": "illegal_first",
+   "answers": [
+    "a1a1",
+    "h1h8",
+    "h8a8"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "1B4Hj",
+   "case": "wrong_second",
+   "answers": [
+    "e6g6",
+    "a2a3",
+    "h8a8"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "1B4Hj",
+   "case": "first_only",
+   "answers": [
+    "e6g6"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "8fSOi",
+   "case": "solution",
+   "answers": [
+    "c5c4",
+    "c4b3"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "8fSOi",
+   "case": "wrong_first",
+   "answers": [
+    "a7a5",
+    "c4b3"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "8fSOi",
+   "case": "no_answer",
+   "answers": [],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "8fSOi",
+   "case": "illegal_first",
+   "answers": [
+    "a1a1",
+    "c4b3"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "8fSOi",
+   "case": "wrong_second",
+   "answers": [
+    "c5c4",
+    "a7a5"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "8fSOi",
+   "case": "first_only",
+   "answers": [
+    "c5c4"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "90CVL",
+   "case": "solution",
+   "answers": [
+    "b2f2",
+    "f2c2",
+    "c2c1"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "90CVL",
+   "case": "wrong_first",
+   "answers": [
+    "b2a2",
+    "f2c2",
+    "c2c1"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "90CVL",
+   "case": "no_answer",
+   "answers": [],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "90CVL",
+   "case": "illegal_first",
+   "answers": [
+    "a1a1",
+    "f2c2",
+    "c2c1"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "90CVL",
+   "case": "wrong_second",
+   "answers": [
+    "b2f2",
+    "c5a3",
+    "c2c1"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "90CVL",
+   "case": "first_only",
+   "answers": [
+    "b2f2"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "BSZZq",
+   "case": "solution",
+   "answers": [
+    "f5d7",
+    "d7a4"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "BSZZq",
+   "case": "wrong_first",
+   "answers": [
+    "a6a5",
+    "d7a4"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "BSZZq",
+   "case": "no_answer",
+   "answers": [],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "BSZZq",
+   "case": "illegal_first",
+   "answers": [
+    "a1a1",
+    "d7a4"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "BSZZq",
+   "case": "wrong_second",
+   "answers": [
+    "f5d7",
+    "a6a5"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "BSZZq",
+   "case": "first_only",
+   "answers": [
+    "f5d7"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "5VXAp",
+   "case": "solution",
+   "answers": [
+    "e4d5",
+    "e1e7"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "5VXAp",
+   "case": "wrong_first",
+   "answers": [
+    "a1a2",
+    "e1e7"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "5VXAp",
+   "case": "no_answer",
+   "answers": [],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "5VXAp",
+   "case": "illegal_first",
+   "answers": [
+    "a1a1",
+    "e1e7"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "5VXAp",
+   "case": "wrong_second",
+   "answers": [
+    "e4d5",
+    "a1a2"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "5VXAp",
+   "case": "first_only",
+   "answers": [
+    "e4d5"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "BEN3x",
+   "case": "solution",
+   "answers": [
+    "e7e2",
+    "e2e1",
+    "e8e1"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "BEN3x",
+   "case": "wrong_first",
+   "answers": [
+    "a7a5",
+    "e2e1",
+    "e8e1"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "BEN3x",
+   "case": "no_answer",
+   "answers": [],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "BEN3x",
+   "case": "illegal_first",
+   "answers": [
+    "a1a1",
+    "e2e1",
+    "e8e1"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "BEN3x",
+   "case": "wrong_second",
+   "answers": [
+    "e7e2",
+    "a7a5",
+    "e8e1"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "BEN3x",
+   "case": "first_only",
+   "answers": [
+    "e7e2"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "9uGeI",
+   "case": "solution",
+   "answers": [
+    "f7e7",
+    "e7e8",
+    "e1e8"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "9uGeI",
+   "case": "wrong_first",
+   "answers": [
+    "a2a3",
+    "e7e8",
+    "e1e8"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "9uGeI",
+   "case": "no_answer",
+   "answers": [],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "9uGeI",
+   "case": "illegal_first",
+   "answers": [
+    "a1a1",
+    "e7e8",
+    "e1e8"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "9uGeI",
+   "case": "wrong_second",
+   "answers": [
+    "f7e7",
+    "a2a3",
+    "e1e8"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "9uGeI",
+   "case": "first_only",
+   "answers": [
+    "f7e7"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "DweU7",
+   "case": "solution",
+   "answers": [
+    "d2f2",
+    "a2a1",
+    "h6e3",
+    "a1f1"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "DweU7",
+   "case": "wrong_first",
+   "answers": [
+    "a2a1",
+    "a2a1",
+    "h6e3",
+    "a1f1"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "DweU7",
+   "case": "no_answer",
+   "answers": [],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "DweU7",
+   "case": "illegal_first",
+   "answers": [
+    "a1a1",
+    "a2a1",
+    "h6e3",
+    "a1f1"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "DweU7",
+   "case": "wrong_second",
+   "answers": [
+    "d2f2",
+    "a2a3",
+    "h6e3",
+    "a1f1"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "DweU7",
+   "case": "first_only",
+   "answers": [
+    "d2f2"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "D5VC0",
+   "case": "solution",
+   "answers": [
+    "e7e8",
+    "a7f7",
+    "f7e8"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "D5VC0",
+   "case": "wrong_first",
+   "answers": [
+    "a7a6",
+    "a7f7",
+    "f7e8"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "D5VC0",
+   "case": "no_answer",
+   "answers": [],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "D5VC0",
+   "case": "illegal_first",
+   "answers": [
+    "a1a1",
+    "a7f7",
+    "f7e8"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "D5VC0",
+   "case": "wrong_second",
+   "answers": [
+    "e7e8",
+    "a7a6",
+    "f7e8"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "D5VC0",
+   "case": "first_only",
+   "answers": [
+    "e7e8"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "G1Y1k",
+   "case": "solution",
+   "answers": [
+    "f6f8",
+    "e7f8q"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "G1Y1k",
+   "case": "wrong_first",
+   "answers": [
+    "e3a3",
+    "e7f8q"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "G1Y1k",
+   "case": "no_answer",
+   "answers": [],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "G1Y1k",
+   "case": "illegal_first",
+   "answers": [
+    "a1a1",
+    "e7f8q"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "G1Y1k",
+   "case": "wrong_second",
+   "answers": [
+    "f6f8",
+    "e3a3"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "G1Y1k",
+   "case": "first_only",
+   "answers": [
+    "f6f8"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "BeTx8",
+   "case": "solution",
+   "answers": [
+    "e4e3",
+    "e3e2",
+    "e2e1q",
+    "e1b1",
+    "b1g1"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "BeTx8",
+   "case": "wrong_first",
+   "answers": [
+    "f4e3",
+    "e3e2",
+    "e2e1q",
+    "e1b1",
+    "b1g1"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "BeTx8",
+   "case": "no_answer",
+   "answers": [],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "BeTx8",
+   "case": "illegal_first",
+   "answers": [
+    "a1a1",
+    "e3e2",
+    "e2e1q",
+    "e1b1",
+    "b1g1"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "BeTx8",
+   "case": "wrong_second",
+   "answers": [
+    "e4e3",
+    "f4e5",
+    "e2e1q",
+    "e1b1",
+    "b1g1"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "BeTx8",
+   "case": "first_only",
+   "answers": [
+    "e4e3"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "Ayj95",
+   "case": "solution",
+   "answers": [
+    "a5a4",
+    "a4a3",
+    "a3a2",
+    "a2a1q"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "Ayj95",
+   "case": "wrong_first",
+   "answers": [
+    "d3a6",
+    "a4a3",
+    "a3a2",
+    "a2a1q"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "Ayj95",
+   "case": "no_answer",
+   "answers": [],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "Ayj95",
+   "case": "illegal_first",
+   "answers": [
+    "a1a1",
+    "a4a3",
+    "a3a2",
+    "a2a1q"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "Ayj95",
+   "case": "wrong_second",
+   "answers": [
+    "a5a4",
+    "d3a6",
+    "a3a2",
+    "a2a1q"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "Ayj95",
+   "case": "first_only",
+   "answers": [
+    "a5a4"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "A1cOT",
+   "case": "solution",
+   "answers": [
+    "a7a6",
+    "b5a6",
+    "a4a3",
+    "a3a2",
+    "a2a1q",
+    "a1f6"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "A1cOT",
+   "case": "wrong_first",
+   "answers": [
+    "a4a3",
+    "b5a6",
+    "a4a3",
+    "a3a2",
+    "a2a1q",
+    "a1f6"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "A1cOT",
+   "case": "no_answer",
+   "answers": [],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "A1cOT",
+   "case": "illegal_first",
+   "answers": [
+    "a1a1",
+    "b5a6",
+    "a4a3",
+    "a3a2",
+    "a2a1q",
+    "a1f6"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "A1cOT",
+   "case": "wrong_second",
+   "answers": [
+    "a7a6",
+    "a4a3",
+    "a4a3",
+    "a3a2",
+    "a2a1q",
+    "a1f6"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "A1cOT",
+   "case": "first_only",
+   "answers": [
+    "a7a6"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "6xXnU",
+   "case": "solution",
+   "answers": [
+    "b2d1",
+    "g7a1"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "6xXnU",
+   "case": "wrong_first",
+   "answers": [
+    "a8a7",
+    "g7a1"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "6xXnU",
+   "case": "no_answer",
+   "answers": [],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "6xXnU",
+   "case": "illegal_first",
+   "answers": [
+    "a1a1",
+    "g7a1"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "6xXnU",
+   "case": "wrong_second",
+   "answers": [
+    "b2d1",
+    "a8a7"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "6xXnU",
+   "case": "first_only",
+   "answers": [
+    "b2d1"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "5w21V",
+   "case": "solution",
+   "answers": [
+    "c6c8",
+    "e7c8"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "5w21V",
+   "case": "wrong_first",
+   "answers": [
+    "b6b8",
+    "e7c8"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "5w21V",
+   "case": "no_answer",
+   "answers": [],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "5w21V",
+   "case": "illegal_first",
+   "answers": [
+    "a1a1",
+    "e7c8"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "5w21V",
+   "case": "wrong_second",
+   "answers": [
+    "c6c8",
+    "b6d8"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "5w21V",
+   "case": "first_only",
+   "answers": [
+    "c6c8"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "Ev0Ik",
+   "case": "solution",
+   "answers": [
+    "c3a4",
+    "f3d4"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "Ev0Ik",
+   "case": "wrong_first",
+   "answers": [
+    "a1a2",
+    "f3d4"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "Ev0Ik",
+   "case": "no_answer",
+   "answers": [],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "Ev0Ik",
+   "case": "illegal_first",
+   "answers": [
+    "a1a1",
+    "f3d4"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "Ev0Ik",
+   "case": "wrong_second",
+   "answers": [
+    "c3a4",
+    "a1a2"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "Ev0Ik",
+   "case": "first_only",
+   "answers": [
+    "c3a4"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "G4ouW",
+   "case": "solution",
+   "answers": [
+    "b2b3",
+    "e3c3"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "G4ouW",
+   "case": "wrong_first",
+   "answers": [
+    "a4a5",
+    "e3c3"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "G4ouW",
+   "case": "no_answer",
+   "answers": [],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "G4ouW",
+   "case": "illegal_first",
+   "answers": [
+    "a1a1",
+    "e3c3"
+   ],
+   "expected": {
+    "first": false,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "G4ouW",
+   "case": "wrong_second",
+   "answers": [
+    "b2b3",
+    "a4a5"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "G4ouW",
+   "case": "first_only",
+   "answers": [
+    "b2b3"
+   ],
+   "expected": {
+    "first": true,
+    "full": false
+   }
+  },
+  {
+   "puzzle": "K6xD8",
+   "case": "alternative_mate",
+   "answers": [
+    "g3g7",
+    "e5f7"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "DifWB",
+   "case": "alternative_mate",
+   "answers": [
+    "h4f6",
+    "f6g7"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "6qn3y",
+   "case": "alternative_mate",
+   "answers": [
+    "d8e7",
+    "b6b8"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "HL6Uz",
+   "case": "alternative_mate",
+   "answers": [
+    "h3e6",
+    "e6e8"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "G1Y1k",
+   "case": "alternative_mate",
+   "answers": [
+    "f6f8",
+    "e7f8r"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  },
+  {
+   "puzzle": "5OhZy",
+   "case": "alternative_mate",
+   "answers": [
+    "e2e8",
+    "d7e8r"
+   ],
+   "expected": {
+    "first": true,
+    "full": true
+   }
+  }
+ ]
+}
