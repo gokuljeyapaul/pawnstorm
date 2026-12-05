@@ -252,7 +252,10 @@
    "acceptance": [
     "A31",
     "A32",
+    "A24",
+    "A25",
     "A26",
+    "A29",
     "A08",
     "A09",
     "A10",
@@ -269,9 +272,6 @@
     "A21",
     "A22",
     "A23",
-    "A24",
-    "A25",
-    "A29",
     "A33"
    ],
    "evidence": "docs/evidence/S6/",
@@ -437,7 +437,7 @@
   "A31": {
    "status": "PASS",
    "slice": "S6",
-   "tests": 91
+   "tests": 94
   },
   "A32": {
    "status": "PASS",

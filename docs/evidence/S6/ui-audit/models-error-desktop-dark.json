@@ -1,0 +1,13 @@
+{
+  "cell": "models-error-desktop-dark",
+  "screen": "models",
+  "path": "/models",
+  "state": "error",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "scheme": "dark",
+  "profile": "full",
+  "violations": []
+}

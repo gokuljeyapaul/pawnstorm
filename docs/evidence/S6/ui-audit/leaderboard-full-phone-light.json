@@ -1,0 +1,13 @@
+{
+  "cell": "leaderboard-full-phone-light",
+  "screen": "leaderboard",
+  "path": "/leaderboard",
+  "state": "full",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scheme": "light",
+  "profile": "full",
+  "violations": []
+}
