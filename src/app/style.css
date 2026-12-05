@@ -25,7 +25,7 @@ p { margin: calc(var(--s) * 2) var(--s); max-width: 75ch; }
 .muted { color: var(--muted); font-size: 14px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 a { color: var(--accent); }
-.top { display: flex; align-items: center; padding: 0 var(--s); }
+.top { display: flex; gap: 1rem; align-items: center; padding: 0 var(--s); }
 .brand { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; font-family: var(--display); font-weight: 700; text-decoration: none; }
 button, .button, select, input {
   font: inherit; min-height: 44px; min-width: 44px; border-radius: var(--r1); border: 1px solid var(--border);
@@ -87,3 +87,7 @@ fieldset.plain { border: 0; padding: 0; margin: 0; min-width: 0; }
 .coach-panel { display: grid; gap: calc(2 * var(--s)); margin: calc(2 * var(--s)) 0; }
 .coach-panel .hint p { margin: 0 0 var(--s); }
 .coach-panel .hint-level { font-weight: 600; }
+/* arena player picker: each box sits with its own name, one per cell */
+.checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: .25rem .75rem; }
+label.check { display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; }
+label.check input { inline-size: 1.25rem; block-size: 1.25rem; margin: 0; flex: none; }
