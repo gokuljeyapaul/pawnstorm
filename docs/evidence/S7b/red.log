@@ -1,0 +1,43 @@
+# S7b RED — 2026-12-05T19:29:31Z, tree e387d3a (main after the S7 closeout) + the new test only; dist built from that tree
+$ npx playwright test tests/e2e/model-labels.spec.ts --timeout 60000
+    expect(locator).toHaveText(expected) failed
+    Locator: getByTestId('bundled-models').locator('li[data-model-id="qwen2.5-0.5b"] [data-testid=kind]')
+    Expected: "Experimental"
+    Timeout: 5000ms
+    Error: element(s) not found
+    Call log:
+      - qwen2.5-0.5b getByTestId('bundled-models').locator('li[data-model-id="qwen2.5-0.5b"] [data-testid=kind]') with timeout 5000ms
+      - waiting for getByTestId('bundled-models').locator('li[data-model-id="qwen2.5-0.5b"] [data-testid=kind]')
+      22 |   await page.goto(`${server.url}#/models`);
+      23 |   const list = page.getByTestId('bundled-models');
+    > 24 |   for (const id of chat) await expect(list.locator(`li[data-model-id="${id}"] [data-testid=kind]`), id).toHaveText('Experimental');
+         |                                                                                                         ^
+      25 |   for (const id of chess) await expect(list.locator(`li[data-model-id="${id}"] [data-testid=kind]`), id).toHaveText('Plays chess');
+      26 |   await expect(page.getByTestId('model-note')).toContainText(/illegal/i);
+      27 |   await page.close();
+        at /home/user/pawnstorm/tests/e2e/model-labels.spec.ts:24:105
+[2/2] [chromium] › tests/e2e/model-labels.spec.ts:30:1 › the Arena marks chat models as experimental and says why
+  2) [chromium] › tests/e2e/model-labels.spec.ts:30:1 › the Arena marks chat models as experimental and says why 
+    Error: qwen2.5-0.5b
+    expect(locator).toContainText(expected) failed
+    Locator: locator('label[for="p-preset:qwen2.5-0.5b"]')
+    Expected substring: "Experimental"
+    Received string:    " qwen2.5-0.5b"
+    Timeout: 5000ms
+    Call log:
+      - qwen2.5-0.5b locator('label[for="p-preset:qwen2.5-0.5b"]') with timeout 5000ms
+      - waiting for locator('label[for="p-preset:qwen2.5-0.5b"]')
+        11 × locator resolved to <label class="check" for="p-preset:qwen2.5-0.5b">…</label>
+           - unexpected value " qwen2.5-0.5b"
+      31 |   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+      32 |   await page.goto(`${server.url}#/arena`);
+    > 33 |   for (const id of chat) await expect(page.locator(`label[for="p-preset:${id}"]`), id).toContainText('Experimental');
+         |                                                                                        ^
+      34 |   for (const id of chess) await expect(page.locator(`label[for="p-preset:${id}"]`), id).not.toContainText('Experimental');
+      35 |   await expect(page.getByTestId('arena-model-note')).toContainText(/illegal/i);
+      36 |   await page.close();
+        at /home/user/pawnstorm/tests/e2e/model-labels.spec.ts:33:88
+  2 failed
+    [chromium] › tests/e2e/model-labels.spec.ts:18:1 › chat models are labelled Experimental on the Models screen, the chess-trained model is not 
+    [chromium] › tests/e2e/model-labels.spec.ts:30:1 › the Arena marks chat models as experimental and says why 
+exit=1
