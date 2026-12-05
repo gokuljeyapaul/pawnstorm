@@ -218,6 +218,7 @@
   "The demo was recorded on a 4-core cloud CPU in headless Chromium; phone speed is not shown (A11 is the owner's device run).",
   "The tournament in the demo is small (2 games per pairing, 60-ply limit), so its ratings show 'needs more games'; the full numbers are in docs/evidence/S4/arena_bench.md.",
   "License facts for npm packages come from package-lock.json license fields; the 3 non-OSI model licenses (Gemma, Llama 3.2, LFM Open License) are listed for the owner, and pawnstorm's own license awaits the owner (#11).",
-  "The PERSONALITY.md \u00a76 error-body wording ('Two illegal moves') vs the three answers a model actually gets stays open for the owner (raised in S6)."
+  "The PERSONALITY.md \u00a76 error-body wording ('Two illegal moves') vs the three answers a model actually gets stays open for the owner (raised in S6).",
+  "The first CI run of this PR failed one ui-validate cell (models error state, phone, 1801 px against the 1800 px budget): CI's fonts render about 24 px taller than the building host's. Fixed by shorter add-form copy and hiding the empty 'Your models' heading; that state now measures 1713 px on the building host. The demo and the full evidence were re-run on the fixed tree."
  ]
 }

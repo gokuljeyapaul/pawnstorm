@@ -99,8 +99,8 @@
   },
   "models": {
     "title": "Models",
-    "add_body": "Bring a GGUF model from Hugging Face or this device, or connect a model server.",
-    "own_license": "Models you add are yours to check. Read their license first.",
+    "add_body": "Add a GGUF from Hugging Face or this device, or a model server.",
+    "own_license": "Check its license first.",
     "hf_label": "Hugging Face link",
     "hf_placeholder": "https://huggingface.co/…/resolve/main/model.gguf",
     "file_label": "Model file on this device",

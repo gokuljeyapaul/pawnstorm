@@ -193,23 +193,27 @@ export function modelsView(): { el: HTMLElement; dispose(): void } {
     }
     emptyNote.hidden = mine.length > 0 || addPanel.open;
     mineList.hidden = mine.length === 0;
+    syncMine();
     if (root.dataset.state !== 'error' && root.dataset.state !== 'downloading') setState(mine.length ? 'list' : 'empty');
   }
 
   // the empty state (PERSONALITY §6): no models of your own yet
   const emptyNote = h('div', { class: 'card empty-state', 'data-testid': 'empty' }, h('h3', {}, copy.states.empty.title), h('p', {}, copy.states.empty.body));
   const mineList = h('ul', { class: 'model-list', 'data-testid': 'my-models' });
+  // "Your models" shows over the empty card or your list, never over nothing (the add form open, no models yet)
+  const mineTitle = h('h2', {}, M.list_title);
+  const syncMine = () => { mineTitle.hidden = emptyNote.hidden && mineList.hidden; };
   const files = h('ul', { class: 'ratings-list' });
   const addSet = h('fieldset', { class: 'plain' }, hfForm, fileRow, serverForm) as HTMLFieldSetElement;
   const addPanel = h('details', { class: 'add-panel' },
     h('summary', { class: 'button primary' }, BT.add_model),
     h('div', { class: 'card add' }, h('p', {}, M.add_body, ' ', h('span', { 'data-testid': 'own-license' }, M.own_license)), addSet, progress, error, saved)) as HTMLDetailsElement;
-  addPanel.addEventListener('toggle', () => { emptyNote.hidden = listUserModels().length > 0 || addPanel.open; });
+  addPanel.addEventListener('toggle', () => { emptyNote.hidden = listUserModels().length > 0 || addPanel.open; syncMine(); });
   root.append(
     h('h1', {}, M.title),
     addPanel,
     reviewBox,
-    h('div', { 'data-testid': 'model-list' }, h('h2', {}, M.list_title), emptyNote, mineList, h('h2', {}, M.bundled_title), list),
+    h('div', { 'data-testid': 'model-list' }, mineTitle, emptyNote, mineList, h('h2', {}, M.bundled_title), list),
     h('details', { class: 'how', 'data-how': '', 'data-testid': 'model-files' }, h('summary', {}, copy.how.title), files),
   );
   renderList();
