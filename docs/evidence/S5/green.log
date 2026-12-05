@@ -1,0 +1,205 @@
+# GREEN: bash scripts/test.sh (JUnit -> docs/evidence/S5/junit) — 2026-12-05T10:40:20Z — 01005b8 (+ working tree), source digest 7fc87befd40d9bc256f3e79946046a9f4a03485a29c0b48dd0904e115e18d8e8
+plan_lint self-test: 12 checks passed
+plan_lint OK: 12 use cases, 33 acceptance IDs, 8 slices, 7 owner-visual items
+verify_evidence self-test: 10 seeded violations caught
+
+ RUN  v5.1.2 /home/user/pawnstorm
+
+ ✓ |fast| tests/unit/coach.test.ts (362 tests) 25500ms
+   ✓ A16 verifier: every seeded false claim is caught and the hint falls back (12)
+     ✓ catches every wrong_square hint and shows the deterministic hint instead 2006ms
+     ✓ catches every wrong_piece hint and shows the deterministic hint instead 2052ms
+     ✓ catches every imaginary_check hint and shows the deterministic hint instead 1958ms
+     ✓ catches every imaginary_capture hint and shows the deterministic hint instead 2026ms
+     ✓ catches every illegal_move hint and shows the deterministic hint instead 2271ms
+     ✓ catches every false_undefended hint and shows the deterministic hint instead 2040ms
+     ✓ catches every false_attacked hint and shows the deterministic hint instead 2168ms
+     ✓ catches every level_leak hint and shows the deterministic hint instead 1833ms
+     ✓ catches every false_mate hint and shows the deterministic hint instead 1644ms
+ ✓ |fast| tests/unit/rules.test.ts (171 tests) 26576ms
+   ✓ A02 rules: perft (6)
+     ✓ perft-start 445ms
+   ✓ A02 PGN export/import round-trips (2)
+     ✓ round-trips 20 seeded random games with headers and result 24773ms
+ ✓ |fast| tests/unit/tournament.test.ts (26 tests) 8871ms
+   ✓ A19 a tournament runs end to end (ladder bots, seeded) (2)
+     ✓ plays every scheduled game, reports standings, ratings and per-player stats, and is complete 2310ms
+     ✓ stopping early keeps the finished games and marks the result incomplete 478ms
+   ✓ A19 a stopped tournament can be resumed (2)
+     ✓ playing in chunks of 2 gives the same games, standings and fingerprint as one run 4161ms
+     ✓ refuses games that are out of schedule order 1895ms
+ ✓ |fast| tests/unit/puzzles.test.ts (11 tests) 8969ms
+   ✓ A21 puzzle fixtures: a fixed, sourced Lichess subset (3)
+     ✓ every puzzle line is legal from its FEN and each puzzle has a rating and themes 3195ms
+   ✓ A21 scoring matches the gold answers (2)
+     ✓ all 238 gold cases (solution, wrong first, wrong second, first only, no answer, illegal, alternative mate) 1466ms
+     ✓ the solution scores full on every puzzle 3069ms
+   ✓ A21 accuracy per theme (3)
+     ✓ a run over the CI subset with a perfect scripted solver scores 100% in every theme, with a fingerprint 404ms
+     ✓ a stopped run resumes where it stopped and gives the same result and fingerprint 761ms
+ ✓ |fast| tests/unit/session.test.ts (8 tests) 6592ms
+   ✓ app session (8)
+     ✓ watch: pause holds the game, step plays exactly one move, play resumes 6524ms
+ ✓ |fast| tests/unit/export.test.ts (5 tests) 6557ms
+   ✓ A22 exports match the stored result (4)
+     ✓ PGN: one game per stored game, same players, results and moves, with the D10 run headers 2458ms
+     ✓ JSON: parses back to exactly the stored result 1365ms
+     ✓ text: standings with points, every rating hidden below the minimum game count, illegal rates, fingerprint, never FIDE 1255ms
+   ✓ A22 result store (1)
+     ✓ saves, lists newest first, reads back and deletes results 1476ms
+ ✓ |fast| tests/unit/host.test.ts (8 tests) 4955ms
+   ✓ A01 arena CLI (3)
+     ✓ `npm run arena -- --help` prints usage offline (no proxy, no network) 399ms
+     ✓ rejects an unknown seat with a clear message and exit code 2 383ms
+     ✓ plays ladder-only games without a browser and prints PGN, result and illegal-move count 1451ms
+   ✓ A01 the app builds (2)
+     ✓ vite build produces index.html and assets 586ms
+     ✓ Pages build (base /pawnstorm/) serves under the subpath with no test hooks and passes the live smoke checks 1866ms
+ ✓ |fast| tests/unit/reproduce.test.ts (6 tests) 5072ms
+   ✓ A20 re-running a seeded 4-game benchmark reproduces it (ladder bots) (1)
+     ✓ identical PGNs, results and fingerprint; a different seed gives a different fingerprint 5041ms
+ ✓ |fast| tests/unit/coach-selection.test.ts (10 tests) 1815ms
+   ✓ A16 verifier on recorded real coach replies (2)
+     ✓ re-verifying every recorded reply reproduces the bench verdict 1805ms
+ ✓ |fast| tests/unit/gguf.test.ts (9 tests) 113ms
+ ✓ |fast| tests/unit/turn.test.ts (7 tests) 129ms
+ ✓ |fast| tests/unit/parser.test.ts (316 tests) 1184ms
+ ✓ |fast| tests/unit/endpoint.test.ts (41 tests) 84ms
+ ✓ |fast| tests/unit/chess-tokens.test.ts (5 tests) 80ms
+ ✓ |fast| tests/unit/model-player.test.ts (6 tests) 60ms
+ ✓ |fast| tests/unit/audit.test.ts (8 tests) 20ms
+ ✓ |fast| tests/unit/ladder.test.ts (44 tests) 49463ms
+   ✓ A06 L0 random mover (2)
+     ✓ only plays legal moves on every fixture position 1228ms
+     ✓ chooses uniformly (chi-square, 20 moves x 1000 draws, p > 0.001) 20475ms
+   ✓ A06 L1 greedy (1)
+     ✓ always takes the best immediate material (oracle set) on every fixture position 430ms
+   ✓ A06 L3 vs L1 over 40 games (20 openings, colours swapped) (1)
+     ✓ L3 scores at least 70% 26316ms
+ ✓ |fast| tests/unit/prompt.test.ts (77 tests) 78ms
+ ✓ |fast| tests/unit/selection.test.ts (9 tests) 10ms
+ ✓ |fast| tests/unit/profile.test.ts (19 tests) 13ms
+ ✓ |fast| tests/unit/move-quality.test.ts (4 tests) 6ms
+
+ Test Files  21 passed (21)
+      Tests  1152 passed (1152)
+   Start at  10:40:26
+   Duration  49.78s (tests 99%)
+
+JUNIT report written to /home/user/pawnstorm/docs/evidence/S5/junit/host.xml
+
+ RUN  v5.1.2 /home/user/pawnstorm
+
+ ✓ |slow| tests/slow/tokenizer.test.ts (6 tests) 995542ms
+   ✓ A07 prompt fits each preset context (real tokenizer) (6)
+     ✓ qwen2.5-0.5b: every fixture position fits n_ctx 2048 minus answer budget 121234ms
+     ✓ qwen3-0.6b: every fixture position fits n_ctx 2048 minus answer budget 189846ms
+     ✓ smollm2-360m: every fixture position fits n_ctx 2048 minus answer budget 147357ms
+     ✓ gemma3-1b: every fixture position fits n_ctx 2048 minus answer budget 233745ms
+     ✓ llama3.2-1b: every fixture position fits n_ctx 2048 minus answer budget 303058ms
+stdout | tests/slow/bench.test.ts > A21 the real model on the CI puzzle subset (preset:lfm2.5-230m-chess) > writes a results file with first-move and full-line accuracy per theme
+[A21] lfm2.5-230m-chess CI puzzles: first 3/20, full 1/20
+
+ ✓ |slow| tests/slow/bench.test.ts (2 tests) 347655ms
+   ✓ A20 reproducibility with the real model (preset:lfm2.5-230m-chess) (1)
+     ✓ a 4-game benchmark run twice gives identical PGNs, results and fingerprint; another seed differs 306558ms
+   ✓ A21 the real model on the CI puzzle subset (preset:lfm2.5-230m-chess) (1)
+     ✓ writes a results file with first-move and full-line accuracy per theme 40832ms
+
+ Test Files  2 passed (2)
+      Tests  8 passed (8)
+   Start at  10:41:16
+   Duration  1344.18s (tests 100%)
+
+JUNIT report written to /home/user/pawnstorm/docs/evidence/S5/junit/host-slow.xml
+
+Running 45 tests using 1 worker
+
+  ✓   1 [chromium] › tests/e2e/arena-ui.spec.ts:34:1 › A22 arena: a small tournament from the browser with live standings, then the leaderboard with filters and matching exports (55.4s)
+  ✓   2 [chromium] › tests/e2e/arena-ui.spec.ts:95:1 › A22 arena: the default model runs the CI puzzle subset from the browser; accuracy per theme is shown and stored (28.6s)
+
+=== Game 1/1: model:lfm2.5-230m-chess vs ladder:L1 — op-01 Ruy Lopez
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.05"]
+[Round "-"]
+[White "model:lfm2.5-230m-chess"]
+[Black "ladder:L1"]
+[Result "1/2-1/2"]
+[Termination "adjudication_max_plies"]
+[Opening "op-01 Ruy Lopez"]
+[WhiteModelId "lfm2.5-230m-chess"]
+[WhiteModelName "LFM2.5 230M Chess"]
+[WhiteFile "LFM2.5-230M-Chess.Q5_K_M.gguf"]
+[WhiteSha256 "d9951f640ea38f1c52a2969f6cdfe1d8dc436065fb7cb4279e9e45a84100c57b"]
+[WhiteQuant "Q5_K_M"]
+[WhiteVerified "true"]
+[WhiteRuntime "wllama"]
+[WhiteRuntimeVersion "4.0.0"]
+[WhiteThreads "2"]
+[WhiteMultithread "true"]
+[WhiteNCtx "256"]
+[WhiteTemperature "0"]
+[WhiteTopP "1"]
+[WhiteSeed "1000"]
+[WhiteMaxTokens "1"]
+[WhiteMoveMode "constrained"]
+[WhiteIllegalPolicy "casual"]
+[WhitePromptProfile "chess-tokens-v2"]
+[WhiteAppVersion "0.1.0"]
+[WhiteDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[BlackBot "L1"]
+[BlackBotDescription "greedy: best immediate material, random tie-break"]
+[BlackSeed "1500"]
+[PawnstormGameIndex "0"]
+[PawnstormSeed "1000"]
+[PawnstormAppVersion "0.1.0"]
+[PawnstormMoveMode "listed"]
+[PawnstormIllegalPolicy "casual"]
+[PawnstormDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[PawnstormMaxPlies "20"]
+[PawnstormOpening "op-01"]
+[PawnstormWallMs "7954"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. c4 {I rate my winning chances at about 49%.}
+axb5 5. cxb5 {I rate my winning chances at about 24%.} Rxa2 6. Rxa2
+{I rate my winning chances at about 54%.} h5 7. bxc6
+{I rate my winning chances at about 82%.} dxc6 8. Nxe5
+{I rate my winning chances at about 85%.} Qxd2+ 9. Kxd2
+{I rate my winning chances at about 98%.} Bh3 10. gxh3
+{I rate my winning chances at about 98%.} f5 1/2-1/2
+
+Result: 1/2-1/2 (adjudication_max_plies, 20 plies)
+Illegal moves: 0 — model:lfm2.5-230m-chess: 0 illegal/unparseable replies over 7 turns (first-try failures 0, flagged moves 0)
+
+Total illegal moves: 0
+
+[arena] loaded lfm2.5-230m-chess in 1349 ms
+[arena] g0 ply 7 white c4 1189ms tries=1
+[arena] g0 ply 8 black axb5 11ms tries=0
+[arena] g0 ply 9 white cxb5 1013ms tries=1
+[arena] g0 ply 10 black Rxa2 4ms tries=0
+[arena] g0 ply 11 white Rxa2 1004ms tries=1
+[arena] g0 ply 12 black h5 1ms tries=0
+[arena] g0 ply 13 white bxc6 1131ms tries=1
+[arena] g0 ply 14 black dxc6 2ms tries=0
+[arena] g0 ply 15 white Nxe5 1202ms tries=1
+[arena] g0 ply 16 black Qxd2+ 3ms tries=0
+[arena] g0 ply 17 white Kxd2 1065ms tries=1
+[arena] g0 ply 18 black Bh3 1ms tries=0
+[arena] g0 ply 19 white gxh3 1192ms tries=1
+[arena] g0 ply 20 black f5 0ms tries=0
+[arena] g0 ply 20 black f5 0ms tries=0
+[arena] game 1/1 model:lfm2.5-230m-chess vs ladder:L1: 1/2-1/2 (adjudication_max_plies, 20 plies)
+
+  ✓   3 [chromium] › tests/e2e/arena.spec.ts:17:1 › A04 arena: preset:lfm2.5-230m-chess vs ladder:L1, capped at 20 plies, every move legal, D10 metadata (10.4s)
+  ✓   4 [chromium] › tests/e2e/data.spec.ts:86:1 › A25 removing one game, one benchmark run or one model removes only that one (12.2s)
+  ✓   5 [chromium] › tests/e2e/data.spec.ts:140:1 › A25 "Clear all data" keeps downloaded models when asked, empties everything otherwise, and the next load is a fresh install (26.3s)
+[A17] hints: L1 (fallback) Material is even. Look for a safe move that improves a piece. | L2 (coach) Look at your queen on d1 | L3 (coach) e5: The move is legal because it is the first move in the game and it is the first move in the game.
+  ✓   6 [chromium] › tests/e2e/guided.spec.ts:31:1 › A17 guided: a real coach SLM gives level 1, 2 and 3 hints against a real opponent SLM, never revealing more than the level (34.4s)
+  ✓   7 [chromium] › tests/e2e/guided.spec.ts:58:1 › A17 guided: a blunder is flagged after your move, naming the piece left hanging, and undo takes it back (21.5s)
+  ✓   8 [chromium] › tests/e2e/guided.spec.ts:75:1 › A17 guided: with the rule-based coach, hints keep to their level and a sound move is not flagged (10.3s)
+  ✓   9 [chromium] › tests/e2e/guided.spec.ts:91:1 › A17 negative: a coach model that does not load fails closed: a visible notice, and hints come from board rules (7.9s)
+  ✓  10 [chromium] › tests/e2e/isolation.spec.ts:23:1 › A30 headerless static server: isolated after the first load via the service worker; the model runs multi-threaded (10.7s)
+  ✓  11 [chromium] › tests/e2e/isolation.spec.ts:33:1 › A30 shim disabled: single-threaded, says so, still plays a legal move (9.8s)
+  ✓  12 [chromium] › tests/e2e/isolation.spec.ts:44:1 › A33 Pages build under /pawnstorm/ with no special headers: shell, service worker scope, deep link, isolation
