@@ -48,7 +48,7 @@ def probe(buf: bytes):
             continue
         tb, _ = find(buf, ["tkhd"], b, e)
         v = buf[tb]
-        wh = tb + (84 if v == 1 else 72)
+        wh = tb + (88 if v == 1 else 76)
         w, h = struct.unpack(">II", buf[wh:wh + 8])
         mb, _ = find(buf, ["mdia", "mdhd"], b, e)
         if buf[mb] == 1:
@@ -76,7 +76,7 @@ def test_demo_video_is_720p_and_at_most_15_mb():
     assert 30 <= seconds <= 600, seconds
 
 
-def test_manifest_matches_the_video_file():
+def test_demo_manifest_matches_the_video_file():
     m = manifest()
     buf = VIDEO.read_bytes()
     assert m["file"] == "docs/demo/pawnstorm-demo.mp4"

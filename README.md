@@ -123,6 +123,14 @@ npx playwright test tests/e2e/ui-audit.spec.ts               # ui-validate: ever
 npx tsx tools/ui_shots.ts shots '#/arena?ui-state=results@phone'   # a screen in a state (test builds only)
 ```
 
+Licenses, limits and the demo (S7): [`docs/LICENSES.md`](docs/LICENSES.md) (generated), [`docs/KNOWN_LIMITS.md`](docs/KNOWN_LIMITS.md), and the demo video [`docs/demo/pawnstorm-demo.mp4`](docs/demo/pawnstorm-demo.mp4) with its [manifest](docs/demo/manifest.json):
+
+```bash
+python3 scripts/license_audit.py                             # license audit; --write regenerates docs/LICENSES.md
+.cache/py/bin/python -m pytest -q tests/conformance          # licenses (with seeded violations), demo video, known limits
+npm run build && npx tsx tools/record_demo.ts                # record the demo again from the production build
+```
+
 Seats are `preset:<id>` (pinned models in `scripts/model_manifest.json`) or `ladder:L0`..`L3` (built-in bots: random, greedy, minimax depth 2, alpha-beta depth 3). Each game prints its PGN (with the model, file sha256, runtime, threads, sampling, seed, move mode and prompt profile as headers), the result and every illegal reply. How the default opponent was chosen: [`docs/evidence/S1/model_selection.md`](docs/evidence/S1/model_selection.md) (earlier runs: [S0](docs/evidence/S0/model_selection.md), [S0b](docs/evidence/S0b/model_selection.md)).
 
 **Two kinds of small model.** General chat SLMs (Qwen, SmolLM2, Gemma) get the board as text and answer `Move: …` with a short reason; at ≤ 1B parameters they pick legal moves but barely better than at random ([prompt probe](docs/evidence/S0b/prompt_variants.md)). Chess-trained SLMs such as **LFM2.5-230M-Chess** read the position as chess tokens and choose one legal move token themselves (nothing in pawnstorm searches for them); they play real chess.
@@ -131,4 +139,4 @@ Under the hood (kept out of the app's screens): models run with wllama (llama.cp
 
 ## License
 
-Not yet chosen; until a license is added, all rights are reserved. Model, artwork and data licenses are inventoried in the conformance slice (A27).
+Not yet chosen; until a license is added, all rights are reserved. Dependency, model, artwork and data licenses are inventoried in [`docs/LICENSES.md`](docs/LICENSES.md) (A27).

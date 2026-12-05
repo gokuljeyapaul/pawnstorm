@@ -92,4 +92,4 @@ exit=1
   - the demo video and its manifest are missing;
   - KNOWN_LIMITS.md is missing;
   - the models screen shows no license per model, no "Built with Llama" and no own-model license line.
-- The seeded-violation tests (test_seeded_*, test_audit_passes_*, test_inventory_file_is_current) fail here with exit 2 because scripts/license_audit.py did not exist yet. That is a missing file, not behaviour, so it is not counted as RED. These tests were then run against the real audit as it was written. Each one fails when its seed is removed from the check, and test_the_untouched_copy_passes_so_each_seed_is_what_fails (added in GREEN) shows the unseeded copy passes.
+- The seeded-violation tests (test_seeded_*, test_audit_passes_*, test_inventory_file_is_current) fail here with exit 2 because scripts/license_audit.py did not exist yet. That is a missing file, not behaviour, so it is not counted as RED. Each asserts its own violation message. test_the_untouched_copy_passes_so_each_seed_is_what_fails was added after this run and shows that the unseeded copy passes, so each failure comes from its seed.

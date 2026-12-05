@@ -100,6 +100,7 @@
   "models": {
     "title": "Models",
     "add_body": "Bring a GGUF model from Hugging Face or this device, or connect a model server.",
+    "own_license": "Models you add are yours to check. Read their license first.",
     "hf_label": "Hugging Face link",
     "hf_placeholder": "https://huggingface.co/…/resolve/main/model.gguf",
     "file_label": "Model file on this device",
@@ -289,6 +290,12 @@
     "fingerprint": "Fingerprint {fp}",
     "device": "Device {device}",
     "coach_id": "Coach: {id}",
-    "preset_file": "{name}: {path}"
+    "preset_file": "{name}: {path}",
+    "license": "License: {license}",
+    "model_notice": {
+      "llama3.2-1b": "Built with Llama",
+      "gemma3-1b": "Use follows the Gemma Prohibited Use Policy",
+      "lfm2.5-230m-chess": "Commercial use is licensed only below USD 10M annual revenue"
+    }
   }
 }

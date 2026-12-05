@@ -171,7 +171,12 @@ export function modelsView(): { el: HTMLElement; dispose(): void } {
       () => { if (confirm(fill(M.remove_confirm, { name: p.name }))) void removeUserModel(p.id).then(renderList); })));
     const presets = presetIds().map((id) => { const pr = getPreset(id)!; return [id, modelItem(id, pr.profile.name, M.bundled, formatBytes(pr.file.size), `preset:${id}`)] as const; });
     list.replaceChildren(...presets.map(([, li]) => li));
-    files.replaceChildren(...presetIds().map((id) => { const pr = getPreset(id)!; return h('li', {}, fill(copy.how.preset_file, { name: pr.profile.name, path: [pr.file.repo, pr.file.file].join('/') }), ' · ', h('code', {}, pr.file.sha256)); }));
+    const notices: Record<string, string> = copy.how.model_notice;
+    files.replaceChildren(...presetIds().map((id) => {
+      const pr = getPreset(id)!;
+      return h('li', { 'data-model-id': id }, fill(copy.how.preset_file, { name: pr.profile.name, path: [pr.file.repo, pr.file.file].join('/') }), ' · ', h('code', {}, pr.file.sha256),
+        ' · ', fill(copy.how.license, { license: pr.file.license ?? '' }), notices[id] ? ` · ${notices[id]}` : '');
+    }));
     // a downloaded preset can be deleted from this browser on its own (A25)
     for (const [id, li] of presets) {
       void isPresetCached(id).then((cached) => {
@@ -198,14 +203,14 @@ export function modelsView(): { el: HTMLElement; dispose(): void } {
   const addSet = h('fieldset', { class: 'plain' }, hfForm, fileRow, serverForm) as HTMLFieldSetElement;
   const addPanel = h('details', { class: 'add-panel' },
     h('summary', { class: 'button primary' }, BT.add_model),
-    h('div', { class: 'card add' }, h('p', {}, M.add_body), addSet, progress, error, saved)) as HTMLDetailsElement;
+    h('div', { class: 'card add' }, h('p', {}, M.add_body, ' ', h('span', { 'data-testid': 'own-license' }, M.own_license)), addSet, progress, error, saved)) as HTMLDetailsElement;
   addPanel.addEventListener('toggle', () => { emptyNote.hidden = listUserModels().length > 0 || addPanel.open; });
   root.append(
     h('h1', {}, M.title),
     addPanel,
     reviewBox,
     h('div', { 'data-testid': 'model-list' }, h('h2', {}, M.list_title), emptyNote, mineList, h('h2', {}, M.bundled_title), list),
-    h('details', { class: 'how', 'data-how': '' }, h('summary', {}, copy.how.title), files),
+    h('details', { class: 'how', 'data-how': '', 'data-testid': 'model-files' }, h('summary', {}, copy.how.title), files),
   );
   renderList();
   return { el: root, dispose() { disposed = true; } };
