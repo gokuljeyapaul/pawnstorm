@@ -2,7 +2,7 @@
  "schema_version": "1.0",
  "project": "pawnstorm",
  "phase": "BUILDING",
- "current_slice": "S6",
+ "current_slice": "S7",
  "owner_decisions": {
   "product_inference": "local CPU only: in-browser or loopback/LAN model server; open-weight presets pinned per project",
   "builder": "Claude in a Claude Code cloud session (build-time only; docs/runners/claude-cloud.md). Hermes via Ollama Cloud remains an alternative runner.",
@@ -246,9 +246,9 @@
    "feature": "The pawnstorm personality on every screen: kit-only colour, type and spacing from personality.json, one primary action per screen, cheeky honest copy from one copy file, internal details behind 'How this works', and an in-browser design checker (ui-validate) that passes every screen in every state on phone and desktop, light and dark",
    "issue": 8,
    "branch": "feature/pawnstorm/S6-ui-personality",
-   "state": "READY_FOR_MERGE",
-   "pr": null,
-   "merge_sha": null,
+   "state": "MERGED",
+   "pr": "https://github.com/gokuljeyapaul/pawnstorm/pull/20",
+   "merge_sha": "b75d5d78a20808b3c9a58244dd45fde88d28f7cb",
    "acceptance": [
     "A31",
     "A32",
@@ -285,6 +285,61 @@
     "PERSONALITY.md 6 'error' body says 'Two illegal moves, so it forfeits'; the app allows two retries, so a model forfeits after three unreadable answers under the benchmark policy (games use the casual policy and never forfeit). The game screen therefore shows the title 'That model tripped' with an exact line, not that body; the copy file keeps the approved string. Owner to decide whether to change the wording.",
     "Out-of-memory detection matches the browser's and runtime's allocation-failure messages; an engine that fails differently shows the general 'didn't load' message.",
     "Share results uses the system share sheet where the browser has one, otherwise copies text to the clipboard."
+   ]
+  },
+  "S7": {
+   "feature": "License inventory generated and audited with seeded violations (packages, models, artwork, data; the reference engine bench-only), each bundled model's license shown in the app, docs/KNOWN_LIMITS.md with measured numbers, and a 720p demo video of the finished app recorded from the production build with real models",
+   "issue": 9,
+   "branch": "feature/pawnstorm/S7-conformance",
+   "state": "READY_FOR_MERGE",
+   "pr": null,
+   "merge_sha": null,
+   "acceptance": [
+    "A27",
+    "A28",
+    "A31",
+    "A32",
+    "A24",
+    "A25",
+    "A26",
+    "A29",
+    "A08",
+    "A09",
+    "A10",
+    "A30",
+    "A12",
+    "A13",
+    "A14",
+    "A15",
+    "A16",
+    "A17",
+    "A18",
+    "A19",
+    "A20",
+    "A21",
+    "A22",
+    "A23",
+    "A33"
+   ],
+   "evidence": "docs/evidence/S7/",
+   "artifacts": [
+    "docs/LICENSES.md",
+    "docs/KNOWN_LIMITS.md",
+    "docs/demo/pawnstorm-demo.mp4",
+    "docs/demo/manifest.json",
+    "config/licenses.json",
+    "scripts/license_audit.py",
+    "tools/record_demo.ts"
+   ],
+   "owner_visual": {
+    "O06": "docs/demo/pawnstorm-demo.mp4 and docs/HOSTING.md (pending owner tick)"
+   },
+   "limitations": [
+    "The demo video's model downloads were answered from the sha256-verified local cache (the same bytes as Hugging Face, checked again by the app); the live site downloads from Hugging Face (checked by the Pages smoke, A33).",
+    "The demo was recorded on a 4-core cloud CPU in headless Chromium; phone speed is not shown (A11 is the owner's device run).",
+    "The tournament in the demo is small (2 games per pairing, 60-ply limit), so its ratings show 'needs more games'; the full numbers are in docs/evidence/S4/arena_bench.md.",
+    "License facts for npm packages come from package-lock.json license fields; the 3 non-OSI model licenses (Gemma, Llama 3.2, LFM Open License) are listed for the owner, and pawnstorm's own license awaits the owner (#11).",
+    "The PERSONALITY.md §6 error-body wording ('Two illegal moves') vs the three answers a model actually gets stays open for the owner (raised in S6)."
    ]
   }
  },
@@ -443,6 +498,16 @@
    "status": "PASS",
    "slice": "S6",
    "tests": 8
+  },
+  "A27": {
+   "status": "PASS",
+   "slice": "S7",
+   "tests": 15
+  },
+  "A28": {
+   "status": "PASS",
+   "slice": "S7",
+   "tests": 4
   }
  }
 }

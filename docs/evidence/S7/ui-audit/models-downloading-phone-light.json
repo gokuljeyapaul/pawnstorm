@@ -1,0 +1,13 @@
+{
+  "cell": "models-downloading-phone-light",
+  "screen": "models",
+  "path": "/models",
+  "state": "downloading",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scheme": "light",
+  "profile": "full",
+  "violations": []
+}
