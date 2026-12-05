@@ -344,7 +344,7 @@
    ]
   },
   "S7b": {
-   "feature": "The finding told to the player: general chat SLMs are labelled 'Experimental' with a one-line warning (weak chess, often illegal moves) on the Models and Arena screens; the chess-trained model is labelled 'Plays chess'; the game's move list is an accordion (closed by default, header shows the count and last move) so the page stops growing as you play",
+   "feature": "The finding told to the player: general chat SLMs are labelled 'Experimental' with a one-line warning (weak chess, often illegal moves) on the Models and Arena screens; the chess-trained model is labelled 'Plays chess'; the game's move list is an accordion (closed by default, header shows the count and last move) so the page stops growing as you play; on phones the board runs edge to edge and starts right under the header",
    "issue": null,
    "branch": "feature/pawnstorm/S7b-model-labels",
    "state": "READY_FOR_MERGE",
@@ -384,7 +384,8 @@
     "On phones (under 480 px wide) the bundled models' download size moves from the card header to 'How this works', so the 'Experimental' label fits on one line; the size still shows on wider screens and in the add/download flow.",
     "The label is decided by the model's protocol: chess-token models are 'Plays chess', every chat model is 'Experimental'. A future chat model that measures well would need its own label rule.",
     "The red.log tests used a separate 'kind' badge; GREEN shows the kind in the existing badge instead (it replaced 'Bundled', which the section heading already says), so the test's selector moved from data-testid=kind to data-testid=badge. The assertions are unchanged.",
-    "The move list starts closed in every mode, including watch, where the models' reasons live; the header always shows the latest move, and one tap opens the list."
+    "The move list starts closed in every mode, including watch, where the models' reasons live; the header always shows the latest move, and one tap opens the list.",
+    "On phones the board has no side margin and no rounded corners, and the game title is set at 16 px; with very long model names the title can take two lines."
    ]
   }
  },

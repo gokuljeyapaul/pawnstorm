@@ -29,6 +29,7 @@
   - Models screen: each bundled chat model's badge reads "Experimental", and the chess-trained model's reads "Plays chess". One line under "Bundled models" says why.
   - Arena: each chat model's checkbox carries the "Experimental" badge, and a line under Players explains that these models forfeit a lot.
 - **Move list as an accordion (owner request):** the game screen's move list is now a disclosure, closed by default. Its header shows the move count and the last move ("Moves (6) · 3… c5"), so the page stops growing as you play on a phone (before: 999 px → 1251 px over 10 plies).
+- **Bigger board on phones (owner request):** the board runs edge to edge (the full screen width; it was 8 px narrower) and starts right under the header. The game title stays, set smaller.
 - **Acceptance:** `tests/e2e/model-labels.spec.ts` (filed under A05, because the ship rule says weak models stay available as experimental). Every other ID re-runs, including ui-validate on every screen (`docs/evidence/S7b/summary.json`).
 - **Limitations:** see `milestone-status.json`.
 

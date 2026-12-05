@@ -96,7 +96,7 @@
    "junit": [
     "docs/evidence/S7b/junit/chromium.xml::A10"
    ],
-   "notes": "Re-run, plus the owner's request: the move list is an accordion, closed by default, whose header shows the move count and the last move; on a 390x844 phone the page no longer grows as you play (before: 999 px after 2 plies to 1251 px after 10, red.log) and the board stays put (tests/e2e/moves-panel.spec.ts)."
+   "notes": "Re-run, plus the owner's request: the move list is an accordion, closed by default, whose header shows the move count and the last move; on a 390x844 phone the page no longer grows as you play (before: 999 px after 2 plies to 1251 px after 10, red.log) and the board stays put (tests/e2e/moves-panel.spec.ts). Also on request: on phones the board runs edge to edge (360 and 390 px wide = the full screen; before 352/382) and starts right under the header (the game title stays, at 16 px)."
   },
   "A30": {
    "junit": [
@@ -189,7 +189,7 @@
  },
  "commands": {
   "red": {
-   "command": "npx playwright test tests/e2e/model-labels.spec.ts --timeout 60000; npx playwright test tests/e2e/moves-panel.spec.ts --timeout 120000",
+   "command": "npx playwright test tests/e2e/model-labels.spec.ts --timeout 60000; npx playwright test tests/e2e/moves-panel.spec.ts --timeout 120000; npx playwright test tests/e2e/moves-panel.spec.ts -g \"phone board\"",
    "exit_code": 1,
    "evidence": "docs/evidence/S7b/red.log"
   },
@@ -223,6 +223,7 @@
   "On phones (under 480 px wide) the bundled models' download size moves from the card header to 'How this works', so the 'Experimental' label fits on one line; the size still shows on wider screens and in the add/download flow.",
   "The label is decided by the model's protocol: chess-token models are 'Plays chess', every chat model is 'Experimental'. A future chat model that measures well would need its own label rule.",
   "The red.log tests used a separate 'kind' badge; GREEN shows the kind in the existing badge instead (it replaced 'Bundled', which the section heading already says), so the test's selector moved from data-testid=kind to data-testid=badge. The assertions are unchanged.",
-  "The move list starts closed in every mode, including watch, where the models' reasons live; the header always shows the latest move, and one tap opens the list."
+  "The move list starts closed in every mode, including watch, where the models' reasons live; the header always shows the latest move, and one tap opens the list.",
+  "On phones the board has no side margin and no rounded corners, and the game title is set at 16 px; with very long model names the title can take two lines."
  ]
 }

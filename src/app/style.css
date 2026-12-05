@@ -159,4 +159,9 @@ summary.button::-webkit-details-marker { display: none; }
 .result-list .card { padding: calc(var(--space) * 3); }
 @media (min-width: 900px) { .add fieldset.plain { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--space) * 4); align-items: start; } }
 /* phones: the board takes the full width (squares stay at least 44px from 360px wide) */
-@media (max-width: 599px) { .board-wrap { margin: 0 calc(var(--space) * -3); width: calc(100% + var(--space) * 6); max-width: none; } .board { border-radius: 0; } }
+/* phones: the board runs edge to edge and starts right under the header; the title stays, smaller */
+@media (max-width: 599px) {
+  .board-wrap { margin: 0 calc(var(--space) * -4); width: calc(100% + var(--space) * 8); max-width: none; }
+  .board { border-radius: 0; box-shadow: none; }
+  .game > h1 { font-size: var(--text-16); margin: 0 0 calc(var(--space) * 2); }
+}

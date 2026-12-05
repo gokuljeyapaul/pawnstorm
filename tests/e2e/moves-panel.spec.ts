@@ -13,7 +13,7 @@ const plies = async (page: import('@playwright/test').Page) => Number(await page
 
 test('A10 moves accordion: closed while you play, the page does not grow, the header shows the last move', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
-  await page.goto(`${server.url}#/play?opponent=ladder:L0`);
+  await page.goto(`${server.url}#/play?opponent=ladder:L0&seed=7`); // fixed seed: the random bot's replies repeat, so every move below stays legal
   const human = () => expect(page.getByTestId('status')).toHaveAttribute('data-turn', 'human', { timeout: 30_000 });
   await human();
   const panel = page.getByTestId('moves');
