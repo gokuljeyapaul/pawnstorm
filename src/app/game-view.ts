@@ -17,6 +17,7 @@ import { COACH_PROMPT_VERSION, coachLabel, loadCoach, loadSeat, seatLabel, type 
 import { createBoard } from './board';
 import { Session, SPEEDS, type Seat, type Speed } from './session';
 import { button, fill, h } from './dom';
+import { getPreset } from '../players/preset';
 import { saveResult } from '../bench/store';
 import { fingerprintOf } from '../bench/fingerprint';
 import type { MoveMode } from '../game/types';
@@ -42,7 +43,10 @@ export function gameView(mode: Mode, params: URLSearchParams): { el: HTMLElement
   const status = h('p', { class: 'status', 'data-testid': 'status', 'data-turn': 'loading', 'aria-live': 'polite' }, '');
   const notice = h('p', { class: 'notice', 'data-testid': 'notice', 'aria-live': 'assertive' }, '');
   const result = h('div', { class: 'result', 'data-testid': 'result', hidden: '' });
-  const threads = h('p', { class: 'threads muted', 'data-testid': 'threads' }, '');
+  const threads = h('p', { class: 'threads', 'data-testid': 'threads' }, '');
+  const errorDetail = h('p', { 'data-testid': 'error-detail', hidden: '' }, '');
+  const seatLines = (Object.entries(specs) as [Color, string][]).filter(([, s]) => s !== 'human').map(([c, s]) => h('p', {}, fill(copy.how.seat, { side: c === 'w' ? copy.game.white : copy.game.black, id: s }), seatFile(s)));
+  const how = h('details', { class: 'how', 'data-how': '' }, h('summary', {}, copy.how.title), ...seatLines, threads, errorDetail);
   const list = h('ol', { class: 'moves', 'data-testid': 'move-list', 'aria-label': copy.game.moves });
   const controls = h('div', { class: 'controls' });
   const orientation: Color = playing ? human : 'w';
@@ -52,7 +56,7 @@ export function gameView(mode: Mode, params: URLSearchParams): { el: HTMLElement
 
   const typed = h('form', { class: 'type-move' }) as HTMLFormElement;
   const input = h('input', { id: 'type-move', type: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', placeholder: copy.game.type_placeholder, 'aria-label': copy.game.type_label }) as HTMLInputElement;
-  typed.append(h('label', { for: 'type-move', class: 'visually-hidden' }, copy.game.type_label), input, button(copy.game.type_submit, () => {}, { type: 'submit' }));
+  typed.append(input, button(copy.buttons.move, () => {}, { type: 'submit' }));
   typed.addEventListener('submit', (e) => {
     e.preventDefault();
     const v = input.value.trim().replace(/[+#!?]+$/, '');
@@ -61,17 +65,17 @@ export function gameView(mode: Mode, params: URLSearchParams): { el: HTMLElement
     else render();
   });
 
-  const undoBtn = button(copy.game.undo, () => session?.undo());
-  const drawBtn = button(copy.game.draw, () => { session?.offerDraw(); render(); });
-  const resignBtn = button(copy.game.resign, () => session?.resign(), { class: 'danger' });
-  const startBtn = button(copy.game.start, () => { if (session) { startBtn.hidden = true; void session.run(); render(); } }, { class: 'primary' });
-  const pauseBtn = button(copy.game.pause, () => { if (!session) return; if (session.isPaused) session.play(); else session.pause(); render(); });
-  const stepBtn = button(copy.game.step, () => session?.step());
+  const undoBtn = button(copy.buttons.undo, () => session?.undo());
+  const drawBtn = button(copy.buttons.draw, () => { session?.offerDraw(); render(); });
+  const resignBtn = button(copy.buttons.resign, () => session?.resign(), { class: 'danger' });
+  const startBtn = button(copy.buttons.start, () => { if (session) { startBtn.hidden = true; void session.run(); render(); } }, { class: 'big' });
+  const pauseBtn = button(copy.buttons.pause, () => { if (!session) return; if (session.isPaused) session.play(); else session.pause(); render(); });
+  const stepBtn = button(copy.buttons.step, () => session?.step());
   const speedSel = h('select', { id: 'speed', 'aria-label': copy.game.speed }) as HTMLSelectElement;
   for (const s of Object.keys(SPEEDS) as Speed[]) speedSel.append(h('option', { value: s }, copy.game[`speed_${s}`]));
   speedSel.value = speed;
   speedSel.addEventListener('change', () => session?.setSpeed(speedSel.value as Speed));
-  const pgnBtn = button(copy.game.download_pgn, () => { if (session) download(`pawnstorm-${Date.now()}.pgn`, toPgn(session.toRecord())); });
+  const pgnBtn = button(copy.buttons.save_pgn, () => { if (session) download(`pawnstorm-${Date.now()}.pgn`, toPgn(session.toRecord())); });
 
   startBtn.disabled = true; // enabled once the models are loaded
   if (playing) {
@@ -86,11 +90,11 @@ export function gameView(mode: Mode, params: URLSearchParams): { el: HTMLElement
   let checkedPly = 0;
   let coachNotice = ''; // stays visible: the coach model did not load, hints come from board rules
   const coachName = h('p', { class: 'muted', 'data-testid': 'coach' }, fill(copy.coach.coach_label, { coach: coachLabel(coachSpec) }));
-  const hintBtn = button(copy.coach.get_hint, () => void askHint(), { class: 'primary' });
+  const hintBtn = button(copy.buttons.get_hint, () => void askHint(), { class: 'primary' });
   const hintText = h('p', { 'data-testid': 'hint-text' }, '');
   const hintLevel = h('p', { class: 'hint-level muted' }, '');
   const hintNote = h('p', { class: 'muted hint-note' }, '');
-  const playHintBtn = button(copy.coach.play_hint, () => { const m = hintState?.shown?.move; if (m && session) session.submit(m); });
+  const playHintBtn = button(copy.buttons.play_hint, () => { const m = hintState?.shown?.move; if (m && session) session.submit(m); });
   const hintBox = h('div', { class: 'hint card', 'data-testid': 'hint', hidden: '' }, hintLevel, hintText, hintNote, playHintBtn);
   const coachStatus = h('p', { class: 'status', 'aria-live': 'polite' }, '');
   const flagBox = h('p', { class: 'notice blunder', 'data-testid': 'blunder', role: 'alert', hidden: '' }, '');
@@ -155,7 +159,7 @@ export function gameView(mode: Mode, params: URLSearchParams): { el: HTMLElement
     if (flagState) { flagBox.textContent = fill(copy.coach.blunder, { text: flagState.text }); flagBox.dataset.source = flagState.source; }
   }
 
-  const side = h('div', { class: 'side' }, status, notice, result, mode === 'guided' ? coachPanel : '', controls, playing ? typed : '', h('h2', {}, copy.game.moves), list, pgnBtn, threads);
+  const side = h('div', { class: 'side' }, status, notice, result, mode === 'guided' ? coachPanel : '', controls, playing ? typed : '', h('h2', {}, copy.game.moves), list, h('div', { class: 'actions' }, pgnBtn), how);
   root.append(title, h('div', { class: 'game-layout' }, h('div', { class: 'board-wrap' }, board.el), side));
 
   // a finished game (including a resignation or an agreed draw) is kept on this device (D8, A25)
@@ -182,7 +186,8 @@ export function gameView(mode: Mode, params: URLSearchParams): { el: HTMLElement
     status.dataset.turn = turnAttr;
     status.textContent = s.status === 'human' ? copy.game.your_turn : s.status === 'thinking' ? copy.game.thinking : s.status === 'paused' ? copy.game.paused : s.status === 'idle' ? copy.game.ready_watch : '';
     const n = s.lastNotice;
-    notice.textContent = (n?.kind === 'model_error' ? fill(copy.game.load_failed, { why: n.detail }) : n?.kind === 'illegal' ? copy.game.illegal : n?.kind === 'draw_accepted' ? copy.game.draw_accepted : n?.kind === 'draw_declined' ? copy.game.draw_declined : '') || coachNotice;
+    if (n?.kind === 'model_error') showDetail(n.detail);
+    notice.textContent = (n?.kind === 'model_error' ? copy.game.load_failed : n?.kind === 'illegal' ? copy.game.illegal : n?.kind === 'draw_accepted' ? copy.game.draw_accepted : n?.kind === 'draw_declined' ? copy.game.draw_declined : '') || coachNotice;
     if (s.over && s.termination !== 'none') {
       if (!saved) { saved = true; void saveGame(s); }
       result.hidden = false;
@@ -190,15 +195,21 @@ export function gameView(mode: Mode, params: URLSearchParams): { el: HTMLElement
       const winner = s.result === '1-0' ? 0 : s.result === '0-1' ? 1 : -1;
       const names = [copy.game.white, copy.game.black];
       const humanWon = playing && winner === (human === 'w' ? 0 : 1);
-      result.textContent = s.termination === 'checkmate' && humanWon ? copy.states.success.title
-        : fill(copy.result[s.termination as keyof typeof copy.result] ?? s.termination, { winner: winner >= 0 ? names[winner] : '', loser: winner >= 0 ? names[1 - winner] : '' });
+      result.dataset.termination = s.termination;
+      const line = fill(copy.result[s.termination as keyof typeof copy.result] ?? s.termination, { winner: winner >= 0 ? names[winner] : '', loser: winner >= 0 ? names[1 - winner] : '' });
+      const headline = s.termination === 'checkmate' && humanWon ? copy.states.success.title : s.termination === 'forfeit_illegal' ? copy.game.forfeit_title : line;
+      if (result.dataset.shown !== s.termination) {
+        result.dataset.shown = s.termination;
+        result.replaceChildren(h('p', { class: 'headline' }, headline), headline === line ? '' : h('p', {}, line), h('div', { class: 'actions' }, button(copy.buttons.new_game, newGame)));
+      }
     }
     undoBtn.disabled = !s.canUndo();
     drawBtn.disabled = resignBtn.disabled = s.over;
     for (const x of [undoBtn, drawBtn, resignBtn]) x.hidden = s.over;
     input.disabled = s.status !== 'human';
+    typed.hidden = s.over;
     startBtn.disabled = false;
-    pauseBtn.textContent = s.isPaused ? copy.game.resume : copy.game.pause;
+    pauseBtn.textContent = s.isPaused ? copy.buttons.resume : copy.buttons.pause;
     pauseBtn.disabled = stepBtn.disabled = s.over || !startBtn.hidden;
     pgnBtn.hidden = s.moves.length === 0;
     if (mode === 'guided') { checkFlag(s); renderCoach(s); }
@@ -251,14 +262,20 @@ export function gameView(mode: Mode, params: URLSearchParams): { el: HTMLElement
           // fail closed, visibly: the coach model did not load, so hints come from board rules
           coach = rulesCoach(copy.coach.rules);
           coachName.textContent = fill(copy.coach.coach_label, { coach: copy.coach.rules });
-          coachNotice = notice.textContent = fill(copy.coach.coach_failed, { why: e instanceof ModelLoadError && e.code === 'checksum' ? copy.game.checksum : String((e as Error).message) });
+          coachNotice = notice.textContent = copy.coach.coach_failed;
+          showDetail(String((e as Error)?.message ?? e));
         }
       }
     } catch (e) {
       if (disposed) return;
       status.dataset.turn = 'error';
       status.textContent = '';
-      notice.textContent = fill(copy.game.load_failed, { why: e instanceof ModelLoadError && e.code === 'checksum' ? copy.game.checksum : String((e as Error).message) });
+      const code = e instanceof ModelLoadError ? e.code : 'unknown';
+      notice.dataset.error = code;
+      notice.textContent = code === 'checksum' ? copy.game.checksum : code === 'out_of_memory' ? copy.game.out_of_memory : copy.game.load_failed;
+      showDetail(String((e as Error)?.message ?? e));
+      result.hidden = false;
+      result.replaceChildren(h('div', { class: 'actions' }, button(copy.buttons.new_game, newGame)));
       return;
     }
     if (disposed) return;
@@ -267,7 +284,7 @@ export function gameView(mode: Mode, params: URLSearchParams): { el: HTMLElement
     if (counted.length) {
       const n = counted[0];
       threads.dataset.threads = String(n);
-      threads.textContent = n > 1 ? fill(copy.game.threads_many, { n }) : copy.game.threads_one;
+      threads.textContent = n > 1 ? fill(copy.how.threads_many, { n }) : copy.how.threads_one;
     }
     const seed = Number(params.get('seed') ?? Date.now() % 100000);
     const runMeta = mode === 'guided' && coach ? { coach: coach.id, coach_kind: coach.kind, coach_prompt: coach.kind === 'model' ? COACH_PROMPT_VERSION : coach.kind === 'move-model' ? 'move+facts' : 'rules' } : undefined;
@@ -275,8 +292,29 @@ export function gameView(mode: Mode, params: URLSearchParams): { el: HTMLElement
     if (playing) void session.run();
     render();
   }
+  /** raw reasons stay off the main screen (PERSONALITY §9): the console and How this works */
+  function showDetail(detail: string) {
+    if (errorDetail.dataset.detail === detail) return;
+    errorDetail.dataset.detail = detail;
+    errorDetail.textContent = fill(copy.how.error, { detail });
+    errorDetail.hidden = false;
+    console.warn('[pawnstorm]', detail);
+  }
+  /** a fresh game with the same players: drops any preset moves or position from the address */
+  function newGame() {
+    const p = new URLSearchParams(params);
+    for (const k of ['moves', 'fen', 'seed']) p.delete(k);
+    const next = `#${location.hash.slice(1).split('?')[0]}?${p.toString()}`;
+    if (location.hash === next) dispatchEvent(new HashChangeEvent('hashchange')); else location.hash = next;
+  }
   void start();
   return { el: root, dispose() { disposed = true; session?.stop(); } };
+}
+
+/** a preset's pinned file for How this works */
+function seatFile(spec: string): string {
+  const p = spec.startsWith('preset:') ? getPreset(spec.slice(7)) : undefined;
+  return p ? ` · ${fill(copy.how.model_file, { file: p.file.file })}` : '';
 }
 
 function kingSquare(b: Board): string | null {

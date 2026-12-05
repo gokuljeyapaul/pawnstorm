@@ -9,20 +9,24 @@ import { clearAllData } from './app/data';
 import { DEFAULT_COACH, DEFAULT_OPPONENT } from './players/preset';
 
 const app = document.getElementById('app')!;
+const VISITED = 'pawnstorm:visited';
 let current: { dispose(): void } | null = null;
 
+// Home: the three big choices (play, get coached, watch), Play first and loudest; settings behind a
+// disclosure. A first visit gets one welcome line.
 function homeView(): HTMLElement {
-  const play = h('a', { class: 'button primary', href: `#/play?opponent=${DEFAULT_OPPONENT}` }, copy.home.play);
-  const watch = h('a', { class: 'button', href: `#/watch?white=${DEFAULT_OPPONENT}&black=${DEFAULT_OPPONENT}` }, copy.home.watch);
-  return h('section', { class: 'home' },
-    h('h1', {}, copy.app.name),
+  const firstRun = !localStorage.getItem(VISITED);
+  localStorage.setItem(VISITED, '1');
+  const choice = (title: string, body: string, link: HTMLElement) => h('div', { class: 'card choice' }, h('h2', {}, title), h('p', {}, body), link);
+  const B = copy.buttons;
+  return h('section', { class: 'home', 'data-first-run': String(firstRun) },
+    h('h1', {}, copy.home.headline),
     h('p', { class: 'promise' }, copy.app.promise),
-    h('div', { class: 'cards' },
-      h('div', { class: 'card' }, h('p', {}, copy.home.play_body), play),
-      h('div', { class: 'card' }, h('p', {}, copy.home.guided_body), h('a', { class: 'button', href: `#/coach?opponent=${DEFAULT_OPPONENT}&coach=${DEFAULT_COACH}` }, copy.home.guided)),
-      h('div', { class: 'card' }, h('p', {}, copy.home.watch_body), watch),
-      h('div', { class: 'card' }, h('p', {}, copy.home.arena_body), h('a', { class: 'button', href: '#/arena' }, copy.home.arena)),
-      h('div', { class: 'card' }, h('p', {}, copy.home.models_body), h('a', { class: 'button', href: '#/models' }, copy.home.models))),
+    firstRun ? h('p', { class: 'welcome', 'data-testid': 'welcome' }, copy.home.first_run) : '',
+    h('div', { class: 'choices' },
+      choice(B.play, copy.home.play_body, h('a', { class: 'button primary big', href: `#/play?opponent=${DEFAULT_OPPONENT}` }, B.play)),
+      choice(B.guided, copy.home.guided_body, h('a', { class: 'button big', href: `#/coach?opponent=${DEFAULT_OPPONENT}&coach=${DEFAULT_COACH}` }, B.guided)),
+      choice(B.watch, copy.home.watch_body, h('a', { class: 'button big', href: `#/watch?white=${DEFAULT_OPPONENT}&black=${DEFAULT_OPPONENT}` }, B.watch))),
     settingsPanel());
 }
 
@@ -31,7 +35,7 @@ function settingsPanel(): HTMLElement {
   const keep = h('input', { type: 'checkbox', id: 'keep-models' }) as HTMLInputElement;
   keep.checked = true;
   const done = h('p', { class: 'status', 'data-testid': 'cleared', 'aria-live': 'polite', hidden: '' }, copy.home.cleared);
-  const clear = button(copy.home.clear, async () => {
+  const clear = button(copy.buttons.clear, async () => {
     if (!confirm(`${copy.home.clear_confirm} ${keep.checked ? copy.home.clear_confirm_keep : copy.home.clear_confirm_models}`)) return;
     clear.disabled = true;
     await clearAllData(keep.checked);
@@ -39,7 +43,7 @@ function settingsPanel(): HTMLElement {
     done.hidden = false;
   }, { class: 'danger' });
   return h('details', { class: 'card settings' }, h('summary', {}, copy.home.settings),
-    h('label', { class: 'check', for: 'keep-models' }, keep, ` ${copy.home.keep_models}`), clear, done);
+    h('label', { class: 'check', for: 'keep-models' }, keep, copy.home.keep_models), h('div', { class: 'actions' }, clear), done);
 }
 
 // "You're offline": shown on every screen while the browser has no network (A24)
@@ -54,34 +58,38 @@ function offlineBanner(): HTMLElement {
 }
 app.before(offlineBanner());
 
+/** The header on every screen: the brand (home) and the three places. */
+function header(path: string): HTMLElement {
+  const link = (href: string, text: string) => h('a', { href, ...(path === href.slice(1) ? { 'aria-current': 'page' } : {}) }, text);
+  return h('header', { class: 'top' }, h('a', { href: '#/', class: 'brand', ...(path === '/' ? { 'aria-current': 'page' } : {}) }, copy.nav.home),
+    h('nav', { 'aria-label': copy.nav.label }, link('#/arena', copy.nav.arena), link('#/leaderboard', copy.nav.leaderboard), link('#/models', copy.nav.models)));
+}
+
 function route() {
   current?.dispose();
   current = null;
-  const [path, query = ''] = location.hash.replace(/^#/, '').split('?');
+  const [rawPath, query = ''] = location.hash.replace(/^#/, '').split('?');
+  const path = rawPath || '/';
   const params = new URLSearchParams(query);
   app.replaceChildren();
-  const header = h('header', { class: 'top' }, h('a', { href: '#/', class: 'brand' }, copy.nav.home));
-  if (path === '/play' || path === '/watch' || path === '/coach') {
-    const v = gameView(path === '/play' ? 'play' : path === '/coach' ? 'guided' : 'watch', params);
-    current = v;
-    app.append(header, v.el);
-  } else if (path === '/arena' || path === '/leaderboard') {
-    const v = path === '/arena' ? arenaView() : leaderboardView();
-    current = v;
-    header.append(h('a', { href: path === '/arena' ? '#/leaderboard' : '#/arena' }, path === '/arena' ? copy.nav.leaderboard : copy.nav.arena));
-    app.append(header, v.el);
-  } else if (path === '/models') {
-    const v = modelsView();
-    current = v;
-    app.append(header, v.el);
-  } else {
-    app.append(homeView());
-  }
+  let view: { el: HTMLElement; dispose(): void } | null = null;
+  if (path === '/play' || path === '/watch' || path === '/coach') view = gameView(path === '/play' ? 'play' : path === '/coach' ? 'guided' : 'watch', params);
+  else if (path === '/arena') view = arenaView();
+  else if (path === '/leaderboard') view = leaderboardView();
+  else if (path === '/models') view = modelsView();
+  current = view;
+  app.append(header(view ? path : '/'), view ? view.el : homeView());
   window.scrollTo(0, 0);
+}
+
+async function boot() {
+  // test builds only (A31): ?ui-state=<state> puts the screen in a listed state; absent from production
+  if (__TEST_HOOKS__ && /[?&]ui-state=/.test(location.hash)) { const m = await import('./test-hooks/ui-states'); await m.prepare(); route(); void m.drive(); return; }
+  route();
 }
 
 void ensureIsolation().then((reloading) => {
   if (reloading) return;
   window.addEventListener('hashchange', route);
-  route();
+  void boot();
 });

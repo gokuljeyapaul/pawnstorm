@@ -3,8 +3,8 @@
 ## Current status
 
 - **Phase:** `BUILDING`. Builder: Claude in a Claude Code cloud session (`docs/runners/claude-cloud.md`); Hermes remains an alternative runner.
-- **Current slice:** S5: browser only, offline, privacy and clearing data.
-- **Next required action:** merge S5 when `ci / verify` is green, verify `main` (ci, plus the Pages deploy and live smoke), then start S6 (#8).
+- **Current slice:** S6: the pawnstorm personality, validated.
+- **Next required action:** merge S6 when `ci / verify` is green, verify `main` (ci, plus the Pages deploy and live smoke), then start S7 (#9).
 
 ## Slice overview
 
@@ -16,13 +16,42 @@
 | S2 | Add your own model from a Hugging Face link, a file on this device, or a model server on your own machine or network (anything else is refused); it is checked, saved, labelled unverified, and can take any seat | MERGED | [#16](https://github.com/gokuljeyapaul/pawnstorm/pull/16), `02d8344` | `docs/evidence/S2/` |
 | S3 | Guided games: ask for a hint at level 1, 2 or 3 and get flagged when you blunder. Every coach hint is checked against the board before it is shown, otherwise the board-rules hint appears. The default coach was chosen by measurement: no SLM beat the board rules, so `rules` ships and SLM coaches are experimental | MERGED | [#17](https://github.com/gokuljeyapaul/pawnstorm/pull/17), `396ff9b` | `docs/evidence/S3/` |
 | S4 | The Arena: run a round-robin tournament of models and bots from the browser with live standings, ladder-anchored ratings, illegal-move rates and speed; run a model on 320 Lichess puzzles with accuracy per theme; every result is fingerprinted, reproducible and kept on a leaderboard with filters and PGN, JSON and text export | MERGED | [#18](https://github.com/gokuljeyapaul/pawnstorm/pull/18), `5dc0871` | `docs/evidence/S4/` |
-| S5 | Works offline after one visit, keeps everything on your device, and lets you delete any one game, result or model, or clear all data; the production build runs every mode from a plain static server, with a strict CSP and a committed privacy/build audit and `docs/HOSTING.md` | READY_FOR_MERGE | see PR (closes #7) | `docs/evidence/S5/` |
-| S6 | see plan | NOT_STARTED | - | - |
+| S5 | Works offline after one visit, keeps everything on your device, and lets you delete any one game, result or model, or clear all data; the production build runs every mode from a plain static server, with a strict CSP and a committed privacy/build audit and `docs/HOSTING.md` | MERGED | [#19](https://github.com/gokuljeyapaul/pawnstorm/pull/19), `83d4baf` | `docs/evidence/S5/` |
+| S6 | Every screen has the pawnstorm look and voice: violet kit colours, type and spacing only from `personality.json`, one obvious main action, cheeky but honest copy from one file, internals behind "How this works"; an in-browser design checker passes every screen in every state, phone and desktop, light and dark | READY_FOR_MERGE | see PR (closes #8) | `docs/evidence/S6/` |
 | S7 | see plan | NOT_STARTED | - | - |
+
+## S6: the pawnstorm personality, validated
+
+- **Branch:** `feature/pawnstorm/S6-ui-personality` (closes #8).
+- **Acceptance:** statuses in `docs/evidence/S6/summary.json`.
+  - A31: `tests/e2e/ui-audit.spec.ts` in real Chromium. There is one case per screen × state × phone/desktop × light/dark (84 cells), plus a focus-ring test per screen and the validator's calibration self-test. Reports are in `ui-audit/*.json`, and the self-test log is `ui-selftest.log`. The colour-literal scan is `tests/unit/tokens.test.ts`.
+  - A32: the pytest copy audit `tests/copy/test_copy_audit.py` (pytest is pinned in `requirements-dev.txt` and installed by `setup.sh`), plus the A26 check that the `?ui-state=` hook is absent from `dist/`.
+  - Every earlier acceptance ID re-runs.
+- **Design checker:** `tests/ui/validator.ts` (in-repo `ui-validate`, profile `full`). It checks copy leaks and banned words, one primary action, palette-only colour, the type scale and stacks, the 4px grid, radii, clipping, contrast, 44px tap targets, height budgets, line length, repeats and structure.
+  - The self-test (`tests/ui/selftest.ts`) seeds one mistake per check and requires each to be caught. A clean page must report nothing.
+- **Test-only state hook:** `?ui-state=` (`src/test-hooks/ui-states.ts`) seeds storage, sets the seats each state needs and taps the UI. Fixture seats (`src/test-hooks/fixtures.ts`) cover the states a model would have to misbehave for. Both exist only in test builds.
+- **App:**
+  - Tokens: `src/app/tokens.css` is generated from `personality.json` by `tools/gen_tokens.ts`, and no other file spells a colour.
+  - Home shows the three choices (Play first) and a first-run welcome. The header holds Arena, Leaderboard and Models.
+  - Pieces are solid and outlined, so they read on both square colours. The board is one tab stop, with arrow keys.
+  - Copy:
+    - Every visible string is in `src/copy.json`, in a `buttons` group (≤3 words) and a `how` group.
+    - The `how` group (seat ids, files, checksums, cores, fingerprints, raw errors, the rating method) shows only inside "How this works" / "How ratings work".
+  - New states:
+    - out of memory;
+    - a forfeit card with New game;
+    - an empty leaderboard;
+    - Share results (share sheet or clipboard).
+  - Models: "Add model" opens the add form, bundled and your own models are listed with sizes, and checksums are in How this works.
+  - Arena: "Openings and seeds" and Puzzles sit behind disclosures.
+  - Phone tables stack into cards.
+  - `PERSONALITY.md`/`personality.json` §8: the game screen's path is aligned to the real route `/play` (pre-authorized).
+- **Limitations:** see `milestone-status.json`.
+- **Owner-visual:** O07, `docs/evidence/S6/owner/gallery.md`: before/after of every screen, phone and desktop, light and dark.
 
 ## S5: browser only, offline, privacy and clearing data
 
-- **Branch:** `feature/pawnstorm/S5-offline-privacy` (closes #7).
+- **Branch:** `feature/pawnstorm/S5-offline-privacy` (closes #7, merged in #19 as `83d4baf`).
 - **Acceptance:** statuses in `docs/evidence/S5/summary.json`. A24, A25 and A29 run in real Chromium against the production build on a plain static server; A26 and the A29 source audit are Vitest checks of `dist/` and `src/`; A08–A10, A12–A23, A30 and A33 re-run.
 - **App:**
   - The service worker keeps every file of the build (listed by the build in `precache.json`) and serves it from Cache Storage, still adding the isolation headers. Online, the page refreshes in the background. Offline, nothing is fetched. Each build registers a fresh worker and copy. A "You're offline" notice shows on every screen.

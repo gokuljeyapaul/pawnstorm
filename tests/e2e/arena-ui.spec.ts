@@ -39,6 +39,7 @@ test(`A22 arena: a small tournament from the browser with live standings, then t
   for (const p of ['ladder:L0', 'ladder:L1', `preset:${DEFAULT_MODEL}`]) await page.locator(`input[name=player][value="${p}"]`).check();
   await page.locator('#games-per-pair').fill('2');
   await page.locator('#max-plies').fill('30');
+  await page.getByTestId('more-settings').locator('summary').click();
   await page.locator('#seed').fill('9');
   await page.getByRole('button', { name: 'Start tournament' }).click();
   // live: the progress and the standings change while games are being played
@@ -94,6 +95,7 @@ test(`A22 arena: a small tournament from the browser with live standings, then t
 
 test(`A22 arena: the default model runs the CI puzzle subset from the browser; accuracy per theme is shown and stored`, async ({ browser }) => {
   const { page, errors } = await openApp(browser, `${site.url}#/arena`);
+  await page.getByTestId('puzzles').locator('summary').click();
   await page.locator('#puzzle-player').selectOption(`preset:${DEFAULT_MODEL}`);
   await page.locator('#puzzle-set').selectOption('ci');
   await page.getByRole('button', { name: 'Run puzzles' }).click();

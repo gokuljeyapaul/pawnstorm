@@ -25,7 +25,9 @@ grep -E "exit_code|^Result" "$E/e2e.log"
   echo '$ npx vitest run --project fast -t "illegal|wrong_side|ambiguous|empty|no_move|instructions|two_moves|refuses|unknown seat|forfeit|cap|retries|fits=false|local-only|redirect|unreachable|not GGUF|cut short|larger than the limit|unsupported|fails|catches every|falls back|refused|refuses a|telemetry|test hooks|reference engine|server or API"'
   npx vitest run --project fast --reporter=dot -t "illegal|wrong_side|ambiguous|empty|instructions|two_moves|refuses|unknown seat|forfeit|cap|retries|fits=false|local-only|redirect|unreachable|not GGUF|cut short|larger than the limit|unsupported|fails|catches every|falls back|refused|refuses a|telemetry|test hooks|reference engine|server or API" 2>&1; echo "exit_code=$?"
   echo; echo '$ npx playwright test tests/e2e/negative.spec.ts tests/e2e/models.spec.ts tests/e2e/guided.spec.ts tests/e2e/offline.spec.ts -g "negative|refus"   # fail-closed paths in the browser app'
-  PAWNSTORM_JUNIT_DIR="$(mktemp -d)" npx playwright test tests/e2e/negative.spec.ts tests/e2e/models.spec.ts tests/e2e/guided.spec.ts tests/e2e/offline.spec.ts -g "negative|refus" 2>&1; echo "exit_code=$?"; } | scrub > "$E/negative.log"
+  PAWNSTORM_JUNIT_DIR="$(mktemp -d)" npx playwright test tests/e2e/negative.spec.ts tests/e2e/models.spec.ts tests/e2e/guided.spec.ts tests/e2e/offline.spec.ts -g "negative|refus" 2>&1; echo "exit_code=$?"
+  echo; echo '$ npx playwright test tests/e2e/ui-audit.spec.ts -g calibration   # ui-validate catches each seeded design mistake (S6+)'
+  PAWNSTORM_JUNIT_DIR="$(mktemp -d)" npx playwright test tests/e2e/ui-audit.spec.ts -g calibration 2>&1; echo "exit_code=$?"; } | scrub > "$E/negative.log"
 grep -E "Tests |exit_code" "$E/negative.log"
 
 # the hosts the pinned presets actually download from (huggingface.co redirects; D16 CSP connect-src)
@@ -37,7 +39,7 @@ const {execSync}=require("child_process");
 let chromium="?";try{chromium=execSync("node -e \"require(\x27playwright\x27).chromium.launch().then(async b=>{console.log(b.version());await b.close()})\"").toString().trim()}catch{}
 const out={resolved:new Date().toISOString(),node:process.version,npm:execSync("npm -v").toString().trim(),chromium,
  packages:Object.fromEntries(["chess.js","@wllama/wllama","vite","vitest","typescript","@playwright/test","playwright","tsx","eslint","typescript-eslint"].map(n=>[n,v(n)])),
- python:execSync("python3 --version").toString().trim(),fixture_oracle:"python-chess 1.11.2 (host-only, .cache/pyenv)",
+ python:execSync("python3 --version").toString().trim(),pytest:execSync(".cache/py/bin/python -m pytest --version").toString().trim()+" (requirements-dev.txt)",fixture_oracle:"python-chess 1.11.2 (host-only, .cache/pyenv)",
  model_download_hosts:(process.env.DOWNLOAD_HOSTS||"").split(",").filter(Boolean),csp_connect_src:"self https://huggingface.co https://*.hf.co http: (vite.config.ts CSP)",
  models:JSON.parse(fs.readFileSync("scripts/model_manifest.json","utf8")).models.map(m=>({id:m.id,repo:m.repo,revision:m.revision,file:m.file,sha256:m.sha256}))};
 fs.writeFileSync(process.argv[1]+"/versions.json",JSON.stringify(out,null,1)+"\n");console.log("versions.json written")' "$E"

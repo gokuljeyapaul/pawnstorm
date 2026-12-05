@@ -120,7 +120,7 @@
     },
     {
       "id": "game",
-      "path": "/game",
+      "path": "/play",
       "primary": null,
       "states": [
         "human_turn",

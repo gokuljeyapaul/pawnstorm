@@ -6,7 +6,7 @@ import copy from '../copy.json';
 import openingsJson from '../../fixtures/openings.json';
 import puzzlesText from '../../fixtures/puzzles.jsonl?raw';
 import { button, fill, h } from './dom';
-import { loadSeat, seatLabel, type LoadedSeat } from './seats';
+import { arenaFixtures, loadSeat, seatLabel, type LoadedSeat } from './seats';
 import { listUserModels, USER_PREFIX } from './user-models';
 import { presetIds, DEFAULT_OPPONENT } from '../players/preset';
 import { runTournament, schedule, MIN_GAMES, tournamentRatings, type TournamentResult, type TournamentSettings } from '../bench/tournament';
@@ -18,12 +18,14 @@ import type { MoveMode } from '../game/types';
 
 const A = copy.arena;
 const B = copy.board;
+const BT = copy.buttons;
+const HOW = copy.how;
 const openings = (openingsJson as { openings: { id: string; name: string; moves: string[] }[] }).openings;
 const puzzles = parsePuzzles(puzzlesText);
 const LADDER = ['ladder:L0', 'ladder:L1', 'ladder:L2', 'ladder:L3'];
 
 function allPlayers(): string[] {
-  return [...LADDER, ...presetIds().map((id) => `preset:${id}`), ...listUserModels().map((p) => `${USER_PREFIX}${p.id}`)];
+  return [...LADDER, ...presetIds().map((id) => `preset:${id}`), ...listUserModels().map((p) => `${USER_PREFIX}${p.id}`), ...(__TEST_HOOKS__ ? arenaFixtures : [])];
 }
 const label = (spec: string) => seatLabel(spec, '');
 const who = (spec: string) => seatLabel(spec, copy.game.you);
@@ -51,11 +53,16 @@ class Seats {
   }
 }
 
-function ratingLine(r: Rating): string {
-  if (!r.shown) return fill(A.rating_hidden, { player: r.player, n: r.games, min: MIN_GAMES });
-  if (r.rating === null || !r.ci95) return fill(A.rating_unbounded, { player: r.player, why: r.note ?? '' });
-  return fill(A.rating, { player: r.player, rating: Math.round(r.rating), low: Math.round(r.ci95[0]), high: Math.round(r.ci95[1]) });
+function ratingLine(r: Rating, anchor: string): string {
+  const player = label(r.player);
+  if (!r.shown) return fill(A.rating_hidden, { player, n: r.games, min: MIN_GAMES });
+  if (r.rating === null || !r.ci95) return fill(A.rating_unbounded, { player, why: r.why === 'won' ? A.why_won : r.why === 'lost' ? A.why_lost : fill(A.why_unlinked, { anchor }) });
+  return fill(A.rating, { player, rating: Math.round(r.rating), low: Math.round(r.ci95[0]), high: Math.round(r.ci95[1]) });
 }
+
+/** "How ratings work": the method stays behind a disclosure (PERSONALITY §9) */
+const ratingsHow = () => h('details', { class: 'how', 'data-how': '' }, h('summary', {}, HOW.ratings_title), h('p', {}, HOW.ratings));
+const cell = (labelText: string, text: string) => h('td', { 'data-label': labelText }, text);
 
 function standingsTable(r: TournamentResult): HTMLElement {
   const stats = new Map(r.stats.map((s) => [s.player, s]));
@@ -63,23 +70,24 @@ function standingsTable(r: TournamentResult): HTMLElement {
   const rows = r.standings.map((s) => {
     const st = stats.get(s.player);
     return h('tr', { 'data-player': s.player, 'data-points': String(s.points) },
-      h('th', { scope: 'row' }, label(s.player)), h('td', {}, String(s.points)), h('td', {}, String(s.wins)), h('td', {}, String(s.draws)), h('td', {}, String(s.losses)), h('td', {}, String(s.games)),
-      h('td', {}, st && st.turns ? `${st.illegal}/${st.turns}` : '–'), h('td', {}, st?.msPerMove != null ? `${Math.round(st.msPerMove)} ms` : '–'));
+      h('th', { scope: 'row' }, label(s.player)), cell(A.points, String(s.points)), cell(A.won, String(s.wins)), cell(A.drawn, String(s.draws)), cell(A.lost, String(s.losses)), cell(A.games, String(s.games)),
+      cell(A.illegal, st && st.turns ? `${st.illegal}/${st.turns}` : '–'), cell(A.speed, st?.msPerMove != null ? `${Math.round(st.msPerMove)} ms` : '–'));
   });
   return h('table', { class: 'table', 'data-testid': 'standings', 'data-games': String(r.games.length) }, h('thead', {}, head), h('tbody', {}, ...rows));
 }
 
 function ratingsBlock(ratings: Rating[]): HTMLElement {
-  const anchor = ratings.find((x) => x.note === 'anchor')?.player ?? '–';
+  const a = ratings.find((x) => x.note === 'anchor')?.player;
+  const anchor = a ? label(a) : '–';
   return h('div', { 'data-testid': 'ratings' }, h('h3', {}, A.ratings), h('p', { class: 'muted' }, fill(A.ratings_note, { anchor })),
-    h('ul', {}, ...ratings.map((r) => h('li', { 'data-player': r.player, 'data-shown': String(r.shown) }, ratingLine(r)))));
+    h('ul', { class: 'ratings-list' }, ...ratings.map((r) => h('li', { 'data-player': r.player, 'data-shown': String(r.shown) }, ratingLine(r, anchor)))), ratingsHow());
 }
 
 function puzzleTable(r: PuzzleResult): HTMLElement {
   const pc = (k: number, n: number) => `${k}/${n} (${n ? Math.round((k / n) * 100) : 0}%)`;
   const row = (name: string, a: { n: number; first: number; full: number }, theme?: string) =>
     h('tr', theme ? { 'data-theme': theme, 'data-n': String(a.n), 'data-first': String(a.first), 'data-full': String(a.full) } : { 'data-total': '' },
-      h('th', { scope: 'row' }, name), h('td', {}, pc(a.first, a.n)), h('td', {}, pc(a.full, a.n)));
+      h('th', { scope: 'row' }, name), cell(A.first_move, pc(a.first, a.n)), cell(A.full_line, pc(a.full, a.n)));
   return h('table', { class: 'table', 'data-testid': 'puzzle-report', 'data-state': r.complete ? 'done' : 'running' },
     h('thead', {}, h('tr', {}, ...[A.theme, A.first_move, A.full_line].map((t) => h('th', { scope: 'col' }, t)))),
     h('tbody', {}, ...Object.entries(r.report.byTheme).map(([t, a]) => row(t, a, t)), row(A.total, r.report.total)));
@@ -87,7 +95,7 @@ function puzzleTable(r: PuzzleResult): HTMLElement {
 
 export function arenaView(): { el: HTMLElement; dispose(): void } {
   const ac = new AbortController();
-  const root = h('section', { class: 'arena' }, h('h1', {}, A.title), h('p', { class: 'muted' }, A.intro));
+  const root = h('section', { class: 'arena' }, h('h1', {}, A.title));
 
   // --- tournament form
   const boxes = allPlayers().map((spec) => {
@@ -103,8 +111,8 @@ export function arenaView(): { el: HTMLElement; dispose(): void } {
   const progress = h('p', { class: 'status', 'data-testid': 'progress', 'aria-live': 'polite' }, '');
   const loading = h('p', { class: 'muted', 'data-testid': 'loading', 'aria-live': 'polite' }, '');
   const live = h('div', { class: 'live' });
-  const start = button(A.start, () => void runT(), { class: 'button primary', type: 'button' });
-  const stop = button(A.stop, () => tAbort?.abort(), { class: 'button', type: 'button', hidden: '' });
+  const start = button(BT.start_tournament, () => void runT(), { class: 'button primary', type: 'button', 'data-testid': 'arena-start' });
+  const stop = button(BT.stop, () => tAbort?.abort(), { class: 'button', type: 'button', hidden: '' });
   let tAbort: AbortController | null = null;
 
   async function runT() {
@@ -135,8 +143,9 @@ export function arenaView(): { el: HTMLElement; dispose(): void } {
       status.textContent = A.saved;
       status.dataset.state = r.complete ? 'done' : 'stopped';
     } catch (e) {
-      status.textContent = fill(A.error, { detail: String((e as Error)?.message ?? e) });
+      status.textContent = A.error;
       status.dataset.state = 'error';
+      console.warn('[pawnstorm]', e);
     } finally { start.disabled = false; stop.hidden = true; }
   }
 
@@ -145,7 +154,7 @@ export function arenaView(): { el: HTMLElement; dispose(): void } {
   const pSet = select('puzzle-set', [['ci', A.set_ci], ['all', fill(A.set_all, { n: puzzles.length })]], 'ci');
   const pProgress = h('p', { class: 'status', 'aria-live': 'polite' }, '');
   const pLive = h('div', {});
-  const pRun = button(A.run_puzzles, () => void runP(), { class: 'button', type: 'button' });
+  const pRun = button(BT.run_puzzles, () => void runP(), { class: 'button', type: 'button' });
   async function runP() {
     const set = pSet.value as 'ci' | 'all';
     const list = puzzles.filter((p) => set === 'all' || p.ci);
@@ -161,19 +170,20 @@ export function arenaView(): { el: HTMLElement; dispose(): void } {
       pLive.replaceChildren(puzzleTable(r));
       pProgress.textContent = A.saved;
     } catch (e) {
-      pProgress.textContent = fill(A.error, { detail: String((e as Error)?.message ?? e) });
+      pProgress.textContent = A.error;
+      console.warn('[pawnstorm]', e);
     } finally { pRun.disabled = false; }
   }
 
   root.append(
     h('form', { class: 'card arena-form' },
       h('fieldset', {}, h('legend', {}, A.players), h('div', { class: 'checks' }, ...boxes)),
-      field('games-per-pair', A.games_per_pair, gpp), field('max-plies', A.max_plies, plies), field('seed', A.seed, seed), field('move-mode', A.mode, mode),
+      field('games-per-pair', A.games_per_pair, gpp), field('max-plies', A.max_plies, plies),
+      h('details', { class: 'more-settings', 'data-testid': 'more-settings' }, h('summary', {}, A.more_settings), h('p', { class: 'muted' }, A.intro), field('seed', A.seed, seed), field('move-mode', A.mode, mode)),
       h('div', { class: 'actions' }, start, stop)),
     status, progress, loading, live,
-    h('section', { class: 'card' }, h('h2', {}, A.puzzles), h('p', { class: 'muted' }, A.puzzles_intro),
-      field('puzzle-player', A.puzzle_player, pPlayer), field('puzzle-set', A.puzzle_set, pSet), h('div', { class: 'actions' }, pRun), pProgress, pLive),
-    h('p', {}, h('a', { href: '#/leaderboard' }, copy.nav.leaderboard)));
+    h('details', { class: 'card panel', 'data-testid': 'puzzles' }, h('summary', {}, A.puzzles), h('p', { class: 'muted' }, A.puzzles_intro),
+      field('puzzle-player', A.puzzle_player, pPlayer), field('puzzle-set', A.puzzle_set, pSet), h('div', { class: 'actions' }, pRun), pProgress, pLive));
   root.querySelector('form')!.addEventListener('submit', (e) => e.preventDefault());
   return { el: root, dispose: () => ac.abort() };
 }
@@ -189,39 +199,63 @@ function download(name: string, text: string, type: string) {
 
 const playersOf = (r: BenchResult) => (r.kind === 'tournament' ? r.settings.players : r.kind === 'puzzles' ? [r.settings.player] : [r.settings.white, r.settings.black].filter((x) => x !== 'human'));
 const modeOf = (r: BenchResult) => r.settings.mode;
+const modeLabel = (m: string) => (({ listed: A.mode_listed, free: A.mode_free, constrained: A.mode_constrained } as Record<string, string>)[m] ?? m);
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 
 export function leaderboardView(): { el: HTMLElement; dispose(): void } {
   const root = h('section', { class: 'leaderboard' }, h('h1', {}, B.title), h('p', { class: 'muted' }, B.intro));
+  // Share results (the one primary action): the leaderboard as plain text, shared or copied
+  const shareStatus = h('p', { class: 'status', 'data-testid': 'share-status', 'aria-live': 'polite' }, '');
+  const share = button(BT.share, () => void doShare(), { class: 'button primary' });
+  async function doShare() {
+    const rs = shown();
+    const text = [B.share_text, ...rs.map(summaryLine)].join('\n');
+    try {
+      if (navigator.share) await navigator.share({ title: B.share_text, text });
+      else { await navigator.clipboard.writeText(text); shareStatus.textContent = B.shared; }
+    } catch { shareStatus.textContent = B.share_failed; }
+  }
   const kind = select('filter-kind', [['all', B.kind_all], ['tournament', B.kind_tournament], ['puzzles', B.kind_puzzles], ['game', B.kind_game]], 'all');
   const mode = select('filter-mode', [['all', B.mode_all], ['listed', A.mode_listed], ['free', A.mode_free], ['constrained', A.mode_constrained]], 'all');
   const player = select('filter-player', [['all', B.player_all]], 'all');
   const board = h('div', {});
   const list = h('ul', { class: 'result-list' });
   let all: BenchResult[] = [];
-  root.append(h('div', { class: 'card filters' }, field('filter-kind', B.kind, kind), field('filter-mode', B.mode, mode), field('filter-player', B.player, player)), h('h2', {}, B.models), board, h('h2', {}, B.results), list);
+  const empty = h('div', { class: 'card empty-state', 'data-testid': 'board-empty' }, h('p', {}, B.empty));
+  const resultsHow = h('details', { class: 'how', 'data-how': '' });
+  const filled = h('div', {},
+    h('div', { class: 'card filters' }, field('filter-kind', B.kind, kind), field('filter-mode', B.mode, mode), field('filter-player', B.player, player)),
+    h('h2', {}, B.models), board, h('h2', {}, B.results), list, resultsHow);
+  root.append(h('div', { class: 'actions' }, share), shareStatus, empty, filled);
 
+  const shown = () => all.filter((r) => (kind.value === 'all' || r.kind === kind.value) && (mode.value === 'all' || modeOf(r) === mode.value) && (player.value === 'all' || playersOf(r).includes(player.value)));
   function render() {
-    const rs = all.filter((r) => (kind.value === 'all' || r.kind === kind.value) && (mode.value === 'all' || modeOf(r) === mode.value) && (player.value === 'all' || playersOf(r).includes(player.value)));
+    const rs = shown();
+    empty.hidden = all.length > 0;
+    filled.hidden = all.length === 0;
+    root.dataset.state = all.length ? 'list' : 'empty';
     list.replaceChildren(...(rs.length ? rs.map(resultItem) : [h('li', { class: 'muted' }, B.empty)]));
-    board.replaceChildren(leaderTable(rs));
+    resultsHow.replaceChildren(h('summary', {}, HOW.title), ...rs.map((r) => { const device = r.kind === 'tournament' ? r.games[0]?.metadata.run.device : r.kind === 'puzzles' ? r.player.device : undefined; return h('p', { class: 'mono' }, [summaryLine(r), fill(HOW.fingerprint, { fp: r.fingerprint.slice(0, 16) }), device ? fill(HOW.device, { device: String(device) }) : ''].filter(Boolean).join(' · ')); }));
+    share.disabled = all.length === 0;
+    board.replaceChildren(leaderTable(rs), ratingsHow());
   }
-  function resultItem(r: BenchResult): HTMLElement {
+  function summaryLine(r: BenchResult): string {
     const date = r.created.slice(0, 16).replace('T', ' ');
-    const text = r.kind === 'tournament'
-      ? fill(B.tournament_row, { date, players: r.settings.players.map(label).join(', '), games: r.games.length, mode: modeOf(r) })
+    return r.kind === 'tournament'
+      ? fill(B.tournament_row, { date, players: r.settings.players.map(label).join(', '), games: r.games.length, mode: modeLabel(modeOf(r)) })
       : r.kind === 'puzzles' ? fill(B.puzzles_row, { date, player: label(r.settings.player), n: r.attempts.length, first: pct(r.report.total.firstRate), full: pct(r.report.total.fullRate) })
       : fill(B.game_row, { date, white: who(r.settings.white), black: who(r.settings.black), result: r.game.result });
+  }
+  function resultItem(r: BenchResult): HTMLElement {
+    const text = summaryLine(r);
     const base = `pawnstorm-${r.kind}-${r.created.slice(0, 19).replace(/[:T]/g, '-')}`;
-    const device = r.kind === 'tournament' ? r.games[0]?.metadata.run.device : r.kind === 'puzzles' ? r.player.device : undefined;
     return h('li', { class: 'card', 'data-testid': 'result', 'data-id': r.id, 'data-kind': r.kind },
       h('p', {}, text, r.complete ? '' : ` (${B.incomplete})`),
-      h('p', { class: 'muted mono' }, fill(B.fingerprint, { fp: r.fingerprint.slice(0, 16) }), device ? ` · ${fill(B.device, { device: String(device) })}` : ''),
       h('div', { class: 'actions' },
-        ...(r.kind !== 'puzzles' ? [button(B.export_pgn, () => download(`${base}.pgn`, exportPgn(r), 'application/x-chess-pgn'), { class: 'button' })] : []),
-        button(B.export_json, () => download(`${base}.json`, exportJson(r), 'application/json'), { class: 'button' }),
-        button(B.export_text, () => download(`${base}.txt`, summaryText(r), 'text/plain'), { class: 'button' }),
-        button(B.delete, () => void deleteResult(r.id).then(load), { class: 'button' })));
+        ...(r.kind !== 'puzzles' ? [button(BT.export_pgn, () => download(`${base}.pgn`, exportPgn(r), 'application/x-chess-pgn'), { class: 'button' })] : []),
+        button(BT.export_json, () => download(`${base}.json`, exportJson(r), 'application/json'), { class: 'button' }),
+        button(BT.export_text, () => download(`${base}.txt`, summaryText(r), 'text/plain'), { class: 'button' }),
+        button(BT.delete, () => void deleteResult(r.id).then(load), { class: 'button danger' })));
   }
   /** players across the filtered results: tournament score, ratings fitted on all those games, illegal rate, speed, and puzzle accuracy */
   function leaderTable(rs: BenchResult[]): HTMLElement {
@@ -241,10 +275,10 @@ export function leaderboardView(): { el: HTMLElement; dispose(): void } {
     }).sort((a, b) => (b.g ? b.pts / b.g : -1) - (a.g ? a.pts / a.g : -1));
     const head = h('tr', {}, ...[A.player, A.games, B.score, A.ratings, A.illegal, B.puzzles].map((t) => h('th', { scope: 'col' }, t)));
     return h('table', { class: 'table', 'data-testid': 'leaderboard' }, h('thead', {}, head), h('tbody', {}, ...rows.map((x) => h('tr', { 'data-player': x.n },
-      h('th', { scope: 'row' }, label(x.n)), h('td', {}, String(x.g)), h('td', {}, x.g ? `${x.pts}/${x.g} (${pct(x.pts / x.g)})` : '–'),
-      h('td', {}, !x.r ? '–' : !x.r.shown ? fill(A.rating_hidden, { player: '', n: x.r.games, min: MIN_GAMES }).replace(/^: /, '') : x.r.rating === null || !x.r.ci95 ? '–' : `${Math.round(x.r.rating)} (${Math.round(x.r.ci95[0])} to ${Math.round(x.r.ci95[1])})`),
-      h('td', {}, x.turns ? `${x.ill}/${x.turns} (${pct(x.ill / x.turns)})` : '–'),
-      h('td', {}, x.pz ? `${pct(x.pz.report.total.firstRate)} / ${pct(x.pz.report.total.fullRate)}` : '–')))));
+      h('th', { scope: 'row' }, label(x.n)), cell(A.games, String(x.g)), cell(B.score, x.g ? `${x.pts}/${x.g} (${pct(x.pts / x.g)})` : '–'),
+      cell(A.ratings, !x.r ? '–' : !x.r.shown ? fill(B.rating_needs, { n: x.r.games, min: MIN_GAMES }) : x.r.rating === null || !x.r.ci95 ? (x.r.why === 'won' ? A.why_won : x.r.why === 'lost' ? A.why_lost : '–') : `${Math.round(x.r.rating)} (${Math.round(x.r.ci95[0])} to ${Math.round(x.r.ci95[1])})`),
+      cell(A.illegal, x.turns ? `${x.ill}/${x.turns} (${pct(x.ill / x.turns)})` : '–'),
+      cell(B.puzzles, x.pz ? `${pct(x.pz.report.total.firstRate)} / ${pct(x.pz.report.total.fullRate)}` : '–')))));
   }
   async function load() {
     all = await listResults();

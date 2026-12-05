@@ -26,8 +26,8 @@ export async function smoke(url: string, o: { game?: boolean; gameTimeoutMs?: nu
     page.on('requestfailed', (r) => { if (r.failure()?.errorText !== 'net::ERR_ABORTED') problems.push(`request failed: ${r.url()} (${r.failure()?.errorText})`); });
     const res = await page.goto(base, { waitUntil: 'networkidle' });
     if (!res || !res.ok()) problems.push(`app shell: HTTP ${res?.status()}`);
-    const h1 = await page.locator('h1').first().textContent({ timeout: 10000 }).catch(() => null);
-    if (h1?.trim() !== copy.app.name) problems.push(`app name: expected "${copy.app.name}", got ${JSON.stringify(h1)}`);
+    const brand = await page.locator('header .brand').first().textContent({ timeout: 10000 }).catch(() => null);
+    if (brand?.trim() !== copy.app.name) problems.push(`app name: expected "${copy.app.name}", got ${JSON.stringify(brand)}`);
     // A static host may answer an unknown path with 404 or with an SPA fallback to the shell;
     // either is fine as long as the test-only arena entry itself is not served.
     const arena = await page.request.get(base + 'arena.html');

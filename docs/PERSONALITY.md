@@ -66,7 +66,7 @@ Paths are provisional; the UI/UX slice aligns them with the real routes and upda
 | id | path | The one primary action | What shows first | Behind a disclosure | States (`?ui-state=`) |
 |---|---|---|---|---|---|
 | `home` | `/` | **Play** | three big choices: watch, play, get coached | settings | default, first_run |
-| `game` | `/game` | none (no single main action) | the board, whose turn, the last move | move list; model details | human_turn, model_thinking, illegal_retry, checkmate, forfeit, out_of_memory |
+| `game` | `/play` (also `/watch`) | none (no single main action) | the board, whose turn, the last move | move list; model details | human_turn, model_thinking, illegal_retry, checkmate, forfeit, out_of_memory |
 | `coach` | `/coach` | **Get a hint** | the board and one verified hint | why the hint was checked | hint, verified_hint, rejected_hint |
 | `models` | `/models` | **Add model** | bundled and your own models with sizes | file details and checksums | empty, list, downloading, error |
 | `arena` | `/arena` | **Start tournament** | pick models and number of games | openings and seeds | empty, running, results |

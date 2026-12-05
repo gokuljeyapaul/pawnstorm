@@ -1,8 +1,13 @@
 // The board: 64 square buttons (tap one piece, then a square; or drag), with the position exposed
-// as data-fen / data-plies for screen readers and tests. Pieces are Unicode glyphs (no artwork).
+// as data-fen / data-plies for screen readers and tests. Pieces are Unicode glyphs drawn as artwork
+// (data-art: outside the palette check). One square is a tab stop; the arrow keys move between squares.
 import type { Color } from '../game/types';
+import copy from '../copy.json';
 
-const GLYPH: Record<string, string> = { K: '♔', Q: '♕', R: '♖', B: '♗', N: '♘', P: '♙', k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' };
+// the solid glyphs for both sides (white ones are filled white and outlined), so pieces read clearly
+// on either square; U+FE0E keeps the pawn a text glyph, not an emoji
+const SOLID: Record<string, string> = { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟\uFE0E' };
+const GLYPH: Record<string, string> = Object.fromEntries(Object.entries(SOLID).flatMap(([k, g]) => [[k, g], [k.toUpperCase(), g]]));
 const NAME: Record<string, string> = { k: 'king', q: 'queen', r: 'rook', b: 'bishop', n: 'knight', p: 'pawn' };
 const FILES = 'abcdefgh';
 
@@ -17,7 +22,8 @@ export function createBoard(orientation: Color, onMove: (uci: string) => void): 
   el.className = 'board';
   el.dataset.testid = 'board';
   el.setAttribute('role', 'grid');
-  el.setAttribute('aria-label', 'Chess board');
+  el.setAttribute('aria-label', copy.game.board_label);
+  el.dataset.art = '';
   const squares = new Map<string, HTMLButtonElement>();
   let grid: string[][] = [];
   let turn: Color = 'w';
@@ -34,6 +40,8 @@ export function createBoard(orientation: Color, onMove: (uci: string) => void): 
     b.type = 'button';
     b.className = `sq ${(FILES.indexOf(f) + r) % 2 === 1 ? 'light' : 'dark'}`;
     b.dataset.square = sq;
+    b.tabIndex = -1;
+    b.addEventListener('focus', () => setTabStop(sq));
     b.addEventListener('click', () => onClick(sq));
     b.addEventListener('pointerdown', (e) => { if (interactive && own(sq)) { dragFrom = sq; b.releasePointerCapture?.(e.pointerId); } });
     squares.set(sq, b);
@@ -48,6 +56,25 @@ export function createBoard(orientation: Color, onMove: (uci: string) => void): 
     if (to && to !== from) { suppressClick = true; setTimeout(() => { suppressClick = false; }, 0); select(null); move(from, to); }
   });
   el.addEventListener('pointercancel', () => { dragFrom = null; });
+  // keyboard: one tab stop on the board, arrows move it (in screen direction), Enter or Space taps
+  let tabStop = orientation === 'w' ? 'e2' : 'e7';
+  function setTabStop(sq: string) {
+    squares.get(tabStop)!.tabIndex = -1;
+    tabStop = sq;
+    squares.get(sq)!.tabIndex = 0;
+  }
+  setTabStop(tabStop);
+  el.addEventListener('keydown', (e) => {
+    const d = ({ ArrowUp: [0, 1], ArrowDown: [0, -1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] } as Record<string, [number, number]>)[e.key];
+    if (!d) return;
+    e.preventDefault();
+    const s = orientation === 'w' ? 1 : -1;
+    const f = FILES.indexOf(tabStop[0]) + d[0] * s, r = Number(tabStop[1]) + d[1] * s;
+    if (f < 0 || f > 7 || r < 1 || r > 8) return;
+    const next = `${FILES[f]}${r}`;
+    setTabStop(next);
+    squares.get(next)!.focus();
+  });
 
   function piece(sq: string): string {
     const f = FILES.indexOf(sq[0]);

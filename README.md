@@ -114,6 +114,15 @@ npx tsx tools/bench_coach.ts --learner --only none,rules,smollm2-360m --games 20
 npx tsx tools/bench_coach.ts --report                               # docs/evidence/S3/eval/coach_eval.json
 ```
 
+The look and the words (S6): every colour, size and corner comes from `docs/personality.json`, and every visible string from `src/copy.json`. The design checker runs in the browser on every screen and state:
+
+```bash
+npx tsx tools/gen_tokens.ts                                  # regenerate src/app/tokens.css from docs/personality.json
+npx playwright test tests/e2e/ui-audit.spec.ts               # ui-validate: every screen x state x phone/desktop x light/dark
+.cache/py/bin/python -m pytest -q tests/copy                 # copy audit against the personality
+npx tsx tools/ui_shots.ts shots '#/arena?ui-state=results@phone'   # a screen in a state (test builds only)
+```
+
 Seats are `preset:<id>` (pinned models in `scripts/model_manifest.json`) or `ladder:L0`..`L3` (built-in bots: random, greedy, minimax depth 2, alpha-beta depth 3). Each game prints its PGN (with the model, file sha256, runtime, threads, sampling, seed, move mode and prompt profile as headers), the result and every illegal reply. How the default opponent was chosen: [`docs/evidence/S1/model_selection.md`](docs/evidence/S1/model_selection.md) (earlier runs: [S0](docs/evidence/S0/model_selection.md), [S0b](docs/evidence/S0b/model_selection.md)).
 
 **Two kinds of small model.** General chat SLMs (Qwen, SmolLM2, Gemma) get the board as text and answer `Move: …` with a short reason; at ≤ 1B parameters they pick legal moves but barely better than at random ([prompt probe](docs/evidence/S0b/prompt_variants.md)). Chess-trained SLMs such as **LFM2.5-230M-Chess** read the position as chess tokens and choose one legal move token themselves (nothing in pawnstorm searches for them); they play real chess.
