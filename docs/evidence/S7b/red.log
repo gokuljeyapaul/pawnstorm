@@ -41,3 +41,37 @@ $ npx playwright test tests/e2e/model-labels.spec.ts --timeout 60000
     [chromium] › tests/e2e/model-labels.spec.ts:18:1 › chat models are labelled Experimental on the Models screen, the chess-trained model is not 
     [chromium] › tests/e2e/model-labels.spec.ts:30:1 › the Arena marks chat models as experimental and says why 
 exit=1
+
+# S7b RED (moves accordion, owner request) — 2026-12-05T19:42:47Z, dist built from 0bcb425 (labels done, no accordion) + the new test
+$ npx playwright test tests/e2e/moves-panel.spec.ts --timeout 120000
+Running 1 test using 1 worker
+[1/1] [chromium] › tests/e2e/moves-panel.spec.ts:14:1 › moves accordion: closed while you play, the page does not grow, the header shows the last move
+  1) [chromium] › tests/e2e/moves-panel.spec.ts:14:1 › moves accordion: closed while you play, the page does not grow, the header shows the last move 
+    Error: expect(locator).toBeVisible() failed
+    Locator: getByTestId('moves')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+    Call log:
+      - Expect "toBeVisible" getByTestId('moves') with timeout 5000ms
+      - waiting for getByTestId('moves')
+      18 |   await human();
+      19 |   const panel = page.getByTestId('moves');
+    > 20 |   await expect(panel).toBeVisible();
+         |                       ^
+      21 |   expect(await panel.evaluate((d) => (d as HTMLDetailsElement).open), 'closed by default').toBe(false);
+      22 |
+      23 |   await tapMove(page, 'e2', 'e4');
+        at /home/user/pawnstorm/tests/e2e/moves-panel.spec.ts:20:23
+  1 failed
+    [chromium] › tests/e2e/moves-panel.spec.ts:14:1 › moves accordion: closed while you play, the page does not grow, the header shows the last move 
+exit=1
+
+$ (probe) page height on a 390x844 phone as you play against ladder:L0, same dist
+after 2 plies: page 999 px
+after 4 plies: page 1067 px
+after 6 plies: page 1135 px
+after 8 plies: page 1203 px
+after 10 plies: page 1251 px
+after 12 plies: page 1251 px
+exit=0
