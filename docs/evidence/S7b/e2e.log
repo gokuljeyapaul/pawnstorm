@@ -1,0 +1,307 @@
+# E2E/DEMO: uncapped observable result + scripts/demo.sh — 2026-12-05T20:57:30Z — f4ee6f5 (+ working tree), source digest a4da994f37fd5195d026a171c5d58a532b89291cd53a54d22a47aff1232998b7
+$ npm run arena -- --white preset:lfm2.5-230m-chess --black ladder:L1 --games 2 --quiet
+[arena] loaded lfm2.5-230m-chess in 1531 ms
+[arena] game 1/2 model:lfm2.5-230m-chess vs ladder:L1: 1-0 (checkmate, 41 plies)
+[arena] game 2/2 ladder:L1 vs model:lfm2.5-230m-chess: 0-1 (checkmate, 80 plies)
+
+=== Game 1/2: model:lfm2.5-230m-chess vs ladder:L1 — op-01 Ruy Lopez
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.05"]
+[Round "-"]
+[White "model:lfm2.5-230m-chess"]
+[Black "ladder:L1"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Opening "op-01 Ruy Lopez"]
+[WhiteModelId "lfm2.5-230m-chess"]
+[WhiteModelName "LFM2.5 230M Chess"]
+[WhiteFile "LFM2.5-230M-Chess.Q5_K_M.gguf"]
+[WhiteSha256 "d9951f640ea38f1c52a2969f6cdfe1d8dc436065fb7cb4279e9e45a84100c57b"]
+[WhiteQuant "Q5_K_M"]
+[WhiteVerified "true"]
+[WhiteRuntime "wllama"]
+[WhiteRuntimeVersion "4.0.0"]
+[WhiteThreads "2"]
+[WhiteMultithread "true"]
+[WhiteNCtx "256"]
+[WhiteTemperature "0"]
+[WhiteTopP "1"]
+[WhiteSeed "1000"]
+[WhiteMaxTokens "1"]
+[WhiteMoveMode "constrained"]
+[WhiteIllegalPolicy "benchmark"]
+[WhitePromptProfile "chess-tokens-v2"]
+[WhiteAppVersion "0.1.0"]
+[WhiteDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[BlackBot "L1"]
+[BlackBotDescription "greedy: best immediate material, random tie-break"]
+[BlackSeed "1500"]
+[PawnstormGameIndex "0"]
+[PawnstormSeed "1000"]
+[PawnstormAppVersion "0.1.0"]
+[PawnstormMoveMode "listed"]
+[PawnstormIllegalPolicy "benchmark"]
+[PawnstormDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-01"]
+[PawnstormWallMs "19803"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. c4 {I rate my winning chances at about 49%.}
+axb5 5. cxb5 {I rate my winning chances at about 24%.} Rxa2 6. Rxa2
+{I rate my winning chances at about 54%.} h5 7. bxc6
+{I rate my winning chances at about 82%.} dxc6 8. Nxe5
+{I rate my winning chances at about 85%.} Qxd2+ 9. Kxd2
+{I rate my winning chances at about 98%.} Bh3 10. gxh3
+{I rate my winning chances at about 98%.} f5 11. Qb3
+{I rate my winning chances at about 98%.} fxe4 12. Qxb7
+{I rate my winning chances at about 99%.} Ne7 13. Ra8+
+{I rate my winning chances at about 99%.} Nc8 14. Rxc8+
+{I rate my winning chances at about 99%.} Ke7 15. Qxc7+
+{I rate my winning chances at about 99%.} Ke6 16. Qf7+
+{I rate my winning chances at about 99%.} Kxe5 17. Re1
+{I rate my winning chances at about 99%.} Be7 18. Qxe7+
+{I rate my winning chances at about 99%.} Kd5 19. Nc3+
+{I rate my winning chances at about 99%.} Kc4 20. Rxe4+
+{I rate my winning chances at about 99%.} Kb3 21. Rb4#
+{I rate my winning chances at about 98%.} 1-0
+
+Result: 1-0 (checkmate, 41 plies)
+Illegal moves: 0 — model:lfm2.5-230m-chess: 0 illegal/unparseable replies over 18 turns (first-try failures 0, flagged moves 0)
+
+=== Game 2/2: ladder:L1 vs model:lfm2.5-230m-chess — op-01 Ruy Lopez
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.05"]
+[Round "-"]
+[White "ladder:L1"]
+[Black "model:lfm2.5-230m-chess"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Opening "op-01 Ruy Lopez"]
+[WhiteBot "L1"]
+[WhiteBotDescription "greedy: best immediate material, random tie-break"]
+[WhiteSeed "1001"]
+[BlackModelId "lfm2.5-230m-chess"]
+[BlackModelName "LFM2.5 230M Chess"]
+[BlackFile "LFM2.5-230M-Chess.Q5_K_M.gguf"]
+[BlackSha256 "d9951f640ea38f1c52a2969f6cdfe1d8dc436065fb7cb4279e9e45a84100c57b"]
+[BlackQuant "Q5_K_M"]
+[BlackVerified "true"]
+[BlackRuntime "wllama"]
+[BlackRuntimeVersion "4.0.0"]
+[BlackThreads "2"]
+[BlackMultithread "true"]
+[BlackNCtx "256"]
+[BlackTemperature "0"]
+[BlackTopP "1"]
+[BlackSeed "1501"]
+[BlackMaxTokens "1"]
+[BlackMoveMode "constrained"]
+[BlackIllegalPolicy "benchmark"]
+[BlackPromptProfile "chess-tokens-v2"]
+[BlackAppVersion "0.1.0"]
+[BlackDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[PawnstormGameIndex "1"]
+[PawnstormSeed "1001"]
+[PawnstormAppVersion "0.1.0"]
+[PawnstormMoveMode "listed"]
+[PawnstormIllegalPolicy "benchmark"]
+[PawnstormDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-01"]
+[PawnstormWallMs "42269"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6 Bd6
+{I rate my winning chances at about 49%.} 5. Bxb7 Bxb7
+{I rate my winning chances at about 45%.} 6. Nxe5 Bxe5
+{I rate my winning chances at about 77%.} 7. f3 Qh4+
+{I rate my winning chances at about 80%.} 8. Ke2 Bxe4
+{I rate my winning chances at about 80%.} 9. fxe4 Qxe4+
+{I rate my winning chances at about 88%.} 10. Kf1 Qf4+
+{I rate my winning chances at about 98%.} 11. Ke1 Qg3+
+{I rate my winning chances at about 99%.} 12. hxg3 Nf6
+{I rate my winning chances at about 9%.} 13. Rxh7 Rxh7
+{I rate my winning chances at about 13%.} 14. a4 Rh1+
+{I rate my winning chances at about 51%.} 15. Ke2 Rxd1
+{I rate my winning chances at about 87%.} 16. Kxd1 Ng4
+{I rate my winning chances at about 57%.} 17. d4 Nf2+
+{I rate my winning chances at about 66%.} 18. Ke1 Nd3+
+{I rate my winning chances at about 80%.} 19. cxd3 Bxd4
+{I rate my winning chances at about 26%.} 20. Be3 Bxe3
+{I rate my winning chances at about 76%.} 21. Ra2 Rb8
+{I rate my winning chances at about 88%.} 22. Ke2 Bc1
+{I rate my winning chances at about 88%.} 23. Nd2 Rxb2
+{I rate my winning chances at about 87%.} 24. Rxb2 Bxb2
+{I rate my winning chances at about 15%.} 25. Nb1 Bd4
+{I rate my winning chances at about 82%.} 26. Kf3 d5
+{I rate my winning chances at about 82%.} 27. Na3 Kd7
+{I rate my winning chances at about 88%.} 28. Nb1 a5
+{I rate my winning chances at about 88%.} 29. Kf4 c5
+{I rate my winning chances at about 82%.} 30. Kf3 c4
+{I rate my winning chances at about 82%.} 31. dxc4 dxc4
+{I rate my winning chances at about 82%.} 32. g4 Kc6
+{I rate my winning chances at about 87%.} 33. g3 Kc5
+{I rate my winning chances at about 88%.} 34. Ke2 Bb2
+{I rate my winning chances at about 82%.} 35. Na3 Bxa3
+{I rate my winning chances at about 93%.} 36. Kd1 c3
+{I rate my winning chances at about 96%.} 37. Kc2 Kc4
+{I rate my winning chances at about 95%.} 38. Kb1 Kb3
+{I rate my winning chances at about 99%.} 39. g5 c2+
+{I rate my winning chances at about 99%.} 40. Ka1 c1=Q#
+{I rate my winning chances at about 99%.} 0-1
+
+Result: 0-1 (checkmate, 80 plies)
+Illegal moves: 0 — model:lfm2.5-230m-chess: 0 illegal/unparseable replies over 37 turns (first-try failures 0, flagged moves 0)
+
+Total illegal moves: 0
+exit_code=0
+
+$ bash scripts/demo.sh
+[arena] loaded lfm2.5-230m-chess in 1694 ms
+[arena] game 1/2 model:lfm2.5-230m-chess vs ladder:L1: 1/2-1/2 (adjudication_max_plies, 20 plies)
+[arena] game 2/2 ladder:L1 vs model:lfm2.5-230m-chess: 1/2-1/2 (adjudication_max_plies, 20 plies)
+
+=== Game 1/2: model:lfm2.5-230m-chess vs ladder:L1 — op-01 Ruy Lopez
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.05"]
+[Round "-"]
+[White "model:lfm2.5-230m-chess"]
+[Black "ladder:L1"]
+[Result "1/2-1/2"]
+[Termination "adjudication_max_plies"]
+[Opening "op-01 Ruy Lopez"]
+[WhiteModelId "lfm2.5-230m-chess"]
+[WhiteModelName "LFM2.5 230M Chess"]
+[WhiteFile "LFM2.5-230M-Chess.Q5_K_M.gguf"]
+[WhiteSha256 "d9951f640ea38f1c52a2969f6cdfe1d8dc436065fb7cb4279e9e45a84100c57b"]
+[WhiteQuant "Q5_K_M"]
+[WhiteVerified "true"]
+[WhiteRuntime "wllama"]
+[WhiteRuntimeVersion "4.0.0"]
+[WhiteThreads "2"]
+[WhiteMultithread "true"]
+[WhiteNCtx "256"]
+[WhiteTemperature "0"]
+[WhiteTopP "1"]
+[WhiteSeed "1000"]
+[WhiteMaxTokens "1"]
+[WhiteMoveMode "constrained"]
+[WhiteIllegalPolicy "casual"]
+[WhitePromptProfile "chess-tokens-v2"]
+[WhiteAppVersion "0.1.0"]
+[WhiteDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[BlackBot "L1"]
+[BlackBotDescription "greedy: best immediate material, random tie-break"]
+[BlackSeed "1500"]
+[PawnstormGameIndex "0"]
+[PawnstormSeed "1000"]
+[PawnstormAppVersion "0.1.0"]
+[PawnstormMoveMode "listed"]
+[PawnstormIllegalPolicy "casual"]
+[PawnstormDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[PawnstormMaxPlies "20"]
+[PawnstormOpening "op-01"]
+[PawnstormWallMs "7799"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. c4 {I rate my winning chances at about 49%.}
+axb5 5. cxb5 {I rate my winning chances at about 24%.} Rxa2 6. Rxa2
+{I rate my winning chances at about 54%.} h5 7. bxc6
+{I rate my winning chances at about 82%.} dxc6 8. Nxe5
+{I rate my winning chances at about 85%.} Qxd2+ 9. Kxd2
+{I rate my winning chances at about 98%.} Bh3 10. gxh3
+{I rate my winning chances at about 98%.} f5 1/2-1/2
+
+Result: 1/2-1/2 (adjudication_max_plies, 20 plies)
+Illegal moves: 0 — model:lfm2.5-230m-chess: 0 illegal/unparseable replies over 7 turns (first-try failures 0, flagged moves 0)
+
+=== Game 2/2: ladder:L1 vs model:lfm2.5-230m-chess — op-01 Ruy Lopez
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.05"]
+[Round "-"]
+[White "ladder:L1"]
+[Black "model:lfm2.5-230m-chess"]
+[Result "1/2-1/2"]
+[Termination "adjudication_max_plies"]
+[Opening "op-01 Ruy Lopez"]
+[WhiteBot "L1"]
+[WhiteBotDescription "greedy: best immediate material, random tie-break"]
+[WhiteSeed "1001"]
+[BlackModelId "lfm2.5-230m-chess"]
+[BlackModelName "LFM2.5 230M Chess"]
+[BlackFile "LFM2.5-230M-Chess.Q5_K_M.gguf"]
+[BlackSha256 "d9951f640ea38f1c52a2969f6cdfe1d8dc436065fb7cb4279e9e45a84100c57b"]
+[BlackQuant "Q5_K_M"]
+[BlackVerified "true"]
+[BlackRuntime "wllama"]
+[BlackRuntimeVersion "4.0.0"]
+[BlackThreads "2"]
+[BlackMultithread "true"]
+[BlackNCtx "256"]
+[BlackTemperature "0"]
+[BlackTopP "1"]
+[BlackSeed "1501"]
+[BlackMaxTokens "1"]
+[BlackMoveMode "constrained"]
+[BlackIllegalPolicy "casual"]
+[BlackPromptProfile "chess-tokens-v2"]
+[BlackAppVersion "0.1.0"]
+[BlackDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[PawnstormGameIndex "1"]
+[PawnstormSeed "1001"]
+[PawnstormAppVersion "0.1.0"]
+[PawnstormMoveMode "listed"]
+[PawnstormIllegalPolicy "casual"]
+[PawnstormDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[PawnstormMaxPlies "20"]
+[PawnstormOpening "op-01"]
+[PawnstormWallMs "7496"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6 Bd6
+{I rate my winning chances at about 49%.} 5. Bxb7 Bxb7
+{I rate my winning chances at about 45%.} 6. Nxe5 Bxe5
+{I rate my winning chances at about 77%.} 7. f3 Qh4+
+{I rate my winning chances at about 80%.} 8. Ke2 Bxe4
+{I rate my winning chances at about 80%.} 9. fxe4 Qxe4+
+{I rate my winning chances at about 88%.} 10. Kf1 Qf4+
+{I rate my winning chances at about 98%.} 1/2-1/2
+
+Result: 1/2-1/2 (adjudication_max_plies, 20 plies)
+Illegal moves: 0 — model:lfm2.5-230m-chess: 0 illegal/unparseable replies over 7 turns (first-try failures 0, flagged moves 0)
+
+Total illegal moves: 0
+
+=== Game 1/1: ladder:L3 vs ladder:L1 — op-01 Ruy Lopez
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.05"]
+[Round "-"]
+[White "ladder:L3"]
+[Black "ladder:L1"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Opening "op-01 Ruy Lopez"]
+[WhiteBot "L3"]
+[WhiteBotDescription "alpha-beta depth 3, material + simple mobility"]
+[WhiteSeed "1000"]
+[BlackBot "L1"]
+[BlackBotDescription "greedy: best immediate material, random tie-break"]
+[BlackSeed "1500"]
+[PawnstormGameIndex "0"]
+[PawnstormSeed "1000"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-01"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 a5 5. Bb5 Ra6 6. b4 axb4 7. Bxa6 bxa6 8.
+Qe2 Qe7 9. Qc4 d6 10. Qxc6+ Qd7 11. Qa8 f5 12. exf5 Qxf5 13. Nh4 Qxf2+ 14. Kxf2
+e4 15. Qxc8+ Ke7 16. Ke3 g5 17. Nf5+ Kf7 18. Bb2 g4 19. Bxh8 g3 20. hxg3 h6 21.
+Nh4 Be7 22. Qxc7 Kf8 23. Qb8+ Bd8 24. Qxd8+ Kf7 25. Qd7+ Kf8 26. Ng6# 1-0
+
+Result: 1-0 (checkmate, 51 plies)
+Illegal moves: 0
+
+Total illegal moves: 0
+demo OK
+exit_code=0
