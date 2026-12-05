@@ -11,7 +11,7 @@ test.afterAll(async () => { await browser?.close(); await server?.close(); });
 
 const plies = async (page: import('@playwright/test').Page) => Number(await page.getByTestId('board').getAttribute('data-plies'));
 
-test('moves accordion: closed while you play, the page does not grow, the header shows the last move', async () => {
+test('A10 moves accordion: closed while you play, the page does not grow, the header shows the last move', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   await page.goto(`${server.url}#/play?opponent=ladder:L0`);
   const human = () => expect(page.getByTestId('status')).toHaveAttribute('data-turn', 'human', { timeout: 30_000 });

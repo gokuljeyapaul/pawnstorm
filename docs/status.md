@@ -19,15 +19,16 @@
 | S5 | Works offline after one visit, keeps everything on your device, and lets you delete any one game, result or model, or clear all data; the production build runs every mode from a plain static server, with a strict CSP and a committed privacy/build audit and `docs/HOSTING.md` | MERGED | [#19](https://github.com/gokuljeyapaul/pawnstorm/pull/19), `83d4baf` | `docs/evidence/S5/` |
 | S6 | Every screen has the pawnstorm look and voice: violet kit colours, type and spacing only from `personality.json`, one obvious main action, cheeky but honest copy from one file, internals behind "How this works"; an in-browser design checker passes every screen in every state, phone and desktop, light and dark | MERGED | [#20](https://github.com/gokuljeyapaul/pawnstorm/pull/20), `b75d5d7` | `docs/evidence/S6/` |
 | S7 | The license inventory (every package, model, artwork and data source; the reference engine bench-only) is generated and audited with seeded violations; each bundled model shows its license in the app; `docs/KNOWN_LIMITS.md` states the limits with measured numbers; a 720p demo video of the finished app, recorded from the production build with real models, is in the repo | MERGED | [#21](https://github.com/gokuljeyapaul/pawnstorm/pull/21), `b534d32` | `docs/evidence/S7/` |
-| S7b | The app tells the player what the measurements found: chat models are labelled "Experimental" with a one-line warning (weak chess, often illegal moves) on the Models and Arena screens; the chess-trained model is labelled "Plays chess" | READY_FOR_MERGE | see PR | `docs/evidence/S7b/` |
+| S7b | The app tells the player what the measurements found: chat models are labelled "Experimental" with a one-line warning (weak chess, often illegal moves) on the Models and Arena screens; the chess-trained model is labelled "Plays chess". The game's move list is an accordion, so the page stops growing as you play | READY_FOR_MERGE | see PR | `docs/evidence/S7b/` |
 
-## S7b: telling the player which models are weak
+## S7b: telling the player which models are weak, and a move list that stays out of the way
 
 - **Branch:** `feature/pawnstorm/S7b-model-labels`.
 - **Why:** the owner asked whether the finding that general chat SLMs play weak chess is written down. It was in `KNOWN_LIMITS.md` and the bench reports, but the app said nothing, and `KNOWN_LIMITS.md` called them "experimental" while the app showed no such label.
 - **App:**
   - Models screen: each bundled chat model's badge reads "Experimental", and the chess-trained model's reads "Plays chess". One line under "Bundled models" says why.
   - Arena: each chat model's checkbox carries the "Experimental" badge, and a line under Players explains that these models forfeit a lot.
+- **Move list as an accordion (owner request):** the game screen's move list is now a disclosure, closed by default. Its header shows the move count and the last move ("Moves (6) · 3… c5"), so the page stops growing as you play on a phone (before: 999 px → 1251 px over 10 plies).
 - **Acceptance:** `tests/e2e/model-labels.spec.ts` (filed under A05, because the ship rule says weak models stay available as experimental). Every other ID re-runs, including ui-validate on every screen (`docs/evidence/S7b/summary.json`).
 - **Limitations:** see `milestone-status.json`.
 

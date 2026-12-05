@@ -48,6 +48,9 @@ export function gameView(mode: Mode, params: URLSearchParams): { el: HTMLElement
   const seatLines = (Object.entries(specs) as [Color, string][]).filter(([, s]) => s !== 'human').map(([c, s]) => h('p', {}, fill(copy.how.seat, { side: c === 'w' ? copy.game.white : copy.game.black, id: s }), seatFile(s)));
   const how = h('details', { class: 'how', 'data-how': '' }, h('summary', {}, copy.how.title), ...seatLines, threads, errorDetail);
   const list = h('ol', { class: 'moves', 'data-testid': 'move-list', 'aria-label': copy.game.moves });
+  // the move list is an accordion, closed by default: the page does not grow as you play (owner request)
+  const movesSummary = h('summary', {}, copy.game.moves);
+  const movesPanel = h('details', { class: 'moves-panel', 'data-testid': 'moves' }, movesSummary, list);
   const controls = h('div', { class: 'controls' });
   const orientation: Color = playing ? human : 'w';
   let session: Session | null = null;
@@ -159,7 +162,7 @@ export function gameView(mode: Mode, params: URLSearchParams): { el: HTMLElement
     if (flagState) { flagBox.textContent = fill(copy.coach.blunder, { text: flagState.text }); flagBox.dataset.source = flagState.source; }
   }
 
-  const side = h('div', { class: 'side' }, status, notice, result, mode === 'guided' ? coachPanel : '', controls, playing ? typed : '', h('h2', {}, copy.game.moves), list, h('div', { class: 'actions' }, pgnBtn), how);
+  const side = h('div', { class: 'side' }, status, notice, result, mode === 'guided' ? coachPanel : '', controls, playing ? typed : '', movesPanel, h('div', { class: 'actions' }, pgnBtn), how);
   root.append(title, h('div', { class: 'game-layout' }, h('div', { class: 'board-wrap' }, board.el), side));
 
   // a finished game (including a resignation or an agreed draw) is kept on this device (D8, A25)
@@ -216,16 +219,23 @@ export function gameView(mode: Mode, params: URLSearchParams): { el: HTMLElement
     renderMoves(s);
   }
 
+  /** "3. Bc4" or "3… Nf6" */
+  function moveText(s: Session, m: Session['moves'][number]): string {
+    const no = Math.floor((m.ply + (s.startFen.split(' ')[1] === 'b' ? 1 : 0) + 1) / 2);
+    return `${m.by === 'white' ? `${no}.` : `${no}…`} ${m.san}`;
+  }
+
   function renderMoves(s: Session) {
     const items = s.moves.filter((m) => m.by !== 'opening');
+    const lastItem = items[items.length - 1];
+    movesSummary.textContent = lastItem ? fill(copy.game.moves_count, { n: items.length, last: moveText(s, lastItem) }) : copy.game.moves;
     while (list.children.length > items.length) list.lastElementChild!.remove();
     items.forEach((m, i) => {
       const li = list.children[i] as HTMLElement | undefined;
       if (li && li.dataset.uci === m.uci && li.dataset.ply === String(m.ply)) return;
       const sideColor: Color = m.by === 'white' ? 'w' : 'b';
-      const no = Math.floor((m.ply + (s.startFen.split(' ')[1] === 'b' ? 1 : 0) + 1) / 2);
       const next = h('li', { 'data-uci': m.uci, 'data-ply': String(m.ply), 'data-side': sideColor },
-        h('span', { class: 'mv' }, `${sideColor === 'w' ? `${no}.` : `${no}…`} ${m.san}`));
+        h('span', { class: 'mv' }, moveText(s, m)));
       if (s.seats[sideColor].kind === 'player') {
         if (m.flagged) {
           next.dataset.flagged = 'true';

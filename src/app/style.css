@@ -115,6 +115,7 @@ summary.button::-webkit-details-marker { display: none; }
 .type-move { display: flex; gap: calc(var(--space) * 2); margin: 0 0 calc(var(--space) * 4); }
 .type-move input { flex: 1 1 140px; min-width: 0; }
 .speed { display: inline-flex; gap: calc(var(--space) * 2); align-items: center; margin: 0; font-weight: 400; }
+.moves-panel > summary { font-family: var(--font-mono); }
 .moves { list-style: none; max-height: 320px; overflow-y: auto; margin: 0 0 calc(var(--space) * 3); }
 .moves li { padding: var(--space) calc(var(--space) * 2); border-bottom: 1px solid var(--border); }
 .moves .mv { font-family: var(--font-mono); font-weight: 700; margin-right: calc(var(--space) * 2); }

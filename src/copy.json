@@ -79,6 +79,7 @@
     "speed_normal": "Normal",
     "speed_fast": "Fast",
     "moves": "Moves",
+    "moves_count": "Moves ({n}) · {last}",
     "flagged": "moved for the model: its answers were not legal",
     "load_failed": "That model didn't load. Try again, or pick another model.",
     "checksum": "The download didn't match its checksum, so it was thrown away.",
