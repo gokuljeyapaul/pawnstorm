@@ -5,10 +5,24 @@ import { toPgn } from '../game/pgn';
 import type { TournamentResult } from './tournament';
 import { MIN_GAMES } from './tournament';
 import type { Accuracy, PuzzleResult } from './puzzles';
+import type { GameRecord, MoveMode } from '../game/types';
 
-export type BenchResult = TournamentResult | PuzzleResult;
+/** A finished (or resigned) game from play, watch or guided mode, kept on this device (D8). */
+export interface SavedGame {
+  kind: 'game';
+  id: string;
+  created: string;
+  view: 'play' | 'watch' | 'guided';
+  settings: { mode: MoveMode | 'human'; white: string; black: string };
+  game: GameRecord;
+  fingerprint: string;
+  complete: true;
+}
+
+export type BenchResult = TournamentResult | PuzzleResult | SavedGame;
 
 export function exportPgn(r: BenchResult): string {
+  if (r.kind === 'game') return toPgn({ ...r.game, metadata: { ...r.game.metadata, run: { ...r.game.metadata.run, fingerprint: r.fingerprint } } }).trim() + '\n';
   if (r.kind !== 'tournament') return '';
   return r.games.map((g) => toPgn({ ...g, metadata: { ...g.metadata, run: { ...g.metadata.run, fingerprint: r.fingerprint } } }).trim()).join('\n\n') + '\n';
 }
@@ -20,7 +34,19 @@ const frac = (k: number, n: number) => `${k}/${n} (${pct(n ? k / n : 0)})`;
 const pad = (s: string, n: number) => (s.length >= n ? s + ' ' : s + ' '.repeat(n - s.length));
 
 export function summaryText(r: BenchResult): string {
-  return r.kind === 'tournament' ? tournamentText(r) : puzzleText(r);
+  return r.kind === 'tournament' ? tournamentText(r) : r.kind === 'puzzles' ? puzzleText(r) : gameText(r);
+}
+
+function gameText(r: SavedGame): string {
+  const g = r.game;
+  return [
+    `pawnstorm ${r.view} game, ${r.created}`,
+    `White: ${r.settings.white}`,
+    `Black: ${r.settings.black}`,
+    `Result: ${g.result} (${g.termination}), ${g.moves.filter((m) => m.by !== 'opening').length} plies`,
+    `Fingerprint: ${r.fingerprint}`,
+    '',
+  ].join('\n');
 }
 
 function seatLines(meta: Record<string, string | number | boolean | undefined>): string {

@@ -10,6 +10,7 @@ import { presetIds, getPreset, limits, DEFAULT_OPPONENT } from '../players/prese
 import { button, fill, h } from './dom';
 import { downloadHf, parseHfLink } from './hf';
 import { listUserModels, newId, removeUserModel, saveUserModel, sha256Hex, USER_PREFIX } from './user-models';
+import { deletePresetDownload, isPresetCached } from './models';
 
 const M = copy.models;
 const SAMPLING = { temperature: 0, top_p: 1, seed: 1, max_tokens: 48, retry_temperature: 0.8 };
@@ -165,8 +166,22 @@ export function modelsView(): { el: HTMLElement; dispose(): void } {
     const items: HTMLElement[] = mine.map((p) => modelItem(p.id, p.name, M.unverified,
       p.source.type === 'hf' ? M.source_hf : p.source.type === 'file' ? M.source_file : M.source_endpoint, `${USER_PREFIX}${p.id}`,
       () => { if (confirm(fill(M.remove_confirm, { name: p.name }))) void removeUserModel(p.id).then(renderList); }));
-    for (const id of presetIds()) { const pr = getPreset(id)!; items.push(modelItem(id, pr.profile.name, M.bundled, formatBytes(pr.file.size), `preset:${id}`)); }
+    const presets = presetIds().map((id) => { const pr = getPreset(id)!; const li = modelItem(id, pr.profile.name, M.bundled, formatBytes(pr.file.size), `preset:${id}`); items.push(li); return [id, li] as const; });
     list.replaceChildren(...items);
+    // a downloaded preset can be deleted from this browser on its own (A25)
+    for (const [id, li] of presets) {
+      void isPresetCached(id).then((cached) => {
+        if (!cached || disposed) return;
+        const actions = li.querySelector('.model-actions')!;
+        const del = button(M.delete_download, () => {
+          if (!confirm(`${copy.states.confirm_destructive.title}\n${copy.states.confirm_destructive.body}`)) return;
+          void deletePresetDownload(id).then(() => { del.remove(); mark.remove(); });
+        });
+        const mark = h('span', { class: 'badge', 'data-testid': 'downloaded' }, M.downloaded);
+        li.querySelector('[data-testid=badge]')!.after(mark);
+        actions.append(del);
+      });
+    }
     emptyNote.hidden = mine.length > 0;
     if (root.dataset.state !== 'error') setState(mine.length ? 'list' : 'empty');
   }

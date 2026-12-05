@@ -97,3 +97,20 @@ async function readAll(body: ReadableStream<Uint8Array>, out: Uint8Array, progre
     progress(n);
   }
 }
+
+/** Whether this preset's file is kept in this browser. */
+export async function isPresetCached(id: string): Promise<boolean> {
+  const p = getPreset(id);
+  const cache = await openCache();
+  return !!(p && cache && (await cache.match(presetUrl(p.file))));
+}
+
+/** Remove one downloaded preset file from this browser (and unload it); nothing else is touched. */
+export async function deletePresetDownload(id: string): Promise<void> {
+  const p = getPreset(id);
+  if (!p) return;
+  const running = loaded.get(id);
+  loaded.delete(id);
+  try { await (await running)?.runtime.unload(); } catch { /* it never loaded */ }
+  await (await openCache())?.delete(presetUrl(p.file));
+}
