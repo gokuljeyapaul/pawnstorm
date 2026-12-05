@@ -248,19 +248,19 @@
       "tests": 1
     },
     "A16": {
-      "status": "NOT_RUN",
+      "status": "PASS",
       "slice": "S3",
-      "tests": 0
+      "tests": 364
     },
     "A17": {
-      "status": "NOT_RUN",
+      "status": "PASS",
       "slice": "S3",
-      "tests": 0
+      "tests": 4
     },
     "A18": {
-      "status": "NOT_RUN",
+      "status": "PASS",
       "slice": "S3",
-      "tests": 0
+      "tests": 8
     }
   }
 }
