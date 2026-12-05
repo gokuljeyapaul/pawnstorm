@@ -24,6 +24,9 @@ Open the live site, or run it locally with `npm run dev`.
 - **Get coached:** play with a coach beside you. Each press of **Get a hint** goes one level deeper on the same position: 1 where to look, 2 which piece, 3 the move and why (with **Play this move**). After each of your moves the coach flags a blunder, naming the piece left hanging or the mate you allowed.
   - Every hint is checked against the board before it is shown: the move must be legal, and every square, piece and claim it names must be true. A hint that fails is replaced by the rule-based hint for that position, and the screen says so.
   - Pick any model as the coach with **Coach me** on the Models screen. Which coach is the default was decided by measurement: [`docs/evidence/S3/coach_selection.md`](docs/evidence/S3/coach_selection.md).
+- **Arena:** run a round-robin of bundled models, your own models and the ladder bots from the browser (`#/arena`). Every pairing plays with colours swapped over the opening suite. The standings update as each game ends, with illegal replies and speed per player, and Bradley–Terry ratings with 95% intervals once a player has 40 games. The same screen runs a model through the puzzle set: tactics from the Lichess puzzle database (CC0), scored as first move and full line, per theme.
+  - **Leaderboard** (`#/leaderboard`): every result on this device, filtered by kind, move mode and player; export each as PGN, JSON or a plain-text summary.
+  - Every result carries a fingerprint of its settings and moves. The same model files, settings and seed reproduce it.
 
 Deep links:
 
@@ -75,6 +78,22 @@ npm run arena -- --help
 npm run arena -- --white preset:lfm2.5-230m-chess --black ladder:L1 --games 2   # chess-trained 230M SLM
 npm run arena -- --white preset:qwen3-0.6b --black ladder:L1 --games 2          # general chat SLM
 npm run arena -- --white ladder:L3 --black ladder:L0 --games 4
+```
+
+Tournaments and puzzles from the command line (the same code and summary as the Arena):
+
+```bash
+npm run arena -- --tournament --players ladder:L0,ladder:L1,preset:lfm2.5-230m-chess --games-per-pair 2 --json result.json
+npm run arena -- --puzzles --player preset:lfm2.5-230m-chess --set ci      # or --set all (320 puzzles)
+```
+
+The S4 bench (building host; resumable, results in `artifacts/bench/S4/`, report in [`docs/evidence/S4/arena_bench.md`](docs/evidence/S4/arena_bench.md)):
+
+```bash
+npx tsx tools/bench_arena.ts --tournament        # 6 players, 8 games per pairing
+npx tsx tools/bench_arena.ts --puzzles           # every model and the ladder bots on all 320 puzzles
+.cache/pyenv/bin/python tools/bench_quality.py   # move quality from Stockfish (host only, never bundled)
+npx tsx tools/bench_arena.ts --report
 ```
 
 Measure coaches (building host; resumable, results in `artifacts/bench/S3/`):
