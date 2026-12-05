@@ -2,11 +2,12 @@
   "schema_version": "1.0",
   "project": "pawnstorm",
   "phase": "BUILDING",
-  "current_slice": "S2",
+  "current_slice": "S3",
   "owner_decisions": {
     "product_inference": "local CPU only: in-browser or loopback/LAN model server; open-weight presets pinned per project",
     "builder": "Claude in a Claude Code cloud session (build-time only; docs/runners/claude-cloud.md). Hermes via Ollama Cloud remains an alternative runner.",
-    "default_opponent": "preset:lfm2.5-230m-chess (chess-tokens-v2, re-benched in S1; constrained mode pending the owner's answer in #13, else ladder:L1)"
+    "default_opponent": "preset:lfm2.5-230m-chess (chess-tokens-v2, re-benched in S1; constrained mode pending the owner's answer in #13, else ladder:L1)",
+    "default_coach": "rules (deterministic hints): no coach SLM met the S3 ship rule (docs/evidence/S3/coach_selection.md); coach SLMs are selectable as experimental coaches"
   },
   "slices": {
     "S0": {
@@ -96,9 +97,9 @@
       "feature": "Plug and play: add a model from a Hugging Face link, a file on this device, or a model server on your own machine or network; any model takes any seat",
       "issue": 4,
       "branch": "feature/pawnstorm/S2-plug-and-play",
-      "state": "READY_FOR_MERGE",
-      "pr": null,
-      "merge_sha": null,
+      "state": "MERGED",
+      "pr": "https://github.com/gokuljeyapaul/pawnstorm/pull/16",
+      "merge_sha": "02d8344fea7b2cd158c46d35cb1613c5f848c232",
       "acceptance": [
         "A12",
         "A13",
@@ -121,6 +122,41 @@
         "Adding a model reads the whole file into memory to hash it; very large files on phones may run out of memory (the phone memory warning lands with S5/S6).",
         "A save racing the next add (seen while taking the O03 screenshots) is fixed by disabling the add controls while busy; an e2e test could not reproduce the race deterministically, so no test covers it.",
         "User models are unverified until they have benchmark results on this device (S4).",
+        "Screens are plain UI-kit styling; personality and polish land in S6."
+      ]
+    },
+    "S3": {
+      "feature": "Guided games: a coach (rule-based by default, or any SLM) gives level 1-3 hints that are checked against the board before they are shown, and flags blunders; the default coach is chosen by measurement",
+      "issue": 5,
+      "branch": "feature/pawnstorm/S3-guided-coach",
+      "state": "READY_FOR_MERGE",
+      "pr": null,
+      "merge_sha": null,
+      "acceptance": [
+        "A16",
+        "A17",
+        "A18",
+        "A08",
+        "A09",
+        "A10",
+        "A30",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A33"
+      ],
+      "evidence": "docs/evidence/S3/",
+      "owner_visual": {
+        "O04": "PENDING_OWNER"
+      },
+      "limitations": [
+        "No coach SLM meets the ship rule: the best chat SLM (SmolLM2-360M) has 92.0% of fixture hints verified (bar 95%), and every SLM coach's learner scores below the rules coach's (rules 9.5/40; SLMs 1-3/20). The rules coach is the default; SLM coaches are experimental.",
+        "SLM hints that fail the verifier fall back to the deterministic hint, so a weak coach SLM still shows only true hints, but slowly (2-8 s per hint on a 4-thread cloud CPU).",
+        "The verifier checks facts it can compute (pieces, squares, moves, check, capture, attacked, defended, hanging, material); evaluation words are refused rather than checked, so some true but evaluative hints fall back.",
+        "20 learner games per coach SLM and 40 per baseline: the intervals are wide and shown.",
+        "LFM2.5-230M-Chess cannot write sentences: as a coach it picks the move and the words come from board facts.",
+        "Llama 3.2 1B (1.24B parameters) is outside D1: measured but cannot ship.",
         "Screens are plain UI-kit styling; personality and polish land in S6."
       ]
     }
@@ -210,6 +246,21 @@
       "status": "PASS",
       "slice": "S1",
       "tests": 1
+    },
+    "A16": {
+      "status": "NOT_RUN",
+      "slice": "S3",
+      "tests": 0
+    },
+    "A17": {
+      "status": "NOT_RUN",
+      "slice": "S3",
+      "tests": 0
+    },
+    "A18": {
+      "status": "NOT_RUN",
+      "slice": "S3",
+      "tests": 0
     }
   }
 }

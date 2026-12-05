@@ -62,7 +62,7 @@
    "junit": [
     "docs/evidence/S3/junit/host.xml::A18"
    ],
-   "notes": "FILLED_AFTER_REPORT"
+   "notes": "Coach selection bench on the building host (CPU, real models in headless Chromium, frozen bench build). (a) fixture hints verified unchanged of 336: lfm2.5-230m-chess 336 (move coach), smollm2-360m 309 (92.0%), llama3.2-1b 301, qwen2.5-0.5b 295, gemma3-1b 277, qwen3-0.6b 240. (b) learner vs L2: none 0/40, rules 9.5/40, lfm 2.5/40, smollm2 1/20, qwen2.5 2.5/20, qwen3 1.5/20, gemma3 3/20, llama3.2 1.5/20. No candidate meets the ship rule, so the default coach is rules (config/models.json defaultCoach), exactly as the test re-derives."
   },
   "A08": {
    "junit": [
@@ -157,5 +157,13 @@
    "evidence": "(run after summary)"
   }
  },
- "limitations": []
+ "limitations": [
+  "No coach SLM meets the ship rule: the best chat SLM (SmolLM2-360M) has 92.0% of fixture hints verified (bar 95%), and every SLM coach's learner scores below the rules coach's (rules 9.5/40; SLMs 1-3/20). The rules coach is the default; SLM coaches are experimental.",
+  "SLM hints that fail the verifier fall back to the deterministic hint, so a weak coach SLM still shows only true hints, but slowly (2-8 s per hint on a 4-thread cloud CPU).",
+  "The verifier checks facts it can compute (pieces, squares, moves, check, capture, attacked, defended, hanging, material); evaluation words are refused rather than checked, so some true but evaluative hints fall back.",
+  "20 learner games per coach SLM and 40 per baseline: the intervals are wide and shown.",
+  "LFM2.5-230M-Chess cannot write sentences: as a coach it picks the move and the words come from board facts.",
+  "Llama 3.2 1B (1.24B parameters) is outside D1: measured but cannot ship.",
+  "Screens are plain UI-kit styling; personality and polish land in S6."
+ ]
 }
