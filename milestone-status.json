@@ -291,9 +291,9 @@
    "feature": "License inventory generated and audited with seeded violations (packages, models, artwork, data; the reference engine bench-only), each bundled model's license shown in the app, docs/KNOWN_LIMITS.md with measured numbers, and a 720p demo video of the finished app recorded from the production build with real models",
    "issue": 9,
    "branch": "feature/pawnstorm/S7-conformance",
-   "state": "READY_FOR_MERGE",
-   "pr": null,
-   "merge_sha": null,
+   "state": "MERGED",
+   "pr": "https://github.com/gokuljeyapaul/pawnstorm/pull/21",
+   "merge_sha": "b534d32847d8314d6b6bc71987f9a38911e1e4a8",
    "acceptance": [
     "A27",
     "A28",
@@ -510,5 +510,14 @@
    "slice": "S7",
    "tests": 4
   }
- }
+ },
+ "owner_pending": [
+  "O01",
+  "O02",
+  "O03",
+  "O04",
+  "O05",
+  "O06",
+  "O07"
+ ]
 }
