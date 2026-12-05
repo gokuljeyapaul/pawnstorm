@@ -14,7 +14,8 @@ export async function ensureIsolation(): Promise<boolean> {
   }
   if (crossOriginIsolated) { sessionStorage.removeItem(RELOADED); }
   try {
-    await navigator.serviceWorker.register(`${base}sw.js`, { scope: base });
+    // the build id in the script URL makes each deploy install a fresh worker and app-shell copy
+    await navigator.serviceWorker.register(`${base}sw.js?v=${__BUILD_ID__}`, { scope: base });
   } catch { return false; } // single-threaded; the app says so
   if (crossOriginIsolated) return false;
   await navigator.serviceWorker.ready;

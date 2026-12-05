@@ -17,6 +17,9 @@ import { COACH_PROMPT_VERSION, coachLabel, loadCoach, loadSeat, seatLabel, type 
 import { createBoard } from './board';
 import { Session, SPEEDS, type Seat, type Speed } from './session';
 import { button, fill, h } from './dom';
+import { saveResult } from '../bench/store';
+import { fingerprintOf } from '../bench/fingerprint';
+import type { MoveMode } from '../game/types';
 
 type Mode = 'play' | 'guided' | 'watch';
 
@@ -155,6 +158,18 @@ export function gameView(mode: Mode, params: URLSearchParams): { el: HTMLElement
   const side = h('div', { class: 'side' }, status, notice, result, mode === 'guided' ? coachPanel : '', controls, playing ? typed : '', h('h2', {}, copy.game.moves), list, pgnBtn, threads);
   root.append(title, h('div', { class: 'game-layout' }, h('div', { class: 'board-wrap' }, board.el), side));
 
+  // a finished game (including a resignation or an agreed draw) is kept on this device (D8, A25)
+  let saved = false;
+  async function saveGame(s: Session) {
+    const game = s.toRecord();
+    const modeMeta = [game.metadata.white, game.metadata.black].map((m) => (m as Record<string, unknown>).move_mode).find(Boolean) as MoveMode | undefined;
+    const settings = { mode: modeMeta ?? ('human' as const), white: specs.w, black: specs.b };
+    const created = new Date().toISOString();
+    try {
+      await saveResult({ kind: 'game', id: `game-${created}-${Math.random().toString(36).slice(2, 8)}`, created, view: mode, settings, game, fingerprint: await fingerprintOf({ settings, game }), complete: true });
+    } catch { /* storage full or unavailable: the game still shows; nothing else depends on it */ }
+  }
+
   function render() {
     if (disposed) return;
     const s = session;
@@ -169,6 +184,7 @@ export function gameView(mode: Mode, params: URLSearchParams): { el: HTMLElement
     const n = s.lastNotice;
     notice.textContent = (n?.kind === 'model_error' ? fill(copy.game.load_failed, { why: n.detail }) : n?.kind === 'illegal' ? copy.game.illegal : n?.kind === 'draw_accepted' ? copy.game.draw_accepted : n?.kind === 'draw_declined' ? copy.game.draw_declined : '') || coachNotice;
     if (s.over && s.termination !== 'none') {
+      if (!saved) { saved = true; void saveGame(s); }
       result.hidden = false;
       result.dataset.result = s.result;
       const winner = s.result === '1-0' ? 0 : s.result === '0-1' ? 1 : -1;

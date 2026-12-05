@@ -3,8 +3,8 @@
 ## Current status
 
 - **Phase:** `BUILDING`. Builder: Claude in a Claude Code cloud session (`docs/runners/claude-cloud.md`); Hermes remains an alternative runner.
-- **Current slice:** S4: arena, tournaments, puzzles and the leaderboard.
-- **Next required action:** merge S4 when `ci / verify` is green, verify `main` (ci, plus the Pages deploy and live smoke), then start S5 (#7). The owner settled #13 (2026-12-05): the default opponent stays LFM2.5-230M-Chess in constrained mode.
+- **Current slice:** S5: browser only, offline, privacy and clearing data.
+- **Next required action:** merge S5 when `ci / verify` is green, verify `main` (ci, plus the Pages deploy and live smoke), then start S6 (#8).
 
 ## Slice overview
 
@@ -15,14 +15,28 @@
 | S1 | In the browser (phone or laptop), watch two SLMs play with their reasons shown, or play the default model by tap, drag or typing. It runs multi-threaded from a static host and is live on GitHub Pages | MERGED | [#15](https://github.com/gokuljeyapaul/pawnstorm/pull/15), `01373fe` | `docs/evidence/S1/` |
 | S2 | Add your own model from a Hugging Face link, a file on this device, or a model server on your own machine or network (anything else is refused); it is checked, saved, labelled unverified, and can take any seat | MERGED | [#16](https://github.com/gokuljeyapaul/pawnstorm/pull/16), `02d8344` | `docs/evidence/S2/` |
 | S3 | Guided games: ask for a hint at level 1, 2 or 3 and get flagged when you blunder. Every coach hint is checked against the board before it is shown, otherwise the board-rules hint appears. The default coach was chosen by measurement: no SLM beat the board rules, so `rules` ships and SLM coaches are experimental | MERGED | [#17](https://github.com/gokuljeyapaul/pawnstorm/pull/17), `396ff9b` | `docs/evidence/S3/` |
-| S4 | The Arena: run a round-robin tournament of models and bots from the browser with live standings, ladder-anchored ratings, illegal-move rates and speed; run a model on 320 Lichess puzzles with accuracy per theme; every result is fingerprinted, reproducible and kept on a leaderboard with filters and PGN, JSON and text export | READY_FOR_MERGE | see PR (closes #6) | `docs/evidence/S4/` |
-| S5 | see plan | NOT_STARTED | - | - |
+| S4 | The Arena: run a round-robin tournament of models and bots from the browser with live standings, ladder-anchored ratings, illegal-move rates and speed; run a model on 320 Lichess puzzles with accuracy per theme; every result is fingerprinted, reproducible and kept on a leaderboard with filters and PGN, JSON and text export | MERGED | [#18](https://github.com/gokuljeyapaul/pawnstorm/pull/18), `5dc0871` | `docs/evidence/S4/` |
+| S5 | Works offline after one visit, keeps everything on your device, and lets you delete any one game, result or model, or clear all data; the production build runs every mode from a plain static server, with a strict CSP and a committed privacy/build audit and `docs/HOSTING.md` | READY_FOR_MERGE | see PR (closes #7) | `docs/evidence/S5/` |
 | S6 | see plan | NOT_STARTED | - | - |
 | S7 | see plan | NOT_STARTED | - | - |
 
+## S5: browser only, offline, privacy and clearing data
+
+- **Branch:** `feature/pawnstorm/S5-offline-privacy` (closes #7).
+- **Acceptance:** statuses in `docs/evidence/S5/summary.json`. A24, A25 and A29 run in real Chromium against the production build on a plain static server; A26 and the A29 source audit are Vitest checks of `dist/` and `src/`; A08–A10, A12–A23, A30 and A33 re-run.
+- **App:**
+  - The service worker keeps every file of the build (listed by the build in `precache.json`) and serves it from Cache Storage, still adding the isolation headers. Online, the page refreshes in the background. Offline, nothing is fetched. Each build registers a fresh worker and copy. A "You're offline" notice shows on every screen.
+  - Finished games (including resignations) are saved on this device and listed on the leaderboard (kind "Games") with PGN, JSON and text export and Delete.
+  - Models screen: "Delete download" removes one downloaded bundled model; "Remove" removes one of your own models and its file.
+  - Home, Settings: "Clear all data" (with "Keep downloaded models") empties Cache Storage, IndexedDB, the private file system, local and session storage, and unregisters the service worker, after a confirmation that says what goes.
+  - Strict CSP in every build (`vite.config.ts`): `default-src 'self'`, no eval or inline script, `connect-src` limited to this site, `huggingface.co`, `*.hf.co` and `http:` for local servers (D4).
+  - `docs/HOSTING.md`: build, serve on any static host, what the page connects to, data and updates.
+- **Limitations:** see `milestone-status.json`.
+- **Owner-visual:** none for S5 (O06, the demo and HOSTING.md, is checked in S7).
+
 ## S4: arena, tournaments, puzzles and the leaderboard
 
-- **Branch:** `feature/pawnstorm/S4-arena` (closes #6).
+- **Branch:** `feature/pawnstorm/S4-arena` (closes #6, merged in #18).
 - **Acceptance:** statuses in `docs/evidence/S4/summary.json`. A19 (Vitest against an independent numpy Bradley–Terry reference), A20 and A21 (Vitest plus the real pinned model), A22 (real Chromium), A23 (Stockfish on the building host); A08–A10, A30, A12–A18 and A33 re-run.
 - **App:**
   - `#/arena`: pick models and bots, games per pairing, max plies, seed and move mode; live standings, ratings (shown from 40 games against 2 or more opponents), illegal replies per turn and ms per move. The same screen runs a model on the CI puzzle subset (20) or the full set (320), with first-move and full-line accuracy per theme.

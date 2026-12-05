@@ -28,6 +28,16 @@ Open the live site, or run it locally with `npm run dev`.
   - **Leaderboard** (`#/leaderboard`): every result on this device, filtered by kind, move mode and player; export each as PGN, JSON or a plain-text summary.
   - Every result carries a fingerprint of its settings and moves. The same model files, settings and seed reproduce it.
 
+**Your data, offline and private:**
+
+- **Offline:** after one visit with a downloaded model, the app opens and every mode plays with the network off. A notice says when you're offline.
+- **Stays on this device:** downloaded models, models you add, finished games and benchmark results. There is no account, telemetry or analytics, and a strict Content-Security-Policy limits connections to this site, Hugging Face and your own model server.
+- **Delete:**
+  - A single game or result: on the leaderboard.
+  - Your own model or a downloaded bundled model: on the Models screen.
+  - Everything: **Clear all data** (home, Settings), optionally keeping downloaded models.
+- **Host it yourself:** the app is a static folder; see [`docs/HOSTING.md`](docs/HOSTING.md).
+
 Deep links:
 
 - `#/play?opponent=preset:<id>[&human=b][&fen=<FEN>]`

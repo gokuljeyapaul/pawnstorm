@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "project": "pawnstorm",
   "phase": "BUILDING",
-  "current_slice": "S4",
+  "current_slice": "S5",
   "owner_decisions": {
     "product_inference": "local CPU only: in-browser or loopback/LAN model server; open-weight presets pinned per project",
     "builder": "Claude in a Claude Code cloud session (build-time only; docs/runners/claude-cloud.md). Hermes via Ollama Cloud remains an alternative runner.",
@@ -164,9 +164,9 @@
       "feature": "The Arena: round-robin tournaments of models and bots from the browser with live standings, ladder-anchored ratings, illegal-move rates and speed; puzzles with accuracy per theme; fingerprinted, reproducible results on a leaderboard with filters and PGN, JSON and text export",
       "issue": 6,
       "branch": "feature/pawnstorm/S4-arena",
-      "state": "READY_FOR_MERGE",
-      "pr": null,
-      "merge_sha": null,
+      "state": "MERGED",
+      "pr": "https://github.com/gokuljeyapaul/pawnstorm/pull/18",
+      "merge_sha": "5dc0871",
       "acceptance": [
         "A19",
         "A20",
@@ -198,6 +198,47 @@
         "The real-model reproducibility and puzzle test (host-slow) takes about 6 minutes in CI.",
         "The resume tests (tournament and puzzles in chunks) were written after RED, when the bench needed resuming; red.log says so. The group-unbounded rating test has its own RED (red.log addendum).",
         "One shared 4-thread cloud CPU: speeds are indicative only.",
+        "Screens are plain UI-kit styling; personality and polish land in S6."
+      ]
+    },
+    "S5": {
+      "feature": "Browser only, offline and private: the production build runs every mode from a plain static server, works offline after one visit, keeps everything on this device with per-item delete and Clear all data, strict CSP, privacy/build audit and docs/HOSTING.md",
+      "issue": 7,
+      "branch": "feature/pawnstorm/S5-offline-privacy",
+      "state": "READY_FOR_MERGE",
+      "pr": null,
+      "merge_sha": null,
+      "acceptance": [
+        "A24",
+        "A25",
+        "A26",
+        "A29",
+        "A08",
+        "A09",
+        "A10",
+        "A30",
+        "A12",
+        "A13",
+        "A14",
+        "A15",
+        "A16",
+        "A17",
+        "A18",
+        "A19",
+        "A20",
+        "A21",
+        "A22",
+        "A23",
+        "A33"
+      ],
+      "evidence": "docs/evidence/S5/",
+      "owner_visual": {},
+      "limitations": [
+        "CSP cannot name private IP ranges, so connect-src admits plain http: for local model servers; the app itself connects only to loopback or private LAN addresses (D4), and on an https site the browser blocks plain http except loopback.",
+        "'Keep downloaded models' keeps the bundled presets' files; your own added models (profiles and files) are cleared with everything else.",
+        "After a new deploy, visitors get the new version on the load after it was fetched in the background (usually the second visit).",
+        "Offline and data tests run in headless Chromium only; other browsers are not tested.",
+        "A29 passed before the implementation too (it guards that the CSP and offline cache keep the browser-only path working); red.log shows it.",
         "Screens are plain UI-kit styling; personality and polish land in S6."
       ]
     }
@@ -327,6 +368,26 @@
       "status": "PASS",
       "slice": "S4",
       "tests": 4
+    },
+    "A24": {
+      "status": "PASS",
+      "slice": "S5",
+      "tests": 2
+    },
+    "A25": {
+      "status": "PASS",
+      "slice": "S5",
+      "tests": 2
+    },
+    "A26": {
+      "status": "PASS",
+      "slice": "S5",
+      "tests": 6
+    },
+    "A29": {
+      "status": "PASS",
+      "slice": "S5",
+      "tests": 3
     }
   }
 }

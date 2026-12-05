@@ -45,7 +45,14 @@
     "guided": "Get coached",
     "guided_body": "Play with a coach beside you. Every hint is checked against the board first.",
     "arena": "Run a tournament",
-    "arena_body": "Put models and bots through a round-robin or the puzzle set, and compare them on the leaderboard."
+    "arena_body": "Put models and bots through a round-robin or the puzzle set, and compare them on the leaderboard.",
+    "settings": "Settings",
+    "keep_models": "Keep downloaded models",
+    "clear": "Clear all data",
+    "clear_confirm": "Clear all data? This removes your saved games, results, your own models and settings from this browser.",
+    "clear_confirm_models": "Downloaded models go too, so the next game downloads again.",
+    "clear_confirm_keep": "Bundled model files stay, so no waiting next time.",
+    "cleared": "All cleared. Fresh start, like day one."
   },
   "nav": {
     "home": "pawnstorm",
@@ -159,7 +166,9 @@
     "no_models": "The server has no models to offer.",
     "model_missing": "The server doesn't have the model {model}.",
     "missing_file": "This model's file isn't in this browser any more. Add it again.",
-    "coach": "Coach me"
+    "coach": "Coach me",
+    "delete_download": "Delete download",
+    "downloaded": "Downloaded"
   },
   "coach": {
     "title": "You vs {model}, with a coach",
@@ -250,6 +259,8 @@
     "export_json": "Export JSON",
     "export_text": "Export text",
     "delete": "Delete",
-    "device": "Played on {device}"
+    "device": "Played on {device}",
+    "kind_game": "Games",
+    "game_row": "Game, {date}: {white} vs {black} · {result}"
   }
 }

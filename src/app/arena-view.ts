@@ -26,6 +26,7 @@ function allPlayers(): string[] {
   return [...LADDER, ...presetIds().map((id) => `preset:${id}`), ...listUserModels().map((p) => `${USER_PREFIX}${p.id}`)];
 }
 const label = (spec: string) => seatLabel(spec, '');
+const who = (spec: string) => seatLabel(spec, copy.game.you);
 
 function select(id: string, options: [string, string][], value?: string): HTMLSelectElement {
   const s = h('select', { id }) as HTMLSelectElement;
@@ -186,13 +187,13 @@ function download(name: string, text: string, type: string) {
   setTimeout(() => URL.revokeObjectURL(url), 10_000);
 }
 
-const playersOf = (r: BenchResult) => (r.kind === 'tournament' ? r.settings.players : [r.settings.player]);
+const playersOf = (r: BenchResult) => (r.kind === 'tournament' ? r.settings.players : r.kind === 'puzzles' ? [r.settings.player] : [r.settings.white, r.settings.black].filter((x) => x !== 'human'));
 const modeOf = (r: BenchResult) => r.settings.mode;
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 
 export function leaderboardView(): { el: HTMLElement; dispose(): void } {
   const root = h('section', { class: 'leaderboard' }, h('h1', {}, B.title), h('p', { class: 'muted' }, B.intro));
-  const kind = select('filter-kind', [['all', B.kind_all], ['tournament', B.kind_tournament], ['puzzles', B.kind_puzzles]], 'all');
+  const kind = select('filter-kind', [['all', B.kind_all], ['tournament', B.kind_tournament], ['puzzles', B.kind_puzzles], ['game', B.kind_game]], 'all');
   const mode = select('filter-mode', [['all', B.mode_all], ['listed', A.mode_listed], ['free', A.mode_free], ['constrained', A.mode_constrained]], 'all');
   const player = select('filter-player', [['all', B.player_all]], 'all');
   const board = h('div', {});
@@ -209,14 +210,15 @@ export function leaderboardView(): { el: HTMLElement; dispose(): void } {
     const date = r.created.slice(0, 16).replace('T', ' ');
     const text = r.kind === 'tournament'
       ? fill(B.tournament_row, { date, players: r.settings.players.map(label).join(', '), games: r.games.length, mode: modeOf(r) })
-      : fill(B.puzzles_row, { date, player: label(r.settings.player), n: r.attempts.length, first: pct(r.report.total.firstRate), full: pct(r.report.total.fullRate) });
+      : r.kind === 'puzzles' ? fill(B.puzzles_row, { date, player: label(r.settings.player), n: r.attempts.length, first: pct(r.report.total.firstRate), full: pct(r.report.total.fullRate) })
+      : fill(B.game_row, { date, white: who(r.settings.white), black: who(r.settings.black), result: r.game.result });
     const base = `pawnstorm-${r.kind}-${r.created.slice(0, 19).replace(/[:T]/g, '-')}`;
-    const device = r.kind === 'tournament' ? r.games[0]?.metadata.run.device : r.player.device;
+    const device = r.kind === 'tournament' ? r.games[0]?.metadata.run.device : r.kind === 'puzzles' ? r.player.device : undefined;
     return h('li', { class: 'card', 'data-testid': 'result', 'data-id': r.id, 'data-kind': r.kind },
       h('p', {}, text, r.complete ? '' : ` (${B.incomplete})`),
       h('p', { class: 'muted mono' }, fill(B.fingerprint, { fp: r.fingerprint.slice(0, 16) }), device ? ` · ${fill(B.device, { device: String(device) })}` : ''),
       h('div', { class: 'actions' },
-        ...(r.kind === 'tournament' ? [button(B.export_pgn, () => download(`${base}.pgn`, exportPgn(r), 'application/x-chess-pgn'), { class: 'button' })] : []),
+        ...(r.kind !== 'puzzles' ? [button(B.export_pgn, () => download(`${base}.pgn`, exportPgn(r), 'application/x-chess-pgn'), { class: 'button' })] : []),
         button(B.export_json, () => download(`${base}.json`, exportJson(r), 'application/json'), { class: 'button' }),
         button(B.export_text, () => download(`${base}.txt`, summaryText(r), 'text/plain'), { class: 'button' }),
         button(B.delete, () => void deleteResult(r.id).then(load), { class: 'button' })));
