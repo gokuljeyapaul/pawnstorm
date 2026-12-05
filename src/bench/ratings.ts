@@ -75,8 +75,11 @@ export function fitRatings(games: GameResult[], o: FitOptions = {}): Rating[] {
     }
     if (delta < 1e-10) break;
   }
-  const a = idx.get(anchor);
-  const ref = a !== undefined && bounded[a] ? pi[a] : 1;
+  // the anchor is fixed at 0; when it does not play (or has every point or none), the first player
+  // by name with a finite rating is the anchor instead, so ratings are always relative to someone
+  let a = idx.get(anchor);
+  if (a === undefined || !bounded[a]) { const f = bounded.indexOf(true); a = f >= 0 ? f : undefined; }
+  const ref = a !== undefined ? pi[a] : 1;
   const theta = pi.map((p) => Math.log(p / ref));
   // observed Fisher information over bounded players, anchor removed
   const free = players.map((_, i) => i).filter((i) => bounded[i] && i !== a);

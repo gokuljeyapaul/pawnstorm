@@ -850,3 +850,5 @@ Running 2 tests using 1 worker
     [chromium] › tests/e2e/arena-ui.spec.ts:34:1 › A22 arena: a small tournament from the browser with live standings, then the leaderboard with filters and matching exports 
   1 did not run
 exit_code=1
+
+# note (added with GREEN): the resume tests in tests/unit/tournament.test.ts ("a stopped tournament can be resumed") and tests/unit/puzzles.test.ts ("a stopped run resumes") were written after this RED run, together with the resume option the S4 bench needed; they have no separate RED run.

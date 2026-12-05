@@ -17,6 +17,8 @@ import { Board } from '../game/rules';
 import { COACH_SAMPLING, modelCoach, moveCoach, rulesCoach, type Coach } from '../coach/coach';
 import { ladderMove } from '../players/ladder';
 import { makeRng, pick } from '../util/rng';
+import { runTournament, type TournamentSettings } from '../bench/tournament';
+import { parsePuzzles, runPuzzles } from '../bench/puzzles';
 
 interface Profile { id: string; name: string; contextLength: number; protocol?: 'chat' | 'chess-tokens'; sampling: { temperature: number; top_p: number; seed: number; max_tokens: number }; chatTemplateKwargs?: Record<string, unknown>; }
 interface ManifestModel { id: string; name: string; file: string; sha256: string; quant: string; }
@@ -194,6 +196,33 @@ async function learnerGames(cfg: LearnerConfig) {
   return out;
 }
 
+
+// ---- S4 bench: tournaments (A19, A20) and puzzles (A21) with the same code as the arena screen
+async function tournament(c: TournamentSettings & { threads?: number; temperature?: number; date?: string; resume?: { id: string; created: string; games: GameRecord[] }; maxGames?: number }) {
+  const cfg: ArenaConfig = { white: '', black: '', games: 0, maxPlies: c.maxPlies, mode: c.mode, policy: c.policy, seed: c.seed, openings: c.openings, threads: c.threads, temperature: c.temperature };
+  const { players, gamesPerPair, openings, openingStart, seed, maxPlies, mode, policy, date } = c;
+  const settings: TournamentSettings = { players, gamesPerPair, openings, openingStart, seed, maxPlies, mode, policy };
+  return runTournament(settings, {
+    makePlayer: (spec, seed) => seat(spec, cfg, seed), resume: c.resume, maxGames: c.maxGames,
+    run: { app_version: __APP_VERSION__, device: device(), ...(date ? { date } : {}) },
+    onGame: (r) => { const g = r.games[r.games.length - 1]; console.log(`[arena] tournament game ${r.games.length}: ${g.white} vs ${g.black} ${g.result} (${g.termination}, ${g.moves.length} plies)`); },
+  });
+}
+async function puzzles(c: { player: string; set: 'ci' | 'all'; jsonl: string; threads?: number; seed?: number; mode?: MoveMode; from?: number; limit?: number; resume?: Parameters<typeof runPuzzles>[4] extends infer O ? O extends { resume?: infer R } ? R : never : never; max?: number }) {
+  const all = parsePuzzles(c.jsonl).filter((p) => c.set === 'all' || p.ci);
+  const list = all.slice(c.from ?? 0, c.limit ? (c.from ?? 0) + c.limit : undefined);
+  const cfg: ArenaConfig = { white: '', black: '', games: 0, maxPlies: 200, mode: c.mode ?? 'listed', policy: 'benchmark', seed: c.seed ?? 1, openings: [], threads: c.threads };
+  let n = 0;
+  return runPuzzles(c.set, list, c.player, (seed) => seat(c.player, { ...cfg, mode: c.mode ?? defaultMode(c.player) }, seed), {
+    seed: c.seed ?? 1, mode: c.mode ?? defaultMode(c.player), resume: c.resume, max: c.max,
+    onPuzzle: (r) => { n++; if (n % 10 === 0) console.log(`[arena] puzzles ${c.player}: ${r.attempts.length}/${list.length}, first ${r.report.total.first}, full ${r.report.total.full}`); },
+  });
+}
+function defaultMode(spec: string): MoveMode {
+  const id = spec.replace(/^preset:/, '');
+  return profiles.find((p) => p.id === id)?.protocol === 'chess-tokens' ? 'constrained' : 'listed';
+}
+
 declare global { interface Window { __pawnstorm: unknown } }
-window.__pawnstorm = { ready: true, load, loadFile, complete, tokenizeRaw, timed, playGames, countTokens, templatedTokens, chat, unload, device, coachFixtureHints, learnerGames };
+window.__pawnstorm = { ready: true, load, loadFile, complete, tokenizeRaw, timed, playGames, countTokens, templatedTokens, chat, unload, device, coachFixtureHints, learnerGames, tournament, puzzles };
 void clearOpfs().then(() => { document.body.dataset.ready = '1'; });

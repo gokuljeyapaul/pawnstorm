@@ -6,6 +6,7 @@ import { makeLadderPlayer } from '../players/ladder-player';
 import { limits } from '../players/preset';
 import type { LadderLevel } from '../players/ladder';
 import type { Player } from '../players/types';
+import type { IllegalPolicy, MoveMode } from '../game/types';
 import { loadPreset, ModelLoadError, type LoadProgress } from './models';
 import { getUserModel, loadUserModel, USER_PREFIX } from './user-models';
 import copy from '../copy.json';
@@ -20,7 +21,9 @@ export function seatLabel(spec: string, you: string): string {
   return getPreset(spec.replace(/^preset:/, ''))?.file.id ?? spec.replace(/^preset:/, '');
 }
 
-export async function loadSeat(spec: string, onProgress: (p: LoadProgress) => void): Promise<LoadedSeat> {
+/** games use the casual illegal-move policy and each model's own move mode; benchmarks pass their own */
+export async function loadSeat(spec: string, onProgress: (p: LoadProgress) => void, o: { policy?: IllegalPolicy; mode?: MoveMode } = {}): Promise<LoadedSeat> {
+  const policy = o.policy ?? 'casual';
   const common = { appVersion: __APP_VERSION__, device: deviceString() };
   if (/^ladder:L[0-3]$/.test(spec)) {
     const level = spec.slice(7) as LadderLevel;
@@ -39,14 +42,14 @@ export async function loadSeat(spec: string, onProgress: (p: LoadProgress) => vo
     return {
       label: profile.name, threads: info.runtime === 'endpoint' ? null : info.threads,
       make: (seed) => makeModelPlayer({
-        model, runtime, sampling: profile.sampling, contextLength: profile.contextLength, mode: profile.defaultMoveMode,
-        policy: 'casual', maxRetries: limits.maxRetries, answerTimeoutMs: limits.answerTimeoutMs, seed, ...common,
+        model, runtime, sampling: profile.sampling, contextLength: profile.contextLength, mode: o.mode ?? profile.defaultMoveMode,
+        policy, maxRetries: limits.maxRetries, answerTimeoutMs: limits.answerTimeoutMs, seed, ...common,
       }),
     };
   }
   const id = spec.replace(/^preset:/, '');
   const { preset, runtime } = await loadPreset(id, onProgress);
-  return { label: preset.file.id, threads: runtime.info().threads, make: (seed) => makePresetPlayer(preset, runtime, { policy: 'casual', seed, ...common }) };
+  return { label: preset.file.id, threads: runtime.info().threads, make: (seed) => makePresetPlayer(preset, runtime, { policy, mode: o.mode, seed, ...common }) };
 }
 
 
