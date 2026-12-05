@@ -1,0 +1,65 @@
+{
+ "engine": {
+  "name": "Stockfish",
+  "version": "16",
+  "depth": 12,
+  "license": "GPL-3.0 (host only, never bundled)",
+  "binary": "Ubuntu package stockfish (apt), building host"
+ },
+ "blunder_cp": 300,
+ "cap_cp": 1000,
+ "source": "artifacts/bench/S4/tournament.json",
+ "tournament_fingerprint": "68f113b42e04d445ee0bae7ed359e7f4bc6956ca48a38c02e770bc10108c9976",
+ "method": "each position analysed once at fixed depth; loss = eval before (best play) - eval after, mover's side, evaluations clamped to +/-1000 cp (mate = 1000), loss >= 0; opening-suite moves not counted",
+ "seconds": 70,
+ "players": [
+  {
+   "player": "ladder:L0",
+   "games": 40,
+   "moves": 1134,
+   "acpl": 178.8342151675485,
+   "blunders": 245,
+   "blunder_rate": 0.21604938271604937
+  },
+  {
+   "player": "ladder:L1",
+   "games": 40,
+   "moves": 1303,
+   "acpl": 53.37145049884881,
+   "blunders": 79,
+   "blunder_rate": 0.060629316960859554
+  },
+  {
+   "player": "ladder:L2",
+   "games": 40,
+   "moves": 620,
+   "acpl": 66.33870967741936,
+   "blunders": 32,
+   "blunder_rate": 0.05161290322580645
+  },
+  {
+   "player": "preset:lfm2.5-230m-chess",
+   "games": 40,
+   "moves": 769,
+   "acpl": 73.86475942782835,
+   "blunders": 55,
+   "blunder_rate": 0.07152145643693109
+  },
+  {
+   "player": "preset:qwen2.5-0.5b",
+   "games": 40,
+   "moves": 720,
+   "acpl": 281.34166666666664,
+   "blunders": 234,
+   "blunder_rate": 0.325
+  },
+  {
+   "player": "preset:smollm2-360m",
+   "games": 40,
+   "moves": 56,
+   "acpl": 147.01785714285714,
+   "blunders": 7,
+   "blunder_rate": 0.125
+  }
+ ]
+}
