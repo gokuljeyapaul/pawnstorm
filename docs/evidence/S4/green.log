@@ -1,0 +1,60 @@
+# GREEN: bash scripts/test.sh (JUnit -> docs/evidence/S4/junit) — 2026-12-05T08:07:08Z — fcf34b6 (+ working tree), source digest c591d4faf01769e01ae88b1a57764d5f295a97813a57d39adfbfdce44e236cf4
+plan_lint self-test: 12 checks passed
+plan_lint OK: 12 use cases, 33 acceptance IDs, 8 slices, 7 owner-visual items
+verify_evidence self-test: 10 seeded violations caught
+
+ RUN  v5.1.2 /home/user/pawnstorm
+
+ ✓ |fast| tests/unit/tournament.test.ts (26 tests) 8213ms
+   ✓ A19 a tournament runs end to end (ladder bots, seeded) (2)
+     ✓ plays every scheduled game, reports standings, ratings and per-player stats, and is complete 2176ms
+     ✓ stopping early keeps the finished games and marks the result incomplete 477ms
+   ✓ A19 a stopped tournament can be resumed (2)
+     ✓ playing in chunks of 2 gives the same games, standings and fingerprint as one run 3732ms
+     ✓ refuses games that are out of schedule order 1804ms
+ ✓ |fast| tests/unit/puzzles.test.ts (11 tests) 8318ms
+   ✓ A21 puzzle fixtures: a fixed, sourced Lichess subset (3)
+     ✓ every puzzle line is legal from its FEN and each puzzle has a rating and themes 2902ms
+   ✓ A21 scoring matches the gold answers (2)
+     ✓ all 238 gold cases (solution, wrong first, wrong second, first only, no answer, illegal, alternative mate) 1606ms
+     ✓ the solution scores full on every puzzle 2803ms
+   ✓ A21 accuracy per theme (3)
+     ✓ a run over the CI subset with a perfect scripted solver scores 100% in every theme, with a fingerprint 308ms
+     ✓ a stopped run resumes where it stopped and gives the same result and fingerprint 631ms
+ ✓ |fast| tests/unit/endpoint.test.ts (41 tests) 84ms
+ ✓ |fast| tests/unit/coach-selection.test.ts (10 tests) 1380ms
+   ✓ A16 verifier on recorded real coach replies (2)
+     ✓ re-verifying every recorded reply reproduces the bench verdict 1372ms
+ ✓ |fast| tests/unit/selection.test.ts (9 tests) 8ms
+ ✓ |fast| tests/unit/gguf.test.ts (9 tests) 121ms
+ ✓ |fast| tests/unit/chess-tokens.test.ts (5 tests) 96ms
+ ✓ |fast| tests/unit/host.test.ts (8 tests) 4470ms
+   ✓ A01 arena CLI (3)
+     ✓ `npm run arena -- --help` prints usage offline (no proxy, no network) 332ms
+     ✓ rejects an unknown seat with a clear message and exit code 2 312ms
+     ✓ plays ladder-only games without a browser and prints PGN, result and illegal-move count 1184ms
+   ✓ A01 the app builds (2)
+     ✓ vite build produces index.html and assets 610ms
+     ✓ Pages build (base /pawnstorm/) serves under the subpath with no test hooks and passes the live smoke checks 1795ms
+ ✓ |fast| tests/unit/reproduce.test.ts (6 tests) 4185ms
+   ✓ A20 re-running a seeded 4-game benchmark reproduces it (ladder bots) (1)
+     ✓ identical PGNs, results and fingerprint; a different seed gives a different fingerprint 4167ms
+ ✓ |fast| tests/unit/turn.test.ts (7 tests) 119ms
+ ✓ |fast| tests/unit/profile.test.ts (19 tests) 9ms
+ ✓ |fast| tests/unit/model-player.test.ts (6 tests) 51ms
+ ✓ |fast| tests/unit/session.test.ts (8 tests) 5924ms
+   ✓ app session (8)
+     ✓ watch: pause holds the game, step plays exactly one move, play resumes 5849ms
+ ✓ |fast| tests/unit/prompt.test.ts (77 tests) 51ms
+ ✓ |fast| tests/unit/export.test.ts (5 tests) 6036ms
+   ✓ A22 exports match the stored result (4)
+     ✓ PGN: one game per stored game, same players, results and moves, with the D10 run headers 2060ms
+     ✓ JSON: parses back to exactly the stored result 1273ms
+     ✓ text: standings with points, every rating hidden below the minimum game count, illegal rates, fingerprint, never FIDE 1396ms
+   ✓ A22 result store (1)
+     ✓ saves, lists newest first, reads back and deletes results 1304ms
+ ✓ |fast| tests/unit/coach.test.ts (362 tests) 22791ms
+   ✓ A16 verifier: every seeded false claim is caught and the hint falls back (12)
+     ✓ catches every wrong_square hint and shows the deterministic hint instead 1958ms
+     ✓ catches every wrong_piece hint and shows the deterministic hint instead 1882ms
+     ✓ catches every imaginary_check 
