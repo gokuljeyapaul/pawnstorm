@@ -1,0 +1,224 @@
+{
+ "slice": "S7",
+ "runner": "claude-cloud",
+ "models": {
+  "opponent": {
+   "repo": "mradermacher/LFM2.5-230M-Chess-GGUF",
+   "revision": "04c020ebef1109bb7d65aed77bf1d7b6e626cc4b",
+   "file": "LFM2.5-230M-Chess.Q5_K_M.gguf",
+   "sha256": "d9951f640ea38f1c52a2969f6cdfe1d8dc436065fb7cb4279e9e45a84100c57b",
+   "license": "LFM Open License v1.0 (lfm1.0)"
+  },
+  "own_model_file_in_A25": {
+   "repo": "bartowski/SmolLM2-360M-Instruct-GGUF",
+   "revision": "7be6f65f1db715fe5dc5a4634c0d459b4eed42ec",
+   "file": "SmolLM2-360M-Instruct-Q4_0.gguf",
+   "sha256": "c3608933eb6e5763b87f769bda40c204dc158333668c7af214644fe39da58627",
+   "license": "Apache-2.0"
+  }
+ },
+ "acceptance": {
+  "A27": {
+   "junit": [
+    "docs/evidence/S7/junit/conformance.xml::test_audit",
+    "docs/evidence/S7/junit/conformance.xml::test_inventory",
+    "docs/evidence/S7/junit/conformance.xml::test_reference_engine",
+    "docs/evidence/S7/junit/conformance.xml::test_seeded",
+    "docs/evidence/S7/junit/conformance.xml::test_the_untouched",
+    "docs/evidence/S7/junit/chromium.xml::A27"
+   ],
+   "notes": "scripts/license_audit.py inventories every npm package from package-lock.json (2 bundled, the rest development-only), the llama.cpp code inside the wllama WebAssembly file, the 6 models, artwork/fonts (none shipped: Unicode pieces and system fonts), the opening suite and the Lichess CC0 puzzle data, and lists Stockfish and python-chess as bench-only. It writes docs/LICENSES.md and fails on 8 seeded violations: a copyleft package in the bundle, a package with no license, Stockfish in dist/, Stockfish as a dependency, a model without a license check, share-alike artwork, an unattributed build file and a puzzle source with a non-free license. In the app, each bundled model shows its license (and 'Built with Llama' for Llama) under How this works, and adding a model says its license is yours to check."
+  },
+  "A28": {
+   "junit": [
+    "docs/evidence/S7/junit/conformance.xml::test_demo"
+   ],
+   "notes": "docs/demo/pawnstorm-demo.mp4, recorded by tools/record_demo.ts from the production build in real Chromium with the real pinned models (default LFM2.5-230M-Chess; SmolLM2-360M as the plugged-in file): watch, play, guided, plug in a model, tournament and leaderboard in one continuous take, nothing sped up. The test reads the MP4 container itself: 1280x720 H.264, 1.1 MB (limit 15 MB), and the manifest's sha256, size, length and chapters match."
+  },
+  "A31": {
+   "junit": [
+    "docs/evidence/S7/junit/chromium.xml::A31",
+    "docs/evidence/S7/junit/host.xml::tokens and c"
+   ],
+   "notes": "Re-run on the final UI (with the S7 license lines): every screen x state x phone/desktop x light/dark, zero violations (docs/evidence/S7/ui-audit/)."
+  },
+  "A32": {
+   "junit": [
+    "docs/evidence/S7/junit/copy.xml::test_",
+    "docs/evidence/S7/junit/host.xml::A26 producti"
+   ],
+   "notes": "Re-run: the copy audit, including the new license strings."
+  },
+  "A24": {
+   "junit": [
+    "docs/evidence/S7/junit/chromium.xml::A24"
+   ],
+   "notes": "Regression re-run in S7."
+  },
+  "A25": {
+   "junit": [
+    "docs/evidence/S7/junit/chromium.xml::A25"
+   ],
+   "notes": "Regression re-run in S7."
+  },
+  "A26": {
+   "junit": [
+    "docs/evidence/S7/junit/host.xml::A26"
+   ],
+   "notes": "Regression re-run in S7."
+  },
+  "A29": {
+   "junit": [
+    "docs/evidence/S7/junit/chromium.xml::A29",
+    "docs/evidence/S7/junit/host.xml::A29"
+   ],
+   "notes": "Regression re-run in S7."
+  },
+  "A08": {
+   "junit": [
+    "docs/evidence/S7/junit/chromium.xml::A08"
+   ],
+   "notes": "Regression re-run in S7."
+  },
+  "A09": {
+   "junit": [
+    "docs/evidence/S7/junit/chromium.xml::A09"
+   ],
+   "notes": "Regression re-run in S7."
+  },
+  "A10": {
+   "junit": [
+    "docs/evidence/S7/junit/chromium.xml::A10"
+   ],
+   "notes": "Regression re-run in S7."
+  },
+  "A30": {
+   "junit": [
+    "docs/evidence/S7/junit/chromium.xml::A30"
+   ],
+   "notes": "Regression re-run in S7."
+  },
+  "A12": {
+   "junit": [
+    "docs/evidence/S7/junit/chromium.xml::A12",
+    "docs/evidence/S7/junit/host.xml::A12"
+   ],
+   "notes": "Regression re-run in S7."
+  },
+  "A13": {
+   "junit": [
+    "docs/evidence/S7/junit/host.xml::A13"
+   ],
+   "notes": "Regression re-run in S7."
+  },
+  "A14": {
+   "junit": [
+    "docs/evidence/S7/junit/chromium.xml::A14"
+   ],
+   "notes": "Regression re-run in S7."
+  },
+  "A15": {
+   "junit": [
+    "docs/evidence/S7/junit/host.xml::A15"
+   ],
+   "notes": "Regression re-run in S7."
+  },
+  "A16": {
+   "junit": [
+    "docs/evidence/S7/junit/host.xml::A16"
+   ],
+   "notes": "Regression re-run in S7."
+  },
+  "A17": {
+   "junit": [
+    "docs/evidence/S7/junit/chromium.xml::A17"
+   ],
+   "notes": "Regression re-run in S7."
+  },
+  "A18": {
+   "junit": [
+    "docs/evidence/S7/junit/host.xml::A18"
+   ],
+   "notes": "Regression re-run in S7."
+  },
+  "A19": {
+   "junit": [
+    "docs/evidence/S7/junit/host.xml::A19"
+   ],
+   "notes": "Regression re-run in S7."
+  },
+  "A20": {
+   "junit": [
+    "docs/evidence/S7/junit/host.xml::A20",
+    "docs/evidence/S7/junit/host-slow.xml::A20"
+   ],
+   "notes": "Regression re-run in S7."
+  },
+  "A21": {
+   "junit": [
+    "docs/evidence/S7/junit/host.xml::A21",
+    "docs/evidence/S7/junit/host-slow.xml::A21"
+   ],
+   "notes": "Regression re-run in S7."
+  },
+  "A22": {
+   "junit": [
+    "docs/evidence/S7/junit/chromium.xml::A22",
+    "docs/evidence/S7/junit/host.xml::A22"
+   ],
+   "notes": "Regression re-run in S7."
+  },
+  "A23": {
+   "junit": [
+    "docs/evidence/S7/junit/host.xml::A23"
+   ],
+   "notes": "Regression re-run in S7."
+  },
+  "A33": {
+   "junit": [
+    "docs/evidence/S7/junit/chromium.xml::A33"
+   ],
+   "notes": "Regression re-run in S7."
+  }
+ },
+ "commands": {
+  "red": {
+   "command": ".cache/py/bin/python -m pytest tests/conformance; npx playwright test tests/e2e/licenses.spec.ts --timeout 60000",
+   "exit_code": 1,
+   "evidence": "docs/evidence/S7/red.log"
+  },
+  "green": {
+   "command": "bash scripts/test.sh",
+   "exit_code": 0,
+   "evidence": "docs/evidence/S7/green.log"
+  },
+  "e2e": {
+   "command": "npm run arena -- --white preset:lfm2.5-230m-chess --black ladder:L1 --games 2 --quiet; bash scripts/demo.sh",
+   "exit_code": 0,
+   "evidence": "docs/evidence/S7/e2e.log"
+  },
+  "negative": {
+   "command": "(S5/S6 negatives) + .cache/py/bin/python -m pytest -v tests/conformance/test_licenses.py -k seeded",
+   "exit_code": 0,
+   "evidence": "docs/evidence/S7/negative.log"
+  },
+  "demo_video": {
+   "command": "npm run build && npx tsx tools/record_demo.ts",
+   "exit_code": 0,
+   "evidence": "docs/demo/manifest.json"
+  },
+  "license_audit": {
+   "command": "python3 scripts/license_audit.py",
+   "exit_code": 0,
+   "evidence": "docs/LICENSES.md"
+  }
+ },
+ "limitations": [
+  "The demo video's model downloads were answered from the sha256-verified local cache (the same bytes as Hugging Face, checked again by the app); the live site downloads from Hugging Face (checked by the Pages smoke, A33).",
+  "The demo was recorded on a 4-core cloud CPU in headless Chromium; phone speed is not shown (A11 is the owner's device run).",
+  "The tournament in the demo is small (2 games per pairing, 60-ply limit), so its ratings show 'needs more games'; the full numbers are in docs/evidence/S4/arena_bench.md.",
+  "License facts for npm packages come from package-lock.json license fields; the 3 non-OSI model licenses (Gemma, Llama 3.2, LFM Open License) are listed for the owner, and pawnstorm's own license awaits the owner (#11).",
+  "The PERSONALITY.md \u00a76 error-body wording ('Two illegal moves') vs the three answers a model actually gets stays open for the owner (raised in S6).",
+  "The first CI run of this PR failed one ui-validate cell (models error state, phone, 1801 px against the 1800 px budget): CI's fonts render about 24 px taller than the building host's. Fixed by shorter add-form copy and hiding the empty 'Your models' heading; that state now measures 1713 px on the building host. The demo and the full evidence were re-run on the fixed tree."
+ ]
+}

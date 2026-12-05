@@ -11,6 +11,7 @@ python3 scripts/plan_lint.py --self-test
 python3 scripts/plan_lint.py
 python3 scripts/verify_evidence.py --self-test
 .cache/py/bin/python -m pytest -q tests/copy --junitxml="$J/copy.xml"
+.cache/py/bin/python -m pytest -q tests/conformance --junitxml="$J/conformance.xml"   # A27 licenses, A28 demo video, KNOWN_LIMITS
 npm run -s typecheck
 npm run -s lint
 npx vitest run --project fast --reporter=default --reporter=junit --outputFile.junit="$J/host.xml"

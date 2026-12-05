@@ -1,0 +1,95 @@
+# S7 RED — 2026-12-05T14:50:41Z, tree b75d5d7 (main after S6) + the new S7 tests only
+$ .cache/py/bin/python -m pytest tests/conformance -q -rf
+>       assert code == 1 and "dist/assets/mystery-1234.woff2" in out and "not in the inventory" in out, out
+E       AssertionError: /home/user/pawnstorm/.cache/py/bin/python: can't open file '/home/user/pawnstorm/scripts/license_audit.py': [Errno 2] No such file or directory
+E         
+E       assert (2 == 1)
+
+tests/conformance/test_licenses.py:125: AssertionError
+_________ test_seeded_puzzle_source_with_an_unknown_license_is_caught __________
+
+tree = PosixPath('/tmp/pytest-of-root/pytest-0/test_seeded_puzzle_source_with0')
+
+    def test_seeded_puzzle_source_with_an_unknown_license_is_caught(tree: Path):
+        edit_json(tree / "fixtures/puzzles/source.json", lambda d: d.update(license="proprietary"))
+        code, out = run(tree)
+>       assert code == 1 and "puzzle" in out.lower() and "proprietary" in out, out
+E       AssertionError: /home/user/pawnstorm/.cache/py/bin/python: can't open file '/home/user/pawnstorm/scripts/license_audit.py': [Errno 2] No such file or directory
+E         
+E       assert (2 == 1)
+
+tests/conformance/test_licenses.py:131: AssertionError
+=========================== short test summary info ============================
+FAILED tests/conformance/test_demo_video.py::test_demo_video_is_720p_and_at_most_15_mb
+FAILED tests/conformance/test_demo_video.py::test_manifest_matches_the_video_file
+FAILED tests/conformance/test_demo_video.py::test_demo_covers_every_part_in_order
+FAILED tests/conformance/test_demo_video.py::test_demo_records_the_real_app_and_models
+FAILED tests/conformance/test_known_limits.py::test_states_each_required_limit
+FAILED tests/conformance/test_known_limits.py::test_links_its_evidence - Asse...
+FAILED tests/conformance/test_known_limits.py::test_default_opponent_is_named_with_its_measured_numbers
+FAILED tests/conformance/test_licenses.py::test_audit_passes_on_this_repository
+FAILED tests/conformance/test_licenses.py::test_inventory_lists_every_kind_of_thing_the_plan_names
+FAILED tests/conformance/test_licenses.py::test_reference_engine_is_listed_as_bench_only
+FAILED tests/conformance/test_licenses.py::test_inventory_file_is_current - A...
+FAILED tests/conformance/test_licenses.py::test_seeded_copyleft_dependency_in_the_bundle_is_caught
+FAILED tests/conformance/test_licenses.py::test_seeded_dependency_without_a_license_is_caught
+FAILED tests/conformance/test_licenses.py::test_seeded_reference_engine_in_the_build_is_caught
+FAILED tests/conformance/test_licenses.py::test_seeded_reference_engine_as_a_dependency_is_caught
+FAILED tests/conformance/test_licenses.py::test_seeded_model_without_a_checked_license_is_caught
+FAILED tests/conformance/test_licenses.py::test_seeded_share_alike_artwork_is_caught
+FAILED tests/conformance/test_licenses.py::test_seeded_unattributed_build_file_is_caught
+FAILED tests/conformance/test_licenses.py::test_seeded_puzzle_source_with_an_unknown_license_is_caught
+19 failed in 0.47s
+exit=1
+
+$ npx playwright test tests/e2e/licenses.spec.ts --timeout 60000   (dist built from main b75d5d7; short timeout: the missing disclosure would otherwise wait for the 40-minute test limit)
+[1/2] [chromium] › tests/e2e/licenses.spec.ts:15:1 › A27 each bundled model shows its license, and Llama shows "Built with Llama"
+  1) [chromium] › tests/e2e/licenses.spec.ts:15:1 › A27 each bundled model shows its license, and Llama shows "Built with Llama" 
+    Test timeout of 60000ms exceeded.
+    Error: locator.evaluate: Target page, context or browser has been closed
+    Call log:
+      - waiting for getByTestId('model-files')
+       at ui.ts:78
+      76 | export async function openDetails(page: Page, testid: string) {
+      77 |   const d = page.getByTestId(testid);
+    > 78 |   if (!(await d.evaluate((el) => (el as HTMLDetailsElement).open))) await d.locator('summary').first().click();
+         |                 ^
+      79 | }
+      80 |
+        at openDetails (/home/user/pawnstorm/tests/e2e/ui.ts:78:17)
+        at /home/user/pawnstorm/tests/e2e/licenses.spec.ts:18:9
+    Error Context: test-results/licenses-A27-each-bundled--26842-ama-shows-Built-with-Llama--chromium/error-context.md
+    Error Context: test-results/licenses-A27-each-bundled--26842-ama-shows-Built-with-Llama--chromium/error-context.md
+[2/2] [chromium] › tests/e2e/licenses.spec.ts:25:1 › A27 adding your own model says its license is yours to check
+  2) [chromium] › tests/e2e/licenses.spec.ts:25:1 › A27 adding your own model says its license is yours to check 
+    Error: expect(locator).toBeVisible() failed
+    Locator: getByTestId('own-license')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+    Call log:
+      - Expect "toBeVisible" getByTestId('own-license') with timeout 5000ms
+      - waiting for getByTestId('own-license')
+      27 |   await page.goto(`${server.url}#/models`);
+      28 |   await openAddModel(page);
+    > 29 |   await expect(page.getByTestId('own-license')).toBeVisible();
+         |                                                 ^
+      30 |   await expect(page.getByTestId('own-license')).toContainText(/license/i);
+      31 |   await page.close();
+      32 | });
+        at /home/user/pawnstorm/tests/e2e/licenses.spec.ts:29:49
+    Error Context: test-results/licenses-A27-adding-your-o-12ca5-s-license-is-yours-to-check-chromium/error-context.md
+    Error Context: test-results/licenses-A27-adding-your-o-12ca5-s-license-is-yours-to-check-chromium/error-context.md
+  2 failed
+    [chromium] › tests/e2e/licenses.spec.ts:15:1 › A27 each bundled model shows its license, and Llama shows "Built with Llama" 
+    [chromium] › tests/e2e/licenses.spec.ts:25:1 › A27 adding your own model says its license is yours to check 
+exit=1
+
+## Reading this RED honestly
+- Behavioural RED (missing behaviour, assertion failures):
+  - the inventory has no sections, packages, models or engine entry;
+  - no reference-engine entry exists in config/licenses.json;
+  - the demo video and its manifest are missing;
+  - KNOWN_LIMITS.md is missing;
+  - the models screen shows no license per model, no "Built with Llama" and no own-model license line.
+- The seeded-violation tests (test_seeded_*, test_audit_passes_*, test_inventory_file_is_current) fail here with exit 2 because scripts/license_audit.py did not exist yet. That is a missing file, not behaviour, so it is not counted as RED. Each asserts its own violation message. test_the_untouched_copy_passes_so_each_seed_is_what_fails was added after this run and shows that the unseeded copy passes, so each failure comes from its seed.

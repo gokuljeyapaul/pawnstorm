@@ -16,7 +16,7 @@ export interface PresetProfile {
   id: string; name: string; contextLength: number; protocol?: 'chat' | 'chess-tokens';
   sampling: Sampling; chatTemplateKwargs?: Record<string, unknown>; moveModes?: MoveMode[];
 }
-export interface PresetFile { id: string; name: string; repo: string; revision: string; file: string; sha256: string; size: number; quant: string; params_b?: number; }
+export interface PresetFile { id: string; name: string; repo: string; revision: string; file: string; sha256: string; size: number; quant: string; params_b?: number; license?: string; }
 export interface Preset { profile: PresetProfile; file: PresetFile; }
 
 // config/models.json is validated when the app starts (A15): a bad profile stops the app with the

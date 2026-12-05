@@ -2,8 +2,9 @@
 // `?ui-state=` hook), at 390×844 and 1280×800 in light and dark, passes the in-repo ui-validate
 // (tests/ui/validator.ts, profile "full") with zero violations; every tab stop shows a focus ring;
 // and the validator's calibration self-test catches each seeded mistake and passes a clean page.
-// One JUnit case per cell; each cell's report goes to docs/evidence/S6/ui-audit/<cell>.json, and a
-// representative state per screen is photographed for the owner's after gallery (O07).
+// One JUnit case per cell; each cell's report goes to $PAWNSTORM_UI_EVIDENCE/ui-audit/<cell>.json
+// (the slice's evidence folder in an evidence run, test-results/ otherwise). With PAWNSTORM_UI_GALLERY set,
+// a representative state per screen is photographed there (the S6 owner gallery, O07).
 import { test, expect, type Browser } from '@playwright/test';
 import { chromium } from 'playwright';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -14,10 +15,11 @@ import { CLEAN, SEEDED } from '../ui/selftest';
 import { startServer, routeModels } from './ui';
 import type { Served } from '../../tools/harness';
 
-const OUT = 'docs/evidence/S6/ui-audit';
-const GALLERY = 'docs/evidence/S6/owner/after';
+const EVIDENCE = process.env.PAWNSTORM_UI_EVIDENCE ?? 'test-results/ui';
+const OUT = path.join(EVIDENCE, 'ui-audit');
+const GALLERY = process.env.PAWNSTORM_UI_GALLERY;
 mkdirSync(OUT, { recursive: true });
-mkdirSync(GALLERY, { recursive: true });
+if (GALLERY) mkdirSync(GALLERY, { recursive: true });
 
 const VIEWPORTS = { phone: { width: 390, height: 844 }, desktop: { width: 1280, height: 800 } } as const;
 const SCHEMES = ['light', 'dark'] as const;
@@ -54,7 +56,7 @@ for (const screen of personality.screens) {
           const { ctx, page, errors } = await openState(vp, scheme, screen.path, state);
           const violations = await page.evaluate(audit, cfg(scheme, vp, screen.primary));
           writeFileSync(path.join(OUT, `${cell}.json`), JSON.stringify({ cell, screen: screen.id, path: screen.path, state, viewport: VIEWPORTS[vp], scheme, profile: 'full', violations }, null, 2) + '\n');
-          if (SHOWCASE[screen.id] === state) await page.screenshot({ path: path.join(GALLERY, `${screen.id}-${vp}-${scheme}.png`), fullPage: true });
+          if (GALLERY && SHOWCASE[screen.id] === state) await page.screenshot({ path: path.join(GALLERY, `${screen.id}-${vp}-${scheme}.png`), fullPage: true });
           await ctx.close();
           expect(violations, `${cell}: ${violations.length} violation(s)`).toEqual([]);
           expect(errors).toEqual([]);
@@ -92,7 +94,7 @@ test('A31 calibration self-test: a clean page passes and every seeded mistake is
     if (!hit.length) missed.push(check);
   }
   await ctx.close();
-  writeFileSync('docs/evidence/S6/ui-selftest.log', log.join('\n') + '\n');
+  writeFileSync(path.join(EVIDENCE, 'ui-selftest.log'), log.join('\n') + '\n');
   expect(clean).toEqual([]);
   expect(missed, 'seeded checks the validator failed to catch').toEqual([]);
 });

@@ -3,8 +3,8 @@
 ## Current status
 
 - **Phase:** `BUILDING`. Builder: Claude in a Claude Code cloud session (`docs/runners/claude-cloud.md`); Hermes remains an alternative runner.
-- **Current slice:** S6: the pawnstorm personality, validated.
-- **Next required action:** merge S6 when `ci / verify` is green, verify `main` (ci, plus the Pages deploy and live smoke), then start S7 (#9).
+- **Current slice:** S7: conformance, licenses and the demo (the last slice).
+- **Next required action:** merge S7 when `ci / verify` is green, verify `main` (ci, plus the Pages deploy and live smoke), then record S7's merge SHA in a small closeout PR. The phase becomes `COMPLETE` only once the owner confirms every O row (O01–O07).
 
 ## Slice overview
 
@@ -17,12 +17,33 @@
 | S3 | Guided games: ask for a hint at level 1, 2 or 3 and get flagged when you blunder. Every coach hint is checked against the board before it is shown, otherwise the board-rules hint appears. The default coach was chosen by measurement: no SLM beat the board rules, so `rules` ships and SLM coaches are experimental | MERGED | [#17](https://github.com/gokuljeyapaul/pawnstorm/pull/17), `396ff9b` | `docs/evidence/S3/` |
 | S4 | The Arena: run a round-robin tournament of models and bots from the browser with live standings, ladder-anchored ratings, illegal-move rates and speed; run a model on 320 Lichess puzzles with accuracy per theme; every result is fingerprinted, reproducible and kept on a leaderboard with filters and PGN, JSON and text export | MERGED | [#18](https://github.com/gokuljeyapaul/pawnstorm/pull/18), `5dc0871` | `docs/evidence/S4/` |
 | S5 | Works offline after one visit, keeps everything on your device, and lets you delete any one game, result or model, or clear all data; the production build runs every mode from a plain static server, with a strict CSP and a committed privacy/build audit and `docs/HOSTING.md` | MERGED | [#19](https://github.com/gokuljeyapaul/pawnstorm/pull/19), `83d4baf` | `docs/evidence/S5/` |
-| S6 | Every screen has the pawnstorm look and voice: violet kit colours, type and spacing only from `personality.json`, one obvious main action, cheeky but honest copy from one file, internals behind "How this works"; an in-browser design checker passes every screen in every state, phone and desktop, light and dark | READY_FOR_MERGE | see PR (closes #8) | `docs/evidence/S6/` |
-| S7 | see plan | NOT_STARTED | - | - |
+| S6 | Every screen has the pawnstorm look and voice: violet kit colours, type and spacing only from `personality.json`, one obvious main action, cheeky but honest copy from one file, internals behind "How this works"; an in-browser design checker passes every screen in every state, phone and desktop, light and dark | MERGED | [#20](https://github.com/gokuljeyapaul/pawnstorm/pull/20), `b75d5d7` | `docs/evidence/S6/` |
+| S7 | The license inventory (every package, model, artwork and data source; the reference engine bench-only) is generated and audited with seeded violations; each bundled model shows its license in the app; `docs/KNOWN_LIMITS.md` states the limits with measured numbers; a 720p demo video of the finished app, recorded from the production build with real models, is in the repo | READY_FOR_MERGE | see PR (closes #9) | `docs/evidence/S7/` |
+
+## S7: conformance, licenses and the demo
+
+- **Branch:** `feature/pawnstorm/S7-conformance` (closes #9).
+- **Acceptance:** statuses in `docs/evidence/S7/summary.json`.
+  - A27: `tests/conformance/test_licenses.py` runs the real `scripts/license_audit.py` on this repository and on copies of its inputs, with one violation seeded per test. `tests/e2e/licenses.spec.ts` checks the license lines in the app.
+  - A28: `tests/conformance/test_demo_video.py` reads the MP4 container itself (no ffprobe) and checks it against `docs/demo/manifest.json`.
+  - Every earlier acceptance ID re-runs, including the ui-validate audit on the final screens (`docs/evidence/S7/ui-audit/`).
+- **License inventory:** [`docs/LICENSES.md`](LICENSES.md), generated from `package-lock.json`, `scripts/model_manifest.json`, `config/licenses.json`, `fixtures/puzzles/source.json` and `dist/`.
+  - Bundled: `@wllama/wllama` (MIT, with llama.cpp inside, MIT) and `chess.js` (BSD-2-Clause). Every other package is development-only.
+  - Pieces are Unicode symbols drawn with the device's own fonts, and fonts are system stacks. No images or font files are shipped.
+  - The puzzles are Lichess CC0-1.0, and the opening suite is the project's own.
+  - Stockfish and python-chess (both GPL-3.0-or-later) are bench-only.
+  - The audit fails on: a copyleft or unlicensed package in the bundle; the reference engine in `dist/` or `package.json`; a model without a license check; share-alike artwork; a build file the inventory does not explain; a non-free puzzle source; or a stale `LICENSES.md`.
+- **In the app:** the Models screen's "How this works" lists each bundled model's license with the notice its terms ask for ("Built with Llama", the Gemma use policy, the LFM revenue limit). The add form says that models you add are yours to check.
+- **Known limits:** [`docs/KNOWN_LIMITS.md`](KNOWN_LIMITS.md) covers model strength, ratings, the coach, speed and devices, model servers, licenses and testing, with the measured numbers and links to the reports.
+- **Demo:** [`docs/demo/pawnstorm-demo.mp4`](demo/pawnstorm-demo.mp4) (1280×720 H.264, about 2 minutes, 1.0 MB), with its [manifest](demo/manifest.json).
+  - It shows watch, play, guided, plug in a model, tournament and leaderboard in one continuous take, with nothing sped up.
+  - It was recorded by `tools/record_demo.ts` from the production build in Chromium, with the real pinned models.
+- **Limitations:** see `milestone-status.json`.
+- **Owner-visual:** O06: `docs/demo/pawnstorm-demo.mp4` and `docs/HOSTING.md`.
 
 ## S6: the pawnstorm personality, validated
 
-- **Branch:** `feature/pawnstorm/S6-ui-personality` (closes #8).
+- **Branch:** `feature/pawnstorm/S6-ui-personality` (closes #8, merged in #20 as `b75d5d7`).
 - **Acceptance:** statuses in `docs/evidence/S6/summary.json`.
   - A31: `tests/e2e/ui-audit.spec.ts` in real Chromium. There is one case per screen × state × phone/desktop × light/dark (84 cells), plus a focus-ring test per screen and the validator's calibration self-test. Reports are in `ui-audit/*.json`, and the self-test log is `ui-selftest.log`. The colour-literal scan is `tests/unit/tokens.test.ts`.
   - A32: the pytest copy audit `tests/copy/test_copy_audit.py` (pytest is pinned in `requirements-dev.txt` and installed by `setup.sh`), plus the A26 check that the `?ui-state=` hook is absent from `dist/`.

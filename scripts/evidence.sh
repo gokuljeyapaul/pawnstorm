@@ -11,7 +11,7 @@ rm -f "$E"/junit/*.xml
 scrub() { sed -e "s#$HOME#~#g" -e "s#/tmp/[A-Za-z0-9._/-]*#<tmp>#g"; }
 stamp() { echo "# $1 — $(date -u +%FT%TZ) — $(git rev-parse --short HEAD) (+ working tree), source digest $(python3 scripts/verify_evidence.py --print-digest)"; }
 
-{ stamp "GREEN: bash scripts/test.sh (JUnit -> $E/junit)"; PAWNSTORM_JUNIT_DIR="$E/junit" bash scripts/test.sh 2>&1; echo "exit_code=$?"; } | scrub > "$E/green.log"
+{ stamp "GREEN: bash scripts/test.sh (JUnit -> $E/junit)"; PAWNSTORM_UI_EVIDENCE="$E" PAWNSTORM_JUNIT_DIR="$E/junit" bash scripts/test.sh 2>&1; echo "exit_code=$?"; } | scrub > "$E/green.log"
 grep -E "Tests |passed|failed|exit_code" "$E/green.log" | tail -8
 
 { stamp "E2E/DEMO: uncapped observable result + scripts/demo.sh"
@@ -27,7 +27,9 @@ grep -E "exit_code|^Result" "$E/e2e.log"
   echo; echo '$ npx playwright test tests/e2e/negative.spec.ts tests/e2e/models.spec.ts tests/e2e/guided.spec.ts tests/e2e/offline.spec.ts -g "negative|refus"   # fail-closed paths in the browser app'
   PAWNSTORM_JUNIT_DIR="$(mktemp -d)" npx playwright test tests/e2e/negative.spec.ts tests/e2e/models.spec.ts tests/e2e/guided.spec.ts tests/e2e/offline.spec.ts -g "negative|refus" 2>&1; echo "exit_code=$?"
   echo; echo '$ npx playwright test tests/e2e/ui-audit.spec.ts -g calibration   # ui-validate catches each seeded design mistake (S6+)'
-  PAWNSTORM_JUNIT_DIR="$(mktemp -d)" npx playwright test tests/e2e/ui-audit.spec.ts -g calibration 2>&1; echo "exit_code=$?"; } | scrub > "$E/negative.log"
+  PAWNSTORM_JUNIT_DIR="$(mktemp -d)" npx playwright test tests/e2e/ui-audit.spec.ts -g calibration 2>&1; echo "exit_code=$?"
+  echo; echo '$ .cache/py/bin/python -m pytest -v tests/conformance/test_licenses.py -k seeded   # the license audit catches each seeded violation (S7+)'
+  .cache/py/bin/python -m pytest -v -p no:cacheprovider tests/conformance/test_licenses.py -k seeded 2>&1; echo "exit_code=$?"; } | scrub > "$E/negative.log"
 grep -E "Tests |exit_code" "$E/negative.log"
 
 # the hosts the pinned presets actually download from (huggingface.co redirects; D16 CSP connect-src)

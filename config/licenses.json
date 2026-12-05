@@ -1,0 +1,155 @@
+{
+ "note": "Hand-kept half of the license inventory (A27). npm packages come from package-lock.json, models from scripts/model_manifest.json and the puzzle source from fixtures/puzzles/source.json; scripts/license_audit.py checks all of it and writes docs/LICENSES.md.",
+ "allowed_in_product": [
+  "MIT",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "Apache-2.0",
+  "ISC",
+  "0BSD",
+  "CC0-1.0",
+  "Unlicense",
+  "Zlib",
+  "BlueOak-1.0.0",
+  "Python-2.0"
+ ],
+ "app": {
+  "name": "pawnstorm (this repository)",
+  "license": "not yet chosen (owner decision, issue #11)",
+  "note": "The project's own code, copy and opening suite; the owner picks the license."
+ },
+ "embedded": [
+  {
+   "name": "llama.cpp / ggml",
+   "inside": "@wllama/wllama",
+   "license": "MIT",
+   "source": "https://github.com/ggml-org/llama.cpp",
+   "note": "compiled into the wllama WebAssembly file"
+  }
+ ],
+ "dist_files": [
+  {
+   "pattern": "index.html",
+   "from": [
+    "app"
+   ]
+  },
+  {
+   "pattern": "sw.js",
+   "from": [
+    "app"
+   ]
+  },
+  {
+   "pattern": "precache.json",
+   "from": [
+    "app"
+   ]
+  },
+  {
+   "pattern": "assets/main-*.css",
+   "from": [
+    "app"
+   ]
+  },
+  {
+   "pattern": "assets/main-*.js",
+   "from": [
+    "app",
+    "chess.js",
+    "@wllama/wllama"
+   ]
+  },
+  {
+   "pattern": "assets/wllama-*.wasm",
+   "from": [
+    "@wllama/wllama",
+    "llama.cpp / ggml"
+   ]
+  }
+ ],
+ "artwork": [
+  {
+   "name": "Chess pieces",
+   "kind": "piece set",
+   "license": "none needed",
+   "source": "Unicode chess symbols U+2654–U+265F drawn with the device's own fonts",
+   "files": [],
+   "note": "No piece images or font files are shipped."
+  },
+  {
+   "name": "Fonts",
+   "kind": "fonts",
+   "license": "none needed",
+   "source": "system font stacks from docs/personality.json (local fonts only)",
+   "files": [],
+   "note": "No font files are shipped."
+  },
+  {
+   "name": "Icons and images",
+   "kind": "images",
+   "license": "none needed",
+   "source": "none: the app ships no images",
+   "files": []
+  }
+ ],
+ "data": [
+  {
+   "name": "Opening suite",
+   "file": "fixtures/openings.json",
+   "license": "project's own (issue #11)",
+   "source": "written for this project; move lists are facts, checked legal by python-chess on the building host"
+  },
+  {
+   "name": "Puzzle set",
+   "file": "fixtures/puzzles.jsonl",
+   "license_from": "fixtures/puzzles/source.json",
+   "source": "Lichess puzzle database (Lichess/chess-puzzles on Hugging Face)"
+  }
+ ],
+ "bench_only": [
+  {
+   "name": "Stockfish",
+   "license": "GPL-3.0-or-later",
+   "use": "reference engine for the move-quality bench (tools/bench_quality.py), Ubuntu package on the building host",
+   "match": [
+    "stockfish"
+   ]
+  },
+  {
+   "name": "python-chess",
+   "license": "GPL-3.0-or-later",
+   "use": "oracle that computes test fixtures and drives Stockfish, building host only (.cache/pyenv)",
+   "match": [
+    "python-chess",
+    "pychess"
+   ]
+  },
+  {
+   "name": "pyarrow",
+   "license": "Apache-2.0",
+   "use": "reads the Lichess puzzle parquet file when the puzzle fixtures are regenerated (tools/gen_puzzles.py)",
+   "match": []
+  },
+  {
+   "name": "pytest",
+   "license": "MIT",
+   "use": "runs the copy audit and these conformance checks (requirements-dev.txt)",
+   "match": []
+  }
+ ],
+ "copyleft": [
+  "GPL",
+  "AGPL",
+  "LGPL",
+  "SSPL",
+  "EUPL",
+  "MPL",
+  "CC-BY-SA",
+  "CC-BY-NC",
+  "OSL",
+  "CDDL",
+  "EPL"
+ ],
+ "model_notice_from": "src/copy.json how.model_notice (shown in the app under How this works)"
+}
