@@ -41,7 +41,9 @@
     "play_body": "You against the default model. Tap or drag to move.",
     "watch_body": "Two small models fight it out, reasons and all.",
     "models": "Add a model",
-    "models_body": "Bring your own: a Hugging Face link, a file, or a model server on your network."
+    "models_body": "Bring your own: a Hugging Face link, a file, or a model server on your network.",
+    "guided": "Get coached",
+    "guided_body": "Play with a coach beside you. Every hint is checked against the board first."
   },
   "nav": {
     "home": "pawnstorm",
@@ -152,6 +154,25 @@
     "http": "The model server answered with an error ({status}).",
     "no_models": "The server has no models to offer.",
     "model_missing": "The server doesn't have the model {model}.",
-    "missing_file": "This model's file isn't in this browser any more. Add it again."
+    "missing_file": "This model's file isn't in this browser any more. Add it again.",
+    "coach": "Coach me"
+  },
+  "coach": {
+    "title": "You vs {model}, with a coach",
+    "coach_label": "Coach: {coach}",
+    "rules": "board rules",
+    "loading": "Warming up the coach, {coach}…",
+    "get_hint": "Get a hint",
+    "thinking": "The coach is thinking…",
+    "level_1": "Where to look",
+    "level_2": "Which piece",
+    "level_3": "Best move",
+    "verified": "Checked against the board.",
+    "rejected": "The coach's hint didn't match the board, so this one comes from the rules.",
+    "from_rules": "Built from board facts.",
+    "play_hint": "Play this move",
+    "deepest": "That's the deepest hint for this position.",
+    "blunder": "Careful: {text}",
+    "coach_failed": "The coach model didn't load ({why}), so hints come from board rules."
   }
 }

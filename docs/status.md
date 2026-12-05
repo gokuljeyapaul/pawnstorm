@@ -3,8 +3,8 @@
 ## Current status
 
 - **Phase:** `BUILDING`. Builder: Claude in a Claude Code cloud session (`docs/runners/claude-cloud.md`); Hermes remains an alternative runner.
-- **Current slice:** S2: plug and play (add a model from a Hugging Face link, a file, or a model server on your own machine or network).
-- **Next required action:** merge S2 when `ci / verify` is green, verify `main` (ci, plus the Pages deploy and live smoke), then start S3 (#5). The owner's answer in #13 (constrained vs listed mode for the default) may switch the default back to `ladder:L1`.
+- **Current slice:** S3: guided games with a verified coach.
+- **Next required action:** merge S3 when `ci / verify` is green, verify `main` (ci, plus the Pages deploy and live smoke), then start S4 (#6). The owner's answer in #13 (constrained vs listed mode for the default) may switch the default opponent back to `ladder:L1`.
 
 ## Slice overview
 
@@ -13,16 +13,30 @@
 | S0 | `npm run arena` plays a real pinned SLM (wllama, CPU, headless Chromium) against the ladder with every move legal and full D10 metadata; the default opponent is chosen by measurement | MERGED | [#12](https://github.com/gokuljeyapaul/pawnstorm/pull/12), `69466bd` | `docs/evidence/S0/` |
 | S0b | A 230M-parameter chess-trained SLM (LFM2.5-230M-Chess) plays real chess in the browser: 95% vs L0, 90% vs L1, ladder rating 566 (95% CI 388–743); it is the measured default opponent | MERGED | [#14](https://github.com/gokuljeyapaul/pawnstorm/pull/14), `3559ac5` | `docs/evidence/S0b/` |
 | S1 | In the browser (phone or laptop), watch two SLMs play with their reasons shown, or play the default model by tap, drag or typing. It runs multi-threaded from a static host and is live on GitHub Pages | MERGED | [#15](https://github.com/gokuljeyapaul/pawnstorm/pull/15), `01373fe` | `docs/evidence/S1/` |
-| S2 | Add your own model from a Hugging Face link, a file on this device, or a model server on your own machine or network (anything else is refused); it is checked, saved, labelled unverified, and can take any seat | READY_FOR_MERGE | see PR (closes #4) | `docs/evidence/S2/` |
-| S3 | see plan | NOT_STARTED | - | - |
+| S2 | Add your own model from a Hugging Face link, a file on this device, or a model server on your own machine or network (anything else is refused); it is checked, saved, labelled unverified, and can take any seat | MERGED | [#16](https://github.com/gokuljeyapaul/pawnstorm/pull/16), `02d8344` | `docs/evidence/S2/` |
+| S3 | Guided games: ask for a hint at level 1, 2 or 3 and get flagged when you blunder. Every coach hint is checked against the board before it is shown, otherwise the board-rules hint appears. The default coach was chosen by measurement: no SLM beat the board rules, so `rules` ships and SLM coaches are experimental | READY_FOR_MERGE | see PR (closes #5) | `docs/evidence/S3/` |
 | S4 | see plan | NOT_STARTED | - | - |
 | S5 | see plan | NOT_STARTED | - | - |
 | S6 | see plan | NOT_STARTED | - | - |
 | S7 | see plan | NOT_STARTED | - | - |
 
+## S3: guided games with a verified coach
+
+- **Branch:** `feature/pawnstorm/S3-guided-coach` (closes #5).
+- **Acceptance:** statuses in `docs/evidence/S3/summary.json`. A16 (Vitest against an independent python-chess oracle), A17 (real Chromium, real models) and A18 (coach selection bench); A08, A09, A10, A30, A12–A15 and A33 re-run.
+- **App:**
+  - `#/coach?opponent=…&coach=rules|preset:…|user:…` (home card "Get coached"; "Coach me" on the Models screen).
+  - One "Get a hint" button escalates per position: level 1 (what to look at), level 2 (which of your pieces), level 3 (a move, with "Play this move").
+  - After each of your moves a blunder flag names a piece left hanging or a mate allowed; undo clears it.
+  - The coach SLM is given board facts computed in code and answers in fixed JSON under a grammar. A verifier checks every move, square, piece and claim and the level rules; any problem shows the deterministic hint instead, labelled as such. A coach that fails to load falls back to board rules with a visible notice.
+  - Games record the coach, its kind and the prompt version (`coach-v1`) in the PGN metadata.
+- **Decision (A18, by measurement):** the default coach is `rules`. Fixture hints verified (of 336): LFM2.5-230M-Chess 336 (move coach), SmolLM2-360M 309 (92.0%), Llama 3.2 1B 301, Qwen2.5-0.5B 295, Gemma 3 1B 277, Qwen3-0.6B 240. Learner (L1 with blunders, following hints) vs L2: none 0/40, rules 9.5/40, SLMs 1–3/20. Full tables: `docs/evidence/S3/coach_selection.md`.
+- **Limitations:** see `milestone-status.json`.
+- **Owner-visual:** O04 is `docs/evidence/S3/owner/` (a guided game with hints at each level and a blunder flag, rules and SLM coach, phone and desktop, light and dark).
+
 ## S2: plug and play
 
-- **Branch:** `feature/pawnstorm/S2-plug-and-play` (closes #4).
+- **Branch:** `feature/pawnstorm/S2-plug-and-play` (closes #4, merged in #16).
 - **Acceptance:** statuses in `docs/evidence/S2/summary.json`. A12, A13, A14, A15 PASS from Vitest and real Chromium with real GGUF files; A08, A09, A10, A30, A33 re-run.
 - **App:**
   - `#/models` lists the bundled models and the user's own (labelled Unverified), with Play and Watch links; any model can take any seat (`user:<id>`).

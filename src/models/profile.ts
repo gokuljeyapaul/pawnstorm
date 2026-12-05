@@ -104,7 +104,7 @@ export function validateModelsFile(raw: unknown): { ok: boolean; errors: string[
   if (!isObj(raw) || !Array.isArray(raw.profiles)) return { ok: false, errors: ['models file: must have a "profiles" list'], profiles: [] };
   const errors: string[] = [];
   const profiles: ModelProfile[] = [];
-  for (const k of Object.keys(raw)) if (!['schema_version', 'note', 'profiles', 'defaultOpponent'].includes(k)) errors.push(`${k}: unknown key`);
+  for (const k of Object.keys(raw)) if (!['schema_version', 'note', 'profiles', 'defaultOpponent', 'defaultCoach'].includes(k)) errors.push(`${k}: unknown key`);
   const seen = new Set<string>();
   raw.profiles.forEach((p: unknown, i: number) => {
     const r = validateProfile(p);
@@ -121,6 +121,12 @@ export function validateModelsFile(raw: unknown): { ok: boolean; errors: string[
     const okLadder = typeof d === 'string' && /^ladder:L[0-3]$/.test(d);
     const okPreset = typeof d === 'string' && d.startsWith('preset:') && seen.has(d.slice(7));
     if (!okLadder && !okPreset) errors.push(`defaultOpponent: ${JSON.stringify(d)} names no profile or ladder level`);
+  }
+  const c = raw.defaultCoach;
+  if (c !== undefined) {
+    const okRules = c === 'rules';
+    const okPreset = typeof c === 'string' && c.startsWith('preset:') && seen.has(c.slice(7));
+    if (!okRules && !okPreset) errors.push(`defaultCoach: ${JSON.stringify(c)} must be "rules" or a profile`);
   }
   return { ok: errors.length === 0, errors, profiles };
 }

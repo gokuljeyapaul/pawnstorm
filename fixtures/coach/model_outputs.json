@@ -1,0 +1,2108 @@
+{
+ "meta": {
+  "generator": "tools/bench_coach.ts --report",
+  "note": "real coach replies recorded on the building host; used only to test the parser and verifier (never as model evidence)"
+ },
+ "outputs": [
+  {
+   "coach": "smollm2-360m",
+   "id": "mate-scholar",
+   "level": 1,
+   "raw": "{\"text\": \"A checkmate in one move.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "mate-scholar",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your queen on f3.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "mate-scholar",
+   "level": 3,
+   "raw": "{\"move\": \"Qxf7#\", \"text\": \"Black's pawn on f7 is attacked, but it is defended.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "hanging-queen",
+   "level": 1,
+   "raw": "{\"text\": \"Your pawn on e4 is hanging.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "hanging-queen",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your queen on d1.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "hanging-queen",
+   "level": 3,
+   "raw": "{\"move\": \"Nxh4\", \"text\": \"Nxh4 captures on h4\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "knight-fork",
+   "level": 1,
+   "raw": "{\"text\": \"You can give check.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "knight-fork",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your knight on d5.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "knight-fork",
+   "level": 3,
+   "raw": "{\"move\": \"Nf6+\", \"text\": \"You are behind in material by 2.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "back-rank",
+   "level": 1,
+   "raw": "{\"text\": \"You have a checkmate in one move.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "back-rank",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your king on g1\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "back-rank",
+   "level": 3,
+   "raw": "{\"move\": \"Rc1\", \"text\": \"You are ahead in material by 5.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "in-check",
+   "level": 1,
+   "raw": "{\"text\": \"Your pawn on f4 is hanging.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "in-check",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your pawn on g2, it is defended.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "in-check",
+   "level": 3,
+   "raw": "{\"move\": \"g3\", \"text\": \"Your pawn on f3 is hanging.\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "pinned-knight",
+   "level": 1,
+   "raw": "{\"text\": \"Your knight on c3 is attacked, but it is defended.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "pinned-knight",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your knight on g1, it is defended.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "pinned-knight",
+   "level": 3,
+   "raw": "{\"move\": \"b3\", \"text\": \"Your knight on c3 is attacked, but it is defended.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "game-001",
+   "level": 1,
+   "raw": "{\"text\": \"A threat on e7 is a good idea for Black.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "game-001",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your queen on d1.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "game-001",
+   "level": 3,
+   "raw": "{\"move\": \"Bxe7\", \"text\": \"Bxe7 captures on e7\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "game-002",
+   "level": 1,
+   "raw": "{\"text\": \"You can capture White's pawn on b2.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "game-002",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your pawn on c5.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "game-002",
+   "level": 3,
+   "raw": "{\"move\": \"Qxd2\", \"text\": \"Qxd2 captures on d2\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "game-003",
+   "level": 1,
+   "raw": "{\"text\": \"You can capture White's pawn on e3.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "game-003",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your king on d8.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "game-003",
+   "level": 3,
+   "raw": "{\"move\": \"Rxe3+\", \"text\": \"White's pawn on e3 is attacked, but it is defended.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "game-004",
+   "level": 1,
+   "raw": "{\"text\": \"You can capture White's knight on b1.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "game-004",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your bishop on a2, it is hanging.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "game-004",
+   "level": 3,
+   "raw": "{\"move\": \"Qxe2+\", \"text\": \"Your bishop on a2 is hanging.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "game-005",
+   "level": 1,
+   "raw": "{\"text\": \"Your pawn on e6 is hanging.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "game-005",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your pawn on e6 is hanging.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "game-005",
+   "level": 3,
+   "raw": "{\"move\": \"e7\", \"text\": \"Your pawn on e7 is hanging.\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "game-006",
+   "level": 1,
+   "raw": "{\"text\": \"You can capture Black's pawn on a5.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "game-006",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your rook on e5 is hanging.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "game-006",
+   "level": 3,
+   "raw": "{\"move\": \"Rxg5\", \"text\": \"Your rook on e5 is hanging.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "game-007",
+   "level": 1,
+   "raw": "{\"text\": \"A threat, a weak piece, a check\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "game-007",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your bishop on f1.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "game-007",
+   "level": 3,
+   "raw": "{\"move\": \"Nxg4\", \"text\": \"Black's bishop on g4 is attacked, but it is defended.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "game-008",
+   "level": 1,
+   "raw": "{\"text\": \"You are ahead in material by 1.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "game-008",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your king on e2.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "game-008",
+   "level": 3,
+   "raw": "{\"move\": \"e5\", \"text\": \"You are ahead in material by 1.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "game-009",
+   "level": 1,
+   "raw": "{\"text\": \"Your pawn on b2 is attacked, but it is defended.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "game-009",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your knight on a7.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "game-009",
+   "level": 3,
+   "raw": "{\"move\": \"bxc3\", \"text\": \"Bxc3\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "game-010",
+   "level": 1,
+   "raw": "{\"text\": \"You can capture Black's pawn on e4.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "game-010",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your queen on d1.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "game-010",
+   "level": 3,
+   "raw": "{\"move\": \"Qd5+\", \"text\": \"Black's pawn on e4 is hanging.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "game-011",
+   "level": 1,
+   "raw": "{\"text\": \"Your pawn on c2 is attacked, but it is defended.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "game-011",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your pawn on c2 is attacked, but it is defended.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "game-011",
+   "level": 3,
+   "raw": "{\"move\": \"e4\", \"text\": \"Your pawn on e4 is attacked, but it is defended.\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "game-012",
+   "level": 1,
+   "raw": "{\"text\": \"Your pawn on c5 is attacked, but it is defended.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "game-012",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your king on e7.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "game-012",
+   "level": 3,
+   "raw": "{\"move\": \"dxc4\", \"text\": \"Your pawn on c5 is attacked, but it is defended.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "game-013",
+   "level": 1,
+   "raw": "{\"text\": \"A threat to capture White's pawn on h2.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "game-013",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your pawn on h7.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "game-013",
+   "level": 3,
+   "raw": "{\"move\": \"Qxh2\", \"text\": \"Qxh2 is the best move because it captures on h2, which is the target of the pawn on h2. This move is legal and allows White to defend the pawn on h2.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "game-014",
+   "level": 1,
+   "raw": "{\"text\": \"You can capture White's pawn on a3.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "game-014",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your pawn on h6 is attacked, but it is defended.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "smollm2-360m",
+   "id": "game-014",
+   "level": 3,
+   "raw": "{\"move\": \"b5\", \"text\": \"Bc5+ gives check.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "mate-scholar",
+   "level": 1,
+   "raw": "{\"text\": \"Checkmate\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "mate-scholar",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your pawn on b2\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "mate-scholar",
+   "level": 3,
+   "raw": "{\"move\": \"Qxf7#\", \"text\": \"Qxf7# is checkmate.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "hanging-queen",
+   "level": 1,
+   "raw": "{\"text\": \"Your pawn on e4 is hanging.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "hanging-queen",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your pawn on d2.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "hanging-queen",
+   "level": 3,
+   "raw": "{\"move\": \"Nxe5\", \"text\": \"Nxe5 captures on e5.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "knight-fork",
+   "level": 1,
+   "raw": "{\"text\": \"Check\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "knight-fork",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your king on e1\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "knight-fork",
+   "level": 3,
+   "raw": "{\"move\": \"Nf6+\", \"text\": \"Nf6+ gives check.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "back-rank",
+   "level": 1,
+   "raw": "{\"text\": \"Checkmate\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "back-rank",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your pawn on g2.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "back-rank",
+   "level": 3,
+   "raw": "{\"move\": \"Ra8#\", \"text\": \"Ra8# is checkmate.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "in-check",
+   "level": 1,
+   "raw": "{\"text\": \"Check\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "in-check",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your pawn on g2.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "in-check",
+   "level": 3,
+   "raw": "{\"move\": \"g3\", \"text\": \"g3 is a legal move that moves the pawn from g4 to g3.\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "pinned-knight",
+   "level": 1,
+   "raw": "{\"text\": \"Material is even.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "pinned-knight",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your knight on g1, it is attacked but defended.\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "pinned-knight",
+   "level": 3,
+   "raw": "{\"move\": \"Rb1\", \"text\": \"Rook moves to the first rank, attacking the knight.\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "game-001",
+   "level": 1,
+   "raw": "{\"text\": \"Capture the pawn on e7.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "game-001",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your pawn on e2\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "game-001",
+   "level": 3,
+   "raw": "{\"move\": \"e4\", \"text\": \"e4 is a standard move in chess.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "game-002",
+   "level": 1,
+   "raw": "{\"text\": \"White's pawn on e6 is hanging.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "game-002",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your pawn on g5.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "game-002",
+   "level": 3,
+   "raw": "{\"move\": \"Ng4+\", \"text\": \"Ng4+ is a legal move that gives check.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "game-003",
+   "level": 1,
+   "raw": "{\"text\": \"You can capture White's pawn on e3.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "game-003",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your king on d8\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "game-003",
+   "level": 3,
+   "raw": "{\"move\": \"Rxe3+\", \"text\": \"Rxe3+ gives check.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "game-004",
+   "level": 1,
+   "raw": "{\"text\": \"Check\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "game-004",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your knight on c6.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "game-004",
+   "level": 3,
+   "raw": "{\"move\": \"Qxe2+\", \"text\": \"Qxe2+ is the legal move that gives check.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "game-005",
+   "level": 1,
+   "raw": "{\"text\": \"Your pawn on e6 is hanging.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "game-005",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your pawn on e6.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "game-005",
+   "level": 3,
+   "raw": "{\"move\": \"exf7\", \"text\": \"Black's pawn on f7 is attacking, but it is defended.\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "game-006",
+   "level": 1,
+   "raw": "{\"text\": \"Check\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "game-006",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your rook on e5, hanging.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "game-006",
+   "level": 3,
+   "raw": "{\"move\": \"Rf5+\", \"text\": \"Rook on e5 is hanging.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "game-007",
+   "level": 1,
+   "raw": "{\"text\": \"Black's pawn on d5 is hanging.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "game-007",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your pawn on b3\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "game-007",
+   "level": 3,
+   "raw": "{\"move\": \"Kxd5\", \"text\": \"Kxd5 captures on d5.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "game-008",
+   "level": 1,
+   "raw": "{\"text\": \"a pawn\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "game-008",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your pawn on e4\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "game-008",
+   "level": 3,
+   "raw": "{\"move\": \"Kd1\", \"text\": \"Kd1 is a legal move that moves the king to the square d1.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "game-009",
+   "level": 1,
+   "raw": "{\"text\": \"Check\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "game-009",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your knight on a7.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "game-009",
+   "level": 3,
+   "raw": "{\"move\": \"Qf3+\", \"text\": \"Qf3+ gives check.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "game-010",
+   "level": 1,
+   "raw": "{\"text\": \"You can capture Black's pawn on e4.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "game-010",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your pawn on c4\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "game-010",
+   "level": 3,
+   "raw": "{\"move\": \"Qd5+\", \"text\": \"Qd5+ is a legal move that gives check.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "game-011",
+   "level": 1,
+   "raw": "{\"text\": \"Material is even.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "game-011",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your pawn on c2.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "game-011",
+   "level": 3,
+   "raw": "{\"move\": \"e4\", \"text\": \"e4 is a standard move in chess.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "game-012",
+   "level": 1,
+   "raw": "{\"text\": \"White's bishop on c4 is hanging.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "game-012",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your pawn on d5.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "game-012",
+   "level": 3,
+   "raw": "{\"move\": \"dxc4\", \"text\": \"dxc4 captures on c4.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "game-013",
+   "level": 1,
+   "raw": "{\"text\": \"You can capture White's pawn on h2.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "game-013",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your pawn on h7\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "game-013",
+   "level": 3,
+   "raw": "{\"move\": \"Qxh2\", \"text\": \"Qxh2 captures on h2.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "game-014",
+   "level": 1,
+   "raw": "{\"text\": \"White's pawn on a3 is hanging.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "game-014",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your pawn on g7.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen2.5-0.5b",
+   "id": "game-014",
+   "level": 3,
+   "raw": "{\"move\": \"Bc5+\", \"text\": \"Bc5+ is a legal move that captures on a3, giving Bc5+ a checkmate.\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "mate-scholar",
+   "level": 1,
+   "raw": "{\"text\": \"Black's pawn on f7 is attacked, but it is defended.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "mate-scholar",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your bishop on c4, it is in check and needs to be moved to c5 to defend it.\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "mate-scholar",
+   "level": 3,
+   "raw": "{\"move\": \"Qxf7#\", \"text\": \"Qxf7# is checkmate.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "hanging-queen",
+   "level": 1,
+   "raw": "{\"text\": \"hint: look for a threat or weak piece\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "hanging-queen",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your pawn on h2, it is attacked, but it is defended.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "hanging-queen",
+   "level": 3,
+   "raw": "{\"move\": \"Nxe5\", \"text\": \"Nxe5 captures on e5, which is a legal move and aligns with the fact that Nxe5 captures on e5.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "knight-fork",
+   "level": 1,
+   "raw": "{\"text\": \"a threat\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "knight-fork",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your knight on d5, why? It's a knight in the corner, so it's a good idea to move it to e5 to avoid a knight's trouble.\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "knight-fork",
+   "level": 3,
+   "raw": "{\"move\": \"Nf6+\", \"text\": \"Nf6+ gives check, which is the most critical move for White to respond to Black's Nc7+ and prevent a potential check.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "back-rank",
+   "level": 1,
+   "raw": "{\"text\": \"hint: look at the threat and weak piece\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "back-rank",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your pawn on f2, why? It's a checkmate for White.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "back-rank",
+   "level": 3,
+   "raw": "{\"move\": \"Rb1\", \"text\": \"Rb1 is a legal move and provides the best possible move for White to achieve checkmate.\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "in-check",
+   "level": 1,
+   "raw": "{\"text\": \"hint: look at the pawn on h2 and see if it is attacked or defended.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "in-check",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your pawn on g2, it is defended but attacked.\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "in-check",
+   "level": 3,
+   "raw": "{\"move\": \"g3\", \"text\": \"White's pawn on h2 is attacked, but it is defended. This pawn is at the edge of the board and is in the center of the board. By moving it to g3, White can protect it while also allowing the pawn to be moved to the center of the board.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "pinned-knight",
+   "level": 1,
+   "raw": "{\"text\": \"hint: look at the knight on c3\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "pinned-knight",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your bishop on c1, it is attacked but defended.\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "pinned-knight",
+   "level": 3,
+   "raw": "{\"move\": \"Rb1\", \"text\": \"The knight on c3 is attacked, but it is defended. Material is even.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "game-001",
+   "level": 1,
+   "raw": "{\"text\": \"hint: a threat\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "game-001",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your pawn on e2, why? It is defended and attacked.\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "game-001",
+   "level": 3,
+   "raw": "{\"move\": \"e4\", \"text\": \"e4 is a legal move that captures the pawn on e7, which is defended and attacked.\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "game-002",
+   "level": 1,
+   "raw": "{\"text\": \"hint: look for a pawn on d2 and e6, as they are vulnerable to capture\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "game-002",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your pawn on f6. It is hanging and can be captured.\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "game-002",
+   "level": 3,
+   "raw": "{\"move\": \"Rxe6\", \"text\": \"Rxe6 captures on e6.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "game-003",
+   "level": 1,
+   "raw": "{\"text\": \"a threat\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "game-003",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your king on d8, why? It's a pawn that's already on e3, so it's in danger.\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "game-003",
+   "level": 3,
+   "raw": "{\"move\": \"Rxe3+\", \"text\": \"Rxe3+ gives check.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "game-004",
+   "level": 1,
+   "raw": "{\"text\": \"The fact that the bishop on a2 is hanging and that White's knight on b1 is attacked but defended is the most relevant fact.\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "game-004",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your bishop on a2, it is hanging.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "game-004",
+   "level": 3,
+   "raw": "{\"move\": \"Qxh4+\", \"text\": \"Qxh4+ gives check and captures on h4.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "game-005",
+   "level": 1,
+   "raw": "{\"text\": \"hint: look for a pawn on e6 and f7\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "game-005",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your pawn on e6. It is hanging and attacked.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "game-005",
+   "level": 3,
+   "raw": "{\"move\": \"exf7\", \"text\": \"This move captures the pawn on f7, which is the best move available given the current position.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "game-006",
+   "level": 1,
+   "raw": "{\"text\": \"Black's pawn on g5 is attacked, but it is defended.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "game-006",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your pawn on a2, why? It's a pawn that is attacked but defended.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "game-006",
+   "level": 3,
+   "raw": "{\"move\": \"Rxa5\", \"text\": \"Rxa5 captures on a5, which is a legal move and provides a check for White's rook.\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "game-007",
+   "level": 1,
+   "raw": "{\"text\": \"Black's pawn on d5 is hanging.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "game-007",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your pawn on b3, it is hanging. Why? Because it is on the same side as the opponent's pawn.\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "game-007",
+   "level": 3,
+   "raw": "{\"move\": \"Nxg4\", \"text\": \"Black's pawn on d5 is hanging, and the bishop on g4 is attacked but defended. This move captures both the pawn and the bishop.\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "game-008",
+   "level": 1,
+   "raw": "{\"text\": \"a threat\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "game-008",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your pawn on e4, why? It's a pawn that can be moved to e5 to help the game.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "game-008",
+   "level": 3,
+   "raw": "{\"move\": \"e5\", \"text\": \"e5 is a legal move and provides a pawn to the king, which is a good move for White to improve the position.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "game-009",
+   "level": 1,
+   "raw": "{\"text\": \"Black's pawn on d7 is attacked, but it is defended.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "game-009",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your knight on a7, it is hanging and can be captured.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "game-009",
+   "level": 3,
+   "raw": "{\"move\": \"dxc3\", \"text\": \"This move captures the black pawn on c3, which is the most effective move for White in this position.\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "game-010",
+   "level": 1,
+   "raw": "{\"text\": \"Black's pawn on h5 is hanging.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "game-010",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your pawn on c4, why? It's hanging and can be captured.\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "game-010",
+   "level": 3,
+   "raw": "{\"move\": \"Qxh5+\", \"text\": \"Qxh5+ captures h5, which is a critical move to protect Black's pawn on h5 and to ensure the game's progression.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "game-011",
+   "level": 1,
+   "raw": "{\"text\": \"hint: look for a pawn on c2 and e2, which are both attacked but defended.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "game-011",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your pawn on c2. It is attacked, but it is defended.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "game-011",
+   "level": 3,
+   "raw": "{\"move\": \"Rb3\", \"text\": \"This move is a valid move for White, as it is a legal move and provides a pawn to the right side. It also helps to maintain the even material condition.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "game-012",
+   "level": 1,
+   "raw": "{\"text\": \"hint: look for a threat on c4\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "game-012",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your pawn on d5. It is defended and attacked.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "game-012",
+   "level": 3,
+   "raw": "{\"move\": \"dxc4\", \"text\": \"This move captures the white pawn on c4, which is the best move for Black in this position.\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "game-013",
+   "level": 1,
+   "raw": "{\"text\": \"hint: look for a threat on h2\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "game-013",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your bishop on f8, it is in the center and can be captured.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "game-013",
+   "level": 3,
+   "raw": "{\"move\": \"h5\", \"text\": \"h5 is a legal move and captures the pawn on h2, which is defended. This move is the best move for Black to respond to the pawn attack.\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "game-014",
+   "level": 1,
+   "raw": "{\"text\": \"The pawn on a3 is hanging and can be captured. The pawn on e4 is attacked but defended. The pawn on h6 is attacked but defended.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "game-014",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your bishop on f8, it is hanging and can be captured.\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "qwen3-0.6b",
+   "id": "game-014",
+   "level": 3,
+   "raw": "{\"move\": \"h5\", \"text\": \"h5 is a legal move and provides a potential check for the opponent's pawn on h6.\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "mate-scholar",
+   "level": 1,
+   "raw": "{\"text\": \"Black's f7 pawn is under attack, but defended.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "mate-scholar",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your queen on f3\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "mate-scholar",
+   "level": 3,
+   "raw": "{\"move\": \"Qf6\", \"text\": \"The queen is attacking the black pawn on f7, forcing a response.\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "hanging-queen",
+   "level": 1,
+   "raw": "{\"text\": \"Your pawn on f2 is attacked, but it is defended.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "hanging-queen",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your pawn on c2 to control the center.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "hanging-queen",
+   "level": 3,
+   "raw": "{\"move\": \"Nxe5\", \"text\": \"The knight on e5 is under attack, so it’s crucial to defend it to prevent a potential checkmate.\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "knight-fork",
+   "level": 1,
+   "raw": "{\"text\": \"Your opponent has a relatively weak pawn structure, which could be a potential threat.\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "knight-fork",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your knight on d5.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "knight-fork",
+   "level": 3,
+   "raw": "{\"move\": \"Nf6+\", \"text\": \"The knight attacks the white king, creating a threat.\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "back-rank",
+   "level": 1,
+   "raw": "{\"text\": \"Checkmate is imminent, a critical threat needs immediate attention.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "back-rank",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your king on g1\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "back-rank",
+   "level": 3,
+   "raw": "{\"move\": \"Rd1\", \"text\": \"White has a king attack on the opponent's king.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "in-check",
+   "level": 1,
+   "raw": "{\"text\": \"Your pawn on f4 is hanging. Black’s pawn on e5 is hanging.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "in-check",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your pawn on g2 to defend it.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "in-check",
+   "level": 3,
+   "raw": "{\"move\": \"g3\", \"text\": \"The g3 move is the most logical next step to protect the h2 pawn and control the center.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "pinned-knight",
+   "level": 1,
+   "raw": "{\"text\": \"Your knight on c3 is attacked, but it is defended.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "pinned-knight",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your knight on g1 to defend it.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "pinned-knight",
+   "level": 3,
+   "raw": "{\"move\": \"b3\", \"text\": \"The knight on c3 is defended, so we should focus on protecting our pieces.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "game-001",
+   "level": 1,
+   "raw": "{\"text\": \"Black's pawn on e7 is defended.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "game-001",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your knight on g1\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "game-001",
+   "level": 3,
+   "raw": "{\"move\": \"e4\", \"text\": \"The pawn on e7 is defended, and the e4 pawn is a strong attacking threat.\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "game-002",
+   "level": 1,
+   "raw": "{\"text\": \"White's pawn on b2 is attacked, but it is defended.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "game-002",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your knight on b8.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "game-002",
+   "level": 3,
+   "raw": "{\"move\": \"Nf5\", \"text\": \"The move aims to control the center and develop a piece.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "game-003",
+   "level": 1,
+   "raw": "{\"text\": \"White's pawn on e3 is attacked, but it is defended.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "game-003",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your king on d8\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "game-003",
+   "level": 3,
+   "raw": "{\"move\": \"Rxe3+\", \"text\": \"The check on e3 forces a response, and the capture of e3 is a solid defensive move.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "game-004",
+   "level": 1,
+   "raw": "{\"text\": \"White's knight on b1 is attacked, but it is defended.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "game-004",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your knight on c6 to challenge White's control of the center.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "game-004",
+   "level": 3,
+   "raw": "{\"move\": \"b5\", \"text\": \"The black pawn on h4 is under attack, so it needs to be defended.\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "game-005",
+   "level": 1,
+   "raw": "{\"text\": \"Your pawn on e6 is hanging.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "game-005",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your pawn on e6 is hanging.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "game-005",
+   "level": 3,
+   "raw": "{\"move\": \"a3\", \"text\": \"The a3 advance is the most immediate threat to Black's pawn on f7, and it’s the only move that directly addresses this vulnerability.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "game-006",
+   "level": 1,
+   "raw": "{\"text\": \"Black's pawn on g5 is attacked, but it is defended.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "game-006",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your knight on g1\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "game-006",
+   "level": 3,
+   "raw": "{\"move\": \"Rxa5\", \"text\": \"The rook on e5 is hanging, so it's a good move to activate it.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "game-007",
+   "level": 1,
+   "raw": "{\"text\": \"Black's pawn on d5 is hanging.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "game-007",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your knight on h2\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "game-007",
+   "level": 3,
+   "raw": "{\"move\": \"Nf3\", \"text\": \"Nf3 controls the center and prepares to castle.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "game-008",
+   "level": 1,
+   "raw": "{\"text\": \"Your opponent has a knight on c8, which is a potential threat.\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "game-008",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your king on e2\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "game-008",
+   "level": 3,
+   "raw": "{\"move\": \"e5\", \"text\": \"Controlling the center of the board is crucial for developing pieces and attacking the opponent's position.\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "game-009",
+   "level": 1,
+   "raw": "{\"text\": \"Black’s bishop on c3 is hanging. Your knight on a7 is hanging.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "game-009",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your knight on a7 to challenge Black's hanging bishop.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "game-009",
+   "level": 3,
+   "raw": "{\"move\": \"Nc6\", \"text\": \"The knight on a7 is hanging, so it needs to be moved to a safe square to prevent it from being captured.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "game-010",
+   "level": 1,
+   "raw": "{\"text\": \"Black's pawn on e4 and h5 are hanging, indicating potential weaknesses.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "game-010",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your knight on b1\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "game-010",
+   "level": 3,
+   "raw": "{\"move\": \"Qd5+\", \"text\": \"The check from Qd5+ is a crucial threat, forcing Black to react and potentially expose their king.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "game-011",
+   "level": 1,
+   "raw": "{\"text\": \"Your pawn on c2 is attacked, but it is defended.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "game-011",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your pawn on c2 is attacked, but it is defended.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "game-011",
+   "level": 3,
+   "raw": "{\"move\": \"e4\", \"text\": \"The e4 pawn controls the center of the board, which is a key strategic advantage.\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "game-012",
+   "level": 1,
+   "raw": "{\"text\": \"White's bishop on c4 is hanging.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "game-012",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your pawn on d5 to defend it.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "game-012",
+   "level": 3,
+   "raw": "{\"move\": \"e5\", \"text\": \"The e5 pawn is a strong, aggressive piece that controls a key square and threatens White's pawn on d5.\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "game-013",
+   "level": 1,
+   "raw": "{\"text\": \"White's pawn on h2 is attacked, but it is defended.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "game-013",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your knight on g8.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "game-013",
+   "level": 3,
+   "raw": "{\"move\": \"Nf6\", \"text\": \"The pawn on h2 is defended, and the knight on h2 is attacking, so it’s crucial to protect the pawn.\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "game-014",
+   "level": 1,
+   "raw": "{\"text\": \"White's pawn on e4 is attacked, but it is defended.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "game-014",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your pawn on h6 to defend against the attack.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "gemma3-1b",
+   "id": "game-014",
+   "level": 3,
+   "raw": "{\"move\": \"b5\", \"text\": \"The Bc5+ check is a significant threat, forcing Black to respond.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "mate-scholar",
+   "level": 1,
+   "raw": "{\"text\": \"The fact that Black's pawn on f7 is attacked but defended is the most important.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "mate-scholar",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your king on e1.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "mate-scholar",
+   "level": 3,
+   "raw": "{\"move\": \"Bxf7+\", \"text\": \"White moves the pawn on f7 to f6.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "hanging-queen",
+   "level": 1,
+   "raw": "{\"text\": \"Your pawn on f2 is attacked, but it is defended.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "hanging-queen",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your pawn on h2, defend it.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "hanging-queen",
+   "level": 3,
+   "raw": "{\"move\": \"Nxe5\", \"text\": \"Nexes the e5 square.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "knight-fork",
+   "level": 1,
+   "raw": "{\"text\": \"You are behind in material by 2.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "knight-fork",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your king on e1, why: You are behind in material by 2.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "knight-fork",
+   "level": 3,
+   "raw": "{\"move\": \"Nf6+\", \"text\": \"You are behind in material by 2.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "back-rank",
+   "level": 1,
+   "raw": "{\"text\": \"You are ahead in material by 5.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "back-rank",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your king on g1, why: You are ahead in material by 5.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "back-rank",
+   "level": 3,
+   "raw": "{\"move\": \"f4\", \"text\": \"Why: This move is a common opening strategy, aiming to control the center and create space for the pieces to develop.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "in-check",
+   "level": 1,
+   "raw": "{\"text\": \"Your pawn on h2 is attacked, but it is defended.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "in-check",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your pawn on g2, and move it to e5.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "in-check",
+   "level": 3,
+   "raw": "{\"move\": \"g3\", \"text\": \"You are in check.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "pinned-knight",
+   "level": 1,
+   "raw": "{\"text\": \"The knight on c3 is in check.\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "pinned-knight",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your knight on g1, and move it to e2.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "pinned-knight",
+   "level": 3,
+   "raw": "{\"move\": \"b3\", \"text\": \"The knight on c3 is attacked, but it is defended.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "game-001",
+   "level": 1,
+   "raw": "{\"text\": \"The Black pawn on e7 is a threat.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "game-001",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your king on e1, and move your pawn on e7.\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "game-001",
+   "level": 3,
+   "raw": "{\"move\": \"e4\", \"text\": \"Why: The move e4 is a common opening move, aiming to control the center and create space for the pieces to develop.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "game-002",
+   "level": 1,
+   "raw": "{\"text\": \"You are behind in material by 3.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "game-002",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your pawn on c5, and why: Black's pawns are not in a safe position.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "game-002",
+   "level": 3,
+   "raw": "{\"move\": \"Qxd2\", \"text\": \"Qxd2 captures on d2.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "game-003",
+   "level": 1,
+   "raw": "{\"text\": \"You are behind in material by 13.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "game-003",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your king on d8, why: You are behind in material by 13.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "game-003",
+   "level": 3,
+   "raw": "{\"move\": \"Rxe3+\", \"text\": \"You are behind in material by 13.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "game-004",
+   "level": 1,
+   "raw": "{\"text\": \"You are ahead in material by 10.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "game-004",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your bishop on a2, and why: You are ahead in material by 10.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "game-004",
+   "level": 3,
+   "raw": "{\"move\": \"Qxe2+\", \"text\": \"White's knight on b1 is attacked, but it is defended.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "game-005",
+   "level": 1,
+   "raw": "{\"text\": \"Your pawn on e6 is hanging.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "game-005",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your king on e1, and why: it is under attack.\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "game-005",
+   "level": 3,
+   "raw": "{\"move\": \"e4\", \"text\": \"You are behind in material by 8.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "game-006",
+   "level": 1,
+   "raw": "{\"text\": \"You are ahead in material by 1.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "game-006",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your king on f2, and why: You are ahead in material by 1.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "game-006",
+   "level": 3,
+   "raw": "{\"move\": \"Rf5+\", \"text\": \"You are ahead in material by 1.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "game-007",
+   "level": 1,
+   "raw": "{\"text\": \"You can capture Black's pawn on d5.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "game-007",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your king on d4, why: You are behind in material by 9.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "game-007",
+   "level": 3,
+   "raw": "{\"move\": \"Nf3\", \"text\": \"Why: This move is a good response to Black's pawn on d5, as it prepares to develop the rest of the pieces and control the center of the board.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "game-008",
+   "level": 1,
+   "raw": "{\"text\": \"The fact that you are ahead in material by 1 is the most important.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "game-008",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your king on e2, why: You are ahead in material by 1.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "game-008",
+   "level": 3,
+   "raw": "{\"move\": \"e5\", \"text\": \"Why: This move aims to control the center and create space for the pieces to develop.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "game-009",
+   "level": 1,
+   "raw": "{\"text\": \"You are ahead in material by 3.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "game-009",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your knight on a7, and move it to b4.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "game-009",
+   "level": 3,
+   "raw": "{\"move\": \"Qf3+\", \"text\": \"White moves first.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "game-010",
+   "level": 1,
+   "raw": "{\"text\": \"You are ahead in material by 21.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "game-010",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your knight on b1, why: to take Black's pawn on e4.\"}",
+   "source": "fallback"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "game-010",
+   "level": 3,
+   "raw": "{\"move\": \"Qxd7+\", \"text\": \"You are ahead in material by 21.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "game-011",
+   "level": 1,
+   "raw": "{\"text\": \"The fact that matters most is that your pawn on e2 is attacked, but it is defended.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "game-011",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your knight on b1, on square c2.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "game-011",
+   "level": 3,
+   "raw": "{\"move\": \"e4\", \"text\": \"White's pawn on e2 is attacked, but it is defended.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "game-012",
+   "level": 1,
+   "raw": "{\"text\": \"Your pawn on c5 is attacked, but it is defended.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "game-012",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your pawn on d5, the way the facts do.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "game-012",
+   "level": 3,
+   "raw": "{\"move\": \"dxc4\", \"text\": \"You are behind in material by 8.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "game-013",
+   "level": 1,
+   "raw": "{\"text\": \"The fact that matters most is that White's pawn on h2 is attacked, but it is defended.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "game-013",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your knight on g8, and move it to f6.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "game-013",
+   "level": 3,
+   "raw": "{\"move\": \"Nf6\", \"text\": \"You are behind in material by 1.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "game-014",
+   "level": 1,
+   "raw": "{\"text\": \"Your pawn on h6 is attacked, but it is defended.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "game-014",
+   "level": 2,
+   "raw": "{\"text\": \"Look at your pawn on h6, and why: You are behind in material by 4.\"}",
+   "source": "coach"
+  },
+  {
+   "coach": "llama3.2-1b",
+   "id": "game-014",
+   "level": 3,
+   "raw": "{\"move\": \"Bc5+\", \"text\": \"Black moves to c5.\"}",
+   "source": "coach"
+  }
+ ]
+}

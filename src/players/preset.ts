@@ -29,6 +29,9 @@ export const limits = loadLimits(limitsJson);
 /** The default opponent, chosen by measurement (S0b `model_selection.md`); `preset:<id>`. */
 export const DEFAULT_OPPONENT: string = (profilesJson as unknown as { defaultOpponent?: string }).defaultOpponent ?? `preset:${files[0].id}`;
 
+/** The coach in guided mode: "rules" (deterministic hints) or a preset, chosen by measurement (A18). */
+export const DEFAULT_COACH: string = (profilesJson as unknown as { defaultCoach?: string }).defaultCoach ?? 'rules';
+
 export function presetIds(): string[] { return profiles.filter((p) => files.some((f) => f.id === p.id)).map((p) => p.id); }
 export function getPreset(id: string): Preset | null {
   const profile = profiles.find((p) => p.id === id);

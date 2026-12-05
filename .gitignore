@@ -8,4 +8,5 @@ __pycache__/
 *.pyc
 .DS_Store
 dist-test/
+dist-bench/
 dist-pages-test/

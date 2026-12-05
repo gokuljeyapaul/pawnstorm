@@ -21,10 +21,14 @@ Open the live site, or run it locally with `npm run dev`.
 
 - **Play** a game against the default model by tapping or dragging pieces, or by typing a move (`e4`, `Nf3`, `e7e8q`). Undo, offer a draw, resign, or save the PGN.
 - **Watch** two models play, with pause, step once and speed controls. Each model move shows the model's reason.
+- **Get coached:** play with a coach beside you. Each press of **Get a hint** goes one level deeper on the same position: 1 where to look, 2 which piece, 3 the move and why (with **Play this move**). After each of your moves the coach flags a blunder, naming the piece left hanging or the mate you allowed.
+  - Every hint is checked against the board before it is shown: the move must be legal, and every square, piece and claim it names must be true. A hint that fails is replaced by the rule-based hint for that position, and the screen says so.
+  - Pick any model as the coach with **Coach me** on the Models screen. Which coach is the default was decided by measurement: [`docs/evidence/S3/coach_selection.md`](docs/evidence/S3/coach_selection.md).
 
 Deep links:
 
 - `#/play?opponent=preset:<id>[&human=b][&fen=<FEN>]`
+- `#/coach?opponent=preset:<id>&coach=rules|preset:<id>|user:<id>[&human=b]`
 - `#/watch?white=preset:<id>&black=preset:<id>[&speed=slow|normal|fast]`
 
 The first game downloads the model from Hugging Face. The app checks the file against its pinned sha256 and keeps it in the browser's cache.
@@ -71,6 +75,14 @@ npm run arena -- --help
 npm run arena -- --white preset:lfm2.5-230m-chess --black ladder:L1 --games 2   # chess-trained 230M SLM
 npm run arena -- --white preset:qwen3-0.6b --black ladder:L1 --games 2          # general chat SLM
 npm run arena -- --white ladder:L3 --black ladder:L0 --games 4
+```
+
+Measure coaches (building host; resumable, results in `artifacts/bench/S3/`):
+
+```bash
+npx tsx tools/bench_coach.ts --fixtures --only smollm2-360m        # verified-hint rate on fixtures/coach/
+npx tsx tools/bench_coach.ts --learner --only none,rules,smollm2-360m --games 20   # coached-learner games vs L2
+npx tsx tools/bench_coach.ts --report                               # docs/evidence/S3/eval/coach_eval.json
 ```
 
 Seats are `preset:<id>` (pinned models in `scripts/model_manifest.json`) or `ladder:L0`..`L3` (built-in bots: random, greedy, minimax depth 2, alpha-beta depth 3). Each game prints its PGN (with the model, file sha256, runtime, threads, sampling, seed, move mode and prompt profile as headers), the result and every illegal reply. How the default opponent was chosen: [`docs/evidence/S1/model_selection.md`](docs/evidence/S1/model_selection.md) (earlier runs: [S0](docs/evidence/S0/model_selection.md), [S0b](docs/evidence/S0b/model_selection.md)).
