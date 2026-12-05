@@ -8,7 +8,7 @@ import { makeLadderPlayer } from '../../src/players/ladder-player';
 import type { LadderLevel } from '../../src/players/ladder';
 import type { GameRecord } from '../../src/game/types';
 
-interface RefRating { player: string; games: number; score: number; shown: boolean; rating: number | null; ci95: [number, number] | null; anchor?: boolean; unbounded?: string }
+interface RefRating { player: string; games: number; score: number; shown: boolean; rating: number | null; ci95: [number, number] | null; anchor?: boolean; unbounded?: 'above' | 'below' | 'not comparable' }
 interface RefCase { name: string; games_per_pair: number; games: { white: string; black: string; score: number }[]; standings: { player: string; games: number; points: number; wins: number; draws: number; losses: number }[]; anchor: string; ratings: RefRating[] }
 const ref = loadJson<{ min_games: number; min_opponents: number; cases: RefCase[] }>('fixtures/tournament/reference.json');
 
@@ -64,7 +64,12 @@ describe('A19 standings and ratings match the reference computation', () => {
         const r = got.find((x) => x.player === want.player)!;
         expect(r.games, want.player).toBe(want.games);
         expect(r.score, want.player).toBeCloseTo(want.score, 9);
-        if (want.rating === null) { expect(r.rating, want.player).toBeNull(); expect(r.ci95).toBeNull(); continue; }
+        if (want.rating === null) {
+          expect(r.rating, want.player).toBeNull();
+          expect(r.ci95).toBeNull();
+          expect(r.note, want.player).toMatch({ above: /won every game/, below: /lost every game/, 'not comparable': /not comparable/ }[want.unbounded!]);
+          continue;
+        }
         expect(Math.abs(r.rating! - want.rating), `${want.player} rating ${r.rating} vs ${want.rating}`).toBeLessThan(0.5);
         expect(r.ci95, want.player).not.toBeNull();
         expect(Math.abs(r.ci95![0] - want.ci95![0]), `${want.player} ci low`).toBeLessThan(0.5);

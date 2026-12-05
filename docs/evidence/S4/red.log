@@ -852,3 +852,31 @@ Running 2 tests using 1 worker
 exit_code=1
 
 # note (added with GREEN): the resume tests in tests/unit/tournament.test.ts ("a stopped tournament can be resumed") and tests/unit/puzzles.test.ts ("a stopped run resumes") were written after this RED run, together with the resume option the S4 bench needed; they have no separate RED run.
+
+# RED (addendum, found by the S4 bench) — 2026-12-05T07:45:06Z: two players who beat everyone else get a finite rating
+# The bench tournament's top two (ladder:L2, LFM2.5-230M-Chess) scored 32/32 against the other four; the fit reported 1653 (-4844 to 8149), an artifact of stopping the iteration. The reference now treats any group that won every game against the rest as unbounded (strongly connected groups).
+$ npx vitest run --project fast tests/unit/tournament.test.ts
+ RUN  v5.1.2 /home/user/pawnstorm
+ ❯ |fast| tests/unit/tournament.test.ts (26 tests | 1 failed) 10207ms
+   ❯ A19 standings and ratings match the reference computation (16)
+     × two-players-beat-everyone-else: Bradley–Terry ratings and 95% intervals within 0.5 points, anchor ladder:L0 36ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |fast| tests/unit/tournament.test.ts > A19 standings and ratings match the reference computation > two-players-beat-everyone-else: Bradley–Terry ratings and 95% intervals within 0.5 points, anchor ladder:L0
+AssertionError: preset:e: expected 1950.3228986799265 to be null
+- Expected:
+null
++ Received:
+1950.3228986799265
+ ❯ tests/unit/tournament.test.ts:68:41
+     66|         expect(r.score, want.player).toBeCloseTo(want.score, 9);
+     67|         if (want.rating === null) {
+     68|           expect(r.rating, want.player).toBeNull();
+       |                                         ^
+     69|           expect(r.ci95).toBeNull();
+     70|           expect(r.note, want.player).toMatch({ above: /won every game…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 25 passed (26)
+   Start at  07:45:07
+   Duration  10.43s (tests 99%)
+exit_code=1

@@ -1,0 +1,248 @@
+{
+ "kind": "tournament",
+ "id": "tournament-mx9ue5fb-po3cg",
+ "created": "2026-12-05T03:17:51.479Z",
+ "settings": {
+  "players": [
+   "ladder:L0",
+   "ladder:L1",
+   "ladder:L2",
+   "preset:lfm2.5-230m-chess",
+   "preset:smollm2-360m",
+   "preset:qwen2.5-0.5b"
+  ],
+  "gamesPerPair": 8,
+  "openings": [
+   "op-01",
+   "op-02",
+   "op-03",
+   "op-04",
+   "op-05",
+   "op-06",
+   "op-07",
+   "op-08",
+   "op-09",
+   "op-10",
+   "op-11",
+   "op-12",
+   "op-13",
+   "op-14",
+   "op-15",
+   "op-16",
+   "op-17",
+   "op-18",
+   "op-19",
+   "op-20",
+   "op-21",
+   "op-22",
+   "op-23",
+   "op-24",
+   "op-25",
+   "op-26",
+   "op-27",
+   "op-28",
+   "op-29",
+   "op-30",
+   "op-31",
+   "op-32",
+   "op-33",
+   "op-34",
+   "op-35",
+   "op-36",
+   "op-37",
+   "op-38",
+   "op-39",
+   "op-40",
+   "op-41",
+   "op-42",
+   "op-43",
+   "op-44",
+   "op-45",
+   "op-46",
+   "op-47",
+   "op-48",
+   "op-49",
+   "op-50",
+   "op-51",
+   "op-52"
+  ],
+  "openingStart": 0,
+  "seed": 2026,
+  "maxPlies": 200,
+  "mode": "listed",
+  "policy": "benchmark"
+ },
+ "standings": [
+  {
+   "player": "ladder:L2",
+   "games": 40,
+   "points": 36,
+   "wins": 34,
+   "draws": 4,
+   "losses": 2
+  },
+  {
+   "player": "preset:lfm2.5-230m-chess",
+   "games": 40,
+   "points": 36,
+   "wins": 34,
+   "draws": 4,
+   "losses": 2
+  },
+  {
+   "player": "ladder:L1",
+   "games": 40,
+   "points": 20,
+   "wins": 16,
+   "draws": 8,
+   "losses": 16
+  },
+  {
+   "player": "ladder:L0",
+   "games": 40,
+   "points": 19,
+   "wins": 16,
+   "draws": 6,
+   "losses": 18
+  },
+  {
+   "player": "preset:qwen2.5-0.5b",
+   "games": 40,
+   "points": 9,
+   "wins": 8,
+   "draws": 2,
+   "losses": 30
+  },
+  {
+   "player": "preset:smollm2-360m",
+   "games": 40,
+   "points": 0,
+   "wins": 0,
+   "draws": 0,
+   "losses": 40
+  }
+ ],
+ "ratings": [
+  {
+   "player": "ladder:L0",
+   "games": 40,
+   "opponents": 5,
+   "score": 0.475,
+   "shown": true,
+   "rating": 0,
+   "ci95": [
+    0,
+    0
+   ],
+   "note": "anchor"
+  },
+  {
+   "player": "ladder:L1",
+   "games": 40,
+   "opponents": 5,
+   "score": 0.5,
+   "shown": true,
+   "rating": 39.034328514605555,
+   "ci95": [
+    -190.16181144395063,
+    268.23046847316175
+   ]
+  },
+  {
+   "player": "ladder:L2",
+   "games": 40,
+   "opponents": 5,
+   "score": 0.9,
+   "shown": true,
+   "rating": null,
+   "ci95": null,
+   "note": "won every game against ladder:L0's group: unbounded above it"
+  },
+  {
+   "player": "preset:lfm2.5-230m-chess",
+   "games": 40,
+   "opponents": 5,
+   "score": 0.9,
+   "shown": true,
+   "rating": null,
+   "ci95": null,
+   "note": "won every game against ladder:L0's group: unbounded above it"
+  },
+  {
+   "player": "preset:qwen2.5-0.5b",
+   "games": 40,
+   "opponents": 5,
+   "score": 0.225,
+   "shown": true,
+   "rating": -451.8773607230479,
+   "ci95": [
+    -818.5309851371958,
+    -85.22373630889996
+   ]
+  },
+  {
+   "player": "preset:smollm2-360m",
+   "games": 40,
+   "opponents": 5,
+   "score": 0,
+   "shown": true,
+   "rating": null,
+   "ci95": null,
+   "note": "lost every game: below the ladder, unbounded"
+  }
+ ],
+ "stats": [
+  {
+   "player": "ladder:L0",
+   "turns": 1134,
+   "illegal": 0,
+   "illegalRate": 0,
+   "forfeits": 0,
+   "msPerMove": null
+  },
+  {
+   "player": "ladder:L1",
+   "turns": 1303,
+   "illegal": 0,
+   "illegalRate": 0,
+   "forfeits": 0,
+   "msPerMove": null
+  },
+  {
+   "player": "ladder:L2",
+   "turns": 620,
+   "illegal": 0,
+   "illegalRate": 0,
+   "forfeits": 0,
+   "msPerMove": null
+  },
+  {
+   "player": "preset:lfm2.5-230m-chess",
+   "turns": 769,
+   "illegal": 0,
+   "illegalRate": 0,
+   "forfeits": 0,
+   "msPerMove": 532.444733420026
+  },
+  {
+   "player": "preset:qwen2.5-0.5b",
+   "turns": 738,
+   "illegal": 49,
+   "illegalRate": 0.06639566395663957,
+   "forfeits": 18,
+   "msPerMove": 5070.575
+  },
+  {
+   "player": "preset:smollm2-360m",
+   "turns": 96,
+   "illegal": 63,
+   "illegalRate": 0.65625,
+   "forfeits": 40,
+   "msPerMove": 4539.428571428572
+  }
+ ],
+ "fingerprint": "68f113b42e04d445ee0bae7ed359e7f4bc6956ca48a38c02e770bc10108c9976",
+ "complete": true,
+ "games_count": 120,
+ "games_file": "docs/evidence/S4/eval/tournament.pgn"
+}

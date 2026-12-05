@@ -9,7 +9,7 @@ import { chromium } from 'playwright';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { openArena, serve } from './harness';
-import type { TournamentResult, TournamentSettings } from '../src/bench/tournament';
+import { summarise, type TournamentResult, type TournamentSettings } from '../src/bench/tournament';
 import { parsePuzzles, runPuzzles, type PuzzleResult } from '../src/bench/puzzles';
 import { exportPgn, summaryText } from '../src/bench/export';
 import { makeLadderPlayer } from '../src/players/ladder-player';
@@ -86,9 +86,14 @@ function wilson(k: number, n: number): [number, number] {
   return [k === 0 ? 0 : Math.max(0, c - h), k === n ? 1 : Math.min(1, c + h)];
 }
 
-function report() {
+async function report() {
   mkdirSync(path.join(EV, 'eval'), { recursive: true });
-  const t = read<TournamentResult>(path.join(OUT, 'tournament.json'));
+  // standings, ratings and stats are recomputed from the games with the current code (the
+  // fingerprint covers settings and games only, so it is unchanged)
+  const raw = read<TournamentResult>(path.join(OUT, 'tournament.json'));
+  const t = await summarise(raw, raw.games, raw.complete);
+  if (t.fingerprint !== raw.fingerprint) throw new Error('fingerprint changed on recompute');
+  writeFileSync(path.join(OUT, 'tournament.json'), JSON.stringify(t) + '\n');
   const lean = { ...t, settings: { ...t.settings, openings: t.settings.openings.map((o) => o.id) }, games: undefined, games_count: t.games.length, games_file: 'docs/evidence/S4/eval/tournament.pgn' };
   writeFileSync(path.join(EV, 'eval/tournament.json'), JSON.stringify(lean, null, 1) + '\n');
   writeFileSync(path.join(EV, 'eval/tournament.pgn'), exportPgn(t));
@@ -118,7 +123,7 @@ function report() {
       return `| ${s.player} | ${s.points}/${s.games} | ${s.wins} / ${s.draws} / ${s.losses} | ${rating} | ${st.illegal}/${st.turns} (${pct(st.illegalRate)}) | ${st.forfeits} | ${st.msPerMove === null ? '–' : Math.round(st.msPerMove)} |`;
     }),
     '',
-    `Ratings are Bradley–Terry fits on these games only, anchored at ${t.ratings.find((x) => x.note === 'anchor')?.player ?? '?'} = 0 (D9): relative to this app's ladder, never chess-site ratings. A player who won or lost every game has no finite rating.`,
+    `Ratings are Bradley–Terry fits on these games only, anchored at ${t.ratings.find((x) => x.note === 'anchor')?.player ?? '?'} = 0 (D9): relative to this app's ladder, never chess-site ratings. A player, or a group of players, that won or lost every game against the rest has no finite rating relative to the anchor.`,
     '',
     '## Puzzles',
     '',
@@ -147,6 +152,7 @@ function report() {
     '## Limitations',
     '',
     '- One building host with a shared 4-thread cloud CPU; speeds are indicative only.',
+    ...t.ratings.filter((r) => r.rating === null && /above/.test(r.note ?? '')).length ? [`- ${t.ratings.filter((r) => r.rating === null && /above/.test(r.note ?? '')).map((r) => r.player).join(' and ')} won every game against the rest, so this tournament cannot rate them on the ladder scale; the S1 ladder bench (docs/evidence/S1/model_selection.md) rates LFM2.5-230M-Chess at 601 (95% CI 426–776) relative to L0, level with L2.`] : [],
     `- ${t.settings.gamesPerPair} games per pairing. Each player has ${(t.settings.players.length - 1) * t.settings.gamesPerPair} games, the D9 minimum for a shown rating; the intervals are wide.`,
     '- The other chat SLMs (Qwen3-0.6B, Gemma 3 1B, Llama 3.2 1B) are in the puzzle bench but not the tournament, to keep it within a day on this CPU; S0b measured them against the ladder.',
     '- Puzzle positions come from real games, so chat models see many pieces; they are given the legal moves (listed mode), as in play.',
@@ -158,5 +164,5 @@ function report() {
 
 if (has('--tournament')) await tournament();
 else if (has('--puzzles')) await puzzles();
-else if (has('--report')) report();
+else if (has('--report')) await report();
 else console.log('usage: npx tsx tools/bench_arena.ts --tournament | --puzzles [--only a,b] | --report');
