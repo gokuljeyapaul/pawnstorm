@@ -3,7 +3,7 @@
 ## Current status
 
 - **Phase:** `BUILDING`. Builder: Claude in a Claude Code cloud session (`docs/runners/claude-cloud.md`); Hermes remains an alternative runner.
-- **Current slice:** S7c, the project license (MIT, the owner's choice on #11).
+- **Current slice:** none open. S7c (pawnstorm is MIT, the owner's choice on #11) merged as [#25](https://github.com/gokuljeyapaul/pawnstorm/pull/25) (`3248b9b`); `main` CI and the Pages deploy + live smoke are green.
 - **Previous:** The last follow-up, S7b (weak-model labels, move-list accordion, edge-to-edge phone board), merged as [#23](https://github.com/gokuljeyapaul/pawnstorm/pull/23) (`d5afc7d`); `main` CI and the Pages deploy + live smoke are green.
 - **Next required action (owner):** confirm the owner-visual items O01–O07 in their issues (`O0n ok` / `O0n no: <why>`), and decide the open question on the PERSONALITY §6 error wording (raised on #8). The phase becomes `COMPLETE` once every O row is confirmed.
 
@@ -21,7 +21,7 @@
 | S6 | Every screen has the pawnstorm look and voice: violet kit colours, type and spacing only from `personality.json`, one obvious main action, cheeky but honest copy from one file, internals behind "How this works"; an in-browser design checker passes every screen in every state, phone and desktop, light and dark | MERGED | [#20](https://github.com/gokuljeyapaul/pawnstorm/pull/20), `b75d5d7` | `docs/evidence/S6/` |
 | S7 | The license inventory (every package, model, artwork and data source; the reference engine bench-only) is generated and audited with seeded violations; each bundled model shows its license in the app; `docs/KNOWN_LIMITS.md` states the limits with measured numbers; a 720p demo video of the finished app, recorded from the production build with real models, is in the repo | MERGED | [#21](https://github.com/gokuljeyapaul/pawnstorm/pull/21), `b534d32` | `docs/evidence/S7/` |
 | S7b | The app tells the player what the measurements found: chat models are labelled "Experimental" with a one-line warning (weak chess, often illegal moves) on the Models and Arena screens; the chess-trained model is labelled "Plays chess". The game's move list is an accordion, so the page stops growing as you play | MERGED | [#23](https://github.com/gokuljeyapaul/pawnstorm/pull/23), `d5afc7d` | `docs/evidence/S7b/` |
-| S7c | pawnstorm's own code is under the MIT License (the owner's choice, #11); the license audit checks that the LICENSE file is there and matches the inventory | READY_FOR_MERGE | see PR | `docs/evidence/S7c/` |
+| S7c | pawnstorm's own code is under the MIT License (the owner's choice, #11); the license audit checks that the LICENSE file is there and matches the inventory | MERGED | [#25](https://github.com/gokuljeyapaul/pawnstorm/pull/25), `3248b9b` | `docs/evidence/S7c/` |
 
 ## S7c: the project license (MIT)
 
