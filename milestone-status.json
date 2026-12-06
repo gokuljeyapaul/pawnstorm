@@ -393,9 +393,9 @@
    "feature": "pawnstorm's own code is under the MIT License: LICENSE file added, the license inventory says MIT, and the license audit fails when the LICENSE file is missing or disagrees with the inventory",
    "issue": 11,
    "branch": "feature/pawnstorm/license-mit",
-   "state": "READY_FOR_MERGE",
-   "pr": null,
-   "merge_sha": null,
+   "state": "MERGED",
+   "pr": "https://github.com/gokuljeyapaul/pawnstorm/pull/25",
+   "merge_sha": "3248b9bd9b4197e5e48c2cba639b14bae575b67d",
    "acceptance": [
     "A27"
    ],
