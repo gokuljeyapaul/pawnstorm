@@ -18,6 +18,7 @@
   --art-sq-dark: color-mix(in srgb, #6d28d9 42%, #eeeaf6);
   --art-piece-white: #ffffff;
   --art-piece-black: #1e1a28;
+  --art-last: #f5c242; /* the last move's squares: warm amber, so it stands out on the purple board */
   --bg: #f7f5fb;
   --surface: #ffffff;
   --surface-2: #eeeaf6;

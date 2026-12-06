@@ -3,8 +3,8 @@
 ## Current status
 
 - **Phase:** `BUILDING`. Builder: Claude in a Claude Code cloud session (`docs/runners/claude-cloud.md`); Hermes remains an alternative runner.
-- **Current slice:** none open. S7c (pawnstorm is MIT, the owner's choice on #11) merged as [#25](https://github.com/gokuljeyapaul/pawnstorm/pull/25) (`3248b9b`); `main` CI and the Pages deploy + live smoke are green.
-- **Previous:** The last follow-up, S7b (weak-model labels, move-list accordion, edge-to-edge phone board), merged as [#23](https://github.com/gokuljeyapaul/pawnstorm/pull/23) (`d5afc7d`); `main` CI and the Pages deploy + live smoke are green.
+- **Current slice:** S7d, move cues the owner asked for: legal-move marks when you pick up a piece, an amber last-move highlight, a sliding piece and a short pause before a computer reply.
+- **Previous:** S7c (pawnstorm is MIT, the owner's choice on #11) merged as [#25](https://github.com/gokuljeyapaul/pawnstorm/pull/25) (`3248b9b`); `main` CI and the Pages deploy + live smoke are green.
 - **Next required action (owner):** confirm the owner-visual items O01–O07 in their issues (`O0n ok` / `O0n no: <why>`), and decide the open question on the PERSONALITY §6 error wording (raised on #8). The phase becomes `COMPLETE` once every O row is confirmed.
 
 ## Slice overview
@@ -22,6 +22,15 @@
 | S7 | The license inventory (every package, model, artwork and data source; the reference engine bench-only) is generated and audited with seeded violations; each bundled model shows its license in the app; `docs/KNOWN_LIMITS.md` states the limits with measured numbers; a 720p demo video of the finished app, recorded from the production build with real models, is in the repo | MERGED | [#21](https://github.com/gokuljeyapaul/pawnstorm/pull/21), `b534d32` | `docs/evidence/S7/` |
 | S7b | The app tells the player what the measurements found: chat models are labelled "Experimental" with a one-line warning (weak chess, often illegal moves) on the Models and Arena screens; the chess-trained model is labelled "Plays chess". The game's move list is an accordion, so the page stops growing as you play | MERGED | [#23](https://github.com/gokuljeyapaul/pawnstorm/pull/23), `d5afc7d` | `docs/evidence/S7b/` |
 | S7c | pawnstorm's own code is under the MIT License (the owner's choice, #11); the license audit checks that the LICENSE file is there and matches the inventory | MERGED | [#25](https://github.com/gokuljeyapaul/pawnstorm/pull/25), `3248b9b` | `docs/evidence/S7c/` |
+| S7d | Move cues for every player: picking up a piece marks where it can go (play and guided); the last move is shaded amber on both squares and the piece slides there; a computer reply waits at least 600 ms | READY_FOR_MERGE | see PR | `docs/evidence/S7d/` |
+
+## S7d: move cues (where a piece can go, and what just moved)
+
+- **Branch:** `feature/pawnstorm/S7d-move-cues`. Asked for by the owner: a fast model's move was hard to follow.
+- **What changed:** `src/app/board.ts` marks the legal destinations of a tapped or dragged piece (`data-target` = `move` | `capture`), shades the last move's squares (`data-last` = `from` | `to`) and slides the moved piece (220 ms, skipped with reduced motion); `src/app/session.ts` gains `minReplyMs`, and the game screen sets it to 600 ms for games against you; the amber is a new board-art token `--art-last`.
+- **RED:** `tests/e2e/move-cues.spec.ts` (8 tests) and two pacing tests in `tests/unit/session.test.ts` failed on the missing behaviour (`docs/evidence/S7d/red.log`, exit 1). The slide test first passed falsely, because it counted the squares' colour fade and press scale as slides; it was tightened twice, and the log records each run.
+- **Acceptance:** A10 (the game screen), every other ID re-runs (`docs/evidence/S7d/summary.json`).
+- **Limitations:** the reply pause is for games against you only (watch games keep the speed setting); only the moving piece slides; the amber is board artwork, the same in light and dark mode.
 
 ## S7c: the project license (MIT)
 

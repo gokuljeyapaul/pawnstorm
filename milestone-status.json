@@ -2,7 +2,7 @@
  "schema_version": "1.0",
  "project": "pawnstorm",
  "phase": "BUILDING",
- "current_slice": "S7c",
+ "current_slice": "S7d",
  "owner_decisions": {
   "product_inference": "local CPU only: in-browser or loopback/LAN model server; open-weight presets pinned per project",
   "builder": "Claude in a Claude Code cloud session (build-time only; docs/runners/claude-cloud.md). Hermes via Ollama Cloud remains an alternative runner.",
@@ -404,6 +404,24 @@
    "limitations": [
     "The license covers pawnstorm's own code, copy and opening suite; the downloaded models keep their own licenses.",
     "package.json has no 'license' field yet (adding it would change package-lock.json)."
+   ]
+  },
+  "S7d": {
+   "feature": "Move cues for every player: tapping or dragging a piece marks the squares it can go to (play and guided); the last move is shaded amber on both squares and the piece slides there; a computer reply in a game against you waits at least 600 ms",
+   "issue": null,
+   "branch": "feature/pawnstorm/S7d-move-cues",
+   "state": "READY_FOR_MERGE",
+   "pr": null,
+   "merge_sha": null,
+   "acceptance": [
+    "A10"
+   ],
+   "evidence": "docs/evidence/S7d/",
+   "owner_visual": {},
+   "limitations": [
+    "The 600 ms reply pause is for games against you only; watch games keep the speed setting.",
+    "Only the moving piece slides (in castling the rook jumps).",
+    "The amber last-move colour is board artwork, outside the palette check, and the same in light and dark mode."
    ]
   }
  },

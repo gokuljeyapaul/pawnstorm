@@ -24,6 +24,9 @@ import type { MoveMode } from '../game/types';
 
 type Mode = 'play' | 'guided' | 'watch';
 
+// a computer reply in a game against you waits at least this long, so your own move is seen to land first
+const REPLY_PAUSE_MS = 600;
+
 export function gameView(mode: Mode, params: URLSearchParams): { el: HTMLElement; dispose(): void } {
   const fen = params.get('fen') ?? undefined;
   const moves = params.get('moves')?.split(',').filter(Boolean);
@@ -183,7 +186,7 @@ export function gameView(mode: Mode, params: URLSearchParams): { el: HTMLElement
     const b = s?.board ?? new Board(fen);
     const last = s?.moves[s.moves.length - 1];
     const plies = s ? s.moves.filter((m) => m.by !== 'opening').length : 0;
-    board.render({ grid: b.grid(), fen: b.fen(), plies, turn: b.turn(), interactive: !!s && s.status === 'human', lastMove: last?.uci, check: b.inCheck() ? kingSquare(b) : null });
+    board.render({ grid: b.grid(), fen: b.fen(), plies, turn: b.turn(), interactive: !!s && s.status === 'human', lastMove: last?.uci, check: b.inCheck() ? kingSquare(b) : null, legal: s?.status === 'human' ? b.legal().map((m) => m.uci) : [] });
     if (!s) return;
     const turnAttr = s.status === 'human' ? 'human' : s.status === 'thinking' ? 'model' : s.status === 'paused' ? 'paused' : s.status === 'over' ? 'over' : s.status === 'error' ? 'error' : 'ready';
     status.dataset.turn = turnAttr;
@@ -298,7 +301,7 @@ export function gameView(mode: Mode, params: URLSearchParams): { el: HTMLElement
     }
     const seed = Number(params.get('seed') ?? Date.now() % 100000);
     const runMeta = mode === 'guided' && coach ? { coach: coach.id, coach_kind: coach.kind, coach_prompt: coach.kind === 'model' ? COACH_PROMPT_VERSION : coach.kind === 'move-model' ? 'move+facts' : 'rules' } : undefined;
-    session = new Session({ white: seat(specs.w, seed), black: seat(specs.b, seed + 500), startFen: fen, moves, speed, runMeta, onChange: render });
+    session = new Session({ white: seat(specs.w, seed), black: seat(specs.b, seed + 500), startFen: fen, moves, speed, runMeta, onChange: render, minReplyMs: REPLY_PAUSE_MS });
     if (playing) void session.run();
     render();
   }

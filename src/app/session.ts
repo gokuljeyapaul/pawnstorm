@@ -18,6 +18,8 @@ export interface SessionOptions {
   /** moves already played before the session starts (SAN or UCI) */
   moves?: string[];
   speed?: Speed;
+  /** in a game against a person: the least time (ms) between their move and the computer's reply */
+  minReplyMs?: number;
   maxPlies?: number;
   /** extra run metadata recorded with the game (for example the coach in guided mode) */
   runMeta?: Record<string, string | number | boolean>;
@@ -37,6 +39,7 @@ export class Session {
   speed: Speed;
   lastNotice: { kind: 'illegal' | 'draw_declined' | 'draw_accepted' | 'thinking'; text?: string } | { kind: 'model_error'; detail: string } | null = null;
   private readonly maxPlies: number;
+  private readonly minReplyMs: number;
   private readonly runMeta: Record<string, string | number | boolean>;
   private readonly onChange: (s: Session) => void;
   private waitingHuman: ((m: HumanMove) => void) | null = null;
@@ -50,6 +53,7 @@ export class Session {
     this.seats = { w: o.white, b: o.black };
     this.speed = o.speed ?? 'normal';
     this.maxPlies = o.maxPlies ?? 400;
+    this.minReplyMs = o.minReplyMs ?? 0;
     this.runMeta = o.runMeta ?? {};
     this.onChange = o.onChange ?? (() => {});
     this.board = new Board(this.startFen);
@@ -84,6 +88,7 @@ export class Session {
       if (!this.isHumanGame) await this.gate();
       if (this.over) break;
       this.set('thinking');
+      const thinkStart = Date.now();
       const fenBefore = this.board.fen();
       let p: Awaited<ReturnType<Player['propose']>>;
       try {
@@ -100,6 +105,11 @@ export class Session {
         break;
       }
       if (this.over) break; // resigned or stopped while the model was thinking
+      if (this.isHumanGame && this.minReplyMs > 0) {
+        const wait = this.minReplyMs - (Date.now() - thinkStart);
+        if (wait > 0) await sleep(wait);
+        if (this.over) break;
+      }
       if (p.forfeit) { this.finish(side === 'w' ? '0-1' : '1-0', 'forfeit_illegal'); break; }
       const mv = this.board.play(p.san);
       if (!mv) { this.finish(side === 'w' ? '0-1' : '1-0', 'forfeit_illegal'); break; }
