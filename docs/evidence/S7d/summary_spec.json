@@ -222,7 +222,7 @@
  "limitations": [
   "The pause before a computer reply (600 ms) applies only to games against you; model-vs-model games keep the watch speed setting (fast has no pause).",
   "Only the moving piece slides; in castling the rook jumps to its square, and a captured piece just disappears.",
-  "The last-move colour is board artwork generated from the palette's success green (like the squares, which come from its accent); it is the same in light and dark mode. An amber highlight read better in a test but is not a palette colour, so it waits for the owner's word.",
+  "The last-move colour is board artwork generated from the palette's success green (like the squares, which come from its accent); it is the same in light and dark mode. An amber highlight was tried first; it is not a palette colour, so it waits for the owner.",
   "The demo video was not re-recorded for this change."
  ]
 }
