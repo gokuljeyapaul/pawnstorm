@@ -101,7 +101,7 @@
     "docs/evidence/S7d/junit/chromium.xml::A10 slide",
     "docs/evidence/S7d/junit/chromium.xml::A10 pacing"
    ],
-   "notes": "Move cues, the same for every player: tapping or starting to drag one of your pieces marks each square it can go to (a dot; a ring on a capture), in play and in guided (coach) games; the last move is shaded amber on both squares (lighter where it left, stronger where it landed), in play and watch; the piece slides to its square (not with reduced motion); a computer reply in a game against you waits at least 600 ms. Re-run, plus the owner's request: the move list is an accordion, closed by default, whose header shows the move count and the last move; on a 390x844 phone the page no longer grows as you play (before: 999 px after 2 plies to 1251 px after 10, red.log) and the board stays put (tests/e2e/moves-panel.spec.ts). Also on request: on phones the board runs edge to edge (360 and 390 px wide = the full screen; before 352/382) and starts right under the header (the game title stays, at 16 px)."
+   "notes": "Move cues, the same for every player: tapping or starting to drag one of your pieces marks each square it can go to (a dot; a ring on a capture), in play and in guided (coach) games; the last move is shaded green on both squares (lighter where it left, stronger where it landed), in play and watch; the piece slides to its square (not with reduced motion); a computer reply in a game against you waits at least 600 ms. Re-run, plus the owner's request: the move list is an accordion, closed by default, whose header shows the move count and the last move; on a 390x844 phone the page no longer grows as you play (before: 999 px after 2 plies to 1251 px after 10, red.log) and the board stays put (tests/e2e/moves-panel.spec.ts). Also on request: on phones the board runs edge to edge (360 and 390 px wide = the full screen; before 352/382) and starts right under the header (the game title stays, at 16 px)."
   },
   "A30": {
    "junit": [
@@ -222,7 +222,7 @@
  "limitations": [
   "The pause before a computer reply (600 ms) applies only to games against you; model-vs-model games keep the watch speed setting (fast has no pause).",
   "Only the moving piece slides; in castling the rook jumps to its square, and a captured piece just disappears.",
-  "The last-move amber is a board (artwork) colour, like the squares and pieces, so it is outside the palette check; it is the same in light and dark mode.",
+  "The last-move colour is board artwork generated from the palette's success green (like the squares, which come from its accent); it is the same in light and dark mode. An amber highlight read better in a test but is not a palette colour, so it waits for the owner's word.",
   "The demo video was not re-recorded for this change."
  ]
 }

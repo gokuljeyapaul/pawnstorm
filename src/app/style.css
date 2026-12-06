@@ -105,8 +105,8 @@ summary.button::-webkit-details-marker { display: none; }
 .sq { position: relative; }
 .sq .pc { display: inline-block; position: relative; z-index: 1; }
 /* the last move, for every player: the square it left is shaded lightly, the square it landed on more */
-.sq[data-last=from] { box-shadow: inset 0 0 0 100vmax color-mix(in srgb, var(--art-last) 45%, transparent); }
-.sq[data-last=to] { box-shadow: inset 0 0 0 100vmax color-mix(in srgb, var(--art-last) 75%, transparent); }
+.sq[data-last=from] { box-shadow: inset 0 0 0 100vmax color-mix(in srgb, var(--art-last) 30%, transparent); }
+.sq[data-last=to] { box-shadow: inset 0 0 0 100vmax color-mix(in srgb, var(--art-last) 55%, transparent); }
 /* where the picked-up piece can go: a dot on an empty square, a ring round a piece it can take */
 .sq[data-target]::after { content: ''; position: absolute; z-index: 2; pointer-events: none; border-radius: 50%; }
 .sq[data-target=move]::after { inset: 36%; background: color-mix(in srgb, var(--art-piece-black) 38%, transparent); }
