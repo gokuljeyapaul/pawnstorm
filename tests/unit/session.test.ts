@@ -110,4 +110,27 @@ describe('app session', () => {
     expect(s.moves).toHaveLength(1);
     expect(s.over).toBe(false);
   });
+
+  it('A10 pacing: in a game against you, the computer reply waits at least minReplyMs, so you can see your own move land first', async () => {
+    const s = new Session({ white: human, black: bot(first), minReplyMs: 600 });
+    void s.run();
+    await until(() => s.status === 'human');
+    const t0 = Date.now();
+    expect(s.submit('e2e4')).toBe(true);
+    for (let i = 0; i < 50 && s.moves.length < 2; i++) await new Promise((r) => setTimeout(r, 25));
+    expect(s.moves).toHaveLength(2);
+    expect(Date.now() - t0).toBeGreaterThanOrEqual(580);
+    s.stop();
+  });
+
+  it('A10 pacing: without minReplyMs the reply is not delayed (the bench and stand-ins stay fast)', async () => {
+    const s = new Session({ white: human, black: bot(first) });
+    void s.run();
+    await until(() => s.status === 'human');
+    const t0 = Date.now();
+    s.submit('e2e4');
+    await until(() => s.moves.length === 2);
+    expect(Date.now() - t0).toBeLessThan(300);
+    s.stop();
+  });
 });
