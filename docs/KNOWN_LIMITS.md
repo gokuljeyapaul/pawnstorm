@@ -55,7 +55,7 @@ What pawnstorm does not do, or does only partly, with the measured numbers behin
   - Llama 3.2 1B (Llama 3.2 Community License, "Built with Llama");
   - LFM2.5-230M-Chess (LFM Open License v1.0, commercial use only below USD 10M annual revenue).
 - **Models you add yourself are yours to check.** The app says so when you add one.
-- pawnstorm's own license is the owner's decision (issue #11).
+- pawnstorm's own code is under the MIT License (`LICENSE`, the owner's choice in issue #11). That license does not cover the models it downloads.
 
 ## Testing
 

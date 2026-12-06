@@ -15,8 +15,8 @@
  ],
  "app": {
   "name": "pawnstorm (this repository)",
-  "license": "not yet chosen (owner decision, issue #11)",
-  "note": "The project's own code, copy and opening suite; the owner picks the license."
+  "license": "MIT",
+  "note": "The project's own code, copy and opening suite, under the MIT License in `LICENSE` (the owner's choice, issue #11). The models it downloads keep their own licenses, listed below."
  },
  "embedded": [
   {
@@ -97,7 +97,7 @@
   {
    "name": "Opening suite",
    "file": "fixtures/openings.json",
-   "license": "project's own (issue #11)",
+   "license": "MIT (project's own)",
    "source": "written for this project; move lists are facts, checked legal by python-chess on the building host"
   },
   {

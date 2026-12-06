@@ -139,4 +139,4 @@ Under the hood (kept out of the app's screens): models run with wllama (llama.cp
 
 ## License
 
-Not yet chosen; until a license is added, all rights are reserved. Dependency, model, artwork and data licenses are inventoried in [`docs/LICENSES.md`](docs/LICENSES.md) (A27).
+pawnstorm is released under the [MIT License](LICENSE). The models it downloads keep their own licenses (Gemma, Llama 3.2 and LFM have their own terms, shown in the app). Dependency, model, artwork and data licenses are inventoried in [`docs/LICENSES.md`](docs/LICENSES.md) (A27).

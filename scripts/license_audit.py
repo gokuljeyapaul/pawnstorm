@@ -57,6 +57,13 @@ def violations(root: Path, cfg, packages, pkg, models, puzzles, dist) -> list[st
             out.append(f"{p['name']} {p['version']}: no license recorded in package-lock.json")
         elif not p["dev"] and (p["license"] not in allowed or is_copyleft(p["license"], cfg)):
             out.append(f"{p['name']} {p['version']}: {p['license']} is bundled in the app but not on the allowlist")
+    want = cfg["app"]["license"]
+    lic = root / "LICENSE"
+    first = lic.read_text().lstrip().splitlines()[0].strip() if lic.exists() and lic.read_text().strip() else ""
+    if not lic.exists():
+        out.append(f"LICENSE file is missing, but config/licenses.json says pawnstorm is {want}")
+    elif first != f"{want} License":
+        out.append(f"LICENSE file starts with {first!r}, but config/licenses.json says pawnstorm is {want}")
     for e in cfg["embedded"]:
         if e["license"] not in allowed:
             out.append(f"{e['name']} (inside {e['inside']}): {e['license']} is bundled but not on the allowlist")
