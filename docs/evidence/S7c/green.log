@@ -1,0 +1,346 @@
+# GREEN: bash scripts/test.sh (JUnit -> docs/evidence/S7c/junit) — 2026-12-06T04:34:47Z — c552764 (+ working tree), source digest 587616479a95143c108625e8a2f9ec2c987df9b327a8fd54c6acf4b8e034ab19
+plan_lint self-test: 12 checks passed
+plan_lint OK: 12 use cases, 33 acceptance IDs, 8 slices, 7 owner-visual items
+verify_evidence self-test: 10 seeded violations caught
+.......                                                                  [100%]
+7 passed in 0.05s
+.......................                                                  [100%]
+23 passed in 0.52s
+
+ RUN  v5.1.2 /home/user/pawnstorm
+
+ ✓ |fast| tests/unit/coach.test.ts (362 tests) 17638ms
+   ✓ A16 verifier: every seeded false claim is caught and the hint falls back (12)
+     ✓ catches every wrong_square hint and shows the deterministic hint instead 1437ms
+     ✓ catches every wrong_piece hint and shows the deterministic hint instead 1665ms
+     ✓ catches every imaginary_check hint and shows the deterministic hint instead 1581ms
+     ✓ catches every imaginary_capture hint and shows the deterministic hint instead 1705ms
+     ✓ catches every illegal_move hint and shows the deterministic hint instead 1411ms
+     ✓ catches every false_undefended hint and shows the deterministic hint instead 1400ms
+     ✓ catches every false_attacked hint and shows the deterministic hint instead 1415ms
+     ✓ catches every level_leak hint and shows the deterministic hint instead 1140ms
+     ✓ catches every false_mate hint and shows the deterministic hint instead 1003ms
+ ✓ |fast| tests/unit/rules.test.ts (171 tests) 19398ms
+   ✓ A02 rules: perft (6)
+     ✓ perft-start 320ms
+   ✓ A02 PGN export/import round-trips (2)
+     ✓ round-trips 20 seeded random games with headers and result 18059ms
+ ✓ |fast| tests/unit/tournament.test.ts (26 tests) 6187ms
+   ✓ A19 a tournament runs end to end (ladder bots, seeded) (2)
+     ✓ plays every scheduled game, reports standings, ratings and per-player stats, and is complete 1597ms
+     ✓ stopping early keeps the finished games and marks the result incomplete 433ms
+   ✓ A19 a stopped tournament can be resumed (2)
+     ✓ playing in chunks of 2 gives the same games, standings and fingerprint as one run 2816ms
+     ✓ refuses games that are out of schedule order 1325ms
+ ✓ |fast| tests/unit/puzzles.test.ts (11 tests) 6068ms
+   ✓ A21 puzzle fixtures: a fixed, sourced Lichess subset (3)
+     ✓ every puzzle line is legal from its FEN and each puzzle has a rating and themes 2225ms
+   ✓ A21 scoring matches the gold answers (2)
+     ✓ all 238 gold cases (solution, wrong first, wrong second, first only, no answer, illegal, alternative mate) 1071ms
+     ✓ the solution scores full on every puzzle 2040ms
+   ✓ A21 accuracy per theme (3)
+     ✓ a stopped run resumes where it stopped and gives the same result and fingerprint 455ms
+ ✓ |fast| tests/unit/export.test.ts (5 tests) 5257ms
+   ✓ A22 exports match the stored result (4)
+     ✓ PGN: one game per stored game, same players, results and moves, with the D10 run headers 2332ms
+     ✓ JSON: parses back to exactly the stored result 971ms
+     ✓ text: standings with points, every rating hidden below the minimum game count, illegal rates, fingerprint, never FIDE 1014ms
+   ✓ A22 result store (1)
+     ✓ saves, lists newest first, reads back and deletes results 938ms
+ ✓ |fast| tests/unit/session.test.ts (8 tests) 4815ms
+   ✓ app session (8)
+     ✓ watch: pause holds the game, step plays exactly one move, play resumes 4757ms
+ ✓ |fast| tests/unit/reproduce.test.ts (6 tests) 3388ms
+   ✓ A20 re-running a seeded 4-game benchmark reproduces it (ladder bots) (1)
+     ✓ identical PGNs, results and fingerprint; a different seed gives a different fingerprint 3373ms
+ ✓ |fast| tests/unit/host.test.ts (8 tests) 4894ms
+   ✓ A01 arena CLI (3)
+     ✓ `npm run arena -- --help` prints usage offline (no proxy, no network) 590ms
+     ✓ plays ladder-only games without a browser and prints PGN, result and illegal-move count 1029ms
+   ✓ A01 the app builds (2)
+     ✓ vite build produces index.html and assets 464ms
+     ✓ Pages build (base /pawnstorm/) serves under the subpath with no test hooks and passes the live smoke checks 2343ms
+ ✓ |fast| tests/unit/ladder.test.ts (44 tests) 34990ms
+   ✓ A06 L0 random mover (2)
+     ✓ only plays legal moves on every fixture position 947ms
+     ✓ chooses uniformly (chi-square, 20 moves x 1000 draws, p > 0.001) 14773ms
+   ✓ A06 L1 greedy (1)
+     ✓ always takes the best immediate material (oracle set) on every fixture position 331ms
+   ✓ A06 L3 vs L1 over 40 games (20 openings, colours swapped) (1)
+     ✓ L3 scores at least 70% 18302ms
+ ✓ |fast| tests/unit/coach-selection.test.ts (10 tests) 1005ms
+   ✓ A16 verifier on recorded real coach replies (2)
+     ✓ re-verifying every recorded reply reproduces the bench verdict 997ms
+ ✓ |fast| tests/unit/parser.test.ts (316 tests) 730ms
+ ✓ |fast| tests/unit/prompt.test.ts (77 tests) 61ms
+ ✓ |fast| tests/unit/turn.test.ts (7 tests) 84ms
+ ✓ |fast| tests/unit/chess-tokens.test.ts (5 tests) 55ms
+ ✓ |fast| tests/unit/endpoint.test.ts (41 tests) 94ms
+ ✓ |fast| tests/unit/audit.test.ts (8 tests) 19ms
+ ✓ |fast| tests/unit/tokens.test.ts (3 tests) 13ms
+ ✓ |fast| tests/unit/model-player.test.ts (6 tests) 41ms
+ ✓ |fast| tests/unit/selection.test.ts (9 tests) 7ms
+ ✓ |fast| tests/unit/profile.test.ts (19 tests) 10ms
+ ✓ |fast| tests/unit/gguf.test.ts (9 tests) 4395ms
+   ✓ A12 GGUF metadata and refusals (9)
+     ✓ reads the real pinned qwen3-0.6b: metadata present and the tensors account for the whole file 2775ms
+     ✓ reads the real pinned smollm2-360m: metadata present and the tensors account for the whole file 917ms
+     ✓ reads the real pinned lfm2.5-230m-chess: metadata present and the tensors account for the whole file 695ms
+ ✓ |fast| tests/unit/move-quality.test.ts (4 tests) 6ms
+
+ Test Files  22 passed (22)
+      Tests  1155 passed (1155)
+   Start at  04:34:56
+   Duration  39.73s (tests 93%, transform 6%, import 1%)
+
+JUNIT report written to /home/user/pawnstorm/docs/evidence/S7c/junit/host.xml
+
+ RUN  v5.1.2 /home/user/pawnstorm
+
+ ✓ |slow| tests/slow/tokenizer.test.ts (6 tests) 817375ms
+   ✓ A07 prompt fits each preset context (real tokenizer) (6)
+     ✓ qwen2.5-0.5b: every fixture position fits n_ctx 2048 minus answer budget 110258ms
+     ✓ qwen3-0.6b: every fixture position fits n_ctx 2048 minus answer budget 155469ms
+     ✓ smollm2-360m: every fixture position fits n_ctx 2048 minus answer budget 109675ms
+     ✓ gemma3-1b: every fixture position fits n_ctx 2048 minus answer budget 188036ms
+     ✓ llama3.2-1b: every fixture position fits n_ctx 2048 minus answer budget 253661ms
+stdout | tests/slow/bench.test.ts > A21 the real model on the CI puzzle subset (preset:lfm2.5-230m-chess) > writes a results file with first-move and full-line accuracy per theme
+[A21] lfm2.5-230m-chess CI puzzles: first 3/20, full 1/20
+
+ ✓ |slow| tests/slow/bench.test.ts (2 tests) 272730ms
+   ✓ A20 reproducibility with the real model (preset:lfm2.5-230m-chess) (1)
+     ✓ a 4-game benchmark run twice gives identical PGNs, results and fingerprint; another seed differs 241605ms
+   ✓ A21 the real model on the CI puzzle subset (preset:lfm2.5-230m-chess) (1)
+     ✓ writes a results file with first-move and full-line accuracy per theme 30900ms
+
+ Test Files  2 passed (2)
+      Tests  8 passed (8)
+   Start at  04:35:36
+   Duration  1091.00s (tests 100%)
+
+JUNIT report written to /home/user/pawnstorm/docs/evidence/S7c/junit/host-slow.xml
+
+Running 142 tests using 1 worker
+
+  ✓    1 [chromium] › tests/e2e/arena-ui.spec.ts:34:1 › A22 arena: a small tournament from the browser with live standings, then the leaderboard with filters and matching exports (42.7s)
+  ✓    2 [chromium] › tests/e2e/arena-ui.spec.ts:96:1 › A22 arena: the default model runs the CI puzzle subset from the browser; accuracy per theme is shown and stored (23.1s)
+
+=== Game 1/1: model:lfm2.5-230m-chess vs ladder:L1 — op-01 Ruy Lopez
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.06"]
+[Round "-"]
+[White "model:lfm2.5-230m-chess"]
+[Black "ladder:L1"]
+[Result "1/2-1/2"]
+[Termination "adjudication_max_plies"]
+[Opening "op-01 Ruy Lopez"]
+[WhiteModelId "lfm2.5-230m-chess"]
+[WhiteModelName "LFM2.5 230M Chess"]
+[WhiteFile "LFM2.5-230M-Chess.Q5_K_M.gguf"]
+[WhiteSha256 "d9951f640ea38f1c52a2969f6cdfe1d8dc436065fb7cb4279e9e45a84100c57b"]
+[WhiteQuant "Q5_K_M"]
+[WhiteVerified "true"]
+[WhiteRuntime "wllama"]
+[WhiteRuntimeVersion "4.0.0"]
+[WhiteThreads "2"]
+[WhiteMultithread "true"]
+[WhiteNCtx "256"]
+[WhiteTemperature "0"]
+[WhiteTopP "1"]
+[WhiteSeed "1000"]
+[WhiteMaxTokens "1"]
+[WhiteMoveMode "constrained"]
+[WhiteIllegalPolicy "casual"]
+[WhitePromptProfile "chess-tokens-v2"]
+[WhiteAppVersion "0.1.0"]
+[WhiteDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[BlackBot "L1"]
+[BlackBotDescription "greedy: best immediate material, random tie-break"]
+[BlackSeed "1500"]
+[PawnstormGameIndex "0"]
+[PawnstormSeed "1000"]
+[PawnstormAppVersion "0.1.0"]
+[PawnstormMoveMode "listed"]
+[PawnstormIllegalPolicy "casual"]
+[PawnstormDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[PawnstormMaxPlies "20"]
+[PawnstormOpening "op-01"]
+[PawnstormWallMs "5603"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. c4 {I rate my winning chances at about 49%.}
+axb5 5. cxb5 {I rate my winning chances at about 24%.} Rxa2 6. Rxa2
+{I rate my winning chances at about 54%.} h5 7. bxc6
+{I rate my winning chances at about 82%.} dxc6 8. Nxe5
+{I rate my winning chances at about 85%.} Qxd2+ 9. Kxd2
+{I rate my winning chances at about 98%.} Bh3 10. gxh3
+{I rate my winning chances at about 98%.} f5 1/2-1/2
+
+Result: 1/2-1/2 (adjudication_max_plies, 20 plies)
+Illegal moves: 0 — model:lfm2.5-230m-chess: 0 illegal/unparseable replies over 7 turns (first-try failures 0, flagged moves 0)
+
+Total illegal moves: 0
+
+[arena] loaded lfm2.5-230m-chess in 1249 ms
+[arena] g0 ply 7 white c4 938ms tries=1
+[arena] g0 ply 8 black axb5 9ms tries=0
+[arena] g0 ply 9 white cxb5 800ms tries=1
+[arena] g0 ply 10 black Rxa2 3ms tries=0
+[arena] g0 ply 11 white Rxa2 766ms tries=1
+[arena] g0 ply 12 black h5 2ms tries=0
+[arena] g0 ply 13 white bxc6 743ms tries=1
+[arena] g0 ply 14 black dxc6 1ms tries=0
+[arena] g0 ply 15 white Nxe5 734ms tries=1
+[arena] g0 ply 16 black Qxd2+ 2ms tries=0
+[arena] g0 ply 17 white Kxd2 755ms tries=1
+[arena] g0 ply 18 black Bh3 1ms tries=0
+[arena] g0 ply 19 white gxh3 749ms tries=1
+[arena] g0 ply 20 black f5 1ms tries=0
+[arena] g0 ply 20 black f5 1ms tries=0
+[arena] game 1/1 model:lfm2.5-230m-chess vs ladder:L1: 1/2-1/2 (adjudication_max_plies, 20 plies)
+
+  ✓    3 [chromium] › tests/e2e/arena.spec.ts:17:1 › A04 arena: preset:lfm2.5-230m-chess vs ladder:L1, capped at 20 plies, every move legal, D10 metadata (7.8s)
+  ✓    4 [chromium] › tests/e2e/data.spec.ts:87:1 › A25 removing one game, one benchmark run or one model removes only that one (10.1s)
+  ✓    5 [chromium] › tests/e2e/data.spec.ts:143:1 › A25 "Clear all data" keeps downloaded models when asked, empties everything otherwise, and the next load is a fresh install (20.9s)
+[A17] hints: L1 (fallback) Material is even. Look for a safe move that improves a piece. | L2 (coach) Look at your queen on d1 | L3 (coach) e5: The move is legal because it is the first move in the game and it is the first move in the game.
+  ✓    6 [chromium] › tests/e2e/guided.spec.ts:31:1 › A17 guided: a real coach SLM gives level 1, 2 and 3 hints against a real opponent SLM, never revealing more than the level (25.6s)
+  ✓    7 [chromium] › tests/e2e/guided.spec.ts:58:1 › A17 guided: a blunder is flagged after your move, naming the piece left hanging, and undo takes it back (15.5s)
+  ✓    8 [chromium] › tests/e2e/guided.spec.ts:75:1 › A17 guided: with the rule-based coach, hints keep to their level and a sound move is not flagged (7.8s)
+  ✓    9 [chromium] › tests/e2e/guided.spec.ts:91:1 › A17 negative: a coach model that does not load fails closed: a visible notice, and hints come from board rules (6.0s)
+  ✓   10 [chromium] › tests/e2e/isolation.spec.ts:23:1 › A30 headerless static server: isolated after the first load via the service worker; the model runs multi-threaded (6.9s)
+  ✓   11 [chromium] › tests/e2e/isolation.spec.ts:33:1 › A30 shim disabled: single-threaded, says so, still plays a legal move (7.9s)
+  ✓   12 [chromium] › tests/e2e/isolation.spec.ts:44:1 › A33 Pages build under /pawnstorm/ with no special headers: shell, service worker scope, deep link, isolation, a legal move (7.3s)
+  ✓   13 [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 home at 360×800: no horizontal overflow, touch targets >= 44 px (150ms)
+  ✓   14 [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 play at 360×800: no horizontal overflow, touch targets >= 44 px (820ms)
+  ✓   15 [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 watch at 360×800: no horizontal overflow, touch targets >= 44 px (2.6s)
+  ✓   16 [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 result at 360×800: no horizontal overflow, touch targets >= 44 px (9.2s)
+  ✓   17 [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 home at 390×844: no horizontal overflow, touch targets >= 44 px (181ms)
+  ✓   18 [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 play at 390×844: no horizontal overflow, touch targets >= 44 px (1.6s)
+  ✓   19 [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 watch at 390×844: no horizontal overflow, touch targets >= 44 px (3.0s)
+  ✓   20 [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 result at 390×844: no horizontal overflow, touch targets >= 44 px (8.8s)
+  ✓   21 [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 home at 1280×800: no horizontal overflow, touch targets >= 44 px (157ms)
+  ✓   22 [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 play at 1280×800: no horizontal overflow, touch targets >= 44 px (925ms)
+  ✓   23 [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 watch at 1280×800: no horizontal overflow, touch targets >= 44 px (3.2s)
+  ✓   24 [chromium] › tests/e2e/layout.spec.ts:22:3 › A10 result at 1280×800: no horizontal overflow, touch targets >= 44 px (8.7s)
+  ✓   25 [chromium] › tests/e2e/layout.spec.ts:42:1 › A10 keyboard move entry plays a move (6.9s)
+  ✓   26 [chromium] › tests/e2e/licenses.spec.ts:15:1 › A27 each bundled model shows its license, and Llama shows "Built with Llama" (361ms)
+  ✓   27 [chromium] › tests/e2e/licenses.spec.ts:25:1 › A27 adding your own model says its license is yours to check (373ms)
+  ✓   28 [chromium] › tests/e2e/model-labels.spec.ts:18:1 › A05 ship rule in the app: chat models are labelled Experimental on the Models screen, the chess-trained model is not (320ms)
+  ✓   29 [chromium] › tests/e2e/model-labels.spec.ts:30:1 › A05 ship rule in the app: the Arena marks chat models as experimental and says why (351ms)
+  ✓   30 [chromium] › tests/e2e/models.spec.ts:71:1 › A12 add from a Hugging Face link: sha256 shown, template and context read from the file and overridable, unverified, plays in every seat (38.2s)
+  ✓   31 [chromium] › tests/e2e/models.spec.ts:106:1 › A12 refusals from a link: a public non-Hugging-Face URL, a page that is not GGUF, and a model over the size limit (refused before downloading it) (463ms)
+  ✓   32 [chromium] › tests/e2e/models.spec.ts:128:1 › A12 add from a local file: sha256 shown, kept in this browser (still there after a reload), plays with no download (16.1s)
+  ✓   33 [chromium] › tests/e2e/models.spec.ts:146:1 › A12 refusals from a local file: not a GGUF file, and a file cut short (370ms)
+  ✓   34 [chromium] › tests/e2e/models.spec.ts:166:3 › A14 local model server › A14 a local OpenAI-compatible server (real pinned GGUF) plays a game through the endpoint adapter; public addresses are refused before any request (26.5s)
+  ✓   35 [chromium] › tests/e2e/moves-panel.spec.ts:14:1 › A10 moves accordion: closed while you play, the page does not grow, the header shows the last move (799ms)
+  ✓   36 [chromium] › tests/e2e/moves-panel.spec.ts:50:1 › A10 phone board: edge to edge, starting right under the header (639ms)
+  ✓   37 [chromium] › tests/e2e/negative.spec.ts:15:1 › A08 negative: a tampered model download is refused with the checksum message and is not cached (3.8s)
+  ✓   38 [chromium] › tests/e2e/negative.spec.ts:38:1 › A08 negative: an unknown preset in the link fails closed with a message (158ms)
+  ✓   39 [chromium] › tests/e2e/offline.spec.ts:25:1 › A24 offline: after one visit, play, watch, guided and arena work with the network blocked, and no request leaves the browser (36.0s)
+  ✓   40 [chromium] › tests/e2e/offline.spec.ts:75:1 › A24 negative: offline, a model that was never downloaded fails closed with a visible message (318ms)
+  ✓   41 [chromium] › tests/e2e/play.spec.ts:17:1 › A08 play: tap and drag moves against the real default model; the model replies with legal moves (7.4s)
+  ✓   42 [chromium] › tests/e2e/play.spec.ts:32:1 › A08 play: an illegal human move is refused and the board does not change (5.3s)
+  ✓   43 [chromium] › tests/e2e/play.spec.ts:42:1 › A08 play: undo takes back your move and the reply; resign and draw offer end or answer correctly (6.9s)
+  ✓   44 [chromium] › tests/e2e/play.spec.ts:66:3 › A08 play: checkmate is announced (5.6s)
+  ✓   45 [chromium] › tests/e2e/play.spec.ts:66:3 › A08 play: stalemate is announced (6.0s)
+  ✓   46 [chromium] › tests/e2e/play.spec.ts:66:3 › A08 play: insufficient material is announced (5.9s)
+  ✓   47 [chromium] › tests/e2e/play.spec.ts:66:3 › A08 play: fifty-move rule is announced (6.0s)
+  ✓   48 [chromium] › tests/e2e/play.spec.ts:66:3 › A08 play: threefold repetition is announced (6.1s)
+  ✓   49 [chromium] › tests/e2e/static.spec.ts:18:1 › A29 the production build on a plain static server: watch, play, guided and a tournament; every request goes to the site or Hugging Face (21.3s)
+  ✓   50 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate home-default-phone-light (172ms)
+  ✓   51 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate home-default-phone-dark (179ms)
+  ✓   52 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate home-default-desktop-light (157ms)
+  ✓   53 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate home-default-desktop-dark (210ms)
+  ✓   54 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate home-first_run-phone-light (182ms)
+  ✓   55 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate home-first_run-phone-dark (165ms)
+  ✓   56 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate home-first_run-desktop-light (174ms)
+  ✓   57 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate home-first_run-desktop-dark (169ms)
+  ✓   58 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate game-human_turn-phone-light (201ms)
+  ✓   59 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate game-human_turn-phone-dark (208ms)
+  ✓   60 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate game-human_turn-desktop-light (242ms)
+  ✓   61 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate game-human_turn-desktop-dark (254ms)
+  ✓   62 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate game-model_thinking-phone-light (252ms)
+  ✓   63 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate game-model_thinking-phone-dark (239ms)
+  ✓   64 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate game-model_thinking-desktop-light (237ms)
+  ✓   65 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate game-model_thinking-desktop-dark (268ms)
+  ✓   66 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate game-illegal_retry-phone-light (266ms)
+  ✓   67 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate game-illegal_retry-phone-dark (239ms)
+  ✓   68 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate game-illegal_retry-desktop-light (257ms)
+  ✓   69 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate game-illegal_retry-desktop-dark (250ms)
+  ✓   70 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate game-checkmate-phone-light (282ms)
+  ✓   71 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate game-checkmate-phone-dark (279ms)
+  ✓   72 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate game-checkmate-desktop-light (255ms)
+  ✓   73 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate game-checkmate-desktop-dark (230ms)
+  ✓   74 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate game-forfeit-phone-light (239ms)
+  ✓   75 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate game-forfeit-phone-dark (249ms)
+  ✓   76 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate game-forfeit-desktop-light (258ms)
+  ✓   77 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate game-forfeit-desktop-dark (241ms)
+  ✓   78 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate game-out_of_memory-phone-light (255ms)
+  ✓   79 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate game-out_of_memory-phone-dark (247ms)
+  ✓   80 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate game-out_of_memory-desktop-light (256ms)
+  ✓   81 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate game-out_of_memory-desktop-dark (230ms)
+  ✓   82 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate coach-hint-phone-light (333ms)
+  ✓   83 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate coach-hint-phone-dark (339ms)
+  ✓   84 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate coach-hint-desktop-light (314ms)
+  ✓   85 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate coach-hint-desktop-dark (310ms)
+  ✓   86 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate coach-verified_hint-phone-light (347ms)
+  ✓   87 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate coach-verified_hint-phone-dark (350ms)
+  ✓   88 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate coach-verified_hint-desktop-light (342ms)
+  ✓   89 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate coach-verified_hint-desktop-dark (357ms)
+  ✓   90 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate coach-rejected_hint-phone-light (335ms)
+  ✓   91 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate coach-rejected_hint-phone-dark (353ms)
+  ✓   92 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate coach-rejected_hint-desktop-light (342ms)
+  ✓   93 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate coach-rejected_hint-desktop-dark (380ms)
+  ✓   94 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate models-empty-phone-light (163ms)
+  ✓   95 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate models-empty-phone-dark (157ms)
+  ✓   96 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate models-empty-desktop-light (173ms)
+  ✓   97 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate models-empty-desktop-dark (172ms)
+  ✓   98 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate models-list-phone-light (221ms)
+  ✓   99 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate models-list-phone-dark (187ms)
+  ✓  100 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate models-list-desktop-light (222ms)
+  ✓  101 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate models-list-desktop-dark (163ms)
+  ✓  102 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate models-downloading-phone-light (245ms)
+  ✓  103 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate models-downloading-phone-dark (243ms)
+  ✓  104 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate models-downloading-desktop-light (260ms)
+  ✓  105 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate models-downloading-desktop-dark (250ms)
+  ✓  106 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate models-error-phone-light (207ms)
+  ✓  107 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate models-error-phone-dark (196ms)
+  ✓  108 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate models-error-desktop-light (241ms)
+  ✓  109 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate models-error-desktop-dark (217ms)
+  ✓  110 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate arena-empty-phone-light (169ms)
+  ✓  111 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate arena-empty-phone-dark (175ms)
+  ✓  112 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate arena-empty-desktop-light (169ms)
+  ✓  113 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate arena-empty-desktop-dark (172ms)
+  ✓  114 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate arena-running-phone-light (223ms)
+  ✓  115 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate arena-running-phone-dark (198ms)
+  ✓  116 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate arena-running-desktop-light (197ms)
+  ✓  117 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate arena-running-desktop-dark (271ms)
+  ✓  118 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate arena-results-phone-light (480ms)
+  ✓  119 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate arena-results-phone-dark (400ms)
+  ✓  120 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate arena-results-desktop-light (431ms)
+  ✓  121 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate arena-results-desktop-dark (396ms)
+  ✓  122 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate leaderboard-empty-phone-light (210ms)
+  ✓  123 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate leaderboard-empty-phone-dark (220ms)
+  ✓  124 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate leaderboard-empty-desktop-light (241ms)
+  ✓  125 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate leaderboard-empty-desktop-dark (182ms)
+  ✓  126 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate leaderboard-ratings-phone-light (12.0s)
+  ✓  127 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate leaderboard-ratings-phone-dark (11.5s)
+  ✓  128 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate leaderboard-ratings-desktop-light (12.4s)
+  ✓  129 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate leaderboard-ratings-desktop-dark (12.0s)
+  ✓  130 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate leaderboard-full-phone-light (12.0s)
+  ✓  131 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate leaderboard-full-phone-dark (12.3s)
+  ✓  132 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate leaderboard-full-desktop-light (12.8s)
+  ✓  133 [chromium] › tests/e2e/ui-audit.spec.ts:55:9 › A31 ui-validate leaderboard-full-desktop-dark (13.0s)
+  ✓  134 [chromium] › tests/e2e/ui-audit.spec.ts:70:3 › A31 every tab stop shows a focus ring: home (263ms)
+  ✓  135 [chromium] › tests/e2e/ui-audit.spec.ts:70:3 › A31 every tab stop shows a focus ring: game (282ms)
+  ✓  136 [chromium] › tests/e2e/ui-audit.spec.ts:70:3 › A31 every tab stop shows a focus ring: coach (487ms)
+  ✓  137 [chromium] › tests/e2e/ui-audit.spec.ts:70:3 › A31 every tab stop shows a focus ring: models (274ms)
+  ✓  138 [chromium] › tests/e2e/ui-audit.spec.ts:70:3 › A31 every tab stop shows a focus ring: arena (575ms)
+  ✓  139 [chromium] › tests/e2e/ui-audit.spec.ts:70:3 › A31 every tab stop shows a focus ring: leaderboard (11.5s)
+  ✓  140 [chromium] › tests/e2e/ui-audit.spec.ts:79:1 › A31 calibration self-test: a clean page passes and every seeded mistake is caught (319ms)
+  ✓  141 [chromium] › tests/e2e/watch.spec.ts:13:1 › A09 watch: one model against itself is downloaded once; pause, step and speed control the game (14.8s)
+  ✓  142 [chromium] › tests/e2e/watch.spec.ts:35:1 › A09 watch: a chat model explains its moves, and a fallback move after illegal replies is visibly flagged (20.4s)
+
+  142 passed (9.9m)
+test OK (JUnit in docs/evidence/S7c/junit)
+exit_code=0

@@ -2,12 +2,13 @@
  "schema_version": "1.0",
  "project": "pawnstorm",
  "phase": "BUILDING",
- "current_slice": "S7b",
+ "current_slice": "S7c",
  "owner_decisions": {
   "product_inference": "local CPU only: in-browser or loopback/LAN model server; open-weight presets pinned per project",
   "builder": "Claude in a Claude Code cloud session (build-time only; docs/runners/claude-cloud.md). Hermes via Ollama Cloud remains an alternative runner.",
   "default_opponent": "preset:lfm2.5-230m-chess (chess-tokens-v2, re-benched in S1) in constrained mode: the owner accepted constrained mode for chess-native models in #13 (2026-12-05)",
-  "default_coach": "rules (deterministic hints): no coach SLM met the S3 ship rule (docs/evidence/S3/coach_selection.md); coach SLMs are selectable as experimental coaches"
+  "default_coach": "rules (deterministic hints): no coach SLM met the S3 ship rule (docs/evidence/S3/coach_selection.md); coach SLMs are selectable as experimental coaches",
+  "project_license": "MIT (owner agreed to the recommendation, 2026-12-06; issue #11)"
  },
  "slices": {
   "S0": {
@@ -386,6 +387,23 @@
     "The red.log tests used a separate 'kind' badge; GREEN shows the kind in the existing badge instead (it replaced 'Bundled', which the section heading already says), so the test's selector moved from data-testid=kind to data-testid=badge. The assertions are unchanged.",
     "The move list starts closed in every mode, including watch, where the models' reasons live; the header always shows the latest move, and one tap opens the list.",
     "On phones the board has no side margin and no rounded corners, and the game title is set at 16 px; with very long model names the title can take two lines."
+   ]
+  },
+  "S7c": {
+   "feature": "pawnstorm's own code is under the MIT License: LICENSE file added, the license inventory says MIT, and the license audit fails when the LICENSE file is missing or disagrees with the inventory",
+   "issue": 11,
+   "branch": "feature/pawnstorm/license-mit",
+   "state": "READY_FOR_MERGE",
+   "pr": null,
+   "merge_sha": null,
+   "acceptance": [
+    "A27"
+   ],
+   "evidence": "docs/evidence/S7c/",
+   "owner_visual": {},
+   "limitations": [
+    "The license covers pawnstorm's own code, copy and opening suite; the downloaded models keep their own licenses.",
+    "package.json has no 'license' field yet (adding it would change package-lock.json)."
    ]
   }
  },

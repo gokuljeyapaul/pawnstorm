@@ -1,0 +1,48 @@
+# RED — 2026-12-06T04:34:16Z — c552764
+$ python3 -m pytest tests/conformance/test_licenses.py -q -k "project_license or seeded_missing_license or disagrees"
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+_______________ test_project_license_is_mit_with_a_license_file ________________
+
+    def test_project_license_is_mit_with_a_license_file():
+        """the owner chose MIT (issue #11): the LICENSE file holds the MIT text and the inventory says so"""
+        lic = ROOT / "LICENSE"
+>       assert lic.exists(), "no LICENSE file: the project's own code is all rights reserved"
+E       AssertionError: no LICENSE file: the project's own code is all rights reserved
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/home/user/pawnstorm/LICENSE').exists
+
+tests/conformance/test_licenses.py:142: AssertionError
+__________________ test_seeded_missing_license_file_is_caught __________________
+
+tree = PosixPath('/tmp/pytest-of-root/pytest-20/test_seeded_missing_license_fi0')
+
+    def test_seeded_missing_license_file_is_caught(tree: Path):
+        (tree / "LICENSE").unlink(missing_ok=True)
+        code, out = run(tree)
+>       assert code == 1 and "LICENSE" in out and "MIT" in out, out
+E       AssertionError: license audit OK: 191 packages (2 bundled), 6 models, 6 dist files, 4 bench-only tools
+E         
+E       assert (0 == 1)
+
+tests/conformance/test_licenses.py:155: AssertionError
+_____ test_seeded_license_file_that_disagrees_with_the_inventory_is_caught _____
+
+tree = PosixPath('/tmp/pytest-of-root/pytest-20/test_seeded_license_file_that_0')
+
+    def test_seeded_license_file_that_disagrees_with_the_inventory_is_caught(tree: Path):
+        (tree / "LICENSE").write_text("Apache License\nVersion 2.0, January 2004\n")
+        code, out = run(tree)
+>       assert code == 1 and "LICENSE" in out and "MIT" in out, out
+E       AssertionError: license audit OK: 191 packages (2 bundled), 6 models, 6 dist files, 4 bench-only tools
+E         
+E       assert (0 == 1)
+
+tests/conformance/test_licenses.py:161: AssertionError
+=========================== short test summary info ============================
+FAILED tests/conformance/test_licenses.py::test_project_license_is_mit_with_a_license_file
+FAILED tests/conformance/test_licenses.py::test_seeded_missing_license_file_is_caught
+FAILED tests/conformance/test_licenses.py::test_seeded_license_file_that_disagrees_with_the_inventory_is_caught
+3 failed, 13 deselected in 0.33s
+exit_code=1
