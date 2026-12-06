@@ -3,7 +3,7 @@
 ## Current status
 
 - **Phase:** `BUILDING`. Builder: Claude in a Claude Code cloud session (`docs/runners/claude-cloud.md`); Hermes remains an alternative runner.
-- **Current slice:** S7d, move cues the owner asked for: legal-move marks when you pick up a piece, a green last-move highlight, a sliding piece and a short pause before a computer reply.
+- **Current slice:** none open. S7d (move cues: where a piece can go, the last move shaded green, the sliding piece, a 600 ms reply pause) merged as [#27](https://github.com/gokuljeyapaul/pawnstorm/pull/27) (`b195f57`); `main` CI and the Pages deploy + live smoke are green.
 - **Previous:** S7c (pawnstorm is MIT, the owner's choice on #11) merged as [#25](https://github.com/gokuljeyapaul/pawnstorm/pull/25) (`3248b9b`); `main` CI and the Pages deploy + live smoke are green.
 - **Next required action (owner):** confirm the owner-visual items O01–O07 in their issues (`O0n ok` / `O0n no: <why>`), and decide the open question on the PERSONALITY §6 error wording (raised on #8). The phase becomes `COMPLETE` once every O row is confirmed.
 
@@ -22,7 +22,7 @@
 | S7 | The license inventory (every package, model, artwork and data source; the reference engine bench-only) is generated and audited with seeded violations; each bundled model shows its license in the app; `docs/KNOWN_LIMITS.md` states the limits with measured numbers; a 720p demo video of the finished app, recorded from the production build with real models, is in the repo | MERGED | [#21](https://github.com/gokuljeyapaul/pawnstorm/pull/21), `b534d32` | `docs/evidence/S7/` |
 | S7b | The app tells the player what the measurements found: chat models are labelled "Experimental" with a one-line warning (weak chess, often illegal moves) on the Models and Arena screens; the chess-trained model is labelled "Plays chess". The game's move list is an accordion, so the page stops growing as you play | MERGED | [#23](https://github.com/gokuljeyapaul/pawnstorm/pull/23), `d5afc7d` | `docs/evidence/S7b/` |
 | S7c | pawnstorm's own code is under the MIT License (the owner's choice, #11); the license audit checks that the LICENSE file is there and matches the inventory | MERGED | [#25](https://github.com/gokuljeyapaul/pawnstorm/pull/25), `3248b9b` | `docs/evidence/S7c/` |
-| S7d | Move cues for every player: picking up a piece marks where it can go (play and guided); the last move is shaded green on both squares and the piece slides there; a computer reply waits at least 600 ms | READY_FOR_MERGE | see PR | `docs/evidence/S7d/` |
+| S7d | Move cues for every player: picking up a piece marks where it can go (play and guided); the last move is shaded green on both squares and the piece slides there; a computer reply waits at least 600 ms | MERGED | [#27](https://github.com/gokuljeyapaul/pawnstorm/pull/27), `b195f57` | `docs/evidence/S7d/` |
 
 ## S7d: move cues (where a piece can go, and what just moved)
 

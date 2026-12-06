@@ -410,9 +410,9 @@
    "feature": "Move cues for every player: tapping or dragging a piece marks the squares it can go to (play and guided); the last move is shaded green on both squares and the piece slides there; a computer reply in a game against you waits at least 600 ms",
    "issue": null,
    "branch": "feature/pawnstorm/S7d-move-cues",
-   "state": "READY_FOR_MERGE",
-   "pr": null,
-   "merge_sha": null,
+   "state": "MERGED",
+   "pr": "https://github.com/gokuljeyapaul/pawnstorm/pull/27",
+   "merge_sha": "b195f570fc9efb7d7eeaa57f8ece478e199ab182",
    "acceptance": [
     "A10"
    ],
