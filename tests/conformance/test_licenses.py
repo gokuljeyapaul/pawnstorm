@@ -16,7 +16,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 AUDIT = ROOT / "scripts/license_audit.py"
 INPUTS = ["package.json", "package-lock.json", "scripts/model_manifest.json", "config/licenses.json",
-          "fixtures/openings.json", "fixtures/puzzles/source.json", "docs/personality.json", "docs/LICENSES.md", "src/copy.json"]
+          "fixtures/openings.json", "fixtures/puzzles/source.json", "docs/personality.json", "docs/LICENSES.md", "src/copy.json", "LICENSE"]
 
 
 def run(root: Path, *args: str):
@@ -134,3 +134,28 @@ def test_seeded_puzzle_source_with_an_unknown_license_is_caught(tree: Path):
     edit_json(tree / "fixtures/puzzles/source.json", lambda d: d.update(license="proprietary"))
     code, out = run(tree)
     assert code == 1 and "puzzle" in out.lower() and "proprietary" in out, out
+
+
+def test_project_license_is_mit_with_a_license_file():
+    """the owner chose MIT (issue #11): the LICENSE file holds the MIT text and the inventory says so"""
+    lic = ROOT / "LICENSE"
+    assert lic.exists(), "no LICENSE file: the project's own code is all rights reserved"
+    text = lic.read_text()
+    assert text.startswith("MIT License"), text[:40]
+    assert "Copyright (c) 2026 gokuljeyapaul" in text
+    assert "Permission is hereby granted, free of charge" in text and 'THE SOFTWARE IS PROVIDED "AS IS"' in text
+    app = json.loads((ROOT / "config/licenses.json").read_text())["app"]
+    assert app["license"] == "MIT", app
+    assert "pawnstorm itself: MIT" in (ROOT / "docs/LICENSES.md").read_text()
+
+
+def test_seeded_missing_license_file_is_caught(tree: Path):
+    (tree / "LICENSE").unlink(missing_ok=True)
+    code, out = run(tree)
+    assert code == 1 and "LICENSE" in out and "MIT" in out, out
+
+
+def test_seeded_license_file_that_disagrees_with_the_inventory_is_caught(tree: Path):
+    (tree / "LICENSE").write_text("Apache License\nVersion 2.0, January 2004\n")
+    code, out = run(tree)
+    assert code == 1 and "LICENSE" in out and "MIT" in out, out
