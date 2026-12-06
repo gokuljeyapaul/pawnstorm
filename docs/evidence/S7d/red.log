@@ -1,0 +1,257 @@
+# RED — 2026-12-06T08:39:21Z — d25ac11 (+ working tree: tests only)
+$ npx vitest run --project fast tests/unit/session.test.ts -t "A10 pacing"
+
+ RUN  v5.1.2 /home/user/pawnstorm
+
+ ❯ |fast| tests/unit/session.test.ts (10 tests | 1 failed | 8 skipped) 58ms
+   ❯ app session (10)
+     × A10 pacing: in a game against you, the computer reply waits at least minReplyMs, so you can see your own move land first 46ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |fast| tests/unit/session.test.ts > app session > A10 pacing: in a game against you, the computer reply waits at least minReplyMs, so you can see your own move land first
+AssertionError: expected 32 to be greater than or equal to 580
+ ❯ tests/unit/session.test.ts:122:29
+    120|     for (let i = 0; i < 50 && s.moves.length < 2; i++) await new Promi…
+    121|     expect(s.moves).toHaveLength(2);
+    122|     expect(Date.now() - t0).toBeGreaterThanOrEqual(580);
+       |                             ^
+    123|     s.stop();
+    124|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 8 skipped (10)
+   Start at  08:39:24
+   Duration  304ms (transform 41%, tests 35%, import 21%, worker 3%)
+
+exit_code=1
+
+$ npx playwright test tests/e2e/move-cues.spec.ts --timeout 60000
+
+Running 7 tests using 1 worker
+
+  ✘  1 [chromium] › tests/e2e/move-cues.spec.ts:19:3 › A10 move cues in play: tapping a piece marks the squares it can go to, and only those (1.3s)
+  ✘  2 [chromium] › tests/e2e/move-cues.spec.ts:19:3 › A10 move cues in guided (coach): tapping a piece marks the squares it can go to, and only those (445ms)
+  ✘  3 [chromium] › tests/e2e/move-cues.spec.ts:42:1 › A10 move cues: starting to drag a piece marks its squares too, and a capture square is marked as a capture (385ms)
+  ✘  4 [chromium] › tests/e2e/move-cues.spec.ts:57:1 › A10 last move: both squares are shaded for every player, and the shading follows each new move (5.5s)
+  ✘  5 [chromium] › tests/e2e/move-cues.spec.ts:79:1 › A10 last move in watch: model and bot moves are shaded the same way (5.4s)
+  ✓  6 [chromium] › tests/e2e/move-cues.spec.ts:89:1 › A10 slide: the moved piece glides to its square, and does not when the device asks for reduced motion (889ms)
+  ✘  7 [chromium] › tests/e2e/move-cues.spec.ts:115:1 › A10 pacing: a computer reply waits a moment after your move, even when the opponent answers instantly (476ms)
+
+
+  1) [chromium] › tests/e2e/move-cues.spec.ts:19:3 › A10 move cues in play: tapping a piece marks the squares it can go to, and only those 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 4
+    + Received  + 1
+
+    - Array [
+    -   "e3",
+    -   "e4",
+    - ]
+    + Array []
+
+      23 |     expect(await targets(page), 'nothing marked before a tap').toEqual([]);
+      24 |     await square(page, 'e2').click();
+    > 25 |     expect(await targets(page)).toEqual(['e3', 'e4']);
+         |                                 ^
+      26 |     await square(page, 'g1').click();
+      27 |     expect(await targets(page), 'tapping another piece moves the marks').toEqual(['f3', 'h3']);
+      28 |     await square(page, 'g1').click();
+        at /home/user/pawnstorm/tests/e2e/move-cues.spec.ts:25:33
+
+    Error Context: test-results/move-cues-A10-move-cues-in-1fcc5-it-can-go-to-and-only-those-chromium/error-context.md
+
+    Error Context: test-results/move-cues-A10-move-cues-in-1fcc5-it-can-go-to-and-only-those-chromium/error-context.md
+
+  2) [chromium] › tests/e2e/move-cues.spec.ts:19:3 › A10 move cues in guided (coach): tapping a piece marks the squares it can go to, and only those 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 4
+    + Received  + 1
+
+    - Array [
+    -   "e3",
+    -   "e4",
+    - ]
+    + Array []
+
+      23 |     expect(await targets(page), 'nothing marked before a tap').toEqual([]);
+      24 |     await square(page, 'e2').click();
+    > 25 |     expect(await targets(page)).toEqual(['e3', 'e4']);
+         |                                 ^
+      26 |     await square(page, 'g1').click();
+      27 |     expect(await targets(page), 'tapping another piece moves the marks').toEqual(['f3', 'h3']);
+      28 |     await square(page, 'g1').click();
+        at /home/user/pawnstorm/tests/e2e/move-cues.spec.ts:25:33
+
+    Error Context: test-results/move-cues-A10-move-cues-in-26997-it-can-go-to-and-only-those-chromium/error-context.md
+
+    Error Context: test-results/move-cues-A10-move-cues-in-26997-it-can-go-to-and-only-those-chromium/error-context.md
+
+  3) [chromium] › tests/e2e/move-cues.spec.ts:42:1 › A10 move cues: starting to drag a piece marks its squares too, and a capture square is marked as a capture 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 4
+    + Received  + 1
+
+    - Array [
+    -   "d5",
+    -   "e5",
+    - ]
+    + Array []
+
+      48 |   await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+      49 |   await page.mouse.down();
+    > 50 |   expect(await targets(page)).toEqual(['d5', 'e5']);
+         |                               ^
+      51 |   await expect(square(page, 'd5')).toHaveAttribute('data-target', 'capture');
+      52 |   await expect(square(page, 'e5')).toHaveAttribute('data-target', 'move');
+      53 |   await page.mouse.up();
+        at /home/user/pawnstorm/tests/e2e/move-cues.spec.ts:50:31
+
+    Error Context: test-results/move-cues-A10-move-cues-st-af18c-uare-is-marked-as-a-capture-chromium/error-context.md
+
+    Error Context: test-results/move-cues-A10-move-cues-st-af18c-uare-is-marked-as-a-capture-chromium/error-context.md
+
+  4) [chromium] › tests/e2e/move-cues.spec.ts:57:1 › A10 last move: both squares are shaded for every player, and the shading follows each new move 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('[data-square="e2"]')
+    Expected: "from"
+    Received: ""
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('[data-square="e2"]') with timeout 5000ms
+      - waiting for locator('[data-square="e2"]')
+        14 × locator resolved to <button type="button" tabindex="-1" class="sq dark" aria-label="e2" data-square="e2"></button>
+           - unexpected value "null"
+
+
+      62 |   const plain = await shade('a3');
+      63 |   await tapMove(page, 'e2', 'e4');
+    > 64 |   await expect(square(page, 'e2')).toHaveAttribute('data-last', 'from');
+         |                                    ^
+      65 |   await expect(square(page, 'e4')).toHaveAttribute('data-last', 'to');
+      66 |   expect(await shade('e2'), 'from-square is shaded').not.toBe(plain);
+      67 |   expect(await shade('e4'), 'to-square is shaded').not.toBe(plain);
+        at /home/user/pawnstorm/tests/e2e/move-cues.spec.ts:64:36
+
+    Error Context: test-results/move-cues-A10-last-move-bo-7930a-ading-follows-each-new-move-chromium/error-context.md
+
+    Error Context: test-results/move-cues-A10-last-move-bo-7930a-ading-follows-each-new-move-chromium/error-context.md
+
+  5) [chromium] › tests/e2e/move-cues.spec.ts:79:1 › A10 last move in watch: model and bot moves are shaded the same way 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('[data-last=from]')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('[data-last=from]') with timeout 5000ms
+      - waiting for locator('[data-last=from]')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      82 |   await page.getByRole('button', { name: 'Start match' }).click();
+      83 |   await expect.poll(() => plies(page), { timeout: 30_000 }).toBeGreaterThanOrEqual(1);
+    > 84 |   await expect(page.locator('[data-last=from]')).toHaveCount(1);
+         |                                                  ^
+      85 |   await expect(page.locator('[data-last=to]')).toHaveCount(1);
+      86 |   await page.close();
+      87 | });
+        at /home/user/pawnstorm/tests/e2e/move-cues.spec.ts:84:50
+
+    Error Context: test-results/move-cues-A10-last-move-in-d56cf-ves-are-shaded-the-same-way-chromium/error-context.md
+
+    Error Context: test-results/move-cues-A10-last-move-in-d56cf-ves-are-shaded-the-same-way-chromium/error-context.md
+
+  6) [chromium] › tests/e2e/move-cues.spec.ts:115:1 › A10 pacing: a computer reply waits a moment after your move, even when the opponent answers instantly 
+
+    Error: ms between your move and the reply
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 500
+    Received:    5.364999999990687
+
+      126 |   await expect.poll(() => plies(page)).toBeGreaterThanOrEqual(2);
+      127 |   const times = await page.evaluate(() => (window as unknown as { times: Record<string, number> }).times);
+    > 128 |   expect(times['2'] - times['1'], 'ms between your move and the reply').toBeGreaterThanOrEqual(500);
+          |                                                                         ^
+      129 |   await page.close();
+      130 | });
+      131 |
+        at /home/user/pawnstorm/tests/e2e/move-cues.spec.ts:128:73
+
+    Error Context: test-results/move-cues-A10-pacing-a-com-3728b--opponent-answers-instantly-chromium/error-context.md
+
+    Error Context: test-results/move-cues-A10-pacing-a-com-3728b--opponent-answers-instantly-chromium/error-context.md
+
+  6 failed
+    [chromium] › tests/e2e/move-cues.spec.ts:19:3 › A10 move cues in play: tapping a piece marks the squares it can go to, and only those 
+    [chromium] › tests/e2e/move-cues.spec.ts:19:3 › A10 move cues in guided (coach): tapping a piece marks the squares it can go to, and only those 
+    [chromium] › tests/e2e/move-cues.spec.ts:42:1 › A10 move cues: starting to drag a piece marks its squares too, and a capture square is marked as a capture 
+    [chromium] › tests/e2e/move-cues.spec.ts:57:1 › A10 last move: both squares are shaded for every player, and the shading follows each new move 
+    [chromium] › tests/e2e/move-cues.spec.ts:79:1 › A10 last move in watch: model and bot moves are shaded the same way 
+    [chromium] › tests/e2e/move-cues.spec.ts:115:1 › A10 pacing: a computer reply waits a moment after your move, even when the opponent answers instantly 
+  1 passed (19.3s)
+exit_code=1
+
+# RED (slide test tightened: it counted the squares' colour fade as a slide; now only a transform counts) — 2026-12-06T08:39:57Z
+$ npx playwright test tests/e2e/move-cues.spec.ts -g slide
+
+Running 1 test using 1 worker
+
+  ✓  1 [chromium] › tests/e2e/move-cues.spec.ts:89:1 › A10 slide: the moved piece glides to its square, and does not when the device asks for reduced motion (845ms)
+
+  1 passed (1.7s)
+exit_code=0
+
+# note: npm run build exits 2 at RED because tsc sees the new Session option minReplyMs in the unit test; the e2e runs use the dist/ of the unchanged app (main), vitest does not typecheck, so every failure above is an assertion on missing behaviour
+
+# RED (slide test tightened again: a tapped square's press scale is a transform on the square itself; only the piece inside it counts) — 2026-12-06T08:40:08Z
+$ npx playwright test tests/e2e/move-cues.spec.ts -g slide
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium] › tests/e2e/move-cues.spec.ts:89:1 › A10 slide: the moved piece glides to its square, and does not when the device asks for reduced motion (465ms)
+
+
+  1) [chromium] › tests/e2e/move-cues.spec.ts:89:1 › A10 slide: the moved piece glides to its square, and does not when the device asks for reduced motion 
+
+    Error: the knight slid onto f3
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected value: "f3"
+    Received array: []
+
+      111 |     const slides = await page.evaluate(() => (window as unknown as { slides: string[] }).slides);
+      112 |     if (reduced) expect(slides, 'no slide with reduced motion').toEqual([]);
+    > 113 |     else expect(slides, 'the knight slid onto f3').toContain('f3');
+          |                                                    ^
+      114 |     await ctx.close();
+      115 |   }
+      116 | });
+        at /home/user/pawnstorm/tests/e2e/move-cues.spec.ts:113:52
+
+    Error Context: test-results/move-cues-A10-slide-the-mo-b238d-ice-asks-for-reduced-motion-chromium/error-context.md
+
+    Error Context: test-results/move-cues-A10-slide-the-mo-b238d-ice-asks-for-reduced-motion-chromium/error-context.md
+
+  1 failed
+    [chromium] › tests/e2e/move-cues.spec.ts:89:1 › A10 slide: the moved piece glides to its square, and does not when the device asks for reduced motion 
+exit_code=1

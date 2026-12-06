@@ -1,6 +1,9 @@
 // The board: 64 square buttons (tap one piece, then a square; or drag), with the position exposed
 // as data-fen / data-plies for screen readers and tests. Pieces are Unicode glyphs drawn as artwork
 // (data-art: outside the palette check). One square is a tab stop; the arrow keys move between squares.
+// Move cues, the same for every player: tapping (or starting to drag) one of your pieces marks the
+// squares it can go to (data-target = move | capture); the last move is shaded on both squares
+// (data-last = from | to) and the piece slides there, unless the device asks for reduced motion.
 import type { Color } from '../game/types';
 import copy from '../copy.json';
 
@@ -13,7 +16,7 @@ const FILES = 'abcdefgh';
 
 export interface BoardView {
   el: HTMLElement;
-  render(o: { grid: string[][]; fen: string; plies: number; turn: Color; interactive: boolean; lastMove?: string; check?: string | null }): void;
+  render(o: { grid: string[][]; fen: string; plies: number; turn: Color; interactive: boolean; lastMove?: string; check?: string | null; legal?: string[] }): void;
 }
 
 /** onMove gets "e2e4" (plus "q" for a pawn reaching the last rank). */
@@ -31,6 +34,10 @@ export function createBoard(orientation: Color, onMove: (uci: string) => void): 
   let selected: string | null = null;
   let dragFrom: string | null = null;
   let suppressClick = false;
+  let legal: string[] = [];
+  let shownLast: string | undefined;
+  let shownPlies = -1;
+  const targeted = new Set<string>();
 
   const ranks = orientation === 'w' ? [8, 7, 6, 5, 4, 3, 2, 1] : [1, 2, 3, 4, 5, 6, 7, 8];
   const files = orientation === 'w' ? [...FILES] : [...FILES].reverse();
@@ -43,7 +50,7 @@ export function createBoard(orientation: Color, onMove: (uci: string) => void): 
     b.tabIndex = -1;
     b.addEventListener('focus', () => setTabStop(sq));
     b.addEventListener('click', () => onClick(sq));
-    b.addEventListener('pointerdown', (e) => { if (interactive && own(sq)) { dragFrom = sq; b.releasePointerCapture?.(e.pointerId); } });
+    b.addEventListener('pointerdown', (e) => { if (interactive && own(sq)) { dragFrom = sq; showTargets(sq); b.releasePointerCapture?.(e.pointerId); } });
     squares.set(sq, b);
     el.append(b);
   }
@@ -94,6 +101,32 @@ export function createBoard(orientation: Color, onMove: (uci: string) => void): 
     if (selected) squares.get(selected)?.classList.remove('selected');
     selected = sq;
     if (sq) squares.get(sq)?.classList.add('selected');
+    showTargets(sq);
+  }
+  /** marks every square the piece on `from` can legally go to (none for null) */
+  function showTargets(from: string | null) {
+    for (const s of targeted) delete squares.get(s)!.dataset.target;
+    targeted.clear();
+    if (!from) return;
+    for (const m of legal) {
+      if (m.slice(0, 2) !== from) continue;
+      const to = m.slice(2, 4);
+      const b = squares.get(to);
+      if (!b) continue;
+      // a pawn moving sideways onto an empty square is taking en passant
+      const capture = piece(to) !== '' || (piece(from).toLowerCase() === 'p' && from[0] !== to[0]);
+      b.dataset.target = capture ? 'capture' : 'move';
+      targeted.add(to);
+    }
+  }
+  /** the piece on `to` glides over from `from` (skipped when the device asks for reduced motion) */
+  function slide(from: string, to: string) {
+    const pc = squares.get(to)?.querySelector<HTMLElement>('.pc');
+    const a = squares.get(from)?.getBoundingClientRect();
+    const b = squares.get(to)?.getBoundingClientRect();
+    if (!pc || !a || !b || typeof pc.animate !== 'function') return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    pc.animate([{ transform: `translate(${a.left - b.left}px, ${a.top - b.top}px)` }, { transform: 'translate(0, 0)' }], { duration: 220, easing: 'cubic-bezier(.2,.7,.3,1)' });
   }
   function onClick(sq: string) {
     if (suppressClick || !interactive) return;
@@ -106,20 +139,25 @@ export function createBoard(orientation: Color, onMove: (uci: string) => void): 
   return {
     el,
     render(o) {
-      grid = o.grid; turn = o.turn; interactive = o.interactive;
+      grid = o.grid; turn = o.turn; interactive = o.interactive; legal = o.interactive ? o.legal ?? [] : [];
       el.dataset.fen = o.fen;
       el.dataset.plies = String(o.plies);
       el.classList.toggle('interactive', o.interactive);
       if (!o.interactive) select(null);
       for (const [sq, b] of squares) {
         const p = piece(sq);
-        b.textContent = p ? GLYPH[p] : '';
+        if (b.textContent !== (p ? GLYPH[p] : '')) b.replaceChildren(...(p ? [Object.assign(document.createElement('span'), { className: 'pc', textContent: GLYPH[p] })] : []));
         b.classList.toggle('white-piece', p !== '' && p === p.toUpperCase());
         b.classList.toggle('black-piece', p !== '' && p === p.toLowerCase());
-        b.classList.toggle('last', !!o.lastMove && (o.lastMove.slice(0, 2) === sq || o.lastMove.slice(2, 4) === sq));
+        const last = !o.lastMove ? '' : o.lastMove.slice(0, 2) === sq ? 'from' : o.lastMove.slice(2, 4) === sq ? 'to' : '';
+        if (last) b.dataset.last = last; else delete b.dataset.last;
         b.classList.toggle('check', o.check === sq);
         b.setAttribute('aria-label', p ? `${sq} ${p === p.toUpperCase() ? 'white' : 'black'} ${NAME[p.toLowerCase()]}` : sq);
       }
+      // a new move (not an undo or a fresh page): slide the piece in
+      if (o.lastMove && o.lastMove !== shownLast && o.plies === shownPlies + 1) slide(o.lastMove.slice(0, 2), o.lastMove.slice(2, 4));
+      shownLast = o.lastMove; shownPlies = o.plies;
+      if (selected && !own(selected)) select(null); else showTargets(selected);
     },
   };
 }

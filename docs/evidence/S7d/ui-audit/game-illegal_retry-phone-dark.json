@@ -1,0 +1,13 @@
+{
+  "cell": "game-illegal_retry-phone-dark",
+  "screen": "game",
+  "path": "/play",
+  "state": "illegal_retry",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scheme": "dark",
+  "profile": "full",
+  "violations": []
+}

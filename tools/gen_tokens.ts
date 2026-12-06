@@ -27,6 +27,7 @@ export function renderTokens(p: Personality): string {
     `  --art-sq-dark: color-mix(in srgb, ${p.palette.light.accent} 42%, ${p.palette.light['surface-2']});`,
     `  --art-piece-white: ${p.palette.light.surface};`,
     `  --art-piece-black: ${p.palette.light.text};`,
+    `  --art-last: ${p.palette.light.success};`,
   ].join('\n');
   return `/* Generated from docs/personality.json by tools/gen_tokens.ts. Do not edit. */
 :root {
