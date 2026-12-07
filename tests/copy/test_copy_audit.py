@@ -17,7 +17,7 @@ V = P["voice"]
 STATES_6 = {
     "empty": {"title": "No models yet", "body": "Pick a bundled one or paste a link. They're hungry.", "action": "Add model"},
     "loading": {"title": "Thinking… dramatically."},
-    "error": {"title": "That model tripped", "body": "Two illegal moves, so it forfeits. Harsh but fair.", "action": "New game"},
+    "error": {"title": "That model tripped", "body": "Three illegal moves, so it forfeits. Harsh but fair.", "action": "New game"},
     "offline": {"title": "You're offline", "body": "Downloaded models still play. New downloads wait."},
     "not_found": {"title": "No model at that link", "body": "Check that the link points to a GGUF file."},
     "success": {"title": "Checkmate! You beat a robot. 🏆"},
@@ -104,3 +104,15 @@ def test_app_source_spells_no_visible_string():
             for m in pat.finditer(line):
                 hits.append(f"{f.relative_to(ROOT)}:{i}: {m.group(2)[:60]}")
     assert hits == []
+
+
+def test_the_forfeit_message_counts_the_answers_a_model_really_gets():
+    """the error body names how many illegal answers make a model forfeit: one try plus
+    config/limits.json maxRetries (owner decision 2026-12-07: keep two retries, say three)"""
+    limits = json.loads((ROOT / "config/limits.json").read_text())
+    tries = 1 + limits["maxRetries"]
+    number = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5}
+    row = next(l for l in (ROOT / "docs/PERSONALITY.md").read_text().splitlines() if l.startswith("| `error` |"))
+    for where, text in (("PERSONALITY.md §6", row.split("|")[3].strip()), ("src/copy.json states.error", COPY["states"]["error"]["body"])):
+        said = number.get(text.split()[0].lower())
+        assert said == tries, f"{where} says a model forfeits after {text.split()[0]!r} illegal moves, but it gets {tries} answers (1 + maxRetries {limits['maxRetries']})"

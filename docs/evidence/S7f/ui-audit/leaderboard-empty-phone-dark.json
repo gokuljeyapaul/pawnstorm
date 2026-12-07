@@ -1,0 +1,13 @@
+{
+  "cell": "leaderboard-empty-phone-dark",
+  "screen": "leaderboard",
+  "path": "/leaderboard",
+  "state": "empty",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scheme": "dark",
+  "profile": "full",
+  "violations": []
+}

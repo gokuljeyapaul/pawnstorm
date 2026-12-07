@@ -46,7 +46,7 @@ These exact strings go into the copy file's `states`.
 |---|---|---|---|---|
 | `empty` | No models yet | Pick a bundled one or paste a link. They're hungry. | Add model | – |
 | `loading` | Thinking… dramatically. | – | – | – |
-| `error` | That model tripped | Two illegal moves, so it forfeits. Harsh but fair. | New game | – |
+| `error` | That model tripped | Three illegal moves, so it forfeits. Harsh but fair. | New game | – |
 | `offline` | You're offline | Downloaded models still play. New downloads wait. | – | – |
 | `not_found` | No model at that link | Check that the link points to a GGUF file. | – | – |
 | `success` | Checkmate! You beat a robot. 🏆 | – | – | – |

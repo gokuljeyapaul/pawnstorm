@@ -3,10 +3,10 @@
 ## Current status
 
 - **Phase:** `BUILDING`. Builder: Claude in a Claude Code cloud session (`docs/runners/claude-cloud.md`); Hermes remains an alternative runner.
-- **Current slice:** S7e (a per-model "moves so far in the prompt" setting) on `feature/pawnstorm/S7e-prompt-history`, every gate green locally; PR to follow.
+- **Current slice:** S7f (the forfeit message says "Three illegal moves", the owner's decision on #8) on `feature/pawnstorm/S7f-forfeit-wording`, every gate green locally. S7e merged as [#29](https://github.com/gokuljeyapaul/pawnstorm/pull/29) (`21dffe8`); `main` CI and the Pages deploy + live smoke are green.
 - **Owner decisions (2026-12-07):** the last-move shading stays green; the move history in the prompt becomes a per-model setting (D6 amended).
 - **Previous:** S7c (pawnstorm is MIT, the owner's choice on #11) merged as [#25](https://github.com/gokuljeyapaul/pawnstorm/pull/25) (`3248b9b`); `main` CI and the Pages deploy + live smoke are green.
-- **Next required action (owner):** confirm the owner-visual items O01–O07 in their issues (`O0n ok` / `O0n no: <why>`), and decide the open question on the PERSONALITY §6 error wording (raised on #8). The phase becomes `COMPLETE` once every O row is confirmed.
+- **Next required action (owner):** confirm the owner-visual items O01–O07 in their issues (`O0n ok` / `O0n no: <why>`); the owner has put them on hold for now. The phase becomes `COMPLETE` once every O row is confirmed.
 
 ## Slice overview
 
@@ -24,7 +24,16 @@
 | S7b | The app tells the player what the measurements found: chat models are labelled "Experimental" with a one-line warning (weak chess, often illegal moves) on the Models and Arena screens; the chess-trained model is labelled "Plays chess". The game's move list is an accordion, so the page stops growing as you play | MERGED | [#23](https://github.com/gokuljeyapaul/pawnstorm/pull/23), `d5afc7d` | `docs/evidence/S7b/` |
 | S7c | pawnstorm's own code is under the MIT License (the owner's choice, #11); the license audit checks that the LICENSE file is there and matches the inventory | MERGED | [#25](https://github.com/gokuljeyapaul/pawnstorm/pull/25), `3248b9b` | `docs/evidence/S7c/` |
 | S7d | Move cues for every player: picking up a piece marks where it can go (play and guided); the last move is shaded green on both squares and the piece slides there; a computer reply waits at least 600 ms | MERGED | [#27](https://github.com/gokuljeyapaul/pawnstorm/pull/27), `b195f57` | `docs/evidence/S7d/` |
-| S7e | A model can play from the board alone: its profile, or the Add-a-model screen, can leave the moves so far out of the prompt (some small models copy moves from that list); every game records which prompt each model had | READY_FOR_MERGE | PR pending | `docs/evidence/S7e/` |
+| S7e | A model can play from the board alone: its profile, or the Add-a-model screen, can leave the moves so far out of the prompt (some small models copy moves from that list); every game records which prompt each model had | MERGED | [#29](https://github.com/gokuljeyapaul/pawnstorm/pull/29), `21dffe8` | `docs/evidence/S7e/` |
+| S7f | The forfeit message counts what really happens: "Three illegal moves, so it forfeits" (one answer and two retries), in the personality and the app, checked against the retry limit | READY_FOR_MERGE | PR pending | `docs/evidence/S7f/` |
+
+## S7f: the forfeit message counts what really happens
+
+- **Branch:** `feature/pawnstorm/S7f-forfeit-wording`. The owner's answer to the S6 question on #8: keep two retries, and say three.
+- **What changed:** the §6 error body in `docs/PERSONALITY.md` now reads "Three illegal moves, so it forfeits. Harsh but fair." (was "Two"; the owner approved this edit); `src/copy.json` and the copy audit's mirror follow.
+- **RED:** a new copy test reads the §6 row and the copy file and checks that the number matches 1 + `maxRetries`; it failed on "Two" (`docs/evidence/S7f/red.log`, exit 1).
+- **GREEN:** `bash scripts/test.sh`: pytest 8 + 23, Vitest 1160 + 8, Playwright 150, exit 0.
+- **Acceptance:** A32 (copy); every other ID re-runs, all PASS (`docs/evidence/S7f/summary.json`).
 
 ## S7e: moves so far in the prompt, per model
 

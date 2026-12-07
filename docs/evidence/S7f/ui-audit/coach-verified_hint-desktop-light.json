@@ -1,0 +1,13 @@
+{
+  "cell": "coach-verified_hint-desktop-light",
+  "screen": "coach",
+  "path": "/coach",
+  "state": "verified_hint",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "scheme": "light",
+  "profile": "full",
+  "violations": []
+}

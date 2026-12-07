@@ -2,7 +2,7 @@
  "schema_version": "1.0",
  "project": "pawnstorm",
  "phase": "BUILDING",
- "current_slice": "S7e",
+ "current_slice": "S7f",
  "owner_decisions": {
   "product_inference": "local CPU only: in-browser or loopback/LAN model server; open-weight presets pinned per project",
   "builder": "Claude in a Claude Code cloud session (build-time only; docs/runners/claude-cloud.md). Hermes via Ollama Cloud remains an alternative runner.",
@@ -10,7 +10,8 @@
   "default_coach": "rules (deterministic hints): no coach SLM met the S3 ship rule (docs/evidence/S3/coach_selection.md); coach SLMs are selectable as experimental coaches",
   "project_license": "MIT (owner agreed to the recommendation, 2026-12-06; issue #11)",
   "prompt_history": "Per-model setting promptHistory full|none, offered when adding a model; D6 amended (owner, 2026-12-07)",
-  "last_move_colour": "Green (the palette success colour) for the last-move shading; the amber alternative is closed (owner, 2026-12-07)"
+  "last_move_colour": "Green (the palette success colour) for the last-move shading; the amber alternative is closed (owner, 2026-12-07)",
+  "forfeit_wording": "Keep two retries (a model forfeits after three illegal answers under the benchmark policy); PERSONALITY.md \u00a76 error body changed to \"Three illegal moves, so it forfeits. Harsh but fair.\" (owner, 2026-12-07, answering the S6 question on #8)"
  },
  "slices": {
   "S0": {
@@ -430,9 +431,9 @@
    "feature": "Per-model 'moves so far in the prompt': a model's profile, and the Add-a-model screen, can leave the move history out of the prompt (the board position alone); every game records which prompt a model had",
    "issue": null,
    "branch": "feature/pawnstorm/S7e-prompt-history",
-   "state": "READY_FOR_MERGE",
-   "pr": null,
-   "merge_sha": null,
+   "state": "MERGED",
+   "pr": "https://github.com/gokuljeyapaul/pawnstorm/pull/29",
+   "merge_sha": "21dffe8a86595993d8aa65ab645c710fb8895b4c",
    "acceptance": [
     "A07",
     "A12",
@@ -443,6 +444,23 @@
    "limitations": [
     "Bundled presets all keep the full history; only models you add can leave it out.",
     "With the moves left out a model cannot see repetitions; the FEN carries everything else.",
+    "The demo video was not re-recorded."
+   ]
+  },
+  "S7f": {
+   "feature": "The forfeit message counts what really happens: 'Three illegal moves, so it forfeits' (one answer plus two retries), in PERSONALITY.md \u00a76 and the app's copy, checked against config/limits.json",
+   "issue": null,
+   "branch": "feature/pawnstorm/S7f-forfeit-wording",
+   "state": "READY_FOR_MERGE",
+   "pr": null,
+   "merge_sha": null,
+   "acceptance": [
+    "A32"
+   ],
+   "evidence": "docs/evidence/S7f/",
+   "owner_visual": {},
+   "limitations": [
+    "Wording only; the game screen's forfeit line is unchanged.",
     "The demo video was not re-recorded."
    ]
   }
