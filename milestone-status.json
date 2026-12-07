@@ -451,9 +451,9 @@
    "feature": "The forfeit message counts what really happens: 'Three illegal moves, so it forfeits' (one answer plus two retries), in PERSONALITY.md \u00a76 and the app's copy, checked against config/limits.json",
    "issue": null,
    "branch": "feature/pawnstorm/S7f-forfeit-wording",
-   "state": "READY_FOR_MERGE",
-   "pr": null,
-   "merge_sha": null,
+   "state": "MERGED",
+   "pr": "https://github.com/gokuljeyapaul/pawnstorm/pull/30",
+   "merge_sha": "3da27ddadfc36983808fda3be50aa95743c98e33",
    "acceptance": [
     "A32"
    ],

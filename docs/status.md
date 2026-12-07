@@ -3,7 +3,7 @@
 ## Current status
 
 - **Phase:** `BUILDING`. Builder: Claude in a Claude Code cloud session (`docs/runners/claude-cloud.md`); Hermes remains an alternative runner.
-- **Current slice:** S7f (the forfeit message says "Three illegal moves", the owner's decision on #8) on `feature/pawnstorm/S7f-forfeit-wording`, every gate green locally. S7e merged as [#29](https://github.com/gokuljeyapaul/pawnstorm/pull/29) (`21dffe8`); `main` CI and the Pages deploy + live smoke are green.
+- **Current slice:** none open. S7f (the forfeit message says "Three illegal moves", the owner's decision on #8) merged as [#30](https://github.com/gokuljeyapaul/pawnstorm/pull/30) (`3da27dd`); S7e (moves so far in the prompt, per model) merged as [#29](https://github.com/gokuljeyapaul/pawnstorm/pull/29) (`21dffe8`); `main` CI and the Pages deploy + live smoke are green after each.
 - **Owner decisions (2026-12-07):** the last-move shading stays green; the move history in the prompt becomes a per-model setting (D6 amended).
 - **Previous:** S7c (pawnstorm is MIT, the owner's choice on #11) merged as [#25](https://github.com/gokuljeyapaul/pawnstorm/pull/25) (`3248b9b`); `main` CI and the Pages deploy + live smoke are green.
 - **Next required action (owner):** confirm the owner-visual items O01–O07 in their issues (`O0n ok` / `O0n no: <why>`); the owner has put them on hold for now. The phase becomes `COMPLETE` once every O row is confirmed.
@@ -25,7 +25,7 @@
 | S7c | pawnstorm's own code is under the MIT License (the owner's choice, #11); the license audit checks that the LICENSE file is there and matches the inventory | MERGED | [#25](https://github.com/gokuljeyapaul/pawnstorm/pull/25), `3248b9b` | `docs/evidence/S7c/` |
 | S7d | Move cues for every player: picking up a piece marks where it can go (play and guided); the last move is shaded green on both squares and the piece slides there; a computer reply waits at least 600 ms | MERGED | [#27](https://github.com/gokuljeyapaul/pawnstorm/pull/27), `b195f57` | `docs/evidence/S7d/` |
 | S7e | A model can play from the board alone: its profile, or the Add-a-model screen, can leave the moves so far out of the prompt (some small models copy moves from that list); every game records which prompt each model had | MERGED | [#29](https://github.com/gokuljeyapaul/pawnstorm/pull/29), `21dffe8` | `docs/evidence/S7e/` |
-| S7f | The forfeit message counts what really happens: "Three illegal moves, so it forfeits" (one answer and two retries), in the personality and the app, checked against the retry limit | READY_FOR_MERGE | PR pending | `docs/evidence/S7f/` |
+| S7f | The forfeit message counts what really happens: "Three illegal moves, so it forfeits" (one answer and two retries), in the personality and the app, checked against the retry limit | MERGED | [#30](https://github.com/gokuljeyapaul/pawnstorm/pull/30), `3da27dd` | `docs/evidence/S7f/` |
 
 ## S7f: the forfeit message counts what really happens
 
