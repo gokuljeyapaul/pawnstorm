@@ -17,7 +17,7 @@ V = P["voice"]
 STATES_6 = {
     "empty": {"title": "No models yet", "body": "Pick a bundled one or paste a link. They're hungry.", "action": "Add model"},
     "loading": {"title": "Thinking… dramatically."},
-    "error": {"title": "That model tripped", "body": "Two illegal moves, so it forfeits. Harsh but fair.", "action": "New game"},
+    "error": {"title": "That model tripped", "body": "Three illegal moves, so it forfeits. Harsh but fair.", "action": "New game"},
     "offline": {"title": "You're offline", "body": "Downloaded models still play. New downloads wait."},
     "not_found": {"title": "No model at that link", "body": "Check that the link points to a GGUF file."},
     "success": {"title": "Checkmate! You beat a robot. 🏆"},

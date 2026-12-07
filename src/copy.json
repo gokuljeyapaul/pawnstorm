@@ -14,7 +14,7 @@
     },
     "error": {
       "title": "That model tripped",
-      "body": "Two illegal moves, so it forfeits. Harsh but fair.",
+      "body": "Three illegal moves, so it forfeits. Harsh but fair.",
       "action": "New game"
     },
     "offline": {
