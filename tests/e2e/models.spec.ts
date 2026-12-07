@@ -143,6 +143,25 @@ test('A12 add from a local file: sha256 shown, kept in this browser (still there
   await ctx.close();
 });
 
+test('A12 move history in the prompt: offered when adding a model, kept with it, and recorded in the game', async () => {
+  const { ctx, page } = await modelsPage();
+  await page.getByLabel('Model file on this device').setInputFiles(SMOL_PATH);
+  await expect(review(page)).toBeVisible({ timeout: 180_000 });
+  const hist = page.getByLabel('Moves so far in the prompt');
+  await expect(hist).toHaveValue('full');
+  await hist.selectOption('none');
+  await page.getByLabel('Name').fill('SmolLM2 board only');
+  await page.getByRole('button', { name: 'Save model' }).click();
+  const li = item(page, 'SmolLM2 board only');
+  await expect(li).toBeVisible();
+  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('pawnstorm-user-models-v1') ?? '[]'));
+  expect(stored.find((p: { name: string }) => p.name === 'SmolLM2 board only').promptHistory).toBe('none');
+  await li.getByRole('link', { name: 'Play' }).click();
+  await playOneReply(page);
+  expect(await pgnOf(page)).toMatch(/\[BlackPromptHistory "none"\]/);
+  await ctx.close();
+});
+
 test('A12 refusals from a local file: not a GGUF file, and a file cut short', async () => {
   const { ctx, page } = await modelsPage();
   await page.getByLabel('Model file on this device').setInputFiles({ name: 'notes.gguf', mimeType: 'application/octet-stream', buffer: Buffer.from('these are my notes, not a model') });

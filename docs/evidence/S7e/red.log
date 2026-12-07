@@ -1,0 +1,135 @@
+# RED — 2026-12-07T04:26:17Z — f942ee2 (+ working tree: tests only)
+$ npx vitest run tests/unit/profile.test.ts tests/unit/model-player.test.ts
+
+ RUN  v5.1.2 /home/user/pawnstorm
+
+ ❯ |fast| tests/unit/profile.test.ts (20 tests | 1 failed) 12ms
+   ❯ A15 model profile schema (20)
+     × promptHistory is optional and is "full" or "none"; anything else is refused with the reason 5ms
+ ❯ |fast| tests/unit/model-player.test.ts (8 tests | 2 failed) 73ms
+   ❯ A07 move history in the prompt is a per-model setting (promptHistory) (2)
+     × by default the prompt lists the moves so far, and the record says full 26ms
+     × "none" leaves the moves out and says the FEN is the full position, never "first move"; the record says none 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |fast| tests/unit/model-player.test.ts > A07 move history in the prompt is a per-model setting (promptHistory) > by default the prompt lists the moves so far, and the record says full
+AssertionError: expected undefined to be 'full' // Object.is equality
+
+- Expected:
+"full"
+
++ Received:
+undefined
+
+ ❯ tests/unit/model-player.test.ts:89:42
+     87|     await pl.propose(midGame());
+     88|     expect(calls[0].messages.at(-1)!.content).toContain('Moves so far:…
+     89|     expect(pl.metadata().prompt_history).toBe('full');
+       |                                          ^
+     90|   });
+     91|   it('"none" leaves the moves out and says the FEN is the full positio…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |fast| tests/unit/model-player.test.ts > A07 move history in the prompt is a per-model setting (promptHistory) > "none" leaves the moves out and says the FEN is the full position, never "first move"; the record says none
+AssertionError: expected 'Board (White uppercase, Black lowerca…' not to contain '1. e4'
+
+- Expected
++ Received
+
+- 1. e4
++ Board (White uppercase, Black lowercase):
++   +-----------------+
++ 8 | r . b q k b n r |
++ 7 | p p p p . p p p |
++ 6 | . . n . . . . . |
++ 5 | . . . . p . . . |
++ 4 | . . . . P . . . |
++ 3 | . . . . . N . . |
++ 2 | P P P P . P P P |
++ 1 | R N B Q K B . R |
++   +-----------------+
++     a b c d e f g h
++
++ FEN: r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3
++
++ Moves so far: 1. e4 e5 2. Nf3 Nc6
++
++ You play White. Your legal moves (answer with exactly one of these):
++ Nd4, Nxe5, Ng5, Nh4, Ng1, a3, a4, b3, b4, c3, c4, d3, d4, g3, g4, h3, h4, Na3, Nc3, Qe2, Ke2, Be2, Bd3, Bc4, Bb5, Ba6, Rg1
+
+ ❯ tests/unit/model-player.test.ts:96:22
+     94|     await pl.propose(midGame());
+     95|     const user = calls[0].messages.at(-1)!.content;
+     96|     expect(user).not.toContain('1. e4');
+       |                      ^
+     97|     expect(user).not.toContain('first move');
+     98|     expect(user).toContain('Moves so far: (earlier moves omitted; the …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |fast| tests/unit/profile.test.ts > A15 model profile schema > promptHistory is optional and is "full" or "none"; anything else is refused with the reason
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/unit/profile.test.ts:31:99
+     29|
+     30|   it('promptHistory is optional and is "full" or "none"; anything else…
+     31|     for (const v of ['full', 'none']) expect(validateProfile({ ...good…
+       |                                                                                                   ^
+     32|     const r = validateProfile({ ...good(), promptHistory: 'some' });
+     33|     expect(r.ok).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 25 passed (28)
+   Start at  04:25:42
+   Duration  323ms (transform 51%, tests 30%, import 17%, worker 2%)
+
+exit=1
+
+# RED — 2026-12-07T04:26:17Z — browser
+$ npx playwright test tests/e2e/models.spec.ts -g "move history in the prompt" --trace off --reporter=line
+
+Running 1 test using 1 worker
+
+[1/1] [chromium] › tests/e2e/models.spec.ts:146:1 › A12 move history in the prompt: offered when adding a model, kept with it, and recorded in the game
+  1) [chromium] › tests/e2e/models.spec.ts:146:1 › A12 move history in the prompt: offered when adding a model, kept with it, and recorded in the game 
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator: getByLabel('Moves so far in the prompt')
+    Expected: "full"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveValue" getByLabel('Moves so far in the prompt') with timeout 5000ms
+      - waiting for getByLabel('Moves so far in the prompt')
+
+
+      149 |   await expect(review(page)).toBeVisible({ timeout: 180_000 });
+      150 |   const hist = page.getByLabel('Moves so far in the prompt');
+    > 151 |   await expect(hist).toHaveValue('full');
+          |                      ^
+      152 |   await hist.selectOption('none');
+      153 |   await page.getByLabel('Name').fill('SmolLM2 board only');
+      154 |   await page.getByRole('button', { name: 'Save model' }).click();
+        at /home/user/pawnstorm/tests/e2e/models.spec.ts:151:22
+
+    Error Context: test-results/models-A12-move-history-in-ae62d-it-and-recorded-in-the-game-chromium/error-context.md
+
+    Error Context: test-results/models-A12-move-history-in-ae62d-it-and-recorded-in-the-game-chromium/error-context.md
+
+
+  1 failed
+    [chromium] › tests/e2e/models.spec.ts:146:1 › A12 move history in the prompt: offered when adding a model, kept with it, and recorded in the game 
+exit=1
