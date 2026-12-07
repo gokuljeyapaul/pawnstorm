@@ -14,7 +14,7 @@ import type { Player } from './types';
 
 export interface PresetProfile {
   id: string; name: string; contextLength: number; protocol?: 'chat' | 'chess-tokens';
-  sampling: Sampling; chatTemplateKwargs?: Record<string, unknown>; moveModes?: MoveMode[];
+  sampling: Sampling; chatTemplateKwargs?: Record<string, unknown>; moveModes?: MoveMode[]; promptHistory?: 'full' | 'none';
 }
 export interface PresetFile { id: string; name: string; repo: string; revision: string; file: string; sha256: string; size: number; quant: string; params_b?: number; license?: string; }
 export interface Preset { profile: PresetProfile; file: PresetFile; }
@@ -54,7 +54,7 @@ export function makePresetPlayer(p: Preset, runtime: WllamaRuntime, o: SeatOptio
   return makeModelPlayer({
     model, runtime, sampling: { ...p.profile.sampling, ...(o.temperature !== undefined ? { temperature: o.temperature } : {}) },
     contextLength: p.profile.contextLength, mode: o.mode ?? 'listed', policy: o.policy, maxRetries: limits.maxRetries,
-    answerTimeoutMs: limits.answerTimeoutMs, appVersion: o.appVersion, device: o.device, seed: o.seed,
+    answerTimeoutMs: limits.answerTimeoutMs, appVersion: o.appVersion, device: o.device, seed: o.seed, promptHistory: p.profile.promptHistory,
   });
 }
 

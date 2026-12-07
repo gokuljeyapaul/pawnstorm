@@ -86,12 +86,13 @@ export async function fitPrompt(
     const messages = buildMessages({ ...p, historyLimit: keep });
     return { messages, tokens: await countTokens(messages), historyKept: keep };
   };
-  const full = await at(p.history.length);
+  const cap = Math.min(p.history.length, p.historyLimit ?? p.history.length);
+  const full = await at(cap);
   if (full.tokens <= budget) return { ...full, fits: true };
   const none = await at(0);
   if (none.tokens > budget) return { ...none, fits: false };
   // binary search the largest number of recent plies that fits
-  let lo = 0, hi = p.history.length - 1, best = none;
+  let lo = 0, hi = cap - 1, best = none;
   while (lo < hi) {
     const mid = Math.ceil((lo + hi + 1) / 2);
     const r = await at(mid);

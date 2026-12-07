@@ -9,7 +9,7 @@ export const RUNTIMES: Record<string, { grammar: boolean; sources: string[] }> =
   endpoint: { grammar: false, sources: ['endpoint'] },
 };
 const MODES: MoveMode[] = ['free', 'listed', 'constrained'];
-const KEYS = ['id', 'name', 'source', 'runtime', 'chatTemplate', 'contextLength', 'sampling', 'promptProfile', 'moveModes', 'defaultMoveMode', 'protocol', 'chatTemplateKwargs'];
+const KEYS = ['id', 'name', 'source', 'runtime', 'chatTemplate', 'contextLength', 'sampling', 'promptProfile', 'moveModes', 'defaultMoveMode', 'protocol', 'chatTemplateKwargs', 'promptHistory'];
 const REQUIRED = KEYS.slice(0, 10);
 
 export type ProfileSource =
@@ -23,7 +23,10 @@ export interface ModelProfile {
   id: string; name: string; source: ProfileSource; runtime: string; chatTemplate: string; contextLength: number;
   sampling: ProfileSampling; promptProfile: string; moveModes: MoveMode[]; defaultMoveMode: MoveMode;
   protocol?: 'chat' | 'chess-tokens'; chatTemplateKwargs?: Record<string, unknown>;
+  /** the moves so far in the prompt: all of them (default) or none (the FEN alone is the full position) */
+  promptHistory?: PromptHistory;
 }
+export type PromptHistory = 'full' | 'none';
 export type ProfileResult = { ok: true; profile: ModelProfile; unsupportedModes: MoveMode[] } | { ok: false; errors: string[] };
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -85,6 +88,7 @@ export function validateProfile(raw: unknown): ProfileResult {
   }
   if (p.promptProfile !== undefined && !isStr(p.promptProfile)) errors.push('promptProfile: must be a non-empty string');
   if (p.protocol !== undefined && p.protocol !== 'chat' && p.protocol !== 'chess-tokens') errors.push('protocol: "chat" or "chess-tokens"');
+  if (p.promptHistory !== undefined && p.promptHistory !== 'full' && p.promptHistory !== 'none') errors.push('promptHistory: "full" or "none"');
   if (p.chatTemplateKwargs !== undefined && !isObj(p.chatTemplateKwargs)) errors.push('chatTemplateKwargs: must be an object');
   let unsupportedModes: MoveMode[] = [];
   if (p.moveModes !== undefined) {
