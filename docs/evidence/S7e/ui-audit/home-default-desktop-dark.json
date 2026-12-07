@@ -1,0 +1,13 @@
+{
+  "cell": "home-default-desktop-dark",
+  "screen": "home",
+  "path": "/",
+  "state": "default",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "scheme": "dark",
+  "profile": "full",
+  "violations": []
+}

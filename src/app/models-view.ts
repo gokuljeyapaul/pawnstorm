@@ -92,6 +92,8 @@ export function modelsView(): { el: HTMLElement; dispose(): void } {
     setState('list');
     const name = h('input', { id: 'model-name', type: 'text', autocomplete: 'off' }) as HTMLInputElement;
     const ctx = h('input', { id: 'context', type: 'number', min: '128', max: '131072', step: '1' }) as HTMLInputElement;
+    const hist = h('select', { id: 'prompt-history' }, h('option', { value: 'full' }, M.history_full), h('option', { value: 'none' }, M.history_none)) as HTMLSelectElement;
+    const histRows = [h('label', { for: 'prompt-history' }, M.history_label), hist, h('p', { class: 'muted' }, M.history_help)];
     const rows: (HTMLElement | string)[] = [h('h2', {}, M.review_title), h('label', { for: 'model-name' }, M.name_label), name];
     let tpl: HTMLTextAreaElement | null = null;
     let serverModel: HTMLSelectElement | null = null;
@@ -111,6 +113,7 @@ export function modelsView(): { el: HTMLElement; dispose(): void } {
         h('label', { for: 'context' }, M.context_label), ctx,
         h('label', { for: 'chat-template' }, M.template_label), tpl,
         p.meta.chatTemplate ? '' : h('p', { class: 'muted' }, M.template_none),
+        ...histRows,
       );
     } else {
       runtime = 'endpoint';
@@ -118,7 +121,7 @@ export function modelsView(): { el: HTMLElement; dispose(): void } {
       for (const m of p.models) serverModel.append(h('option', { value: m }, m));
       name.value = p.models[0];
       ctx.value = '4096';
-      rows.push(h('label', { for: 'server-model' }, M.server_model), serverModel, h('label', { for: 'context' }, M.context_label), ctx);
+      rows.push(h('label', { for: 'server-model' }, M.server_model), serverModel, h('label', { for: 'context' }, M.context_label), ctx, ...histRows);
     }
     const draft = (): ModelProfile => ({
       id: newId(name.value || 'model'), name: name.value.trim() || 'model',
@@ -126,6 +129,7 @@ export function modelsView(): { el: HTMLElement; dispose(): void } {
       runtime, chatTemplate: p.kind === 'endpoint' ? 'server' : (!tpl!.value.trim() || tpl!.value === (p.meta.chatTemplate ?? '') ? 'gguf' : tpl!.value),
       contextLength: Number(ctx.value), sampling: { ...SAMPLING }, promptProfile: PROMPT_PROFILE_VERSION,
       moveModes: ['free', 'listed', 'constrained'], defaultMoveMode: 'listed',
+      ...(hist.value === 'none' ? { promptHistory: 'none' as const } : {}),
     });
     const check = validateProfile(draft());
     if (check.ok && check.unsupportedModes.length) rows.push(h('p', { class: 'muted', 'data-testid': 'unsupported' }, M.unsupported));

@@ -57,7 +57,7 @@ The app checks a file before you can save it:
 - It reads the format and size first, and refuses a file that isn't GGUF, is cut short, or is over 4 GB.
 - It shows the file's sha256, its chat template and its trained context length. You can change the template and the context length.
 
-Models you add are labelled unverified and can take any seat.
+Models you add are labelled unverified and can take any seat. When you add one you can leave the moves so far out of its prompt (some small models copy moves from that list); the board position alone is complete, and every game records which prompt each model had.
 
 Model servers are accepted only on your machine (`localhost`, `127.x`, `[::1]`) or a private network (`10.x`, `172.16–31.x`, `192.168.x`, `fc00::/7`), entered by number. Anything else is refused before a request is sent.
 

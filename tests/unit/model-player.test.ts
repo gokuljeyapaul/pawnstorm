@@ -19,10 +19,10 @@ function scripted(replies: string[]) {
   return { rt, calls };
 }
 
-const player = (rt: Runtime, policy: 'casual' | 'benchmark' = 'benchmark') => makeModelPlayer({
+const player = (rt: Runtime, policy: 'casual' | 'benchmark' = 'benchmark', extra: Partial<Parameters<typeof makeModelPlayer>[0]> = {}) => makeModelPlayer({
   model: { id: 'fake', name: 'Fake', file: 'f.gguf', sha256: '0'.repeat(64), quant: 'Q4_0', verified: true },
   runtime: rt, sampling: { temperature: 0, top_p: 1, seed: 7, max_tokens: 48, retry_temperature: 0.8 },
-  contextLength: 2048, mode: 'listed', policy, maxRetries: 2, answerTimeoutMs: 1000, appVersion: 't', device: 'test', seed: 1,
+  contextLength: 2048, mode: 'listed', policy, maxRetries: 2, answerTimeoutMs: 1000, appVersion: 't', device: 'test', seed: 1, ...extra,
 });
 
 const ctx = () => { const b = new Board(); return { fen: START_FEN, history: [], legal: b.legal(), ply: 0 }; };
@@ -72,5 +72,30 @@ describe('A07 prompt profile v2 puts the choice last', () => {
     const user = buildMessages({ ...p, lastError: 'Bb5 is not legal in this position.' }).at(-1)!.content;
     expect(user.indexOf('Bb5 is not legal')).toBeGreaterThan(user.lastIndexOf('Nh3'));
     expect(user).toMatch(/different move/i);
+  });
+});
+
+describe('A07 move history in the prompt is a per-model setting (promptHistory)', () => {
+  const midGame = () => {
+    const b = new Board();
+    for (const m of ['e4', 'e5', 'Nf3', 'Nc6']) b.play(m);
+    return { fen: b.fen(), history: ['e4', 'e5', 'Nf3', 'Nc6'], legal: b.legal(), ply: 4 };
+  };
+  it('by default the prompt lists the moves so far, and the record says full', async () => {
+    const { rt, calls } = scripted(['Move: Bb5']);
+    const pl = player(rt);
+    await pl.propose(midGame());
+    expect(calls[0].messages.at(-1)!.content).toContain('Moves so far: 1. e4 e5 2. Nf3 Nc6');
+    expect(pl.metadata().prompt_history).toBe('full');
+  });
+  it('"none" leaves the moves out and says the FEN is the full position, never "first move"; the record says none', async () => {
+    const { rt, calls } = scripted(['Move: Bb5', 'Move: Bb5']);
+    const pl = player(rt, 'benchmark', { promptHistory: 'none' });
+    await pl.propose(midGame());
+    const user = calls[0].messages.at(-1)!.content;
+    expect(user).not.toContain('1. e4');
+    expect(user).not.toContain('first move');
+    expect(user).toContain('Moves so far: (earlier moves omitted; the FEN above is the full position)');
+    expect(pl.metadata().prompt_history).toBe('none');
   });
 });

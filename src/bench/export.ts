@@ -50,7 +50,7 @@ function gameText(r: SavedGame): string {
 }
 
 function seatLines(meta: Record<string, string | number | boolean | undefined>): string {
-  const keys = ['model_id', 'sha256', 'quant', 'runtime', 'runtime_version', 'threads', 'temperature', 'top_p', 'seed', 'max_tokens', 'move_mode', 'prompt_profile'];
+  const keys = ['model_id', 'sha256', 'quant', 'runtime', 'runtime_version', 'threads', 'temperature', 'top_p', 'seed', 'max_tokens', 'move_mode', 'prompt_profile', 'prompt_history'];
   return keys.filter((k) => meta[k] !== undefined).map((k) => `${k} ${meta[k]}`).join(', ');
 }
 

@@ -50,7 +50,7 @@ export async function loadSeat(spec: string, onProgress: (p: LoadProgress) => vo
       label: profile.name, threads: info.runtime === 'endpoint' ? null : info.threads,
       make: (seed) => makeModelPlayer({
         model, runtime, sampling: profile.sampling, contextLength: profile.contextLength, mode: o.mode ?? profile.defaultMoveMode,
-        policy, maxRetries: limits.maxRetries, answerTimeoutMs: limits.answerTimeoutMs, seed, ...common,
+        policy, maxRetries: limits.maxRetries, answerTimeoutMs: limits.answerTimeoutMs, seed, promptHistory: profile.promptHistory, ...common,
       }),
     };
   }

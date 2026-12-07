@@ -27,6 +27,13 @@ describe('A15 model profile schema', () => {
     if (!r.ok) expect(r.errors.join(' ')).toContain(k);
   });
 
+  it('promptHistory is optional and is "full" or "none"; anything else is refused with the reason', () => {
+    for (const v of ['full', 'none']) expect(validateProfile({ ...good(), promptHistory: v }).ok).toBe(true);
+    const r = validateProfile({ ...good(), promptHistory: 'some' });
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.errors.join(' ')).toContain('promptHistory: "full" or "none"');
+  });
+
   it('refuses an unknown runtime', () => {
     const r = validateProfile({ ...good(), runtime: 'onnx-magic' });
     expect(r.ok).toBe(false);

@@ -3,7 +3,8 @@
 ## Current status
 
 - **Phase:** `BUILDING`. Builder: Claude in a Claude Code cloud session (`docs/runners/claude-cloud.md`); Hermes remains an alternative runner.
-- **Current slice:** none open. S7d (move cues: where a piece can go, the last move shaded green, the sliding piece, a 600 ms reply pause) merged as [#27](https://github.com/gokuljeyapaul/pawnstorm/pull/27) (`b195f57`); `main` CI and the Pages deploy + live smoke are green.
+- **Current slice:** S7e (a per-model "moves so far in the prompt" setting) on `feature/pawnstorm/S7e-prompt-history`, every gate green locally; PR to follow.
+- **Owner decisions (2026-12-07):** the last-move shading stays green; the move history in the prompt becomes a per-model setting (D6 amended).
 - **Previous:** S7c (pawnstorm is MIT, the owner's choice on #11) merged as [#25](https://github.com/gokuljeyapaul/pawnstorm/pull/25) (`3248b9b`); `main` CI and the Pages deploy + live smoke are green.
 - **Next required action (owner):** confirm the owner-visual items O01–O07 in their issues (`O0n ok` / `O0n no: <why>`), and decide the open question on the PERSONALITY §6 error wording (raised on #8). The phase becomes `COMPLETE` once every O row is confirmed.
 
@@ -23,6 +24,16 @@
 | S7b | The app tells the player what the measurements found: chat models are labelled "Experimental" with a one-line warning (weak chess, often illegal moves) on the Models and Arena screens; the chess-trained model is labelled "Plays chess". The game's move list is an accordion, so the page stops growing as you play | MERGED | [#23](https://github.com/gokuljeyapaul/pawnstorm/pull/23), `d5afc7d` | `docs/evidence/S7b/` |
 | S7c | pawnstorm's own code is under the MIT License (the owner's choice, #11); the license audit checks that the LICENSE file is there and matches the inventory | MERGED | [#25](https://github.com/gokuljeyapaul/pawnstorm/pull/25), `3248b9b` | `docs/evidence/S7c/` |
 | S7d | Move cues for every player: picking up a piece marks where it can go (play and guided); the last move is shaded green on both squares and the piece slides there; a computer reply waits at least 600 ms | MERGED | [#27](https://github.com/gokuljeyapaul/pawnstorm/pull/27), `b195f57` | `docs/evidence/S7d/` |
+| S7e | A model can play from the board alone: its profile, or the Add-a-model screen, can leave the moves so far out of the prompt (some small models copy moves from that list); every game records which prompt each model had | READY_FOR_MERGE | PR pending | `docs/evidence/S7e/` |
+
+## S7e: moves so far in the prompt, per model
+
+- **Branch:** `feature/pawnstorm/S7e-prompt-history`. Asked for by the owner after a fine-tuned SmolLM2-135M (the external gambit project, benchmarked through this arena) copied moves from the history: 1/40 points and 38 forfeits with the moves in the prompt, 18.5/40 and no forfeits without them.
+- **What changed:** `src/models/profile.ts` accepts `promptHistory` (`full` default, or `none`); `src/players/model-player.ts` leaves the moves out when it is `none`, saying the FEN is the full position, and records `prompt_history` in the game metadata (PGN tags, text export); presets and models you add pass it through; the Add-a-model screen asks "Moves so far in the prompt" (`src/app/models-view.ts`, `src/copy.json`); `fitPrompt` treats a profile's limit as a cap. D6 in the plan is amended (owner decision).
+- **RED:** three unit tests and one browser test failed on the missing behaviour (`docs/evidence/S7e/red.log`, exit 1): the schema refused the field, the prompt still listed the moves, the record had no `prompt_history`, the screen had no control.
+- **GREEN:** `bash scripts/test.sh`: pytest 7 + 23, Vitest 1160 + 8, Playwright 150, exit 0 (`green.log`); demo and negatives exit 0.
+- **Acceptance:** A07, A12, A15 (new behaviour); every other ID re-runs, all PASS (`docs/evidence/S7e/summary.json`).
+- **Limitations:** bundled presets keep the full history; with the moves left out a model cannot see repetitions; the demo video was not re-recorded.
 
 ## S7d: move cues (where a piece can go, and what just moved)
 
