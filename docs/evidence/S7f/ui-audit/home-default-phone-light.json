@@ -1,0 +1,13 @@
+{
+  "cell": "home-default-phone-light",
+  "screen": "home",
+  "path": "/",
+  "state": "default",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scheme": "light",
+  "profile": "full",
+  "violations": []
+}

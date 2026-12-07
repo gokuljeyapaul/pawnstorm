@@ -1,0 +1,57 @@
+# NEGATIVE: refusals, illegal input, fail-closed paths — 2026-12-07T10:38:51Z — 534467b (+ working tree), source digest 17519ddd0cab6388cdf8ebad340574a184e7d0995f594fa238f9f5d17ea18252
+$ npx vitest run --project fast -t "illegal|wrong_side|ambiguous|empty|no_move|instructions|two_moves|refuses|unknown seat|forfeit|cap|retries|fits=false|local-only|redirect|unreachable|not GGUF|cut short|larger than the limit|unsupported|fails|catches every|falls back|refused|refuses a|telemetry|test hooks|reference engine|server or API"
+
+ RUN  v5.1.2 /home/user/pawnstorm
+
+-----------------------------------------------------------·--·----------------------------------------------------------------------------------------------------------------------------------------------------------·-·---·---·---·---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------·-----·-------------------···------·--··--------····----------------------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------························---------------·------·------··········································--·---·-·-··········-------------------·--·-----------------------------------------------·-···········---·····----·················-·----·-·--·············---------------------------------------------------------------------------------------------------------------------·---··--
+
+ Test Files  18 passed | 4 skipped (22)
+      Tests  224 passed | 936 skipped (1160)
+   Start at  10:38:52
+   Duration  13.81s (tests 97%, import 2%, transform 1%)
+
+exit_code=0
+
+$ npx playwright test tests/e2e/negative.spec.ts tests/e2e/models.spec.ts tests/e2e/guided.spec.ts tests/e2e/offline.spec.ts -g "negative|refus"   # fail-closed paths in the browser app
+
+Running 7 tests using 1 worker
+
+  ✓  1 [chromium] › tests/e2e/guided.spec.ts:91:1 › A17 negative: a coach model that does not load fails closed: a visible notice, and hints come from board rules (6.2s)
+  ✓  2 [chromium] › tests/e2e/models.spec.ts:106:1 › A12 refusals from a link: a public non-Hugging-Face URL, a page that is not GGUF, and a model over the size limit (refused before downloading it) (451ms)
+  ✓  3 [chromium] › tests/e2e/models.spec.ts:165:1 › A12 refusals from a local file: not a GGUF file, and a file cut short (392ms)
+  ✓  4 [chromium] › tests/e2e/models.spec.ts:185:3 › A14 local model server › A14 a local OpenAI-compatible server (real pinned GGUF) plays a game through the endpoint adapter; public addresses are refused before any request (24.6s)
+  ✓  5 [chromium] › tests/e2e/negative.spec.ts:15:1 › A08 negative: a tampered model download is refused with the checksum message and is not cached (4.0s)
+  ✓  6 [chromium] › tests/e2e/negative.spec.ts:38:1 › A08 negative: an unknown preset in the link fails closed with a message (161ms)
+  ✓  7 [chromium] › tests/e2e/offline.spec.ts:75:1 › A24 negative: offline, a model that was never downloaded fails closed with a visible message (341ms)
+
+  7 passed (39.5s)
+exit_code=0
+
+$ npx playwright test tests/e2e/ui-audit.spec.ts -g calibration   # ui-validate catches each seeded design mistake (S6+)
+
+Running 1 test using 1 worker
+
+  ✓  1 [chromium] › tests/e2e/ui-audit.spec.ts:79:1 › A31 calibration self-test: a clean page passes and every seeded mistake is caught (355ms)
+
+  1 passed (1.0s)
+exit_code=0
+
+$ .cache/py/bin/python -m pytest -v tests/conformance/test_licenses.py -k seeded   # the license audit catches each seeded violation (S7+)
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.7.0 -- /home/user/pawnstorm/.cache/py/bin/python
+rootdir: /home/user/pawnstorm
+collecting ... collected 16 items / 6 deselected / 10 selected
+
+tests/conformance/test_licenses.py::test_seeded_copyleft_dependency_in_the_bundle_is_caught PASSED [ 10%]
+tests/conformance/test_licenses.py::test_seeded_dependency_without_a_license_is_caught PASSED [ 20%]
+tests/conformance/test_licenses.py::test_seeded_reference_engine_in_the_build_is_caught PASSED [ 30%]
+tests/conformance/test_licenses.py::test_seeded_reference_engine_as_a_dependency_is_caught PASSED [ 40%]
+tests/conformance/test_licenses.py::test_seeded_model_without_a_checked_license_is_caught PASSED [ 50%]
+tests/conformance/test_licenses.py::test_seeded_share_alike_artwork_is_caught PASSED [ 60%]
+tests/conformance/test_licenses.py::test_seeded_unattributed_build_file_is_caught PASSED [ 70%]
+tests/conformance/test_licenses.py::test_seeded_puzzle_source_with_an_unknown_license_is_caught PASSED [ 80%]
+tests/conformance/test_licenses.py::test_seeded_missing_license_file_is_caught PASSED [ 90%]
+tests/conformance/test_licenses.py::test_seeded_license_file_that_disagrees_with_the_inventory_is_caught PASSED [100%]
+
+======================= 10 passed, 6 deselected in 0.73s =======================
+exit_code=0
