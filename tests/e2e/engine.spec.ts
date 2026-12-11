@@ -71,9 +71,13 @@ test('A34 engine: after one visit that never used it, the engine plays with the 
       for (const k of await caches.keys()) for (const r of await (await caches.open(k)).keys()) if (/gambit-n4r2[^/]*\.bin$/.test(r.url)) return true;
       return false;
     }).catch(() => false), { timeout: 30_000 }).toBe(true);
+    await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller).catch(() => false), { timeout: 30_000 }).toBe(true);
     const hits: string[] = [];
     await ctx.route('**/*', (route) => { hits.push(route.request().url()); return route.abort('internetdisconnected'); });
     await ctx.setOffline(true);
+    // as in the A24 offline test: a fresh load with the network off first, which the app reports
+    await page.goto(site.url);
+    await expect(page.getByTestId('offline')).toContainText("You're offline", { timeout: 30_000 });
     await page.goto(`${site.url}#/play?opponent=engine:gambit`);
     await waitHumanTurn(page);
     await tapMove(page, 'e2', 'e4');
