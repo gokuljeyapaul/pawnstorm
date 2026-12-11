@@ -1,0 +1,70 @@
+{
+ "resolved": "2026-12-11T13:36:35.469Z",
+ "node": "v22.23.5",
+ "npm": "10.9.9",
+ "chromium": "158.0.8127.36",
+ "packages": {
+  "chess.js": "1.4.0",
+  "@wllama/wllama": "4.0.0",
+  "vite": "8.4.1",
+  "vitest": "5.1.2",
+  "typescript": "6.0.3",
+  "@playwright/test": "1.63.0",
+  "playwright": "1.63.0",
+  "tsx": "4.23.15",
+  "eslint": "10.16.0",
+  "typescript-eslint": "8.74.0"
+ },
+ "python": "Python 3.13.18",
+ "pytest": "pytest 9.1.1 (requirements-dev.txt)",
+ "fixture_oracle": "python-chess 1.11.2 (host-only, .cache/pyenv)",
+ "model_download_hosts": [
+  "https://huggingface.co",
+  "https://us.aws.cdn.hf.co"
+ ],
+ "csp_connect_src": "self https://huggingface.co https://*.hf.co http: (vite.config.ts CSP)",
+ "models": [
+  {
+   "id": "qwen2.5-0.5b",
+   "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+   "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+   "file": "qwen2.5-0.5b-instruct-q4_0.gguf",
+   "sha256": "7671c0c304e6ce5a7fc577bcb12aba01e2c155cc2efd29b2213c95b18edaf6ed"
+  },
+  {
+   "id": "qwen3-0.6b",
+   "repo": "unsloth/Qwen3-0.6B-GGUF",
+   "revision": "50968a4468ef4233ed78cd7c3de230dd1d61a56b",
+   "file": "Qwen3-0.6B-Q4_0.gguf",
+   "sha256": "33bcc57074ec7b6eada5a90651ee546ec0c2b271002c22baf9f1b2dd1e8f75cb"
+  },
+  {
+   "id": "smollm2-360m",
+   "repo": "bartowski/SmolLM2-360M-Instruct-GGUF",
+   "revision": "7be6f65f1db715fe5dc5a4634c0d459b4eed42ec",
+   "file": "SmolLM2-360M-Instruct-Q4_0.gguf",
+   "sha256": "c3608933eb6e5763b87f769bda40c204dc158333668c7af214644fe39da58627"
+  },
+  {
+   "id": "gemma3-1b",
+   "repo": "bartowski/google_gemma-3-1b-it-GGUF",
+   "revision": "116f76234503685a98f572982177b11d44ec8ff1",
+   "file": "google_gemma-3-1b-it-Q4_0.gguf",
+   "sha256": "4c62ce8950bc6d5ba5124a70fc13ece971fabd4dc5705477f305a6c3eb6294cd"
+  },
+  {
+   "id": "llama3.2-1b",
+   "repo": "bartowski/Llama-3.2-1B-Instruct-GGUF",
+   "revision": "067b946cf014b7c697f3654f621d577a3e3afd1c",
+   "file": "Llama-3.2-1B-Instruct-Q4_0.gguf",
+   "sha256": "fa0390e7c043f89ae1847bd6682d748041a99d4ef3de0e0b27d33b6af97a8be8"
+  },
+  {
+   "id": "lfm2.5-230m-chess",
+   "repo": "mradermacher/LFM2.5-230M-Chess-GGUF",
+   "revision": "04c020ebef1109bb7d65aed77bf1d7b6e626cc4b",
+   "file": "LFM2.5-230M-Chess.Q5_K_M.gguf",
+   "sha256": "d9951f640ea38f1c52a2969f6cdfe1d8dc436065fb7cb4279e9e45a84100c57b"
+  }
+ ]
+}

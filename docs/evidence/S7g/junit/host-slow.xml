@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="8" failures="0" errors="0" time="1616.574301825">
+    <testsuite name="tests/slow/bench.test.ts" timestamp="2026-12-11T13:17:01.051Z" hostname="vm" tests="2" failures="0" errors="0" skipped="0" time="391.301173575">
+        <testcase classname="tests/slow/bench.test.ts" name="A20 reproducibility with the real model (preset:lfm2.5-230m-chess) &gt; a 4-game benchmark run twice gives identical PGNs, results and fingerprint; another seed differs" time="350.750408748">
+        </testcase>
+        <testcase classname="tests/slow/bench.test.ts" name="A21 the real model on the CI puzzle subset (preset:lfm2.5-230m-chess) &gt; writes a results file with first-move and full-line accuracy per theme" time="40.232366442">
+            <system-out>
+[A21] lfm2.5-230m-chess CI puzzles: first 3/20, full 1/20
+
+            </system-out>
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/slow/tokenizer.test.ts" timestamp="2026-12-11T13:17:01.053Z" hostname="vm" tests="6" failures="0" errors="0" skipped="0" time="1225.27312825">
+        <testcase classname="tests/slow/tokenizer.test.ts" name="A07 prompt fits each preset context (real tokenizer) &gt; checks every cached preset, including the CI default" time="0.001536415">
+        </testcase>
+        <testcase classname="tests/slow/tokenizer.test.ts" name="A07 prompt fits each preset context (real tokenizer) &gt; qwen2.5-0.5b: every fixture position fits n_ctx 2048 minus answer budget" time="169.641928764">
+        </testcase>
+        <testcase classname="tests/slow/tokenizer.test.ts" name="A07 prompt fits each preset context (real tokenizer) &gt; qwen3-0.6b: every fixture position fits n_ctx 2048 minus answer budget" time="251.086268705">
+        </testcase>
+        <testcase classname="tests/slow/tokenizer.test.ts" name="A07 prompt fits each preset context (real tokenizer) &gt; smollm2-360m: every fixture position fits n_ctx 2048 minus answer budget" time="186.923735301">
+        </testcase>
+        <testcase classname="tests/slow/tokenizer.test.ts" name="A07 prompt fits each preset context (real tokenizer) &gt; gemma3-1b: every fixture position fits n_ctx 2048 minus answer budget" time="265.832181887">
+        </testcase>
+        <testcase classname="tests/slow/tokenizer.test.ts" name="A07 prompt fits each preset context (real tokenizer) &gt; llama3.2-1b: every fixture position fits n_ctx 2048 minus answer budget" time="351.45099357">
+        </testcase>
+    </testsuite>
+</testsuites>

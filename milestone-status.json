@@ -2,7 +2,7 @@
  "schema_version": "1.0",
  "project": "pawnstorm",
  "phase": "BUILDING",
- "current_slice": "S7f",
+ "current_slice": "S7g",
  "owner_decisions": {
   "product_inference": "local CPU only: in-browser or loopback/LAN model server; open-weight presets pinned per project",
   "builder": "Claude in a Claude Code cloud session (build-time only; docs/runners/claude-cloud.md). Hermes via Ollama Cloud remains an alternative runner.",
@@ -11,7 +11,9 @@
   "project_license": "MIT (owner agreed to the recommendation, 2026-12-06; issue #11)",
   "prompt_history": "Per-model setting promptHistory full|none, offered when adding a model; D6 amended (owner, 2026-12-07)",
   "last_move_colour": "Green (the palette success colour) for the last-move shading; the amber alternative is closed (owner, 2026-12-07)",
-  "forfeit_wording": "Keep two retries (a model forfeits after three illegal answers under the benchmark policy); PERSONALITY.md \u00a76 error body changed to \"Three illegal moves, so it forfeits. Harsh but fair.\" (owner, 2026-12-07, answering the S6 question on #8)"
+  "forfeit_wording": "Keep two retries (a model forfeits after three illegal answers under the benchmark policy); PERSONALITY.md \u00a76 error body changed to \"Three illegal moves, so it forfeits. Harsh but fair.\" (owner, 2026-12-07, answering the S6 question on #8)",
+  "engine_network": "The built-in gambit engine joins pawnstorm with its network committed and served with the app (option 2 on #32); plan D17 allows only engine networks under 2 MB that are the owner's own MIT work, pinned by sha256. Anything put on Hugging Face must be reusable by others (owner, 2026-12-11)",
+  "own_language_models": "gambit's own language-model track is closed; its runs stay as the record for the article (owner, 2026-12-11)"
  },
  "slices": {
   "S0": {
@@ -463,6 +465,26 @@
     "Wording only; the game screen's forfeit line is unchanged.",
     "The demo video was not re-recorded."
    ]
+  },
+  "S7g": {
+   "feature": "The built-in gambit engine (S4 search + N4 network, WebAssembly, one thread) plays you, plays the models and takes a seat in the arena; offered on the home screen apart from the language models; its bundled network is checked against its pinned sha256 before every load, a damaged file is refused, and it works offline",
+   "issue": "https://github.com/gokuljeyapaul/pawnstorm/issues/32",
+   "branch": "feature/pawnstorm/S7g-engine-player",
+   "state": "READY_FOR_MERGE",
+   "pr": null,
+   "merge_sha": null,
+   "acceptance": [
+    "A34"
+   ],
+   "evidence": "docs/evidence/S7g/",
+   "owner_visual": {},
+   "limitations": [
+    "The engine plays at one fixed strength (300,000 positions per move, one thread); there is no strength setting and no multi-threaded play in the app yet.",
+    "Speed was measured only on the building host (under half a second a move); not yet timed on a phone.",
+    "The engine does not coach.",
+    "In a game started from a custom position, repetition detection sees only the moves played in that game.",
+    "The demo video was not re-recorded."
+   ]
   }
  },
  "acceptance": {
@@ -630,6 +652,11 @@
    "status": "PASS",
    "slice": "S7",
    "tests": 4
+  },
+  "A34": {
+   "status": "PASS",
+   "slice": "S7g",
+   "tests": 8
   }
  },
  "owner_pending": [
