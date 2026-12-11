@@ -30,7 +30,7 @@ describe('A34 built-in engine', () => {
     for (const [i, g] of games.entries()) {
       const engineWhite = i % 2 === 0;
       const b = new Board(g.startFen);
-      for (const m of g.moves) expect(b.move(m.uci), `game ${i} ply ${m.ply} ${m.uci}`).toBeTruthy();
+      for (const m of g.moves) expect(b.play(m.uci), `game ${i} ply ${m.ply} ${m.uci}`).toBeTruthy();
       points += g.result === '1/2-1/2' ? 0.5 : (g.result === '1-0') === engineWhite ? 1 : 0;
       const meta = (engineWhite ? g.metadata.white : g.metadata.black) as Record<string, unknown>;
       expect(meta.engine_net_sha256).toBe(PINNED);

@@ -11,6 +11,7 @@ import { button, fill, h } from './dom';
 import { downloadHf, parseHfLink } from './hf';
 import { listUserModels, newId, removeUserModel, saveUserModel, sha256Hex, USER_PREFIX } from './user-models';
 import { deletePresetDownload, isPresetCached } from './models';
+import { GAMBIT } from '../players/gambit/pin';
 
 const M = copy.models;
 const BT = copy.buttons;
@@ -154,7 +155,7 @@ export function modelsView(): { el: HTMLElement; dispose(): void } {
     }
   }
 
-  function modelItem(id: string, name: string, badge: string, detail: string, seat: string, onRemove?: () => void) {
+  function modelItem(id: string, name: string, badge: string, detail: string, seat: string, onRemove?: () => void, coach = true) {
     const li = h('li', { 'data-model-id': id },
       h('div', { class: 'model-head' },
         h('span', { class: 'model-name' }, name),
@@ -163,7 +164,7 @@ export function modelsView(): { el: HTMLElement; dispose(): void } {
       h('div', { class: 'model-actions' },
         h('a', { class: 'button', href: `#/play?opponent=${encodeURIComponent(seat)}` }, BT.model_play),
         h('a', { class: 'button', href: `#/watch?white=${encodeURIComponent(seat)}&black=${encodeURIComponent(seat)}` }, BT.model_watch),
-        h('a', { class: 'button', href: `#/coach?opponent=${encodeURIComponent(DEFAULT_OPPONENT)}&coach=${encodeURIComponent(seat)}` }, BT.model_coach),
+        coach ? h('a', { class: 'button', href: `#/coach?opponent=${encodeURIComponent(DEFAULT_OPPONENT)}&coach=${encodeURIComponent(seat)}` }, BT.model_coach) : '',
         onRemove ? button(BT.remove, onRemove, { class: 'danger' }) : ''));
     return li;
   }
@@ -175,12 +176,14 @@ export function modelsView(): { el: HTMLElement; dispose(): void } {
       () => { if (confirm(fill(M.remove_confirm, { name: p.name }))) void removeUserModel(p.id).then(renderList); })));
     const presets = presetIds().map((id) => { const pr = getPreset(id)!; return [id, modelItem(id, pr.profile.name, isChessTrained(id) ? M.plays_chess : M.experimental, formatBytes(pr.file.size), `preset:${id}`)] as const; });
     list.replaceChildren(...presets.map(([, li]) => li));
+    engineList.replaceChildren(modelItem(GAMBIT.seat, M.engine_name, M.engine_badge, formatBytes(GAMBIT.size), GAMBIT.seat, undefined, false));
     const notices: Record<string, string> = copy.how.model_notice;
     files.replaceChildren(...presetIds().map((id) => {
       const pr = getPreset(id)!;
       return h('li', { 'data-model-id': id }, fill(copy.how.preset_file, { name: pr.profile.name, path: [pr.file.repo, pr.file.file].join('/') }), ' · ', formatBytes(pr.file.size), ' · ', h('code', {}, pr.file.sha256),
         ' · ', fill(copy.how.license, { license: pr.file.license ?? '' }), notices[id] ? ` · ${notices[id]}` : '');
-    }));
+    }), h('li', {}, fill(copy.how.engine_file, { name: M.engine_name, file: GAMBIT.network }), ' · ', formatBytes(GAMBIT.size), ' · ', h('code', {}, GAMBIT.sha256),
+      ' · ', fill(copy.how.license, { license: GAMBIT.license })));
     // a downloaded preset can be deleted from this browser on its own (A25)
     for (const [id, li] of presets) {
       void isPresetCached(id).then((cached) => {
@@ -208,6 +211,7 @@ export function modelsView(): { el: HTMLElement; dispose(): void } {
   const mineTitle = h('h2', {}, M.list_title);
   const syncMine = () => { mineTitle.hidden = emptyNote.hidden && mineList.hidden; };
   const files = h('ul', { class: 'ratings-list' });
+  const engineList = h('ul', { class: 'model-list', 'data-testid': 'engine' });
   const addSet = h('fieldset', { class: 'plain' }, hfForm, fileRow, serverForm) as HTMLFieldSetElement;
   const addPanel = h('details', { class: 'add-panel' },
     h('summary', { class: 'button primary' }, BT.add_model),
@@ -217,7 +221,8 @@ export function modelsView(): { el: HTMLElement; dispose(): void } {
     h('h1', {}, M.title),
     addPanel,
     reviewBox,
-    h('div', { 'data-testid': 'model-list' }, mineTitle, emptyNote, mineList, h('h2', {}, M.bundled_title), h('p', { class: 'muted', 'data-testid': 'model-note' }, M.kind_note), list),
+    h('div', { 'data-testid': 'model-list' }, mineTitle, emptyNote, mineList, h('h2', {}, M.bundled_title), h('p', { class: 'muted', 'data-testid': 'model-note' }, M.kind_note), list,
+      h('h2', {}, M.engine_title), h('p', { class: 'muted', 'data-testid': 'engine-note' }, M.engine_note), engineList),
     h('details', { class: 'how', 'data-how': '', 'data-testid': 'model-files' }, h('summary', {}, copy.how.title), files),
   );
   renderList();

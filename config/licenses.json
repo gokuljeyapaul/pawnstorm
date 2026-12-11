@@ -25,6 +25,20 @@
    "license": "MIT",
    "source": "https://github.com/ggml-org/llama.cpp",
    "note": "compiled into the wllama WebAssembly file"
+  },
+  {
+   "name": "gambit engine",
+   "inside": "app (src/players/gambit/*.ts)",
+   "license": "MIT",
+   "source": "the owner's gambit project (gambit/engine/ts, a private repository); the copy here is under MIT",
+   "note": "alpha-beta search and its WebAssembly evaluation code, written for this project family (plan D17); no third-party chess code"
+  },
+  {
+   "name": "gambit engine network",
+   "inside": "app (src/players/gambit/gambit-n4r2.bin)",
+   "license": "MIT",
+   "source": "the owner's gambit project, models branch, engine/gambit-n4r2.bin (sha256 3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206)",
+   "note": "weights only, trained on Lichess open data (CC0) with its Stockfish scores and on the engine's own games; no Stockfish code or network is in the file"
   }
  ],
  "dist_files": [
@@ -65,6 +79,25 @@
    "from": [
     "@wllama/wllama",
     "llama.cpp / ggml"
+   ]
+  },
+  {
+   "pattern": "assets/browser-*.js",
+   "from": [
+    "app",
+    "gambit engine"
+   ]
+  },
+  {
+   "pattern": "assets/worker-*.js",
+   "from": [
+    "gambit engine"
+   ]
+  },
+  {
+   "pattern": "assets/gambit-n4r2-*.bin",
+   "from": [
+    "gambit engine network"
    ]
   }
  ],

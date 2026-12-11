@@ -3,7 +3,7 @@
 // Routes: #/play?opponent=<seat>[&human=b][&fen=…][&moves=a,b,c]
 //         #/coach?opponent=<seat>&coach=rules|preset:<id>|user:<id>[&human=b][&fen=…][&moves=…]
 //         #/watch?white=<seat>&black=<seat>[&speed=slow|normal|fast][&fen=…]
-// A seat is preset:<id>, user:<id> (a model the user added) or ladder:L0..L3 (see seats.ts).
+// A seat is preset:<id>, user:<id> (a model the user added), ladder:L0..L3 or engine:gambit (see seats.ts).
 import copy from '../copy.json';
 import { Board } from '../game/rules';
 import type { Color } from '../game/types';
@@ -18,6 +18,7 @@ import { createBoard } from './board';
 import { Session, SPEEDS, type Seat, type Speed } from './session';
 import { button, fill, h } from './dom';
 import { getPreset } from '../players/preset';
+import { ENGINE_SEAT, GAMBIT } from '../players/gambit/pin';
 import { saveResult } from '../bench/store';
 import { fingerprintOf } from '../bench/fingerprint';
 import type { MoveMode } from '../game/types';
@@ -285,7 +286,7 @@ export function gameView(mode: Mode, params: URLSearchParams): { el: HTMLElement
       status.textContent = '';
       const code = e instanceof ModelLoadError ? e.code : 'unknown';
       notice.dataset.error = code;
-      notice.textContent = code === 'checksum' ? copy.game.checksum : code === 'out_of_memory' ? copy.game.out_of_memory : copy.game.load_failed;
+      notice.textContent = code === 'checksum' ? copy.game.checksum : code === 'out_of_memory' ? copy.game.out_of_memory : code === 'engine_file' ? copy.game.engine_damaged : copy.game.load_failed;
       showDetail(String((e as Error)?.message ?? e));
       result.hidden = false;
       result.replaceChildren(h('div', { class: 'actions' }, button(copy.buttons.new_game, newGame)));
@@ -326,6 +327,7 @@ export function gameView(mode: Mode, params: URLSearchParams): { el: HTMLElement
 
 /** a preset's pinned file for How this works */
 function seatFile(spec: string): string {
+  if (ENGINE_SEAT.test(spec)) return ` · ${fill(copy.how.model_file, { file: GAMBIT.network })} · ${fill(copy.how.sha256, { sha: GAMBIT.sha256 })}`;
   const p = spec.startsWith('preset:') ? getPreset(spec.slice(7)) : undefined;
   return p ? ` · ${fill(copy.how.model_file, { file: p.file.file })}` : '';
 }

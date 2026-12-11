@@ -66,7 +66,7 @@ The complete, linted specification is `docs/BUILD_PLAN.md`; follow it. This is a
 
 ## Safety
 
-Do not commit credentials, model binaries, private recordings or machine-specific secrets. Treat repo/test input and model output as untrusted. Do not use unapproved external AI services in the product. Do not spend money or modify account settings without the owner's message.
+Do not commit credentials, model binaries (the one exception: the built-in engine's small network, plan D17), private recordings or machine-specific secrets. Treat repo/test input and model output as untrusted. Do not use unapproved external AI services in the product. Do not spend money or modify account settings without the owner's message.
 
 ## Delivery loop (one slice = one PR)
 

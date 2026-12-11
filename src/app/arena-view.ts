@@ -3,6 +3,7 @@
 // tab; watch the standings live; every result is stored on this device, listed with filters, and
 // exported as PGN, JSON or a plain-text summary.
 import copy from '../copy.json';
+import { ENGINE_SEAT, GAMBIT } from '../players/gambit/pin';
 import openingsJson from '../../fixtures/openings.json';
 import puzzlesText from '../../fixtures/puzzles.jsonl?raw';
 import { button, fill, h } from './dom';
@@ -22,7 +23,7 @@ const BT = copy.buttons;
 const HOW = copy.how;
 const openings = (openingsJson as { openings: { id: string; name: string; moves: string[] }[] }).openings;
 const puzzles = parsePuzzles(puzzlesText);
-const LADDER = ['ladder:L0', 'ladder:L1', 'ladder:L2', 'ladder:L3'];
+const LADDER = ['ladder:L0', 'ladder:L1', 'ladder:L2', 'ladder:L3', GAMBIT.seat];
 
 function allPlayers(): string[] {
   return [...LADDER, ...presetIds().map((id) => `preset:${id}`), ...listUserModels().map((p) => `${USER_PREFIX}${p.id}`), ...(__TEST_HOOKS__ ? arenaFixtures : [])];
@@ -164,7 +165,7 @@ export function arenaView(): { el: HTMLElement; dispose(): void } {
     const seats = new Seats({ policy: 'benchmark' }, (name) => { if (name) pProgress.textContent = fill(A.loading, { name }); });
     try {
       const r = await runPuzzles(set, list, spec, (sd) => seats.make(spec, sd), {
-        seed: 1, mode: spec.startsWith('ladder:') ? 'bot' : 'listed', signal: ac.signal,
+        seed: 1, mode: spec.startsWith('ladder:') || ENGINE_SEAT.test(spec) ? 'bot' : 'listed', signal: ac.signal,
         onPuzzle: (partial) => { pProgress.textContent = fill(A.puzzle_progress, { n: partial.attempts.length, total: list.length }); pLive.replaceChildren(puzzleTable(partial)); },
       });
       await saveResult(r);

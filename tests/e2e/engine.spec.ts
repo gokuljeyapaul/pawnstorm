@@ -59,3 +59,25 @@ test('A34 engine: takes a seat in the arena', async () => {
   const { page } = await openApp(browser, `${server.url}#/arena`);
   await expect(page.locator('input[name=player][value="engine:gambit"]')).toHaveCount(1);
 });
+
+test('A34 engine: after one visit that never used it, the engine plays with the network blocked (production build)', async () => {
+  const site = await startServer({ root: 'dist', headers: 'none' });
+  const ctx = await browser.newContext();
+  try {
+    const page = await ctx.newPage();
+    await page.goto(`${site.url}#/models`);
+    // the service worker installs (the page reloads itself once, cross-origin isolated) and keeps every file of the build
+    await expect.poll(() => page.evaluate(async () => {
+      for (const k of await caches.keys()) for (const r of await (await caches.open(k)).keys()) if (/gambit-n4r2[^/]*\.bin$/.test(r.url)) return true;
+      return false;
+    }).catch(() => false), { timeout: 30_000 }).toBe(true);
+    const hits: string[] = [];
+    await ctx.route('**/*', (route) => { hits.push(route.request().url()); return route.abort('internetdisconnected'); });
+    await ctx.setOffline(true);
+    await page.goto(`${site.url}#/play?opponent=engine:gambit`);
+    await waitHumanTurn(page);
+    await tapMove(page, 'e2', 'e4');
+    await expect.poll(() => plies(page), { timeout: 60_000 }).toBe(2);
+    expect(hits).toEqual([]);
+  } finally { await ctx.close(); await site.close(); }
+});

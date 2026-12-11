@@ -19,6 +19,9 @@ import { ladderMove } from '../players/ladder';
 import { makeRng, pick } from '../util/rng';
 import { runTournament, type TournamentSettings } from '../bench/tournament';
 import { parsePuzzles, runPuzzles } from '../bench/puzzles';
+import { ENGINE_SEAT, engineNodes } from '../players/gambit/pin';
+import { loadEngine } from '../players/gambit/browser';
+import copy from '../copy.json';
 
 interface Profile { id: string; name: string; contextLength: number; protocol?: 'chat' | 'chess-tokens'; sampling: { temperature: number; top_p: number; seed: number; max_tokens: number }; chatTemplateKwargs?: Record<string, unknown>; }
 interface ManifestModel { id: string; name: string; file: string; sha256: string; quant: string; }
@@ -56,6 +59,7 @@ async function load(presetId: string, o: { threads?: number; modelBase?: string 
 async function seat(spec: string, cfg: ArenaConfig, gameSeed: number): Promise<Player> {
   const [kind, id] = spec.split(':');
   if (kind === 'ladder') return makeLadderPlayer(id as LadderLevel, gameSeed);
+  if (ENGINE_SEAT.test(spec)) return (await loadEngine(copy.game.engine_damaged))(engineNodes(spec));
   if (kind !== 'preset') throw new Error(`unknown seat ${spec}`);
   await load(id, { threads: cfg.threads, modelBase: cfg.modelBase });
   return makePresetPlayer(getPreset(id)!, loaded.get(id)!, { policy: cfg.policy, mode: cfg.mode, appVersion: __APP_VERSION__, device: device(), seed: gameSeed, temperature: cfg.temperature });

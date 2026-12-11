@@ -15,6 +15,8 @@ These end up in `dist/`, the only thing a visitor's browser loads from this site
 | `@wllama/wllama` | 4.0.0 | MIT |
 | `chess.js` | 1.4.0 | BSD-2-Clause |
 | llama.cpp / ggml (inside `@wllama/wllama`) | | MIT |
+| gambit engine (inside `app (src/players/gambit/*.ts)`) | | MIT |
+| gambit engine network (inside `app (src/players/gambit/gambit-n4r2.bin)`) | | MIT |
 
 Files in `dist/` (names carry a content hash) and where they come from:
 
@@ -26,6 +28,9 @@ Files in `dist/` (names carry a content hash) and where they come from:
 | `assets/main-*.css` | app |
 | `assets/main-*.js` | app, chess.js, @wllama/wllama |
 | `assets/wllama-*.wasm` | @wllama/wllama, llama.cpp / ggml |
+| `assets/browser-*.js` | app, gambit engine |
+| `assets/worker-*.js` | gambit engine |
+| `assets/gambit-n4r2-*.bin` | gambit engine network |
 
 ## Development only
 

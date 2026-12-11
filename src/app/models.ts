@@ -9,7 +9,7 @@ export const MODEL_CACHE = 'pawnstorm-models-v1';
 const CHUNK = 32 * 1024 * 1024;
 export type LoadProgress = { phase: 'download' | 'verify' | 'load'; loaded: number; total: number };
 export class ModelLoadError extends Error {
-  constructor(readonly code: 'unknown' | 'http' | 'checksum' | 'protocol' | 'load' | 'out_of_memory', message: string) { super(message); }
+  constructor(readonly code: 'unknown' | 'http' | 'checksum' | 'protocol' | 'load' | 'out_of_memory' | 'engine_file', message: string) { super(message); }
 }
 
 const loaded = new Map<string, Promise<{ preset: Preset; runtime: WllamaRuntime }>>();
