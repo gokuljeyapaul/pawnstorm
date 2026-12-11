@@ -1,0 +1,106 @@
+# RED — 2026-12-11T11:45:00Z — c1b4aca (+ working tree: tests and the network file only)
+$ npx vitest run --project fast tests/unit/gambit-engine.test.ts
+     48|     const r = arena(['--white', 'engine:gambit', '--black', 'ladder:L1…
+     49|     expect(r.status).not.toBe(0);
+     50|     expect(r.stderr).toMatch(/engine's network file is damaged/);
+       |                      ^
+     51|     expect(r.stdout).not.toMatch(/=== Game/);
+     52|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |fast| tests/unit/gambit-engine.test.ts > A34 built-in engine > A34 engine: a cut-short network file is refused before any move
+AssertionError: expected 'arena: unknown seat "engine:gambit" f…' to match /engine's network file is damaged/
+
+- Expected:
+/engine's network file is damaged/
+
++ Received:
+"arena: unknown seat \"engine:gambit\" for white: use preset:<id> (qwen2.5-0.5b, qwen3-0.6b, smollm2-360m, gemma3-1b, llama3.2-1b, lfm2.5-230m-chess) or ladder:L0..L3
+"
+
+ ❯ tests/unit/gambit-engine.test.ts:59:22
+     57|     const r = arena(['--white', 'engine:gambit', '--black', 'ladder:L1…
+     58|     expect(r.status).not.toBe(0);
+     59|     expect(r.stderr).toMatch(/engine's network file is damaged/);
+       |                      ^
+     60|   });
+     61| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  11:45:05
+   Duration  2.32s (tests 96%, transform 2%, import 1%)
+
+npm notice
+npm notice New major version of npm available! 10.9.9 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+exit=1
+
+$ npm run -s build:test && npx playwright test tests/e2e/engine.spec.ts
+      - waiting for getByTestId('status')
+        122 × locator resolved to <p class="status" data-turn="error" aria-live="polite" data-testid="status"></p>
+            - unexpected value "error"
+      15 | test.describe.configure({ timeout: 5 * 60_000 });
+      16 |
+    > 17 | const waitHumanTurn = (page: import('@playwright/test').Page) => expect(page.getByTestId('status')).toHaveAttribute('data-turn', 'human', { timeout: 60_000 });
+         |                                                                                                     ^
+      18 |
+      19 | test('A34 engine: listed on the models screen with play and watch links', async () => {
+      20 |   const { page, errors } = await openApp(browser, `${server.url}#/models`);
+        at waitHumanTurn (/home/user/pawnstorm/tests/e2e/engine.spec.ts:17:101)
+        at /home/user/pawnstorm/tests/e2e/engine.spec.ts:30:9
+    Error Context: test-results/engine-A34-engine-you-play-4f5e5--shows-its-network-checksum-chromium/error-context.md
+    Error Context: test-results/engine-A34-engine-you-play-4f5e5--shows-its-network-checksum-chromium/error-context.md
+  3) [chromium] › tests/e2e/engine.spec.ts:44:1 › A34 engine: a damaged network file is refused with a clear message and no move 
+    Error: expect(locator).toContainText(expected) failed
+    Locator: getByTestId('notice')
+    Expected pattern: /engine's network file is damaged/i
+    Received string:  "That model didn't load. Try again, or pick another model."
+    Timeout: 60000ms
+    Call log:
+      - Expect "toContainText" getByTestId('notice') with timeout 60000ms
+      - waiting for getByTestId('notice')
+        123 × locator resolved to <p class="notice" data-testid="notice" data-error="unknown" aria-live="assertive">That model didn't load. Try again, or pick anothe…</p>
+            - unexpected value "That model didn't load. Try again, or pick another model."
+      51 |   const page = await context.newPage();
+      52 |   await page.goto(`${server.url}#/watch?white=engine:gambit&black=ladder:L1`);
+    > 53 |   await expect(page.getByTestId('notice')).toContainText(/engine's network file is damaged/i, { timeout: 60_000 });
+         |                                            ^
+      54 |   expect(await plies(page)).toBe(0);
+      55 |   await context.close();
+      56 | });
+        at /home/user/pawnstorm/tests/e2e/engine.spec.ts:53:44
+    Error Context: test-results/engine-A34-engine-a-damage-31142-a-clear-message-and-no-move-chromium/error-context.md
+    Error Context: test-results/engine-A34-engine-a-damage-31142-a-clear-message-and-no-move-chromium/error-context.md
+  4) [chromium] › tests/e2e/engine.spec.ts:58:1 › A34 engine: takes a seat in the arena ────────────
+    Error: expect(locator).toHaveCount(expected) failed
+    Locator:  locator('input[name=player][value="engine:gambit"]')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+    Call log:
+      - Expect "toHaveCount" locator('input[name=player][value="engine:gambit"]') with timeout 5000ms
+      - waiting for locator('input[name=player][value="engine:gambit"]')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+      58 | test('A34 engine: takes a seat in the arena', async () => {
+      59 |   const { page } = await openApp(browser, `${server.url}#/arena`);
+    > 60 |   await expect(page.locator('input[name=player][value="engine:gambit"]')).toHaveCount(1);
+         |                                                                           ^
+      61 | });
+      62 |
+        at /home/user/pawnstorm/tests/e2e/engine.spec.ts:60:75
+    Error Context: test-results/engine-A34-engine-takes-a-seat-in-the-arena-chromium/error-context.md
+    Error Context: test-results/engine-A34-engine-takes-a-seat-in-the-arena-chromium/error-context.md
+  4 failed
+    [chromium] › tests/e2e/engine.spec.ts:19:1 › A34 engine: listed on the models screen with play and watch links 
+    [chromium] › tests/e2e/engine.spec.ts:28:1 › A34 engine: you play the engine; it answers with legal moves and shows its network checksum 
+    [chromium] › tests/e2e/engine.spec.ts:44:1 › A34 engine: a damaged network file is refused with a clear message and no move 
+    [chromium] › tests/e2e/engine.spec.ts:58:1 › A34 engine: takes a seat in the arena ─────────────
+exit=1
