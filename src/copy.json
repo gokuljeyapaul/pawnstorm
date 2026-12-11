@@ -46,7 +46,9 @@
     "clear_confirm_keep": "Bundled model files stay, so no waiting next time.",
     "cleared": "All cleared. Fresh start, like day one.",
     "first_run": "New here? Tap Play. You move first, and the model talks big. 👋",
-    "headline": "Small models. Big chess egos."
+    "headline": "Small models. Big chess egos.",
+    "engine_title": "Built-in engine",
+    "engine_body": "A search engine with a small network, not a language model. Far stronger than the models here."
   },
   "nav": {
     "home": "pawnstorm",
@@ -85,7 +87,8 @@
     "checksum": "The download didn't match its checksum, so it was thrown away.",
     "out_of_memory": "This model needs more memory than this device can spare. Try a smaller one.",
     "forfeit_title": "That model tripped",
-    "board_label": "Chess board"
+    "board_label": "Chess board",
+    "engine_damaged": "The engine's network file is damaged, so it can't play. Reload the page to try again."
   },
   "result": {
     "checkmate": "Checkmate. {winner} wins.",
@@ -156,7 +159,8 @@
     "why_server": "the server had a problem",
     "why_size": "the server didn't say how large the file is",
     "why_part": "a part of the file came back the wrong size",
-    "why_network": "the connection dropped"
+    "why_network": "the connection dropped",
+    "engine_name": "gambit engine"
   },
   "coach": {
     "title": "You vs {model}, with a coach",
@@ -283,7 +287,8 @@
     "export_pgn": "Export PGN",
     "export_json": "Export JSON",
     "export_text": "Export text",
-    "delete": "Delete"
+    "delete": "Delete",
+    "play_engine": "Play the engine"
   },
   "how": {
     "title": "How this works",
@@ -305,6 +310,8 @@
       "llama3.2-1b": "Built with Llama",
       "gemma3-1b": "Use follows the Gemma Prohibited Use Policy",
       "lfm2.5-230m-chess": "Commercial use is licensed only below USD 10M annual revenue"
-    }
+    },
+    "engine_file": "{name}: {file}, part of the app",
+    "engine_seat": "gambit engine"
   }
 }

@@ -11,6 +11,7 @@ import { button, fill, h } from './dom';
 import { downloadHf, parseHfLink } from './hf';
 import { listUserModels, newId, removeUserModel, saveUserModel, sha256Hex, USER_PREFIX } from './user-models';
 import { deletePresetDownload, isPresetCached } from './models';
+import { GAMBIT } from '../players/gambit/pin';
 
 const M = copy.models;
 const BT = copy.buttons;
@@ -180,7 +181,8 @@ export function modelsView(): { el: HTMLElement; dispose(): void } {
       const pr = getPreset(id)!;
       return h('li', { 'data-model-id': id }, fill(copy.how.preset_file, { name: pr.profile.name, path: [pr.file.repo, pr.file.file].join('/') }), ' · ', formatBytes(pr.file.size), ' · ', h('code', {}, pr.file.sha256),
         ' · ', fill(copy.how.license, { license: pr.file.license ?? '' }), notices[id] ? ` · ${notices[id]}` : '');
-    }));
+    }), h('li', {}, fill(copy.how.engine_file, { name: M.engine_name, file: GAMBIT.network }), ' · ', formatBytes(GAMBIT.size), ' · ', h('code', {}, GAMBIT.sha256),
+      ' · ', fill(copy.how.license, { license: GAMBIT.license })));
     // a downloaded preset can be deleted from this browser on its own (A25)
     for (const [id, li] of presets) {
       void isPresetCached(id).then((cached) => {

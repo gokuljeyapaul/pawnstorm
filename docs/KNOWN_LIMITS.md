@@ -20,6 +20,13 @@ What pawnstorm does not do, or does only partly, with the measured numbers behin
   - This is the case for L2 and LFM2.5-230M-Chess in the S4 tournament, where both scored 36 of 40 points.
 - Results from different devices are not directly comparable: each result records its device, model files and settings (D10).
 
+## The built-in engine
+
+- The gambit engine is a search engine with a small network, not a language model. It is far stronger than every model here; it is listed apart and is never the default opponent.
+- It searches a fixed 300,000 positions per move on one thread: under half a second a move on the building host (4 cores). It has not been timed on a phone yet. There is no strength setting yet, and no multi-threaded play in the app.
+- It does not coach. Its strength is measured in the owner's gambit project (rated by matches against Stockfish limited by positions per move, on the building host); in this app it is checked only against ladder L3.
+- In a game started from a custom position, repetition detection only sees the moves played in that game.
+
 ## The coach
 
 - **The default coach is the deterministic rules coach.** No coach model met the ship rule. The best chat model, SmolLM2-360M, had 92.0% of its fixture hints verified, below the 95% bar ([coach selection](evidence/S3/coach_selection.md)).

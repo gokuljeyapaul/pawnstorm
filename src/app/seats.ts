@@ -1,5 +1,6 @@
 // A seat in a game: `human`, `preset:<id>` (bundled, pinned), `user:<id>` (added by the user,
-// unverified) or `ladder:L0`..`L3` (the built-in bots). Any model can take any seat.
+// unverified), `ladder:L0`..`L3` (the built-in bots) or `engine:gambit` (the built-in engine, D17).
+// Any model can take any seat.
 import { getPreset, makePresetPlayer, deviceString } from '../players/preset';
 import { makeModelPlayer } from '../players/model-player';
 import { makeLadderPlayer } from '../players/ladder-player';
@@ -10,6 +11,7 @@ import type { IllegalPolicy, MoveMode } from '../game/types';
 import { loadPreset, ModelLoadError, type LoadProgress } from './models';
 import { getUserModel, loadUserModel, USER_PREFIX } from './user-models';
 import copy from '../copy.json';
+import { ENGINE_SEAT, EngineFileError, engineNodes } from '../players/gambit/pin';
 import { COACH_PROMPT_VERSION, COACH_SAMPLING, modelCoach, moveCoach, rulesCoach, type Coach } from '../coach/coach';
 
 export interface LoadedSeat { label: string; threads: number | null; make(seed: number): Player }
@@ -24,6 +26,7 @@ export function seatLabel(spec: string, you: string): string {
   if (__TEST_HOOKS__ && fixtureLabels.has(spec)) return fixtureLabels.get(spec)!;
   if (spec.startsWith(USER_PREFIX)) return getUserModel(spec.slice(USER_PREFIX.length))?.name ?? spec.slice(USER_PREFIX.length);
   if (spec.startsWith('ladder:')) return `Ladder ${spec.slice(7)}`;
+  if (ENGINE_SEAT.test(spec)) return copy.how.engine_seat;
   return getPreset(spec.replace(/^preset:/, ''))?.file.id ?? spec.replace(/^preset:/, '');
 }
 
@@ -35,6 +38,14 @@ export async function loadSeat(spec: string, onProgress: (p: LoadProgress) => vo
   if (/^ladder:L[0-3]$/.test(spec)) {
     const level = spec.slice(7) as LadderLevel;
     return { label: seatLabel(spec, ''), threads: null, make: (seed) => makeLadderPlayer(level, seed) };
+  }
+  if (ENGINE_SEAT.test(spec)) {
+    const { loadEngine } = await import('../players/gambit/browser');
+    const make = await loadEngine(copy.game.engine_damaged).catch((e: unknown) => {
+      throw e instanceof EngineFileError ? new ModelLoadError('engine_file', e.message) : e;
+    });
+    const nodes = engineNodes(spec);
+    return { label: seatLabel(spec, ''), threads: null, make: () => make(nodes) };
   }
   if (spec.startsWith(USER_PREFIX)) {
     const id = spec.slice(USER_PREFIX.length);

@@ -88,6 +88,7 @@ npm run arena -- --help
 npm run arena -- --white preset:lfm2.5-230m-chess --black ladder:L1 --games 2   # chess-trained 230M SLM
 npm run arena -- --white preset:qwen3-0.6b --black ladder:L1 --games 2          # general chat SLM
 npm run arena -- --white ladder:L3 --black ladder:L0 --games 4
+npm run arena -- --white engine:gambit --black ladder:L3 --games 2              # the built-in gambit engine (D17)
 ```
 
 Tournaments and puzzles from the command line (the same code and summary as the Arena):

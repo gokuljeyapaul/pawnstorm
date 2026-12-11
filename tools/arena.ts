@@ -13,6 +13,10 @@ import { illegalStats } from './bench_stats';
 import { runTournament, type TournamentResult, type TournamentSettings } from '../src/bench/tournament';
 import { parsePuzzles, runPuzzles, type PuzzleResult } from '../src/bench/puzzles';
 import { summaryText } from '../src/bench/export';
+import { ENGINE_SEAT, EngineFileError, checkNetwork, engineNodes } from '../src/players/gambit/pin';
+import { EngineCore, makeEnginePlayer, type AskMove } from '../src/players/gambit/engine';
+import type { Player } from '../src/players/types';
+import copyJson from '../src/copy.json';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const read = <T>(rel: string) => JSON.parse(readFileSync(path.join(ROOT, rel), 'utf8')) as T;
@@ -29,6 +33,7 @@ Usage: npm run arena -- --white <seat> --black <seat> [options]
 Seats:
   preset:<id>      a pinned preset model (${manifest.map((m) => m.id).join(', ')})
   ladder:L0..L3    built-in ladder bots: ladder:L0 random, L1 greedy, L2 minimax d2, L3 alpha-beta d3
+  engine:gambit[:<nodes>]  the built-in gambit engine (default 300000 positions per move; runs in Node)
 
 Options:
   --games <n>          games to play, colours swap every game (default 2)
@@ -49,6 +54,8 @@ policy is benchmark (forfeit) unless --policy says otherwise.
   --help               show this help
 
 Models are read from .cache/models/ (run bash scripts/setup.sh first); nothing is downloaded here.
+The engine's network is read from src/players/gambit/ (PAWNSTORM_ENGINE_NET overrides it, for tests)
+and checked against its pinned sha256 before any game.
 `;
 
 function arg(name: string): string | undefined {
@@ -63,10 +70,26 @@ function fail(msg: string, code = 2): never {
 
 function checkSeat(s: string | undefined, label: string): string {
   if (!s) fail(`${label} seat is required (see --help)`);
-  if (/^ladder:L[0-3]$/.test(s)) return s;
+  if (/^ladder:L[0-3]$/.test(s) || ENGINE_SEAT.test(s)) return s;
   const m = /^preset:(.+)$/.exec(s);
   if (m && manifest.some((x) => x.id === m[1])) return s;
-  fail(`unknown seat "${s}" for ${label}: use preset:<id> (${manifest.map((x) => x.id).join(', ')}) or ladder:L0..L3`);
+  fail(`unknown seat "${s}" for ${label}: use preset:<id> (${manifest.map((x) => x.id).join(', ')}) or ladder:L0..L3 or engine:gambit`);
+}
+
+// built-in bots run in Node: the ladder, and the gambit engine (the same core the app runs in a worker)
+const isBot = (s: string) => s.startsWith('ladder:') || ENGINE_SEAT.test(s);
+let engine: Promise<AskMove> | null = null;
+async function startEngine(): Promise<AskMove> {
+  const file = process.env.PAWNSTORM_ENGINE_NET ?? path.join(ROOT, 'src/players/gambit/gambit-n4r2.bin');
+  const b = readFileSync(file);
+  const buf = b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer;
+  try { await checkNetwork(buf, copyJson.game.engine_damaged); } catch (e) { if (e instanceof EngineFileError) fail(e.message, 5); throw e; }
+  const core = await EngineCore.create(buf);
+  return async (game, ctx, nodes) => core.move(game, ctx.fen, ctx.uciHistory, nodes);
+}
+async function makeBot(spec: string, seed: number): Promise<Player> {
+  if (ENGINE_SEAT.test(spec)) return makeEnginePlayer(await (engine ??= startEngine()), engineNodes(spec));
+  return makeLadderPlayer(spec.slice(7) as LadderLevel, seed);
 }
 
 async function main() {
@@ -90,14 +113,14 @@ async function main() {
   const ops = useOpenings ? openings : [];
 
   let records: GameRecord[];
-  if (white.startsWith('ladder:') && black.startsWith('ladder:')) {
+  if (isBot(white) && isBot(black)) {
     records = [];
     for (let g = 0; g < games; g++) {
       const opening = ops.length ? ops[(openingStart + Math.floor(g / 2)) % ops.length] : undefined;
       const swap = g % 2 === 1;
       const gameSeed = seed * 1000 + g;
-      const w = makeLadderPlayer((swap ? black : white).slice(7) as LadderLevel, gameSeed);
-      const b = makeLadderPlayer((swap ? white : black).slice(7) as LadderLevel, gameSeed + 500);
+      const w = await makeBot(swap ? black : white, gameSeed);
+      const b = await makeBot(swap ? white : black, gameSeed + 500);
       records.push(await playGame({ white: w, black: b, opening, maxPlies, run: { game_index: g, seed: gameSeed } }));
     }
   } else {
@@ -157,15 +180,15 @@ async function bench() {
     const s: TournamentSettings = { players: seats, gamesPerPair: Number(arg('--games-per-pair') ?? 2), openings, openingStart: Number(arg('--opening-start') ?? 0), seed, maxPlies: Number(arg('--max-plies') ?? limits.maxPlies), mode, policy };
     if (seats.length < 2) fail('--tournament needs at least two --players');
     if (s.gamesPerPair % 2) fail('--games-per-pair must be even (colours are swapped)');
-    if (seats.every((x) => x.startsWith('ladder:'))) {
-      result = await runTournament(s, { makePlayer: async (spec, sd) => makeLadderPlayer(spec.slice(7) as LadderLevel, sd), onGame: (r) => { if (!quiet) console.error(`game ${r.games.length}: ${r.games.at(-1)!.white} vs ${r.games.at(-1)!.black} ${r.games.at(-1)!.result}`); } });
+    if (seats.every(isBot)) {
+      result = await runTournament(s, { makePlayer: makeBot, onGame: (r) => { if (!quiet) console.error(`game ${r.games.length}: ${r.games.at(-1)!.white} vs ${r.games.at(-1)!.black} ${r.games.at(-1)!.result}`); } });
     } else result = await inBrowser<TournamentResult>('tournament', { ...s, threads }, quiet);
   } else {
     const set = (arg('--set') ?? 'ci') as 'ci' | 'all';
     const text = readFileSync(path.join(ROOT, 'fixtures/puzzles.jsonl'), 'utf8');
-    if (seats[0].startsWith('ladder:')) {
+    if (isBot(seats[0])) {
       const list = parsePuzzles(text).filter((p) => set === 'all' || p.ci);
-      result = await runPuzzles(set, list, seats[0], async (sd) => makeLadderPlayer(seats[0].slice(7) as LadderLevel, sd), { seed, mode: 'bot' });
+      result = await runPuzzles(set, list, seats[0], (sd) => makeBot(seats[0], sd), { seed, mode: 'bot' });
     } else result = await inBrowser<PuzzleResult>('puzzles', { player: seats[0], set, jsonl: text, threads, seed, mode: has('--mode') ? mode : undefined }, quiet);
   }
   const out = arg('--json');
