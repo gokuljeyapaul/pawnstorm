@@ -30,6 +30,7 @@ Files in `dist/` (names carry a content hash) and where they come from:
 | `assets/wllama-*.wasm` | @wllama/wllama, llama.cpp / ggml |
 | `assets/browser-*.js` | app, gambit engine |
 | `assets/worker-*.js` | gambit engine |
+| `assets/fast-worker-*.js` | gambit engine |
 | `assets/gambit-n4r2-*.bin` | gambit engine network |
 
 ## Development only
