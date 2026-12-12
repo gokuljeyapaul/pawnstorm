@@ -1,0 +1,13 @@
+{
+  "cell": "models-error-phone-light",
+  "screen": "models",
+  "path": "/models",
+  "state": "error",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scheme": "light",
+  "profile": "full",
+  "violations": []
+}

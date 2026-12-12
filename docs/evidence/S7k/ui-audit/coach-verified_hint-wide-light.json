@@ -1,0 +1,13 @@
+{
+  "cell": "coach-verified_hint-wide-light",
+  "screen": "coach",
+  "path": "/coach",
+  "state": "verified_hint",
+  "viewport": {
+    "width": 1600,
+    "height": 1000
+  },
+  "scheme": "light",
+  "profile": "full",
+  "violations": []
+}

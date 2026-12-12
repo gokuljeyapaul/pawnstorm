@@ -1,0 +1,13 @@
+{
+  "cell": "leaderboard-ratings-tablet-light",
+  "screen": "leaderboard",
+  "path": "/leaderboard",
+  "state": "ratings",
+  "viewport": {
+    "width": 820,
+    "height": 1180
+  },
+  "scheme": "light",
+  "profile": "full",
+  "violations": []
+}

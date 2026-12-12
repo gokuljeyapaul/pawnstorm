@@ -1,0 +1,13 @@
+{
+  "cell": "home-default-tablet-light",
+  "screen": "home",
+  "path": "/",
+  "state": "default",
+  "viewport": {
+    "width": 820,
+    "height": 1180
+  },
+  "scheme": "light",
+  "profile": "full",
+  "violations": []
+}
