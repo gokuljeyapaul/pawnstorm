@@ -9,16 +9,5 @@
   },
   "scheme": "dark",
   "profile": "full",
-  "violations": [
-    {
-      "check": "colour",
-      "detail": "background rgb(30, 26, 40)",
-      "where": "div.eval-track"
-    },
-    {
-      "check": "colour",
-      "detail": "background rgb(255, 255, 255)",
-      "where": "div.eval-fill"
-    }
-  ]
+  "violations": []
 }

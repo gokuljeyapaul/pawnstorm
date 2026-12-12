@@ -9,11 +9,5 @@
   },
   "scheme": "dark",
   "profile": "full",
-  "violations": [
-    {
-      "check": "height",
-      "detail": "1219px tall (budget 1200px)",
-      "where": "page"
-    }
-  ]
+  "violations": []
 }
