@@ -97,6 +97,7 @@ Tournaments and puzzles from the command line (the same code and summary as the 
 ```bash
 npm run arena -- --tournament --players ladder:L0,ladder:L1,preset:lfm2.5-230m-chess --games-per-pair 2 --json result.json
 npm run arena -- --puzzles --player preset:lfm2.5-230m-chess --set ci      # or --set all (320 puzzles)
+npm run arena -- --tournament --players engine:gambit:easy,ladder:L3 --games-per-pair 4 --openings-file my_openings.json  # another opening suite (A39)
 ```
 
 The S4 bench (building host; resumable, results in `artifacts/bench/S4/`, report in [`docs/evidence/S4/arena_bench.md`](docs/evidence/S4/arena_bench.md)):

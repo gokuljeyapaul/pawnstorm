@@ -1,0 +1,85 @@
+# S7l RED: the new A39 tests run against main (cb75de7, before the change), real Chromium + real engine
+# command: npx playwright test tests/e2e/eval.spec.ts tests/e2e/arena-chips.spec.ts --trace off --reporter=line --timeout 60000
+[1/8] [chromium] › tests/e2e/arena-chips.spec.ts:33:3 › A39 arena chips (phone): each player a chip sized to its name, the tag inside it, the note under its heading
+  1) [chromium] › tests/e2e/arena-chips.spec.ts:33:3 › A39 arena chips (phone): each player a chip sized to its name, the tag inside it, the note under its heading 
+    Error: expect(locator).toBeVisible() failed
+    Locator: locator('label.chip').first()
+    Expected: visible
+    Error: element(s) not found
+      - waiting for locator('label.chip').first()
+[2/8] [chromium] › tests/e2e/arena-chips.spec.ts:33:3 › A39 arena chips (desktop): each player a chip sized to its name, the tag inside it, the note under its heading
+  2) [chromium] › tests/e2e/arena-chips.spec.ts:33:3 › A39 arena chips (desktop): each player a chip sized to its name, the tag inside it, the note under its heading 
+    Error: expect(locator).toBeVisible() failed
+    Locator: locator('label.chip').first()
+    Expected: visible
+    Error: element(s) not found
+      - waiting for locator('label.chip').first()
+[3/8] [chromium] › tests/e2e/arena-chips.spec.ts:54:1 › A39 arena chips: a live line says how many players are picked and how many games Start would run
+  3) [chromium] › tests/e2e/arena-chips.spec.ts:54:1 › A39 arena chips: a live line says how many players are picked and how many games Start would run 
+    Error: expect(locator).toBeVisible() failed
+    Locator: locator('label.chip').first()
+    Expected: visible
+    Error: element(s) not found
+      - waiting for locator('label.chip').first()
+[4/8] [chromium] › tests/e2e/eval.spec.ts:23:1 › A39 eval: playing, the bar scores each new position, from White's side, and follows your moves
+  4) [chromium] › tests/e2e/eval.spec.ts:23:1 › A39 eval: playing, the bar scores each new position, from White's side, and follows your moves 
+    Error: Timeout 60000ms exceeded while waiting on the predicate
+[5/8] [chromium] › tests/e2e/eval.spec.ts:35:1 › A39 eval: a queen up shows as a clear lead for that side, in the bar and in words
+  5) [chromium] › tests/e2e/eval.spec.ts:35:1 › A39 eval: a queen up shows as a clear lead for that side, in the bar and in words 
+    Error: Timeout 60000ms exceeded while waiting on the predicate
+[6/8] [chromium] › tests/e2e/eval.spec.ts:49:1 › A39 eval: watching, the bar never shows an earlier position's score, and shows the result at the end
+  6) [chromium] › tests/e2e/eval.spec.ts:49:1 › A39 eval: watching, the bar never shows an earlier position's score, and shows the result at the end 
+    Error: locator.evaluate: Target page, context or browser has been closed
+      - waiting for getByTestId('eval')
+[7/8] [chromium] › tests/e2e/eval.spec.ts:67:1 › A39 eval: the Settings switch hides the bar, and the choice stays after a reload
+  7) [chromium] › tests/e2e/eval.spec.ts:67:1 › A39 eval: the Settings switch hides the bar, and the choice stays after a reload 
+    Error: Timeout 60000ms exceeded while waiting on the predicate
+[8/8] [chromium] › tests/e2e/eval.spec.ts:87:1 › A39 eval: with a damaged engine network the bar hides and says so; no score is shown
+  8) [chromium] › tests/e2e/eval.spec.ts:87:1 › A39 eval: with a damaged engine network the bar hides and says so; no score is shown 
+    Error: expect(locator).toHaveAttribute(expected) failed
+    Locator: getByTestId('eval')
+    Expected: "unavailable"
+    Error: element(s) not found
+      - waiting for getByTestId('eval')
+  8 failed
+    [chromium] › tests/e2e/arena-chips.spec.ts:33:3 › A39 arena chips (phone): each player a chip sized to its name, the tag inside it, the note under its heading 
+    [chromium] › tests/e2e/arena-chips.spec.ts:33:3 › A39 arena chips (desktop): each player a chip sized to its name, the tag inside it, the note under its heading 
+    [chromium] › tests/e2e/arena-chips.spec.ts:54:1 › A39 arena chips: a live line says how many players are picked and how many games Start would run 
+    [chromium] › tests/e2e/eval.spec.ts:23:1 › A39 eval: playing, the bar scores each new position, from White's side, and follows your moves 
+    [chromium] › tests/e2e/eval.spec.ts:35:1 › A39 eval: a queen up shows as a clear lead for that side, in the bar and in words 
+    [chromium] › tests/e2e/eval.spec.ts:49:1 › A39 eval: watching, the bar never shows an earlier position's score, and shows the result at the end 
+    [chromium] › tests/e2e/eval.spec.ts:67:1 › A39 eval: the Settings switch hides the bar, and the choice stays after a reload 
+    [chromium] › tests/e2e/eval.spec.ts:87:1 › A39 eval: with a damaged engine network the bar hides and says so; no score is shown 
+exit_code=1
+
+# command: npx vitest run tests/unit/arena-openings.test.ts
+     × A39 openings: a tournament plays the openings of the given file, in order, both colours each 3954ms
+     × A39 openings: a file with an illegal move is refused, and no game is played 1402ms
+     × A39 openings: a file that is not an opening list is refused 1443ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |fast| tests/unit/arena-openings.test.ts > A39 arena --openings-file > A39 openings: a tournament plays the openings of the given file, in order, both colours each
+AssertionError: expected [ 'op-01 Ruy Lopez', …(3) ] to deeply equal [ 'x-1 Queen pawn', …(3) ]
+- Expected
++ Received
+ FAIL  |fast| tests/unit/arena-openings.test.ts > A39 arena --openings-file > A39 openings: a file with an illegal move is refused, and no game is played
+AssertionError: expected +0 to be 2 // Object.is equality
+- Expected
++ Received
+ FAIL  |fast| tests/unit/arena-openings.test.ts > A39 arena --openings-file > A39 openings: a file that is not an opening list is refused
+AssertionError: expected +0 to be 2 // Object.is equality
+- Expected
++ Received
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+exit_code=1
+
+# command: npx vitest run tests/unit/engine-ext.test.ts
+     × A39 engine: plays legal moves with the recommended search additions, and records them 2765ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |fast| tests/unit/engine-ext.test.ts > A39 engine update > A39 engine: plays legal moves with the recommended search additions, and records them
+AssertionError: expected undefined to be 'asp+rfp+fut+lmp+delta' // Object.is equality
+- Expected:
++ Received:
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+exit_code=1

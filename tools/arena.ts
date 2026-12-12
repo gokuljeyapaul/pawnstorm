@@ -18,12 +18,13 @@ import { nodeSpawner } from '../src/players/gambit/fast-threads';
 import { availableParallelism } from 'node:os';
 import { EngineCore, makeEnginePlayer, type AskMove } from '../src/players/gambit/engine';
 import type { Player } from '../src/players/types';
+import { Board } from '../src/game/rules';
 import copyJson from '../src/copy.json';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const read = <T>(rel: string) => JSON.parse(readFileSync(path.join(ROOT, rel), 'utf8')) as T;
 const manifest = read<{ models: { id: string; file: string; size: number }[] }>('scripts/model_manifest.json').models;
-const openings = read<{ openings: { id: string; name: string; moves: string[] }[] }>('fixtures/openings.json').openings;
+type Opening = { id: string; name: string; moves: string[] };
 const limits = loadLimits(read('config/limits.json'));
 
 const USAGE = `pawnstorm arena — play games headlessly (real models in headless Chromium)
@@ -45,7 +46,9 @@ Options:
   --mode <m>           move mode: free | listed | constrained (default listed)
   --policy <p>         illegal-move policy: benchmark (forfeit) | casual (flagged random move) (default benchmark)
   --seed <n>           base seed (default 1)
-  --opening-start <n>  first opening of fixtures/openings.json to use (default 0); --no-openings to start from the initial position
+  --opening-start <n>  first opening of the suite to use (default 0); --no-openings to start from the initial position
+  --openings-file <f>  another opening suite, as JSON { "openings": [{ "id", "name", "moves": [SAN...] }] }
+                       (default fixtures/openings.json); every line is checked against the rules first
   --threads <n>        inference threads (default: all cores when cross-origin isolated)
   --temperature <t>    override the profile temperature (default: profile, 0)
   --json <file>        write the game records (with every model attempt) as JSON
@@ -71,6 +74,22 @@ function fail(msg: string, code = 2): never {
   console.error(`arena: ${msg}`);
   process.exit(code);
 }
+
+/** the opening suite: fixtures/openings.json, or --openings-file; a file that is not a list of legal lines is refused */
+function loadOpenings(): Opening[] {
+  const file = arg('--openings-file');
+  if (!file) return read<{ openings: Opening[] }>('fixtures/openings.json').openings;
+  let list: unknown;
+  try { list = (JSON.parse(readFileSync(file, 'utf8')) as { openings?: unknown }).openings; } catch (e) { fail(`--openings-file ${file}: not readable JSON (${(e as Error).message})`); }
+  if (!Array.isArray(list) || list.length === 0) fail(`--openings-file ${file}: no "openings" list`);
+  return list.map((o: Partial<Opening>, i: number) => {
+    if (typeof o?.id !== 'string' || !Array.isArray(o.moves)) fail(`--openings-file ${file}: opening ${i + 1} needs an "id" and a "moves" list`);
+    const b = new Board();
+    for (const m of o.moves) if (typeof m !== 'string' || !b.play(m)) fail(`--openings-file ${file}: opening ${o.id} has an illegal move "${m}"`);
+    return { id: o.id, name: typeof o.name === 'string' ? o.name : o.id, moves: o.moves as string[] };
+  });
+}
+const openings = loadOpenings();
 
 function checkSeat(s: string | undefined, label: string): string {
   if (!s) fail(`${label} seat is required (see --help)`);

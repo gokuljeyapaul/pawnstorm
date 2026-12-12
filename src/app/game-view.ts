@@ -15,6 +15,7 @@ import type { HintLevel } from '../coach/types';
 import { ModelLoadError, type LoadProgress } from './models';
 import { COACH_PROMPT_VERSION, coachLabel, loadCoach, loadSeat, seatAbout, seatLabel, type LoadedSeat } from './seats';
 import { createBoard } from './board';
+import { createEvalBar } from './eval-bar';
 import { Session, SPEEDS, type Seat, type Speed } from './session';
 import { button, fill, h } from './dom';
 import { getPreset } from '../players/preset';
@@ -61,6 +62,8 @@ export function gameView(mode: Mode, params: URLSearchParams): { el: HTMLElement
   let session: Session | null = null;
   let disposed = false;
   const board = createBoard(orientation, (uci) => { if (session && !session.submit(uci)) render(); });
+  // who's ahead (A39): the built-in engine's evaluation of the position on the board
+  const evalBar = createEvalBar(async () => (await import('../players/gambit/browser')).loadEvaluator(copy.game.engine_damaged));
 
   const typed = h('form', { class: 'type-move' }) as HTMLFormElement;
   const input = h('input', { id: 'type-move', type: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', placeholder: copy.game.type_placeholder, 'aria-label': copy.game.type_label }) as HTMLInputElement;
@@ -180,7 +183,7 @@ export function gameView(mode: Mode, params: URLSearchParams): { el: HTMLElement
       pickField('pick-black', copy.game.black, playerGroups(), specs.b, label, (v) => pick('black', v), seatAbout),
     ]));
   const side = h('div', { class: 'side' }, picks, status, notice, result, mode === 'guided' ? coachPanel : '', controls, playing ? typed : '', movesPanel, h('div', { class: 'actions' }, pgnBtn), how);
-  root.append(title, h('div', { class: 'game-layout' }, h('div', { class: 'board-wrap' }, board.el), side));
+  root.append(title, h('div', { class: 'game-layout' }, h('div', { class: 'board-wrap' }, board.el, evalBar.el), side));
 
   // a finished game (including a resignation or an agreed draw) is kept on this device (D8, A25)
   let saved = false;
@@ -202,6 +205,10 @@ export function gameView(mode: Mode, params: URLSearchParams): { el: HTMLElement
     const plies = s ? s.moves.filter((m) => m.by !== 'opening').length : 0;
     board.render({ grid: b.grid(), fen: b.fen(), plies, turn: b.turn(), interactive: !!s && s.status === 'human', lastMove: last?.uci, check: b.inCheck() ? kingSquare(b) : null, legal: s?.status === 'human' ? b.legal().map((m) => m.uci) : [] });
     if (!s) return;
+    // a finished game shows its result; mate or stalemate on the board counts even before the session says so
+    const noMoves = b.legal().length === 0;
+    const ended = s.over && s.termination !== 'none' ? s.result : noMoves ? (b.inCheck() ? (b.turn() === 'w' ? '0-1' : '1-0') : '1/2-1/2') : null;
+    if (b.fen() !== evalBar.el.dataset.fen || (ended && evalBar.el.dataset.state !== 'over')) evalBar.update(b.fen(), s.moves.map((m) => m.uci), ended);
     const turnAttr = s.status === 'human' ? 'human' : s.status === 'thinking' ? 'model' : s.status === 'paused' ? 'paused' : s.status === 'over' ? 'over' : s.status === 'error' ? 'error' : 'ready';
     status.dataset.turn = turnAttr;
     status.textContent = s.status === 'human' ? copy.game.your_turn : s.status === 'thinking' ? copy.game.thinking : s.status === 'paused' ? copy.game.paused : s.status === 'idle' ? copy.game.ready_watch : '';
@@ -338,7 +345,7 @@ export function gameView(mode: Mode, params: URLSearchParams): { el: HTMLElement
     if (location.hash === next) dispatchEvent(new HashChangeEvent('hashchange')); else location.hash = next;
   }
   void start();
-  return { el: root, dispose() { disposed = true; session?.stop(); } };
+  return { el: root, dispose() { disposed = true; session?.stop(); evalBar.dispose(); } };
 }
 
 /** a preset's pinned file for How this works */

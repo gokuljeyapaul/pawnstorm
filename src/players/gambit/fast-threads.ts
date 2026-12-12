@@ -1,4 +1,4 @@
-// Copied unchanged (except this line and the import path) from gambit@fd369ec, gambit/engine/ts/fast-threads.ts.
+// Copied unchanged (except this line and the import path) from gambit@b1b713d, gambit/engine/ts/fast-threads.ts.
 // gambit engine, threads (docs/ENGINE.md, "Threads"): Lazy SMP for the E4 search. The main thread runs
 // its search with its node budget as usual; helper threads (fast-worker.ts) search the same position
 // at the same time and share one transposition table, so the main search finds more of its tree
@@ -7,7 +7,7 @@
 // For play, not for benchmarks: which helper writes which entry first depends on timing, so games
 // are no longer exactly repeatable. Benchmarks keep one thread and a node budget. MIT.
 import type { Player } from '../types';
-import { Board, Search4, SharedTable, WasmNet, Weights, historyHashes } from './fast-engine';
+import { Board, Search4, SharedTable, WasmNet, Weights, historyHashes, type SearchExt } from './fast-engine';
 import type { FromHelper, ToHelper } from './fast-worker';
 
 /** the part of a Web Worker or a Node worker_threads Worker that the pool uses */
@@ -26,8 +26,8 @@ export class ThreadPool {
   private seq = 0;
   private constructor() {}
 
-  /** start `threads - 1` helpers (the caller's thread is the first) */
-  static async create(net: ArrayBuffer, threads: number, spawn: () => WorkerLike): Promise<ThreadPool> {
+  /** start `threads - 1` helpers (the caller's thread is the first); `ext`: the helpers' search additions, as the main search's */
+  static async create(net: ArrayBuffer, threads: number, spawn: () => WorkerLike, ext?: SearchExt): Promise<ThreadPool> {
     const pool = new ThreadPool();
     await Promise.all(Array.from({ length: Math.max(0, threads - 1) }, (_, i) => new Promise<void>((resolve) => {
       const h = spawn();
@@ -35,7 +35,7 @@ export class ThreadPool {
         if (m.type === 'ready') resolve();
         else pool.waiting.get(m.seq * 64 + i)?.(m);
       });
-      h.postMessage({ type: 'init', net: net.slice(0), table: pool.table.buffers, stop: pool.stopBuf, id: i + 1 });
+      h.postMessage({ type: 'init', net: net.slice(0), table: pool.table.buffers, stop: pool.stopBuf, id: i + 1, ext });
       pool.helpers.push(h);
     })));
     return pool;

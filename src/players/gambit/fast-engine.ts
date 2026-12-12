@@ -1,4 +1,4 @@
-// Copied unchanged (except this line and the import path) from gambit@fd369ec, gambit/engine/ts/fast-engine.ts.
+// Copied unchanged (except this line and the import path) from gambit@b1b713d, gambit/engine/ts/fast-engine.ts.
 // gambit engine, E4 (docs/ENGINE.md): the same evaluation network and the same alpha-beta search as
 // net-engine.ts, made fast. Own 0x88 board with
 //   - incremental network inputs: each move records the squares it changes; the first layer
@@ -719,6 +719,31 @@ export interface Search4Options {
   stop?: Int32Array;     // threads: stop when stop[0] becomes 1
   depthOffset?: number;  // threads: helpers start iterative deepening deeper, to spread the work
   clock?: () => number;  // a time budget's clock in ms (default performance.now)
+  ext?: SearchExt;       // G3: optional search additions (all off by default: the E4 search as measured)
+}
+
+/** G3 search additions, each switchable so it can be measured on its own (gambit docs/ENGINE.md) */
+export interface SearchExt {
+  asp?: boolean;   // aspiration windows at the root from depth 5 (30 cp, widened 4x on a miss)
+  rfp?: boolean;   // reverse futility: near the leaves, a static score far above beta returns
+  fut?: boolean;   // futility: near the leaves, quiet moves that cannot lift a low static score are skipped
+  lmp?: boolean;   // late move pruning: near the leaves, late quiet moves are skipped
+  delta?: boolean; // delta pruning in quiescence: captures that cannot bring the score near alpha are skipped
+  malus?: boolean; // history malus: quiet moves tried before a cutoff lose history
+}
+export const EXT_ALL: SearchExt = { asp: true, rfp: true, fut: true, lmp: true, delta: true, malus: true };
+/** the set measured to help (G3, docs/ENGINE.md): everything but the history malus, which showed no gain */
+export const EXT_RECOMMENDED: SearchExt = { asp: true, rfp: true, fut: true, lmp: true, delta: true };
+/** "asp+rfp" -> { asp: true, rfp: true }; "all" and "rec" (recommended) are shorthands; unknown names are refused */
+export function parseExt(spec: string): SearchExt {
+  const x: SearchExt = {};
+  for (const k of spec.split('+').filter(Boolean)) {
+    if (k === 'all') Object.assign(x, EXT_ALL);
+    else if (k === 'rec') Object.assign(x, EXT_RECOMMENDED);
+    else if (k in EXT_ALL) (x as Record<string, boolean>)[k] = true;
+    else throw new Error(`unknown search addition: ${k}`);
+  }
+  return x;
 }
 
 export class Search4 {
@@ -738,6 +763,8 @@ export class Search4 {
   private mv = new Int32Array(SEG * SEG);
   private sc = new Float64Array(SEG * SEG);
   private rootBest = -1;
+  private ext: SearchExt;
+  private qs = new Int32Array(SEG * 64); // malus: quiet moves tried at each ply before a cutoff
   private deadline = Infinity; // a time budget: stop once the clock passes this, after depth 1
   private clock: () => number;
 
@@ -751,6 +778,7 @@ export class Search4 {
     this.stop = opts.stop ?? null;
     this.depthOffset = opts.depthOffset ?? 0;
     this.clock = opts.clock ?? (() => performance.now());
+    this.ext = opts.ext ?? {};
   }
 
   /** search for about `ms` milliseconds per move instead of a fixed node budget (null: no time limit).
@@ -804,9 +832,9 @@ export class Search4 {
     if (ply >= SEG - 20) return this.evaluate(bd); // far beyond any real line: keep inside the buffers
     const inCheck = bd.inCheck();
     const at = ply * SEG, mv = this.mv;
-    let end: number;
+    let end: number, stand = -INF;
     if (!inCheck) {
-      const stand = this.evaluate(bd);
+      stand = this.evaluate(bd);
       if (stand >= beta || qd <= 0) return stand;
       if (stand > alpha) alpha = stand;
       const all = bd.pseudo(mv, at);
@@ -819,7 +847,9 @@ export class Search4 {
     }
     let best = inCheck ? -INF : alpha;
     this.order(bd, at, end, -1, ply);
+    const delta = this.ext.delta ? stand : -INF; // the stand-pat score (not in check)
     for (let i = at; i < end; i++) {
+      if (delta > -INF && !mPromo(mv[i]) && delta + ORDER_VAL[Math.abs(bd.b[mTo(mv[i])]) || 1] + 200 <= alpha) continue;
       bd.make(mv[i]);
       if (bd.leftInCheck()) { bd.unmake(); continue; }
       let v: number;
@@ -852,6 +882,10 @@ export class Search4 {
         if (f === EXACT || (f === LOWER && v >= beta) || (f === UPPER && v <= alpha)) return v;
       }
     }
+    const x = this.ext;
+    let stat = -INF; // static score, for the pruning near the leaves (G3)
+    if ((x.rfp || x.fut || x.lmp) && !inCheck && !pv && ply > 0 && depth <= 6) stat = this.evaluate(bd);
+    if (x.rfp && stat > -INF && Math.abs(beta) < MATE_BOUND && stat - 90 * depth >= beta) return stat;
     // null move: if passing still holds beta, a real move will too (not in check, not without pieces)
     if (allowNull && !pv && !inCheck && depth >= 3 && ply > 0 && bd.hasPieces()) {
       const r = depth >= 6 ? 3 : 2;
@@ -863,7 +897,8 @@ export class Search4 {
     }
     const at = ply * SEG, mv = this.mv;
     const end = bd.pseudo(mv, at);
-    let best = -INF, bestMove = -1, tried = 0;
+    let best = -INF, bestMove = -1, tried = 0, nq = 0;
+    const qb = ply * 64;
     this.order(bd, at, end, ttMove, ply);
     this.path.push(h1);
     try {
@@ -872,6 +907,8 @@ export class Search4 {
         const quiet = !this.isCapture(bd, m) && !mPromo(m);
         bd.make(m);
         if (bd.leftInCheck()) { bd.unmake(); continue; }
+        if (quiet && tried > 0 && stat > -INF && depth <= 3 && best > -MATE_BOUND && !bd.inCheck() &&
+            ((x.lmp && tried >= 4 + 3 * depth * depth) || (x.fut && stat + 100 + 150 * depth <= alpha))) { bd.unmake(); continue; }
         tried++;
         let v: number;
         try {
@@ -892,9 +929,14 @@ export class Search4 {
           if (quiet) {
             if (m !== this.k0[ply]) { this.k1[ply] = this.k0[ply]; this.k0[ply] = m; }
             this.hist[mFrom(m) * 128 + mTo(m)] += depth * depth;
+            if (x.malus) for (let k = 0; k < nq; k++) {
+              const q = this.qs[qb + k], hi = mFrom(q) * 128 + mTo(q);
+              this.hist[hi] = Math.max(this.hist[hi] - depth * depth, -100_000);
+            }
           }
           break;
         }
+        if (quiet && x.malus && nq < 64) this.qs[qb + nq++] = m;
       }
     } finally { this.path.pop(); }
     if (!tried) return inCheck ? -(MATE - ply) : 0;
@@ -917,11 +959,24 @@ export class Search4 {
     const n = bd.legal(root, 0);
     if (!n) throw new Error('gambit engine: no legal moves');
     let res: SearchResult = { move: root[0], uci: bd.uci(root[0]), depth: 0, score: 0, nodes: 0 };
+    let prev = 0;
     for (let d = 1 + this.depthOffset; d <= this.maxDepth; d++) {
       this.path = history.slice();
       this.rootBest = -1;
       let v: number;
-      try { v = this.negamax(bd, d, -INF, INF, 0, false); } catch (e) { if (e instanceof OutOfNodes) break; throw e; }
+      try {
+        if (this.ext.asp && d >= 5 && Math.abs(prev) < MATE_BOUND) {
+          // aspiration: search a narrow window around the last score, widen on a miss
+          let w = 30;
+          for (;;) {
+            const lo = w > 1000 ? -INF : prev - w, hi = w > 1000 ? INF : prev + w;
+            v = this.negamax(bd, d, lo, hi, 0, false);
+            if ((v <= lo && lo > -INF) || (v >= hi && hi < INF)) { w *= 4; continue; }
+            break;
+          }
+        } else v = this.negamax(bd, d, -INF, INF, 0, false);
+      } catch (e) { if (e instanceof OutOfNodes) break; throw e; }
+      prev = v;
       if (this.rootBest >= 0) res = { move: this.rootBest, uci: bd.uci(this.rootBest), depth: d, score: v, nodes: this.nodes };
       if (this.timeMs !== null) {
         this.deadline = t0 + this.timeMs;
@@ -952,14 +1007,15 @@ export function historyHashes(uciHistory: string[] | undefined): number[] {
   return out;
 }
 
-export function makeFastEnginePlayer(net: Weights, id: string, opts: { nodes: number; netFile: string; netSha256?: string; search?: 'e3' | 'e4'; wasm?: boolean }): Player {
+export function makeFastEnginePlayer(net: Weights, id: string, opts: { nodes: number; netFile: string; netSha256?: string; search?: 'e3' | 'e4'; wasm?: boolean; ext?: SearchExt; timeMs?: number }): Player {
   const e4 = opts.search === 'e4';
   const wn: Promise<WasmNet> | null = opts.wasm ? WasmNet.create(net) : null;
-  const s4 = e4 ? new Search4((b) => b.cp(), opts.nodes) : null; // one per game: its table carries over between moves
+  const s4 = e4 ? new Search4((b) => b.cp(), opts.nodes, 8, 64, { ext: opts.ext }) : null; // one per game: its table carries over between moves
+  if (s4 && opts.timeMs) s4.setTimeBudget(opts.timeMs);
   return {
     id: `${e4 ? 'e4' : 'fast'}:${id}`,
     kind: 'ladder', // a bot: plays the move it computes, no prompt and no retries
-    metadata: () => ({ bot: id, bot_description: `gambit engine (fast board${opts.wasm ? ', WebAssembly SIMD network' : ''}, ${e4 ? 'E4 search' : 'E3 search'}): ${net.h}-unit evaluation network + alpha-beta search, ${opts.nodes} nodes per move`, engine_nodes: opts.nodes, engine_net: opts.netFile, engine_net_sha256: opts.netSha256 }),
+    metadata: () => ({ bot: id, bot_description: `gambit engine (fast board${opts.wasm ? ', WebAssembly SIMD network' : ''}, ${e4 ? 'E4 search' : 'E3 search'}): ${net.h}-unit evaluation network + alpha-beta search, ${opts.nodes} nodes per move${opts.timeMs ? `, ${opts.timeMs} ms per move` : ''}${opts.ext && Object.keys(opts.ext).length ? `, search additions ${Object.keys(opts.ext).join('+')}` : ''}`, engine_nodes: opts.nodes, engine_time_ms: opts.timeMs, engine_search_ext: opts.ext && Object.keys(opts.ext).join('+'), engine_net: opts.netFile, engine_net_sha256: opts.netSha256 }),
     async propose(ctx) {
       const t0 = Date.now();
       const bd = new Board(ctx.fen, net, wn ? await wn : null);

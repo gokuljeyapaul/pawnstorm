@@ -2,6 +2,7 @@
 // Hugging Face model downloads (Range requests) from the local, sha256-verified cache
 // (.cache/models) so the production download path runs unchanged without network access.
 import type { Browser, BrowserContext, Page } from '@playwright/test';
+import { expect } from '@playwright/test';
 import { readFileSync, existsSync, statSync, openSync, readSync, closeSync } from 'node:fs';
 import path from 'node:path';
 import { serve, type Served } from '../../tools/harness';
@@ -76,4 +77,14 @@ export async function openAddModel(page: Page) {
 export async function openDetails(page: Page, testid: string) {
   const d = page.getByTestId(testid);
   if (!(await d.evaluate((el) => (el as HTMLDetailsElement).open))) await d.locator('summary').first().click();
+}
+
+/** Arena: pick exactly these players. The player list folds after a run (A39), so open it first. */
+export async function pickPlayers(page: Page, specs: string[]) {
+  const panel = page.getByTestId('players-panel');
+  await expect(panel).toBeVisible();
+  if ((await panel.getAttribute('open')) === null) await panel.locator('summary').click();
+  await expect(page.locator('label.chip').first()).toBeVisible();
+  for (const box of await page.locator('input[name=player]').all()) await box.uncheck();
+  for (const p of specs) await page.locator(`input[name=player][value="${p}"]`).check();
 }

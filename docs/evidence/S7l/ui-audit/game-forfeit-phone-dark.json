@@ -1,0 +1,13 @@
+{
+  "cell": "game-forfeit-phone-dark",
+  "screen": "game",
+  "path": "/play",
+  "state": "forfeit",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scheme": "dark",
+  "profile": "full",
+  "violations": []
+}

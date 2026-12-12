@@ -2,7 +2,7 @@
  "schema_version": "1.0",
  "project": "pawnstorm",
  "phase": "BUILDING",
- "current_slice": "S7k",
+ "current_slice": "S7l",
  "owner_decisions": {
   "product_inference": "local CPU only: in-browser or loopback/LAN model server; open-weight presets pinned per project",
   "builder": "Claude in a Claude Code cloud session (build-time only; docs/runners/claude-cloud.md). Hermes via Ollama Cloud remains an alternative runner.",
@@ -549,9 +549,9 @@
    "feature": "Polish: Settings behind a gear at the top right of every screen; bots named Starter, Beginner, Casual and Improver bot, player lists weakest to strongest with a line on each pick; presets show their names; Add model says what each way needs; Inter and Fraunces bundled; new home, board coordinates; UI audit also at tablet and large-desktop widths",
    "issue": "https://github.com/gokuljeyapaul/pawnstorm/issues/40",
    "branch": "feature/pawnstorm/S7k-polish",
-   "state": "READY_FOR_MERGE",
-   "pr": null,
-   "merge_sha": null,
+   "state": "MERGED",
+   "pr": "https://github.com/gokuljeyapaul/pawnstorm/pull/41",
+   "merge_sha": "cb75de76cc50a80a92d548c62cd13e137d3c0414",
    "acceptance": [
     "A38"
    ],
@@ -561,6 +561,24 @@
     "The audit measures defects, not elegance; that is the owner's call.",
     "The tablet and large-desktop audit covers each screen's showcase state.",
     "The bundled fonts cover Latin only."
+   ]
+  },
+  "S7l": {
+   "feature": "Engine with gambit's measured search additions (asp+rfp+fut+lmp+delta); a who's-ahead bar under the board (the engine's evaluation from White's side, hidden by a Settings switch, fail closed); arena players as chips with a live count, folded to one line during a run; arena CLI --openings-file",
+   "issue": "https://github.com/gokuljeyapaul/pawnstorm/issues/42",
+   "branch": "feature/pawnstorm/S7l-engine-eval-arena",
+   "state": "READY_FOR_MERGE",
+   "pr": null,
+   "merge_sha": null,
+   "acceptance": [
+    "A39"
+   ],
+   "evidence": "docs/evidence/S7l/",
+   "owner_visual": {},
+   "limitations": [
+    "Who's ahead is a short search (40,000 positions): a quick read, not a deep analysis, and not timed on a phone.",
+    "At the fast watch speed the bar mostly says it is thinking; it never shows an older position's score instead.",
+    "The evaluation is the gambit network's own, not a Stockfish or site evaluation."
    ]
   }
  },
@@ -754,6 +772,11 @@
    "status": "PASS",
    "slice": "S7k",
    "tests": 31
+  },
+  "A39": {
+   "status": "PASS",
+   "slice": "S7l",
+   "tests": 20
   }
  },
  "owner_pending": [

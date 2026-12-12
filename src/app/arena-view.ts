@@ -111,14 +111,24 @@ export function arenaView(): { el: HTMLElement; dispose(): void } {
     const input = h('input', { type: 'checkbox', name: 'player', value: spec, id: `p-${spec}` }) as HTMLInputElement;
     input.checked = spec === 'ladder:L0' || spec === 'ladder:L1' || spec === DEFAULT_OPPONENT;
     const experimental = spec.startsWith('preset:') && !isChessTrained(spec.slice('preset:'.length));
-    return h('label', { class: 'check', for: `p-${spec}` }, input, h('span', { class: 'check-text' }, label(spec), experimental ? h('span', { class: 'badge experimental' }, copy.models.experimental) : ''));
+    return h('label', { class: 'chip', for: `p-${spec}`, ...(experimental ? { 'data-experimental': '' } : {}) }, input, h('span', { class: 'chip-text' }, label(spec)), experimental ? h('span', { class: 'badge experimental' }, copy.models.experimental) : '');
   };
   const groups = playerGroups().filter(([, specs]) => specs.length).map(([name, specs]) => {
     const boxesOf = specs.map(box);
-    return { el: h('fieldset', {}, h('legend', {}, name), h('div', { class: 'checks' }, ...boxesOf),
-      name === copy.game.group_models ? h('p', { class: 'muted', 'data-testid': 'arena-model-note' }, A.model_note) : ''), boxes: boxesOf };
+    const isModels = name === copy.game.group_models;
+    return { el: h('fieldset', isModels ? { 'aria-describedby': 'arena-model-note' } : {}, h('legend', {}, name),
+      isModels ? h('p', { class: 'muted group-note', id: 'arena-model-note', 'data-testid': 'arena-model-note' }, A.model_note) : '',
+      h('div', { class: 'chips' }, ...boxesOf)), boxes: boxesOf };
   });
   const boxes = groups.flatMap((g) => g.boxes);
+  const summary = h('p', { class: 'muted selection', 'data-testid': 'arena-selection', 'aria-live': 'polite' }, '');
+  // the players, open while you pick; a run folds them to one line naming who plays (open it to change)
+  const pickedNames = h('p', { class: 'muted picked-names', 'data-testid': 'picked-names', hidden: '' }, '');
+  const playersPanel = h('details', { class: 'players-panel', open: '', 'data-testid': 'players-panel' },
+    h('summary', {}, h('span', { class: 'players-title' }, A.players)),
+    h('fieldset', { class: 'players', 'aria-label': A.players }, ...groups.map((g) => g.el))) as HTMLDetailsElement;
+  playersPanel.addEventListener('toggle', () => { pickedNames.hidden = playersPanel.open; });
+  const picked = () => boxes.map((b) => b.querySelector('input') as HTMLInputElement).filter((i) => i.checked).map((i) => i.value);
   const gpp = h('input', { id: 'games-per-pair', type: 'number', min: '2', step: '2', value: '2', inputmode: 'numeric' }) as HTMLInputElement;
   const plies = h('input', { id: 'max-plies', type: 'number', min: '10', max: '200', value: '200', inputmode: 'numeric' }) as HTMLInputElement;
   const seed = h('input', { id: 'seed', type: 'number', min: '1', value: '1', inputmode: 'numeric' }) as HTMLInputElement;
@@ -130,15 +140,24 @@ export function arenaView(): { el: HTMLElement; dispose(): void } {
   const start = button(BT.start_tournament, () => void runT(), { class: 'button primary', type: 'button', 'data-testid': 'arena-start' });
   const stop = button(BT.stop, () => tAbort?.abort(), { class: 'button', type: 'button', hidden: '' });
   let tAbort: AbortController | null = null;
+  // what Start would run: players picked and games in all, updated as the choices change
+  const updateSummary = () => {
+    const n = picked().length;
+    const per = Math.max(2, Math.round(Number(gpp.value) / 2) * 2);
+    summary.textContent = n < 2 ? A.selection_one : fill(A.selection, { players: n, games: (n * (n - 1)) / 2 * per });
+    summary.dataset.players = String(n);
+    pickedNames.textContent = picked().map(label).join(', ');
+  };
 
   async function runT() {
-    const players = boxes.map((b) => b.querySelector('input') as HTMLInputElement).filter((i) => i.checked).map((i) => i.value);
+    const players = picked();
     if (players.length < 2) { status.textContent = A.need_two; status.dataset.state = 'error'; return; }
     const s: TournamentSettings = { players, gamesPerPair: Math.max(2, Math.round(Number(gpp.value) / 2) * 2), openings, openingStart: 0, seed: Number(seed.value) || 1, maxPlies: Math.min(200, Math.max(10, Number(plies.value) || 200)), mode: mode.value as MoveMode, policy: 'benchmark' };
     const total = schedule(s).length;
     tAbort = new AbortController();
     const signal = AbortSignal.any ? AbortSignal.any([ac.signal, tAbort.signal]) : tAbort.signal;
     start.disabled = true; stop.hidden = false; status.dataset.state = 'running'; status.textContent = '';
+    playersPanel.open = false;
     live.replaceChildren();
     progress.textContent = fill(A.progress, { n: 1, total, white: label(players[0]), black: label(players[1]), ply: 0 });
     const seats = new Seats({ policy: 'benchmark', mode: s.mode }, (name) => { loading.textContent = name ? fill(A.loading, { name }) : ''; });
@@ -193,14 +212,18 @@ export function arenaView(): { el: HTMLElement; dispose(): void } {
 
   root.append(
     h('form', { class: 'card arena-form' },
-      h('fieldset', { class: 'players' }, h('legend', {}, A.players), ...groups.map((g) => g.el)),
+      playersPanel, pickedNames,
       h('div', { class: 'field-row' }, field('games-per-pair', A.games_per_pair, gpp), field('max-plies', A.max_plies, plies)),
       h('details', { class: 'more-settings', 'data-testid': 'more-settings' }, h('summary', {}, A.more_settings), h('p', { class: 'muted' }, A.intro), field('seed', A.seed, seed), field('move-mode', A.mode, mode)),
-      h('div', { class: 'actions' }, start, stop)),
+      h('div', { class: 'actions' }, start, stop, summary)),
     h('div', { class: 'run-status' }, progress, status, loading), live,
     h('details', { class: 'panel section', 'data-testid': 'puzzles' }, h('summary', {}, A.puzzles), h('p', { class: 'muted' }, A.puzzles_intro),
       field('puzzle-player', A.puzzle_player, pPlayer), field('puzzle-set', A.puzzle_set, pSet), h('div', { class: 'actions' }, pRun), pProgress, pLive));
-  root.querySelector('form')!.addEventListener('submit', (e) => e.preventDefault());
+  const form = root.querySelector('form')!;
+  form.addEventListener('submit', (e) => e.preventDefault());
+  form.addEventListener('change', updateSummary);
+  gpp.addEventListener('input', updateSummary);
+  updateSummary();
   return { el: root, dispose: () => ac.abort() };
 }
 
