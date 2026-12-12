@@ -75,6 +75,160 @@
       "success": "#6fd39b"
     }
   },
+  "themes": [
+    {
+      "id": "forest",
+      "palette": {
+        "light": {
+          "bg": "#f4f7f2",
+          "surface": "#ffffff",
+          "surface-2": "#e8efe4",
+          "text": "#18241a",
+          "muted": "#4f6152",
+          "border": "#d3dfcd",
+          "accent": "#2f6b3a",
+          "accent-text": "#ffffff",
+          "accent-soft": "#e1efdf",
+          "danger": "#b42318",
+          "danger-soft": "#fdecea",
+          "success": "#2f6b3a"
+        },
+        "dark": {
+          "bg": "#0f1611",
+          "surface": "#172019",
+          "surface-2": "#212c23",
+          "text": "#e7efe5",
+          "muted": "#a3b5a5",
+          "border": "#2e3b30",
+          "accent": "#8fd19e",
+          "accent-text": "#0d2413",
+          "accent-soft": "#1f3424",
+          "danger": "#ff8a80",
+          "danger-soft": "#3a1d1d",
+          "success": "#8fd19e"
+        }
+      },
+      "art": {
+        "sq-light": "#eeeed2",
+        "sq-dark": "#769656",
+        "last": "#c9a227"
+      }
+    },
+    {
+      "id": "ocean",
+      "palette": {
+        "light": {
+          "bg": "#f3f7fb",
+          "surface": "#ffffff",
+          "surface-2": "#e6eef7",
+          "text": "#142030",
+          "muted": "#4e5f73",
+          "border": "#d2deeb",
+          "accent": "#1d5fa8",
+          "accent-text": "#ffffff",
+          "accent-soft": "#e2edf9",
+          "danger": "#b42318",
+          "danger-soft": "#fdecea",
+          "success": "#1a7046"
+        },
+        "dark": {
+          "bg": "#0e141c",
+          "surface": "#151d28",
+          "surface-2": "#1e2836",
+          "text": "#e6eef7",
+          "muted": "#a2b2c6",
+          "border": "#2c3a4c",
+          "accent": "#8cbcf0",
+          "accent-text": "#0b1c30",
+          "accent-soft": "#1c2d44",
+          "danger": "#ff8a80",
+          "danger-soft": "#3a1d1d",
+          "success": "#6fd39b"
+        }
+      },
+      "art": {
+        "sq-light": "#e6eef7",
+        "sq-dark": "#7fa3c8",
+        "last": "#d08a1e"
+      }
+    },
+    {
+      "id": "high-contrast",
+      "palette": {
+        "light": {
+          "bg": "#ffffff",
+          "surface": "#ffffff",
+          "surface-2": "#f0f0f0",
+          "text": "#000000",
+          "muted": "#333333",
+          "border": "#000000",
+          "accent": "#0033cc",
+          "accent-text": "#ffffff",
+          "accent-soft": "#e6ecff",
+          "danger": "#b00000",
+          "danger-soft": "#ffe5e5",
+          "success": "#006400"
+        },
+        "dark": {
+          "bg": "#000000",
+          "surface": "#000000",
+          "surface-2": "#1a1a1a",
+          "text": "#ffffff",
+          "muted": "#dddddd",
+          "border": "#ffffff",
+          "accent": "#ffd400",
+          "accent-text": "#000000",
+          "accent-soft": "#332b00",
+          "danger": "#ff6b6b",
+          "danger-soft": "#330000",
+          "success": "#7cfc00"
+        }
+      },
+      "art": {
+        "sq-light": "#ffffff",
+        "sq-dark": "#8c8c8c",
+        "last": "#0033cc"
+      }
+    },
+    {
+      "id": "colour-safe",
+      "palette": {
+        "light": {
+          "bg": "#f7f7f7",
+          "surface": "#ffffff",
+          "surface-2": "#ececec",
+          "text": "#1a1a1a",
+          "muted": "#555555",
+          "border": "#d0d0d0",
+          "accent": "#00669e",
+          "accent-text": "#ffffff",
+          "accent-soft": "#e0eef7",
+          "danger": "#a64a00",
+          "danger-soft": "#fbe9dc",
+          "success": "#00669e"
+        },
+        "dark": {
+          "bg": "#121212",
+          "surface": "#1c1c1c",
+          "surface-2": "#262626",
+          "text": "#f0f0f0",
+          "muted": "#b0b0b0",
+          "border": "#3a3a3a",
+          "accent": "#56b4e9",
+          "accent-text": "#0a1a24",
+          "accent-soft": "#16303f",
+          "danger": "#e69f00",
+          "danger-soft": "#3a2a0a",
+          "success": "#56b4e9"
+        }
+      },
+      "art": {
+        "sq-light": "#e8e8e8",
+        "sq-dark": "#9aa7b5",
+        "last": "#0072b2"
+      }
+    }
+  ],
   "type": {
     "body": "humanist",
     "display": "rounded",

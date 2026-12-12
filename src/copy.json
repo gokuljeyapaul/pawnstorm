@@ -46,7 +46,14 @@
     "clear_confirm_keep": "Bundled model files stay, so no waiting next time.",
     "cleared": "All cleared. Fresh start, like day one.",
     "first_run": "New here? Tap Play. You move first, and the model talks big. 👋",
-    "headline": "Small models. Big chess egos."
+    "headline": "Small models. Big chess egos.",
+    "theme": "Theme",
+    "theme_violet": "Violet",
+    "theme_forest": "Forest",
+    "theme_ocean": "Ocean",
+    "theme_high_contrast": "High contrast",
+    "theme_colour_safe": "Colour-safe",
+    "theme_note": "Colour-safe uses blue and orange, which stay distinct for every kind of colour vision."
   },
   "nav": {
     "home": "pawnstorm",

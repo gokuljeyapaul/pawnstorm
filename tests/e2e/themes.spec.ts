@@ -33,6 +33,7 @@ test('A37 themes: Settings offers the themes, and a choice recolours the board a
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'colour-safe');
   await expect(page.locator('[data-square="a1"]')).toHaveCSS('background-color', rgbOf(safe.art['sq-dark']));
+  await expect(page.locator('[data-square="h1"]')).toHaveCSS('background-color', rgbOf(safe.art['sq-light'])); // light square on the right
   expect(errors).toEqual([]);
 });
 

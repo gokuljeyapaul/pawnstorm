@@ -6,6 +6,9 @@ import { modelsView } from './app/models-view';
 import { arenaView, leaderboardView } from './app/arena-view';
 import { button, h } from './app/dom';
 import { clearAllData } from './app/data';
+import { applyTheme, currentTheme, THEMES } from './app/theme';
+
+applyTheme(currentTheme()); // before anything is drawn, so no screen flashes in the wrong colours
 import { DEFAULT_COACH, DEFAULT_OPPONENT } from './players/preset';
 
 const app = document.getElementById('app')!;
@@ -30,8 +33,12 @@ function homeView(): HTMLElement {
     settingsPanel());
 }
 
-// Settings (behind a disclosure on home): "Clear all data", optionally keeping downloaded models (D8, A25)
+// Settings (behind a disclosure on home): the colour theme, and "Clear all data", optionally keeping
+// downloaded models (D8, A25)
 function settingsPanel(): HTMLElement {
+  const theme = h('select', { id: 'theme' }, ...THEMES.map((t) => h('option', { value: t }, copy.home[`theme_${t.replace(/-/g, '_')}` as keyof typeof copy.home]))) as HTMLSelectElement;
+  theme.value = currentTheme();
+  theme.addEventListener('change', () => applyTheme(theme.value));
   const keep = h('input', { type: 'checkbox', id: 'keep-models' }) as HTMLInputElement;
   keep.checked = true;
   const done = h('p', { class: 'status', 'data-testid': 'cleared', 'aria-live': 'polite', hidden: '' }, copy.home.cleared);
@@ -39,10 +46,13 @@ function settingsPanel(): HTMLElement {
     if (!confirm(`${copy.home.clear_confirm} ${keep.checked ? copy.home.clear_confirm_keep : copy.home.clear_confirm_models}`)) return;
     clear.disabled = true;
     await clearAllData(keep.checked);
+    applyTheme(currentTheme()); // the stored theme went with everything else
+    theme.value = currentTheme();
     clear.disabled = false;
     done.hidden = false;
   }, { class: 'danger' });
   return h('details', { class: 'card settings' }, h('summary', {}, copy.home.settings),
+    h('div', { class: 'field' }, h('label', { for: 'theme' }, copy.home.theme), theme, h('p', { class: 'muted' }, copy.home.theme_note)),
     h('label', { class: 'check', for: 'keep-models' }, keep, copy.home.keep_models), h('div', { class: 'actions' }, clear), done);
 }
 

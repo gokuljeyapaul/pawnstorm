@@ -20,6 +20,12 @@ What pawnstorm does not do, or does only partly, with the measured numbers behin
   - This is the case for L2 and LFM2.5-230M-Chess in the S4 tournament, where both scored 36 of 40 points.
 - Results from different devices are not directly comparable: each result records its device, model files and settings (D10).
 
+## Colour themes
+
+- Settings offers five themes: Violet (the default), Forest, Ocean, High contrast and Colour-safe. The choice is kept in this browser only.
+- Colour-safe is checked by simulation (protanopia, deuteranopia and tritanopia at full strength), not yet with people who have colour vision differences. The pieces keep their usual white and black in every theme.
+- On the board, check is a ring round the king's square and the last move a shaded pair of squares, so they differ in shape as well as colour in every theme.
+
 ## The built-in engine
 
 - The gambit engine is a search engine with a small network, not a language model. It is far stronger than every model here; it is listed in its own group and is never the default opponent.
