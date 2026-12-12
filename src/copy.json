@@ -189,7 +189,7 @@
     "hf_help": "Paste a link to a .gguf file, the kind with /resolve/ in it.",
     "file_help": "Pick a .gguf file. It never leaves this device.",
     "server_allow": "Allow this site first. For Ollama, start it with {setting}.",
-    "server_lan": "From the https site, a server on another machine needs https too: browsers block plain http there.",
+    "server_lan": "From the https site, a server on another machine needs https too.",
     "own_license": "Check its license first.",
     "server_how": "Server setup"
   },
