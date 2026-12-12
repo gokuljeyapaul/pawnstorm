@@ -1,12 +1,12 @@
-// Copied unchanged (except this line) from gambit@fd369ec, gambit/engine/ts/fast-worker.ts.
+// Copied unchanged (except this line and the import path) from gambit@b1b713d, gambit/engine/ts/fast-worker.ts.
 // gambit engine, threads (docs/ENGINE.md, "Threads"): a helper thread of a Lazy SMP search. It searches
 // the same position as the main thread, sharing the main thread's transposition table, until the
 // main thread raises the stop flag; the main thread alone picks the move. Runs as a Web Worker in the
 // browser or a worker_threads worker in Node. MIT, like the rest of gambit.
-import { Board, Search4, SharedTable, WasmNet, Weights } from './fast-engine';
+import { Board, Search4, SharedTable, WasmNet, Weights, type SearchExt } from './fast-engine';
 
 export type ToHelper =
-  | { type: 'init'; net: ArrayBuffer; table: SharedArrayBuffer[]; stop: SharedArrayBuffer; id: number }
+  | { type: 'init'; net: ArrayBuffer; table: SharedArrayBuffer[]; stop: SharedArrayBuffer; id: number; ext?: SearchExt }
   | { type: 'search'; fen: string; history: number[]; seq: number };
 export type FromHelper = { type: 'ready' } | { type: 'done'; seq: number; nodes: number; depth: number };
 
@@ -19,7 +19,7 @@ async function handle(msg: ToHelper, reply: (m: FromHelper) => void) {
     w = new Weights(msg.net);
     wn = await WasmNet.create(w);
     // helpers alternate their starting depth so they do not all search the same tree in step
-    s4 = new Search4((b) => b.cp(), Infinity, 8, 64, { table: new SharedTable(msg.table), stop: new Int32Array(msg.stop), depthOffset: msg.id % 2 });
+    s4 = new Search4((b) => b.cp(), Infinity, 8, 64, { table: new SharedTable(msg.table), stop: new Int32Array(msg.stop), depthOffset: msg.id % 2, ext: msg.ext });
     reply({ type: 'ready' });
     return;
   }

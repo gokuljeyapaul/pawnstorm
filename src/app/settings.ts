@@ -4,6 +4,7 @@ import copy from '../copy.json';
 import { button, h } from './dom';
 import { clearAllData } from './data';
 import { applyTheme, currentTheme, THEMES } from './theme';
+import { evalEnabled, setEvalEnabled } from './eval-bar';
 
 /** a stroked line icon; the HTML parser puts the svg in its own namespace */
 function icon(paths: string[]): SVGSVGElement {
@@ -24,8 +25,10 @@ const themeName = (t: string) => copy.home[`theme_${t.replace(/-/g, '_')}` as ke
 function settingsDialog(): HTMLDialogElement {
   const theme = h('select', { id: 'theme' }, ...THEMES.map((t) => h('option', { value: t }, themeName(t)))) as HTMLSelectElement;
   const note = h('p', { class: 'muted', 'data-testid': 'theme-note' }, copy.home.theme_note);
-  const sync = () => { theme.value = currentTheme(); note.hidden = theme.value !== 'colour-safe'; };
+  const sync = () => { theme.value = currentTheme(); note.hidden = theme.value !== 'colour-safe'; showEval.checked = evalEnabled(); };
   theme.addEventListener('change', () => { applyTheme(theme.value); sync(); });
+  const showEval = h('input', { type: 'checkbox', id: 'show-eval' }) as HTMLInputElement;
+  showEval.addEventListener('change', () => setEvalEnabled(showEval.checked));
   const keep = h('input', { type: 'checkbox', id: 'keep-models' }) as HTMLInputElement;
   keep.checked = true;
   const done = h('p', { class: 'status', 'data-testid': 'cleared', 'aria-live': 'polite', hidden: '' }, copy.home.cleared);
@@ -43,6 +46,7 @@ function settingsDialog(): HTMLDialogElement {
   const dialog = h('dialog', { class: 'settings', 'aria-labelledby': 'settings-title', 'data-testid': 'settings' },
     h('div', { class: 'dialog-head' }, h('h2', { id: 'settings-title' }, copy.home.settings), close),
     h('div', { class: 'field' }, h('label', { for: 'theme' }, copy.home.theme), theme, note),
+    h('label', { class: 'check', for: 'show-eval' }, showEval, copy.home.show_eval),
     h('div', { class: 'danger-zone' },
       h('label', { class: 'check', for: 'keep-models' }, keep, copy.home.keep_models),
       h('div', { class: 'actions' }, clear), done)) as HTMLDialogElement;
