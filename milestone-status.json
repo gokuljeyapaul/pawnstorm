@@ -2,7 +2,7 @@
  "schema_version": "1.0",
  "project": "pawnstorm",
  "phase": "BUILDING",
- "current_slice": "S7g",
+ "current_slice": "S7h",
  "owner_decisions": {
   "product_inference": "local CPU only: in-browser or loopback/LAN model server; open-weight presets pinned per project",
   "builder": "Claude in a Claude Code cloud session (build-time only; docs/runners/claude-cloud.md). Hermes via Ollama Cloud remains an alternative runner.",
@@ -13,7 +13,8 @@
   "last_move_colour": "Green (the palette success colour) for the last-move shading; the amber alternative is closed (owner, 2026-12-07)",
   "forfeit_wording": "Keep two retries (a model forfeits after three illegal answers under the benchmark policy); PERSONALITY.md \u00a76 error body changed to \"Three illegal moves, so it forfeits. Harsh but fair.\" (owner, 2026-12-07, answering the S6 question on #8)",
   "engine_network": "The built-in gambit engine joins pawnstorm with its network committed and served with the app (option 2 on #32); plan D17 allows only engine networks under 2 MB that are the owner's own MIT work, pinned by sha256. Anything put on Hugging Face must be reusable by others (owner, 2026-12-11)",
-  "own_language_models": "gambit's own language-model track is closed; its runs stay as the record for the article (owner, 2026-12-11)"
+  "own_language_models": "gambit's own language-model track is closed; its runs stay as the record for the article (owner, 2026-12-11)",
+  "pick_players": "2026-12-12: the user chooses every player (opponent, colour, coach; White and Black when watching); the engine is one of the players, not a separate home card"
  },
  "slices": {
   "S0": {
@@ -470,9 +471,9 @@
    "feature": "The built-in gambit engine (S4 search + N4 network, WebAssembly, one thread) plays you, plays the models and takes a seat in the arena; offered on the home screen apart from the language models; its bundled network is checked against its pinned sha256 before every load, a damaged file is refused, and it works offline",
    "issue": "https://github.com/gokuljeyapaul/pawnstorm/issues/32",
    "branch": "feature/pawnstorm/S7g-engine-player",
-   "state": "READY_FOR_MERGE",
-   "pr": null,
-   "merge_sha": null,
+   "state": "MERGED",
+   "pr": "https://github.com/gokuljeyapaul/pawnstorm/pull/33",
+   "merge_sha": "e25084b0b2b0fab117d17c5e78e2961c93908383",
    "acceptance": [
     "A34"
    ],
@@ -484,6 +485,25 @@
     "The engine does not coach.",
     "In a game started from a custom position, repetition detection sees only the moves played in that game.",
     "The demo video was not re-recorded."
+   ]
+  },
+  "S7h": {
+   "feature": "You pick the players: opponent, your colour and coach when you play, White and Black when you watch; every list holds the built-in engine, the bundled models, your models and the ladder bots; the engine's separate home card is gone",
+   "issue": "https://github.com/gokuljeyapaul/pawnstorm/issues/34",
+   "branch": "feature/pawnstorm/S7h-pick-players",
+   "state": "READY_FOR_MERGE",
+   "pr": null,
+   "merge_sha": null,
+   "acceptance": [
+    "A35",
+    "A34"
+   ],
+   "evidence": "docs/evidence/S7h/",
+   "owner_visual": {},
+   "limitations": [
+    "The coach list has no engine yet: an engine coach must first be measured against the board-rules hints (A18).",
+    "Changing a player mid-game starts a new game without asking.",
+    "Bundled models are listed by file id, as in the game title."
    ]
   }
  },
@@ -657,6 +677,11 @@
    "status": "PASS",
    "slice": "S7g",
    "tests": 8
+  },
+  "A35": {
+   "status": "PASS",
+   "slice": "S7h",
+   "tests": 5
   }
  },
  "owner_pending": [

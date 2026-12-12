@@ -1,0 +1,13 @@
+{
+  "cell": "models-empty-phone-dark",
+  "screen": "models",
+  "path": "/models",
+  "state": "empty",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scheme": "dark",
+  "profile": "full",
+  "violations": []
+}
