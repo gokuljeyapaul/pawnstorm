@@ -12,6 +12,8 @@ These end up in `dist/`, the only thing a visitor's browser loads from this site
 
 | Package | Version | License |
 |---|---|---|
+| `@fontsource-variable/fraunces` | 5.3.1 | OFL-1.1 |
+| `@fontsource-variable/inter` | 5.3.1 | OFL-1.1 |
 | `@wllama/wllama` | 4.0.0 | MIT |
 | `chess.js` | 1.4.0 | BSD-2-Clause |
 | llama.cpp / ggml (inside `@wllama/wllama`) | | MIT |
@@ -32,6 +34,8 @@ Files in `dist/` (names carry a content hash) and where they come from:
 | `assets/worker-*.js` | gambit engine |
 | `assets/fast-worker-*.js` | gambit engine |
 | `assets/gambit-n4r2-*.bin` | gambit engine network |
+| `assets/inter-latin-wght-normal-*.woff2` | @fontsource-variable/inter |
+| `assets/fraunces-latin-wght-normal-*.woff2` | @fontsource-variable/fraunces |
 
 ## Development only
 
@@ -249,7 +253,7 @@ to check, and the app says so.
 | Item | License | Source | Note |
 |---|---|---|---|
 | Chess pieces | none needed | Unicode chess symbols U+2654–U+265F drawn with the device's own fonts | No piece images or font files are shipped. |
-| Fonts | none needed | system font stacks from docs/personality.json (local fonts only) | No font files are shipped. |
+| Fonts | OFL-1.1 | Inter and Fraunces, from the pinned @fontsource-variable packages (Latin, variable weight) | SIL Open Font License 1.1: the fonts may be bundled with software under any license; the font files keep their own license (owner choice, 2026-12-12). |
 | Icons and images | none needed | none: the app ships no images |  |
 
 ## Opening suite and puzzle data

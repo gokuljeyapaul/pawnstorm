@@ -11,7 +11,8 @@
   "Unlicense",
   "Zlib",
   "BlueOak-1.0.0",
-  "Python-2.0"
+  "Python-2.0",
+  "OFL-1.1"
  ],
  "app": {
   "name": "pawnstorm (this repository)",
@@ -105,6 +106,18 @@
    "from": [
     "gambit engine network"
    ]
+  },
+  {
+   "pattern": "assets/inter-latin-wght-normal-*.woff2",
+   "from": [
+    "@fontsource-variable/inter"
+   ]
+  },
+  {
+   "pattern": "assets/fraunces-latin-wght-normal-*.woff2",
+   "from": [
+    "@fontsource-variable/fraunces"
+   ]
   }
  ],
  "artwork": [
@@ -119,10 +132,13 @@
   {
    "name": "Fonts",
    "kind": "fonts",
-   "license": "none needed",
-   "source": "system font stacks from docs/personality.json (local fonts only)",
-   "files": [],
-   "note": "No font files are shipped."
+   "license": "OFL-1.1",
+   "source": "Inter and Fraunces, from the pinned @fontsource-variable packages (Latin, variable weight)",
+   "files": [
+    "assets/inter-latin-wght-normal-*.woff2",
+    "assets/fraunces-latin-wght-normal-*.woff2"
+   ],
+   "note": "SIL Open Font License 1.1: the fonts may be bundled with software under any license; the font files keep their own license (owner choice, 2026-12-12)."
   },
   {
    "name": "Icons and images",

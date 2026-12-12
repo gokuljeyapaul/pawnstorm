@@ -23,12 +23,19 @@ const BT = copy.buttons;
 const HOW = copy.how;
 const openings = (openingsJson as { openings: { id: string; name: string; moves: string[] }[] }).openings;
 const puzzles = parsePuzzles(puzzlesText);
-// the engine's repeatable levels only: max thinks on the clock and on several threads (A36)
-const LADDER = ['ladder:L0', 'ladder:L1', 'ladder:L2', 'ladder:L3', ...REPEATABLE_ENGINE_SEATS];
+const BOTS = ['ladder:L0', 'ladder:L1', 'ladder:L2', 'ladder:L3'];
 
-function allPlayers(): string[] {
-  return [...LADDER, ...presetIds().map((id) => `preset:${id}`), ...listUserModels().map((p) => `${USER_PREFIX}${p.id}`), ...(__TEST_HOOKS__ ? arenaFixtures : [])];
+/** the players, grouped as in the opponent list, weakest to strongest (A38); the engine's repeatable
+ * levels only: max thinks on the clock and on several threads (A36) */
+function playerGroups(): [string, string[]][] {
+  return [
+    [copy.game.group_bots, BOTS],
+    [copy.game.group_models, [...presetIds().map((id) => `preset:${id}`), ...(__TEST_HOOKS__ ? arenaFixtures : [])]],
+    [copy.game.group_yours, listUserModels().map((p) => `${USER_PREFIX}${p.id}`)],
+    [copy.game.group_engine, REPEATABLE_ENGINE_SEATS],
+  ];
 }
+const allPlayers = () => playerGroups().flatMap(([, specs]) => specs);
 const label = (spec: string) => seatLabel(spec, '');
 const who = (spec: string) => seatLabel(spec, copy.game.you);
 
@@ -100,12 +107,18 @@ export function arenaView(): { el: HTMLElement; dispose(): void } {
   const root = h('section', { class: 'arena' }, h('h1', {}, A.title));
 
   // --- tournament form
-  const boxes = allPlayers().map((spec) => {
+  const box = (spec: string) => {
     const input = h('input', { type: 'checkbox', name: 'player', value: spec, id: `p-${spec}` }) as HTMLInputElement;
     input.checked = spec === 'ladder:L0' || spec === 'ladder:L1' || spec === DEFAULT_OPPONENT;
     const experimental = spec.startsWith('preset:') && !isChessTrained(spec.slice('preset:'.length));
     return h('label', { class: 'check', for: `p-${spec}` }, input, h('span', { class: 'check-text' }, label(spec), experimental ? h('span', { class: 'badge experimental' }, copy.models.experimental) : ''));
+  };
+  const groups = playerGroups().filter(([, specs]) => specs.length).map(([name, specs]) => {
+    const boxesOf = specs.map(box);
+    return { el: h('fieldset', {}, h('legend', {}, name), h('div', { class: 'checks' }, ...boxesOf),
+      name === copy.game.group_models ? h('p', { class: 'muted', 'data-testid': 'arena-model-note' }, A.model_note) : ''), boxes: boxesOf };
   });
+  const boxes = groups.flatMap((g) => g.boxes);
   const gpp = h('input', { id: 'games-per-pair', type: 'number', min: '2', step: '2', value: '2', inputmode: 'numeric' }) as HTMLInputElement;
   const plies = h('input', { id: 'max-plies', type: 'number', min: '10', max: '200', value: '200', inputmode: 'numeric' }) as HTMLInputElement;
   const seed = h('input', { id: 'seed', type: 'number', min: '1', value: '1', inputmode: 'numeric' }) as HTMLInputElement;
@@ -180,12 +193,12 @@ export function arenaView(): { el: HTMLElement; dispose(): void } {
 
   root.append(
     h('form', { class: 'card arena-form' },
-      h('fieldset', {}, h('legend', {}, A.players), h('div', { class: 'checks' }, ...boxes), h('p', { class: 'muted', 'data-testid': 'arena-model-note' }, A.model_note)),
+      h('fieldset', { class: 'players' }, h('legend', {}, A.players), ...groups.map((g) => g.el)),
       h('div', { class: 'field-row' }, field('games-per-pair', A.games_per_pair, gpp), field('max-plies', A.max_plies, plies)),
       h('details', { class: 'more-settings', 'data-testid': 'more-settings' }, h('summary', {}, A.more_settings), h('p', { class: 'muted' }, A.intro), field('seed', A.seed, seed), field('move-mode', A.mode, mode)),
       h('div', { class: 'actions' }, start, stop)),
-    status, progress, loading, live,
-    h('details', { class: 'card panel', 'data-testid': 'puzzles' }, h('summary', {}, A.puzzles), h('p', { class: 'muted' }, A.puzzles_intro),
+    h('div', { class: 'run-status' }, progress, status, loading), live,
+    h('details', { class: 'panel section', 'data-testid': 'puzzles' }, h('summary', {}, A.puzzles), h('p', { class: 'muted' }, A.puzzles_intro),
       field('puzzle-player', A.puzzle_player, pPlayer), field('puzzle-set', A.puzzle_set, pSet), h('div', { class: 'actions' }, pRun), pProgress, pLive));
   root.querySelector('form')!.addEventListener('submit', (e) => e.preventDefault());
   return { el: root, dispose: () => ac.abort() };

@@ -1,0 +1,13 @@
+{
+  "cell": "models-list-wide-light",
+  "screen": "models",
+  "path": "/models",
+  "state": "list",
+  "viewport": {
+    "width": 1600,
+    "height": 1000
+  },
+  "scheme": "light",
+  "profile": "full",
+  "violations": []
+}

@@ -1,8 +1,8 @@
 /* Generated from docs/personality.json by tools/gen_tokens.ts. Do not edit. */
 :root {
   color-scheme: light dark;
-  --font-body: "Avenir Next", Avenir, "Segoe UI", Candara, "Trebuchet MS", sans-serif;
-  --font-display: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --font-body: "Inter Variable", Inter, "Segoe UI", system-ui, sans-serif;
+  --font-display: "Fraunces Variable", Fraunces, Georgia, serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --text-12: 12px;
   --text-14: 14px;

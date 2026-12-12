@@ -13,7 +13,7 @@ import type { Coach, ShownHint } from '../coach/coach';
 import { rulesCoach } from '../coach/coach';
 import type { HintLevel } from '../coach/types';
 import { ModelLoadError, type LoadProgress } from './models';
-import { COACH_PROMPT_VERSION, coachLabel, loadCoach, loadSeat, seatLabel, type LoadedSeat } from './seats';
+import { COACH_PROMPT_VERSION, coachLabel, loadCoach, loadSeat, seatAbout, seatLabel, type LoadedSeat } from './seats';
 import { createBoard } from './board';
 import { Session, SPEEDS, type Seat, type Speed } from './session';
 import { button, fill, h } from './dom';
@@ -171,13 +171,13 @@ export function gameView(mode: Mode, params: URLSearchParams): { el: HTMLElement
   const pick = (k: string, v: string) => go({ [k]: v });
   const picks = h('div', { class: 'picks', 'data-testid': 'picks' }, ...(playing
     ? [
-      pickField('pick-opponent', copy.game.opponent, playerGroups(), specs[human === 'w' ? 'b' : 'w'], label, (v) => pick('opponent', v)),
+      pickField('pick-opponent', copy.game.opponent, playerGroups(), specs[human === 'w' ? 'b' : 'w'], label, (v) => pick('opponent', v), seatAbout),
       pickField('pick-side', copy.game.you_play, [['', ['w', 'b']]], human, (c) => (c === 'w' ? copy.game.white : copy.game.black), (v) => pick('human', v)),
       ...(mode === 'guided' ? [pickField('pick-coach', copy.coach.pick, coachGroups(), coachSpec, coachLabel, (v) => pick('coach', v))] : []),
     ]
     : [
-      pickField('pick-white', copy.game.white, playerGroups(), specs.w, label, (v) => pick('white', v)),
-      pickField('pick-black', copy.game.black, playerGroups(), specs.b, label, (v) => pick('black', v)),
+      pickField('pick-white', copy.game.white, playerGroups(), specs.w, label, (v) => pick('white', v), seatAbout),
+      pickField('pick-black', copy.game.black, playerGroups(), specs.b, label, (v) => pick('black', v), seatAbout),
     ]));
   const side = h('div', { class: 'side' }, picks, status, notice, result, mode === 'guided' ? coachPanel : '', controls, playing ? typed : '', movesPanel, h('div', { class: 'actions' }, pgnBtn), how);
   root.append(title, h('div', { class: 'game-layout' }, h('div', { class: 'board-wrap' }, board.el), side));

@@ -57,7 +57,7 @@ These exact strings go into the copy file's `states`.
 - **Accent:** `#6d28d9` light / `#c4a5ff` dark. Violet: royal, a little mischievous.
 - **Palette:** in `personality.json`, light and dark. Every text pair the kit uses reaches 4.5:1 (checked when drafted, and measured again by `ui-validate`).
 - **Themes** (owner request, 2026-12-12): violet is the default; Forest, Ocean, High contrast and Colour-safe are in `personality.json` (`themes`), each with light and dark palettes and its own board colours, chosen in Settings. Colour-safe uses blue and orange (the Okabe–Ito colours), which stay distinct for every kind of colour vision. Theme names describe the colours, never the people who use them.
-- **Type:** body humanist, headings rounded, mono for numbers and amounts. Local fonts only.
+- **Type** (owner choice, 2026-12-12): Inter for text, Fraunces for headings, the device's mono for numbers and moves. Both fonts are bundled with the app (Latin only, OFL-1.1), so nothing loads from elsewhere.
 - **Radius:** round [12, 20]. **Density:** cozy. **Motion:** lively.
 
 ## 8. Screens
@@ -66,7 +66,7 @@ Paths are provisional; the UI/UX slice aligns them with the real routes and upda
 
 | id | path | The one primary action | What shows first | Behind a disclosure | States (`?ui-state=`) |
 |---|---|---|---|---|---|
-| `home` | `/` | **Play** | three big choices: watch, play, get coached | settings | default, first_run |
+| `home` | `/` | **Play** | three big choices: watch, play, get coached | – (settings sit behind the header's gear on every screen) | default, first_run |
 | `game` | `/play` (also `/watch`) | none (no single main action) | the board, whose turn, the last move | move list; model details | human_turn, model_thinking, illegal_retry, checkmate, forfeit, out_of_memory |
 | `coach` | `/coach` | **Get a hint** | the board and one verified hint | why the hint was checked | hint, verified_hint, rejected_hint |
 | `models` | `/models` | **Add model** | bundled and your own models with sizes | file details and checksums | empty, list, downloading, error |

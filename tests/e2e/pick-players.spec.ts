@@ -62,7 +62,7 @@ test('A35 pick: the watch screen lets you choose White and Black, the engine inc
   await expect.poll(() => hashParam(page, 'white')).toBe('engine:gambit');
   await page.getByLabel('Black', { exact: true }).selectOption('ladder:L1');
   await expect.poll(() => hashParam(page, 'black')).toBe('ladder:L1');
-  await expect(page.locator('h1')).toHaveText('gambit engine (strong) vs Ladder L1');
+  await expect(page.locator('h1')).toHaveText('gambit engine (strong) vs Beginner bot');
   await page.getByRole('button', { name: 'Start match' }).click();
   await expect.poll(() => plies(page), { timeout: 60_000 }).toBeGreaterThanOrEqual(2);
   expect(errors).toEqual([]);

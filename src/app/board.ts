@@ -51,6 +51,10 @@ export function createBoard(orientation: Color, onMove: (uci: string) => void): 
     b.addEventListener('focus', () => setTabStop(sq));
     b.addEventListener('click', () => onClick(sq));
     b.addEventListener('pointerdown', (e) => { if (interactive && own(sq)) { dragFrom = sq; showTargets(sq); b.releasePointerCapture?.(e.pointerId); } });
+    // coordinates, as on a printed board: files along the bottom edge, ranks up the left edge
+    if (r === ranks[7]) b.append(Object.assign(document.createElement('span'), { className: 'coord file', textContent: f }));
+    if (f === files[0]) b.append(Object.assign(document.createElement('span'), { className: 'coord rank', textContent: String(r) }));
+    for (const c of b.querySelectorAll('.coord')) c.setAttribute('aria-hidden', 'true');
     squares.set(sq, b);
     el.append(b);
   }
@@ -146,7 +150,11 @@ export function createBoard(orientation: Color, onMove: (uci: string) => void): 
       if (!o.interactive) select(null);
       for (const [sq, b] of squares) {
         const p = piece(sq);
-        if (b.textContent !== (p ? GLYPH[p] : '')) b.replaceChildren(...(p ? [Object.assign(document.createElement('span'), { className: 'pc', textContent: GLYPH[p] })] : []));
+        const pc = b.querySelector('.pc');
+        if ((pc?.textContent ?? '') !== (p ? GLYPH[p] : '')) {
+          pc?.remove();
+          if (p) b.prepend(Object.assign(document.createElement('span'), { className: 'pc', textContent: GLYPH[p] }));
+        }
         b.classList.toggle('white-piece', p !== '' && p === p.toUpperCase());
         b.classList.toggle('black-piece', p !== '' && p === p.toLowerCase());
         const last = !o.lastMove ? '' : o.lastMove.slice(0, 2) === sq ? 'from' : o.lastMove.slice(2, 4) === sq ? 'to' : '';

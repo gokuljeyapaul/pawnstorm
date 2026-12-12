@@ -35,7 +35,7 @@ Open the live site, or run it locally with `npm run dev`.
 - **Delete:**
   - A single game or result: on the leaderboard.
   - Your own model or a downloaded bundled model: on the Models screen.
-  - Everything: **Clear all data** (home, Settings), optionally keeping downloaded models.
+  - Everything: **Clear all data** (the Settings gear at the top right of every screen), optionally keeping downloaded models.
 - **Host it yourself:** the app is a static folder; see [`docs/HOSTING.md`](docs/HOSTING.md).
 
 Deep links:
@@ -133,7 +133,7 @@ python3 scripts/license_audit.py                             # license audit; --
 npm run build && npx tsx tools/record_demo.ts                # record the demo again from the production build
 ```
 
-Seats are `preset:<id>` (pinned models in `scripts/model_manifest.json`) or `ladder:L0`..`L3` (built-in bots: random, greedy, minimax depth 2, alpha-beta depth 3). Each game prints its PGN (with the model, file sha256, runtime, threads, sampling, seed, move mode and prompt profile as headers), the result and every illegal reply. How the default opponent was chosen: [`docs/evidence/S1/model_selection.md`](docs/evidence/S1/model_selection.md) (earlier runs: [S0](docs/evidence/S0/model_selection.md), [S0b](docs/evidence/S0b/model_selection.md)).
+Seats are `preset:<id>` (pinned models in `scripts/model_manifest.json`) or `ladder:L0`..`L3` (built-in bots, shown in the app as Starter, Beginner, Casual and Improver bot: random, greedy, minimax depth 2, alpha-beta depth 3). Each game prints its PGN (with the model, file sha256, runtime, threads, sampling, seed, move mode and prompt profile as headers), the result and every illegal reply. How the default opponent was chosen: [`docs/evidence/S1/model_selection.md`](docs/evidence/S1/model_selection.md) (earlier runs: [S0](docs/evidence/S0/model_selection.md), [S0b](docs/evidence/S0b/model_selection.md)).
 
 **Two kinds of small model.** General chat SLMs (Qwen, SmolLM2, Gemma) get the board as text and answer `Move: …` with a short reason; at ≤ 1B parameters they pick legal moves but barely better than at random ([prompt probe](docs/evidence/S0b/prompt_variants.md)). Chess-trained SLMs such as **LFM2.5-230M-Chess** read the position as chess tokens and choose one legal move token themselves (nothing in pawnstorm searches for them); they play real chess.
 

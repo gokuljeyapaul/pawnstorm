@@ -1,12 +1,13 @@
 import copy from './copy.json';
+import './app/fonts.css';
 import './app/style.css';
 import { ensureIsolation } from './app/isolation';
 import { gameView } from './app/game-view';
 import { modelsView } from './app/models-view';
 import { arenaView, leaderboardView } from './app/arena-view';
-import { button, h } from './app/dom';
-import { clearAllData } from './app/data';
-import { applyTheme, currentTheme, THEMES } from './app/theme';
+import { h } from './app/dom';
+import { applyTheme, currentTheme } from './app/theme';
+import { settingsButton } from './app/settings';
 
 applyTheme(currentTheme()); // before anything is drawn, so no screen flashes in the wrong colours
 import { DEFAULT_COACH, DEFAULT_OPPONENT } from './players/preset';
@@ -15,45 +16,25 @@ const app = document.getElementById('app')!;
 const VISITED = 'pawnstorm:visited';
 let current: { dispose(): void } | null = null;
 
-// Home: the three big choices (play, get coached, watch), Play first and loudest; settings behind a
-// disclosure. A first visit gets one welcome line.
+// Home: the promise, the three big choices (play, get coached, watch) with Play first and loudest,
+// and three plain facts. A first visit gets one welcome line. Settings live behind the header's gear.
 function homeView(): HTMLElement {
   const firstRun = !localStorage.getItem(VISITED);
   localStorage.setItem(VISITED, '1');
-  const choice = (title: string, body: string, link: HTMLElement) => h('div', { class: 'card choice' }, h('h2', {}, title), h('p', {}, body), link);
+  const H = copy.home;
   const B = copy.buttons;
+  const choice = (glyph: string, title: string, body: string, link: HTMLElement) =>
+    h('div', { class: 'card choice' }, h('div', { class: 'choice-head' }, h('span', { class: 'glyph', 'aria-hidden': 'true' }, glyph), h('h2', {}, title)), h('p', {}, body), link);
   return h('section', { class: 'home', 'data-first-run': String(firstRun) },
-    h('h1', {}, copy.home.headline),
-    h('p', { class: 'promise' }, copy.app.promise),
-    firstRun ? h('p', { class: 'welcome', 'data-testid': 'welcome' }, copy.home.first_run) : '',
+    h('div', { class: 'hero' },
+      h('h1', {}, H.headline),
+      h('p', { class: 'promise' }, copy.app.promise)),
+    firstRun ? h('p', { class: 'welcome', 'data-testid': 'welcome' }, H.first_run) : '',
     h('div', { class: 'choices' },
-      choice(B.play, copy.home.play_body, h('a', { class: 'button primary big', href: `#/play?opponent=${DEFAULT_OPPONENT}` }, B.play)),
-      choice(B.guided, copy.home.guided_body, h('a', { class: 'button big', href: `#/coach?opponent=${DEFAULT_OPPONENT}&coach=${DEFAULT_COACH}` }, B.guided)),
-      choice(B.watch, copy.home.watch_body, h('a', { class: 'button big', href: `#/watch?white=${DEFAULT_OPPONENT}&black=${DEFAULT_OPPONENT}` }, B.watch))),
-    settingsPanel());
-}
-
-// Settings (behind a disclosure on home): the colour theme, and "Clear all data", optionally keeping
-// downloaded models (D8, A25)
-function settingsPanel(): HTMLElement {
-  const theme = h('select', { id: 'theme' }, ...THEMES.map((t) => h('option', { value: t }, copy.home[`theme_${t.replace(/-/g, '_')}` as keyof typeof copy.home]))) as HTMLSelectElement;
-  theme.value = currentTheme();
-  theme.addEventListener('change', () => applyTheme(theme.value));
-  const keep = h('input', { type: 'checkbox', id: 'keep-models' }) as HTMLInputElement;
-  keep.checked = true;
-  const done = h('p', { class: 'status', 'data-testid': 'cleared', 'aria-live': 'polite', hidden: '' }, copy.home.cleared);
-  const clear = button(copy.buttons.clear, async () => {
-    if (!confirm(`${copy.home.clear_confirm} ${keep.checked ? copy.home.clear_confirm_keep : copy.home.clear_confirm_models}`)) return;
-    clear.disabled = true;
-    await clearAllData(keep.checked);
-    applyTheme(currentTheme()); // the stored theme went with everything else
-    theme.value = currentTheme();
-    clear.disabled = false;
-    done.hidden = false;
-  }, { class: 'danger' });
-  return h('details', { class: 'card settings' }, h('summary', {}, copy.home.settings),
-    h('div', { class: 'field' }, h('label', { for: 'theme' }, copy.home.theme), theme, h('p', { class: 'muted' }, copy.home.theme_note)),
-    h('label', { class: 'check', for: 'keep-models' }, keep, copy.home.keep_models), h('div', { class: 'actions' }, clear), done);
+      choice('\u265F\uFE0E', H.play_title, H.play_body, h('a', { class: 'button primary big', href: `#/play?opponent=${DEFAULT_OPPONENT}` }, B.play)),
+      choice('\u265D\uFE0E', H.guided_title, H.guided_body, h('a', { class: 'button big', href: `#/coach?opponent=${DEFAULT_OPPONENT}&coach=${DEFAULT_COACH}` }, B.guided)),
+      choice('\u265E\uFE0E', H.watch_title, H.watch_body, h('a', { class: 'button big', href: `#/watch?white=${DEFAULT_OPPONENT}&black=${DEFAULT_OPPONENT}` }, B.watch))),
+    h('ul', { class: 'facts', 'aria-label': H.facts_label }, ...H.facts.map((f) => h('li', {}, f))));
 }
 
 // "You're offline": shown on every screen while the browser has no network (A24)
@@ -68,12 +49,15 @@ function offlineBanner(): HTMLElement {
 }
 app.before(offlineBanner());
 
-/** The header on every screen: the brand (home) and the three places. */
+/** The header on every screen: the brand (home), the three places, and the Settings gear at the top right. */
 function header(path: string): HTMLElement {
   const link = (href: string, text: string) => h('a', { href, ...(path === href.slice(1) ? { 'aria-current': 'page' } : {}) }, text);
-  return h('header', { class: 'top' }, h('a', { href: '#/', class: 'brand', ...(path === '/' ? { 'aria-current': 'page' } : {}) }, copy.nav.home),
-    h('nav', { 'aria-label': copy.nav.label }, link('#/arena', copy.nav.arena), link('#/leaderboard', copy.nav.leaderboard), link('#/models', copy.nav.models)));
+  return h('header', { class: 'top' }, h('div', { class: 'top-inner' },
+    h('a', { href: '#/', class: 'brand', 'aria-label': copy.nav.home, ...(path === '/' ? { 'aria-current': 'page' } : {}) }, h('span', { class: 'brand-mark', 'aria-hidden': 'true' }), h('span', { class: 'brand-name' }, copy.nav.home)),
+    h('nav', { 'aria-label': copy.nav.label }, link('#/arena', copy.nav.arena), link('#/leaderboard', copy.nav.leaderboard), link('#/models', copy.nav.models)),
+    settingsButton()));
 }
+let top: HTMLElement | null = null;
 
 function route() {
   current?.dispose();
@@ -88,7 +72,11 @@ function route() {
   else if (path === '/leaderboard') view = leaderboardView();
   else if (path === '/models') view = modelsView();
   current = view;
-  app.append(header(view ? path : '/'), view ? view.el : homeView());
+  // the header sits outside <main>, above it (a page banner); it is redrawn for the current place
+  const hd = header(view ? path : '/');
+  if (top) top.replaceWith(hd); else app.before(hd);
+  top = hd;
+  app.append(view ? view.el : homeView());
   window.scrollTo(0, 0);
 }
 

@@ -66,6 +66,32 @@ for (const screen of personality.screens) {
   }
 }
 
+// A38: the same audit at a tablet and a large desktop, so nothing breaks between phone and laptop.
+// A tablet is a touch screen, so it is held to the phone's rules (tap targets, height budget).
+const WIDER = { tablet: { size: { width: 820, height: 1180 }, rules: 'phone' }, wide: { size: { width: 1600, height: 1000 }, rules: 'desktop' } } as const;
+for (const screen of personality.screens) {
+  for (const [vp, w] of Object.entries(WIDER)) {
+    for (const scheme of SCHEMES) {
+      const cell = `${screen.id}-${SHOWCASE[screen.id]}-${vp}-${scheme}`;
+      test(`A38 ui-validate ${cell}`, async () => {
+        const ctx = await browser.newContext({ viewport: w.size, colorScheme: scheme, deviceScaleFactor: 1, reducedMotion: 'reduce' });
+        await routeModels(ctx);
+        const page = await ctx.newPage();
+        const errors: string[] = [];
+        page.on('pageerror', (e) => errors.push(e.message));
+        await page.goto(`${server.url}#${screen.path}?ui-state=${SHOWCASE[screen.id]}`);
+        await expect(page.locator('body')).toHaveAttribute('data-ui-state', SHOWCASE[screen.id], { timeout: 30_000 });
+        await page.evaluate(() => document.fonts.ready);
+        const violations = await page.evaluate(audit, cfg(scheme, w.rules, screen.primary));
+        writeFileSync(path.join(OUT, `${cell}.json`), JSON.stringify({ cell, screen: screen.id, path: screen.path, state: SHOWCASE[screen.id], viewport: w.size, scheme, profile: 'full', violations }, null, 2) + '\n');
+        await ctx.close();
+        expect(violations, `${cell}: ${violations.length} violation(s)`).toEqual([]);
+        expect(errors).toEqual([]);
+      });
+    }
+  }
+}
+
 for (const screen of personality.screens) {
   test(`A31 every tab stop shows a focus ring: ${screen.id}`, async () => {
     const state = SHOWCASE[screen.id];
