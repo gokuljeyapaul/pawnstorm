@@ -1,0 +1,13 @@
+{
+  "cell": "game-model_thinking-phone-dark",
+  "screen": "game",
+  "path": "/play",
+  "state": "model_thinking",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scheme": "dark",
+  "profile": "full",
+  "violations": []
+}

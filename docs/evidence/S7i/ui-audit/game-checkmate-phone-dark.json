@@ -1,0 +1,13 @@
+{
+  "cell": "game-checkmate-phone-dark",
+  "screen": "game",
+  "path": "/play",
+  "state": "checkmate",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scheme": "dark",
+  "profile": "full",
+  "violations": []
+}

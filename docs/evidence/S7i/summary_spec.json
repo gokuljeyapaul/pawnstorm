@@ -1,0 +1,252 @@
+{
+ "slice": "S7i",
+ "runner": "claude-cloud",
+ "models": {
+  "opponent": {
+   "repo": "mradermacher/LFM2.5-230M-Chess-GGUF",
+   "revision": "04c020ebef1109bb7d65aed77bf1d7b6e626cc4b",
+   "file": "LFM2.5-230M-Chess.Q5_K_M.gguf",
+   "sha256": "d9951f640ea38f1c52a2969f6cdfe1d8dc436065fb7cb4279e9e45a84100c57b",
+   "license": "LFM Open License v1.0 (lfm1.0)"
+  },
+  "own_model_file_in_A25": {
+   "repo": "bartowski/SmolLM2-360M-Instruct-GGUF",
+   "revision": "7be6f65f1db715fe5dc5a4634c0d459b4eed42ec",
+   "file": "SmolLM2-360M-Instruct-Q4_0.gguf",
+   "sha256": "c3608933eb6e5763b87f769bda40c204dc158333668c7af214644fe39da58627",
+   "license": "Apache-2.0"
+  }
+ },
+ "acceptance": {
+  "A34": {
+   "junit": [
+    "docs/evidence/S7i/junit/host.xml::A34",
+    "docs/evidence/S7i/junit/chromium.xml::A34"
+   ],
+   "notes": "The built-in gambit engine (plan D17), unchanged since S7g except where it is offered and now also at three more levels (A36); `engine:gambit` is still strong: it no longer has its own home card (owner request, 2026-12-12) and is listed in its own group, 'Built-in engine', in every player list. Host (arena CLI, real network) and browser tests re-run: legal moves from a Web Worker, at least 3 of 4 against ladder L3, the checksum shown, a damaged file refused, offline play on the production build, a seat in the arena."
+  },
+  "A05": {
+   "junit": [
+    "docs/evidence/S7i/junit/chromium.xml::A05"
+   ],
+   "notes": "Re-run unchanged from S7b (in S7i). The ship rule's consequence, shown in the app: the general chat models (Qwen2.5, Qwen3, SmolLM2, Gemma 3, Llama 3.2) are labelled 'Experimental' with a one-line warning (weak chess, often illegal moves) on the Models and Arena screens, and the chess-trained model is labelled 'Plays chess'. The measurements themselves are A05 in S0/S0b/S1 (docs/evidence/S1/model_selection.md) and the S4 arena bench."
+  },
+  "A27": {
+   "junit": [
+    "docs/evidence/S7i/junit/conformance.xml::test_audit",
+    "docs/evidence/S7i/junit/conformance.xml::test_inventory",
+    "docs/evidence/S7i/junit/conformance.xml::test_reference_engine",
+    "docs/evidence/S7i/junit/conformance.xml::test_seeded",
+    "docs/evidence/S7i/junit/conformance.xml::test_the_untouched",
+    "docs/evidence/S7i/junit/chromium.xml::A27",
+    "docs/evidence/S7i/junit/conformance.xml::test_project_license"
+   ],
+   "notes": "Re-run (in S7i) with the built-in engine added to the inventory: its code and its network are MIT, the owner's own gambit project, listed as embedded in the app; the three new build files (the engine chunk, its worker and the network file) are attributed. scripts/license_audit.py inventories every npm package from package-lock.json (2 bundled, the rest development-only), the llama.cpp code inside the wllama WebAssembly file, the 6 models, artwork/fonts (none shipped: Unicode pieces and system fonts), the opening suite and the Lichess CC0 puzzle data, and lists Stockfish and python-chess as bench-only. It writes docs/LICENSES.md and fails on 8 seeded violations: a copyleft package in the bundle, a package with no license, Stockfish in dist/, Stockfish as a dependency, a model without a license check, share-alike artwork, an unattributed build file and a puzzle source with a non-free license. In the app, each bundled model shows its license (and 'Built with Llama' for Llama) under How this works, and adding a model says its license is yours to check."
+  },
+  "A28": {
+   "junit": [
+    "docs/evidence/S7i/junit/conformance.xml::test_demo"
+   ],
+   "notes": "Re-run unchanged (in S7i). docs/demo/pawnstorm-demo.mp4, recorded by tools/record_demo.ts from the production build in real Chromium with the real pinned models (default LFM2.5-230M-Chess; SmolLM2-360M as the plugged-in file): watch, play, guided, plug in a model, tournament and leaderboard in one continuous take, nothing sped up. The test reads the MP4 container itself: 1280x720 H.264, 1.1 MB (limit 15 MB), and the manifest's sha256, size, length and chapters match."
+  },
+  "A31": {
+   "junit": [
+    "docs/evidence/S7i/junit/chromium.xml::A31",
+    "docs/evidence/S7i/junit/host.xml::tokens and c"
+   ],
+   "notes": "Re-run unchanged (in S7i). Regression re-run in S7f."
+  },
+  "A32": {
+   "junit": [
+    "docs/evidence/S7i/junit/copy.xml::test_",
+    "docs/evidence/S7i/junit/host.xml::A26 producti",
+    "docs/evidence/S7i/junit/copy.xml::test_the_forfeit_message"
+   ],
+   "notes": "Re-run unchanged (in S7i). Re-run, plus (owner decision, 2026-12-07): PERSONALITY.md \u00a76 error body now reads \"Three illegal moves, so it forfeits. Harsh but fair.\" (was \"Two\"), matching what the app does: one answer plus two retries (config/limits.json maxRetries 2) before a model forfeits under the benchmark policy. src/copy.json and the copy audit follow; a new copy test checks that the number in both equals 1 + maxRetries."
+  },
+  "A24": {
+   "junit": [
+    "docs/evidence/S7i/junit/chromium.xml::A24"
+   ],
+   "notes": "Re-run unchanged (in S7i). Regression re-run in S7f."
+  },
+  "A25": {
+   "junit": [
+    "docs/evidence/S7i/junit/chromium.xml::A25"
+   ],
+   "notes": "Re-run unchanged (in S7i). Regression re-run in S7f."
+  },
+  "A26": {
+   "junit": [
+    "docs/evidence/S7i/junit/host.xml::A26"
+   ],
+   "notes": "Re-run unchanged (in S7i). Regression re-run in S7f."
+  },
+  "A29": {
+   "junit": [
+    "docs/evidence/S7i/junit/chromium.xml::A29",
+    "docs/evidence/S7i/junit/host.xml::A29"
+   ],
+   "notes": "Re-run unchanged (in S7i). Regression re-run in S7f."
+  },
+  "A08": {
+   "junit": [
+    "docs/evidence/S7i/junit/chromium.xml::A08"
+   ],
+   "notes": "Re-run unchanged (in S7i). Regression re-run in S7f."
+  },
+  "A09": {
+   "junit": [
+    "docs/evidence/S7i/junit/chromium.xml::A09"
+   ],
+   "notes": "Re-run unchanged (in S7i). Regression re-run in S7f."
+  },
+  "A10": {
+   "junit": [
+    "docs/evidence/S7i/junit/chromium.xml::A10"
+   ],
+   "notes": "Re-run unchanged (in S7i). Regression re-run in S7f."
+  },
+  "A30": {
+   "junit": [
+    "docs/evidence/S7i/junit/chromium.xml::A30"
+   ],
+   "notes": "Re-run unchanged (in S7i). Regression re-run in S7f."
+  },
+  "A12": {
+   "junit": [
+    "docs/evidence/S7i/junit/chromium.xml::A12",
+    "docs/evidence/S7i/junit/host.xml::A12"
+   ],
+   "notes": "Re-run unchanged (in S7i). Regression re-run in S7f (S7e behaviour unchanged)."
+  },
+  "A13": {
+   "junit": [
+    "docs/evidence/S7i/junit/host.xml::A13"
+   ],
+   "notes": "Re-run unchanged (in S7i). Regression re-run in S7f."
+  },
+  "A14": {
+   "junit": [
+    "docs/evidence/S7i/junit/chromium.xml::A14"
+   ],
+   "notes": "Re-run unchanged (in S7i). Regression re-run in S7f."
+  },
+  "A15": {
+   "junit": [
+    "docs/evidence/S7i/junit/host.xml::A15"
+   ],
+   "notes": "Re-run unchanged (in S7i). Regression re-run in S7f (S7e behaviour unchanged)."
+  },
+  "A16": {
+   "junit": [
+    "docs/evidence/S7i/junit/host.xml::A16"
+   ],
+   "notes": "Re-run unchanged (in S7i). Regression re-run in S7f."
+  },
+  "A17": {
+   "junit": [
+    "docs/evidence/S7i/junit/chromium.xml::A17"
+   ],
+   "notes": "Re-run unchanged (in S7i). Regression re-run in S7f."
+  },
+  "A18": {
+   "junit": [
+    "docs/evidence/S7i/junit/host.xml::A18"
+   ],
+   "notes": "Re-run unchanged (in S7i). Regression re-run in S7f."
+  },
+  "A19": {
+   "junit": [
+    "docs/evidence/S7i/junit/host.xml::A19"
+   ],
+   "notes": "Re-run unchanged (in S7i). Regression re-run in S7f."
+  },
+  "A20": {
+   "junit": [
+    "docs/evidence/S7i/junit/host.xml::A20",
+    "docs/evidence/S7i/junit/host-slow.xml::A20"
+   ],
+   "notes": "Re-run unchanged (in S7i). Regression re-run in S7f."
+  },
+  "A21": {
+   "junit": [
+    "docs/evidence/S7i/junit/host.xml::A21",
+    "docs/evidence/S7i/junit/host-slow.xml::A21"
+   ],
+   "notes": "Re-run unchanged (in S7i). Regression re-run in S7f."
+  },
+  "A22": {
+   "junit": [
+    "docs/evidence/S7i/junit/chromium.xml::A22",
+    "docs/evidence/S7i/junit/host.xml::A22"
+   ],
+   "notes": "Re-run unchanged (in S7i). Regression re-run in S7f."
+  },
+  "A23": {
+   "junit": [
+    "docs/evidence/S7i/junit/host.xml::A23"
+   ],
+   "notes": "Re-run unchanged (in S7i). Regression re-run in S7f."
+  },
+  "A33": {
+   "junit": [
+    "docs/evidence/S7i/junit/chromium.xml::A33"
+   ],
+   "notes": "Re-run unchanged (in S7i). Regression re-run in S7f."
+  },
+  "A07": {
+   "junit": [
+    "docs/evidence/S7i/junit/host.xml::A07"
+   ],
+   "notes": "Re-run unchanged (in S7i). Regression re-run in S7f (S7e behaviour unchanged)."
+  },
+  "A35": {
+   "junit": [
+    "docs/evidence/S7i/junit/chromium.xml::A35"
+   ],
+   "notes": "New in S7i (owner request, 2026-12-12). The play and coach screens have 'Opponent' and 'You play' lists, the coach screen a 'Coach' list, and the watch screen 'White' and 'Black' lists. Every player list holds the built-in engine, the six bundled models, your own models and ladder bots L0 to L3, grouped. A change starts a new game, and the address names the new players. Browser tests: the lists hold every player; choosing the engine on the play screen makes it answer e4; taking Black turns the board and the engine moves first; engine against ladder L1 plays in watch; the coach list holds the board-rules coach and every bundled model."
+  },
+  "A36": {
+   "junit": [
+    "docs/evidence/S7i/junit/host.xml::A36",
+    "docs/evidence/S7i/junit/chromium.xml::A36"
+   ],
+   "notes": "New in S7i (owner request, 2026-12-12). The engine plays at easy (1,000 positions per move), medium (20,000), strong (300,000, the default and the S7g engine) and max (about 2 s a move, on up to 4 threads when the page is cross-origin isolated, one thread otherwise). Host: strong beats easy 2 of 2 with level, budget and threads recorded; max records its 2 s budget and min(4, cores - 1) threads and stays under 4 s a move; a 300 ms time budget stops the search in time after a full depth. Browser: every player list offers the four levels; max reports min(4, cores - 1) threads on an isolated page and 1 thread without isolation, and answers e4 in both; the arena offers the three repeatable levels only. Bench (building host, docs/evidence/S7i/levels/levels.md): max 14/16 against strong (+12 =4 -0), strong 8/8 against medium, medium 8/8 against easy, easy 6.5/8 against ladder L3."
+  }
+ },
+ "commands": {
+  "red": {
+   "command": "npx vitest run --project fast tests/unit/gambit-levels.test.ts; npx playwright test tests/e2e/engine-levels.spec.ts (the S7i code set aside: the test build of main plus the new tests)",
+   "exit_code": 1,
+   "evidence": "docs/evidence/S7i/red.log"
+  },
+  "green": {
+   "command": "bash scripts/test.sh",
+   "exit_code": 0,
+   "evidence": "docs/evidence/S7i/green.log"
+  },
+  "e2e": {
+   "command": "npm run arena -- --white preset:lfm2.5-230m-chess --black ladder:L1 --games 2 --quiet; bash scripts/demo.sh (includes npm run arena -- --white engine:gambit --black ladder:L3 --games 2)",
+   "exit_code": 0,
+   "evidence": "docs/evidence/S7i/e2e.log"
+  },
+  "negative": {
+   "command": "(S5/S6 negatives) + .cache/py/bin/python -m pytest -v tests/conformance/test_licenses.py -k seeded",
+   "exit_code": 0,
+   "evidence": "docs/evidence/S7i/negative.log"
+  },
+  "license_audit": {
+   "command": "python3 scripts/license_audit.py",
+   "exit_code": 0,
+   "evidence": "docs/LICENSES.md"
+  }
+ },
+ "limitations": [
+  "No level has been timed on a phone; max's strength depends on the device (fewer cores, slower moves).",
+  "max's games do not repeat exactly (clock and threads), so the arena and benchmarks leave it out.",
+  "The level gaps come from 8 to 16 games per match on the building host; they are rough.",
+  "Even easy is stronger than every ladder bot; the ladder bots stay the gentle opponents.",
+  "The coach list does not include the engine yet (A18)."
+ ]
+}

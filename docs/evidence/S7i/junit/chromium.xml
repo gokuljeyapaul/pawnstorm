@@ -1,0 +1,460 @@
+<testsuites id="" name="" tests="164" failures="0" skipped="0" errors="0" time="778.507587">
+<testsuite name="arena-ui.spec.ts" timestamp="2026-12-12T05:57:49.904Z" hostname="chromium" tests="2" failures="0" skipped="0" time="78.151" errors="0">
+<testcase name="A22 arena: a small tournament from the browser with live standings, then the leaderboard with filters and matching exports" classname="arena-ui.spec.ts" time="50.685">
+<properties>
+<property name="serial" value="">
+</property>
+</properties>
+</testcase>
+<testcase name="A22 arena: the default model runs the CI puzzle subset from the browser; accuracy per theme is shown and stored" classname="arena-ui.spec.ts" time="27.466">
+<properties>
+<property name="serial" value="">
+</property>
+</properties>
+</testcase>
+</testsuite>
+<testsuite name="arena.spec.ts" timestamp="2026-12-12T05:57:49.904Z" hostname="chromium" tests="1" failures="0" skipped="0" time="10.026" errors="0">
+<testcase name="A04 arena: preset:lfm2.5-230m-chess vs ladder:L1, capped at 20 plies, every move legal, D10 metadata" classname="arena.spec.ts" time="10.026">
+<system-out>
+<![CDATA[
+=== Game 1/1: model:lfm2.5-230m-chess vs ladder:L1 — op-01 Ruy Lopez
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.12"]
+[Round "-"]
+[White "model:lfm2.5-230m-chess"]
+[Black "ladder:L1"]
+[Result "1/2-1/2"]
+[Termination "adjudication_max_plies"]
+[Opening "op-01 Ruy Lopez"]
+[WhiteModelId "lfm2.5-230m-chess"]
+[WhiteModelName "LFM2.5 230M Chess"]
+[WhiteFile "LFM2.5-230M-Chess.Q5_K_M.gguf"]
+[WhiteSha256 "d9951f640ea38f1c52a2969f6cdfe1d8dc436065fb7cb4279e9e45a84100c57b"]
+[WhiteQuant "Q5_K_M"]
+[WhiteVerified "true"]
+[WhiteRuntime "wllama"]
+[WhiteRuntimeVersion "4.0.0"]
+[WhiteThreads "2"]
+[WhiteMultithread "true"]
+[WhiteNCtx "256"]
+[WhiteTemperature "0"]
+[WhiteTopP "1"]
+[WhiteSeed "1000"]
+[WhiteMaxTokens "1"]
+[WhiteMoveMode "constrained"]
+[WhiteIllegalPolicy "casual"]
+[WhitePromptProfile "chess-tokens-v2"]
+[WhiteAppVersion "0.1.0"]
+[WhiteDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[BlackBot "L1"]
+[BlackBotDescription "greedy: best immediate material, random tie-break"]
+[BlackSeed "1500"]
+[PawnstormGameIndex "0"]
+[PawnstormSeed "1000"]
+[PawnstormAppVersion "0.1.0"]
+[PawnstormMoveMode "listed"]
+[PawnstormIllegalPolicy "casual"]
+[PawnstormDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[PawnstormMaxPlies "20"]
+[PawnstormOpening "op-01"]
+[PawnstormWallMs "6976"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. c4 {I rate my winning chances at about 49%.}
+axb5 5. cxb5 {I rate my winning chances at about 24%.} Rxa2 6. Rxa2
+{I rate my winning chances at about 54%.} h5 7. bxc6
+{I rate my winning chances at about 82%.} dxc6 8. Nxe5
+{I rate my winning chances at about 85%.} Qxd2+ 9. Kxd2
+{I rate my winning chances at about 98%.} Bh3 10. gxh3
+{I rate my winning chances at about 98%.} f5 1/2-1/2
+
+Result: 1/2-1/2 (adjudication_max_plies, 20 plies)
+Illegal moves: 0 — model:lfm2.5-230m-chess: 0 illegal/unparseable replies over 7 turns (first-try failures 0, flagged moves 0)
+
+Total illegal moves: 0
+
+[arena] loaded lfm2.5-230m-chess in 1810 ms
+[arena] g0 ply 7 white c4 1146ms tries=1
+[arena] g0 ply 8 black axb5 6ms tries=0
+[arena] g0 ply 9 white cxb5 937ms tries=1
+[arena] g0 ply 10 black Rxa2 4ms tries=0
+[arena] g0 ply 11 white Rxa2 1011ms tries=1
+[arena] g0 ply 12 black h5 3ms tries=0
+[arena] g0 ply 13 white bxc6 954ms tries=1
+[arena] g0 ply 14 black dxc6 1ms tries=0
+[arena] g0 ply 15 white Nxe5 926ms tries=1
+[arena] g0 ply 16 black Qxd2+ 3ms tries=0
+[arena] g0 ply 17 white Kxd2 915ms tries=1
+[arena] g0 ply 18 black Bh3 1ms tries=0
+[arena] g0 ply 19 white gxh3 935ms tries=1
+[arena] g0 ply 20 black f5 1ms tries=0
+[arena] g0 ply 20 black f5 1ms tries=0
+[arena] game 1/1 model:lfm2.5-230m-chess vs ladder:L1: 1/2-1/2 (adjudication_max_plies, 20 plies)
+
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="data.spec.ts" timestamp="2026-12-12T05:57:49.904Z" hostname="chromium" tests="2" failures="0" skipped="0" time="38.501" errors="0">
+<testcase name="A25 removing one game, one benchmark run or one model removes only that one" classname="data.spec.ts" time="13.737">
+</testcase>
+<testcase name="A25 &quot;Clear all data&quot; keeps downloaded models when asked, empties everything otherwise, and the next load is a fresh install" classname="data.spec.ts" time="24.764">
+</testcase>
+</testsuite>
+<testsuite name="engine-levels.spec.ts" timestamp="2026-12-12T05:57:49.904Z" hostname="chromium" tests="4" failures="0" skipped="0" time="5.19" errors="0">
+<testcase name="A36 levels: the player lists offer the engine at four levels" classname="engine-levels.spec.ts" time="0.314">
+</testcase>
+<testcase name="A36 levels: max plays on several threads when the page is isolated" classname="engine-levels.spec.ts" time="2.378">
+</testcase>
+<testcase name="A36 levels: max still plays, on one thread, when the page is not isolated" classname="engine-levels.spec.ts" time="2.29">
+</testcase>
+<testcase name="A36 levels: the arena offers the repeatable levels only" classname="engine-levels.spec.ts" time="0.208">
+</testcase>
+</testsuite>
+<testsuite name="engine.spec.ts" timestamp="2026-12-12T05:57:49.904Z" hostname="chromium" tests="5" failures="0" skipped="0" time="7.856" errors="0">
+<testcase name="A34 engine: listed with every other player on the play screen; the default opponent is still a language model" classname="engine.spec.ts" time="0.619">
+</testcase>
+<testcase name="A34 engine: you play the engine; it answers with legal moves and shows its network checksum" classname="engine.spec.ts" time="4.818">
+</testcase>
+<testcase name="A34 engine: a damaged network file is refused with a clear message and no move" classname="engine.spec.ts" time="0.39">
+</testcase>
+<testcase name="A34 engine: takes a seat in the arena" classname="engine.spec.ts" time="0.179">
+</testcase>
+<testcase name="A34 engine: after one visit that never used it, the engine plays with the network blocked (production build)" classname="engine.spec.ts" time="1.85">
+</testcase>
+</testsuite>
+<testsuite name="guided.spec.ts" timestamp="2026-12-12T05:57:49.904Z" hostname="chromium" tests="4" failures="0" skipped="0" time="74.646" errors="0">
+<testcase name="A17 guided: a real coach SLM gives level 1, 2 and 3 hints against a real opponent SLM, never revealing more than the level" classname="guided.spec.ts" time="34.927">
+<system-out>
+<![CDATA[[A17] hints: L1 (fallback) Material is even. Look for a safe move that improves a piece. | L2 (coach) Look at your queen on d1 | L3 (coach) e5: The move is legal because it is the first move in the game and it is the first move in the game.
+]]>
+</system-out>
+</testcase>
+<testcase name="A17 guided: a blunder is flagged after your move, naming the piece left hanging, and undo takes it back" classname="guided.spec.ts" time="20.481">
+</testcase>
+<testcase name="A17 guided: with the rule-based coach, hints keep to their level and a sound move is not flagged" classname="guided.spec.ts" time="11.35">
+</testcase>
+<testcase name="A17 negative: a coach model that does not load fails closed: a visible notice, and hints come from board rules" classname="guided.spec.ts" time="7.888">
+</testcase>
+</testsuite>
+<testsuite name="isolation.spec.ts" timestamp="2026-12-12T05:57:49.904Z" hostname="chromium" tests="3" failures="0" skipped="0" time="28.059" errors="0">
+<testcase name="A30 headerless static server: isolated after the first load via the service worker; the model runs multi-threaded" classname="isolation.spec.ts" time="10.047">
+</testcase>
+<testcase name="A30 shim disabled: single-threaded, says so, still plays a legal move" classname="isolation.spec.ts" time="8.497">
+</testcase>
+<testcase name="A33 Pages build under /pawnstorm/ with no special headers: shell, service worker scope, deep link, isolation, a legal move" classname="isolation.spec.ts" time="9.515">
+</testcase>
+</testsuite>
+<testsuite name="layout.spec.ts" timestamp="2026-12-12T05:57:49.904Z" hostname="chromium" tests="13" failures="0" skipped="0" time="53.848" errors="0">
+<testcase name="A10 home at 360×800: no horizontal overflow, touch targets &gt;= 44 px" classname="layout.spec.ts" time="0.206">
+</testcase>
+<testcase name="A10 play at 360×800: no horizontal overflow, touch targets &gt;= 44 px" classname="layout.spec.ts" time="1.157">
+</testcase>
+<testcase name="A10 watch at 360×800: no horizontal overflow, touch targets &gt;= 44 px" classname="layout.spec.ts" time="2.876">
+</testcase>
+<testcase name="A10 result at 360×800: no horizontal overflow, touch targets &gt;= 44 px" classname="layout.spec.ts" time="10.717">
+</testcase>
+<testcase name="A10 home at 390×844: no horizontal overflow, touch targets &gt;= 44 px" classname="layout.spec.ts" time="0.192">
+</testcase>
+<testcase name="A10 play at 390×844: no horizontal overflow, touch targets &gt;= 44 px" classname="layout.spec.ts" time="1.458">
+</testcase>
+<testcase name="A10 watch at 390×844: no horizontal overflow, touch targets &gt;= 44 px" classname="layout.spec.ts" time="1.386">
+</testcase>
+<testcase name="A10 result at 390×844: no horizontal overflow, touch targets &gt;= 44 px" classname="layout.spec.ts" time="11.626">
+</testcase>
+<testcase name="A10 home at 1280×800: no horizontal overflow, touch targets &gt;= 44 px" classname="layout.spec.ts" time="0.207">
+</testcase>
+<testcase name="A10 play at 1280×800: no horizontal overflow, touch targets &gt;= 44 px" classname="layout.spec.ts" time="0.233">
+</testcase>
+<testcase name="A10 watch at 1280×800: no horizontal overflow, touch targets &gt;= 44 px" classname="layout.spec.ts" time="1.528">
+</testcase>
+<testcase name="A10 result at 1280×800: no horizontal overflow, touch targets &gt;= 44 px" classname="layout.spec.ts" time="12.583">
+</testcase>
+<testcase name="A10 keyboard move entry plays a move" classname="layout.spec.ts" time="9.679">
+</testcase>
+</testsuite>
+<testsuite name="licenses.spec.ts" timestamp="2026-12-12T05:57:49.904Z" hostname="chromium" tests="2" failures="0" skipped="0" time="0.834" errors="0">
+<testcase name="A27 each bundled model shows its license, and Llama shows &quot;Built with Llama&quot;" classname="licenses.spec.ts" time="0.457">
+</testcase>
+<testcase name="A27 adding your own model says its license is yours to check" classname="licenses.spec.ts" time="0.377">
+</testcase>
+</testsuite>
+<testsuite name="model-labels.spec.ts" timestamp="2026-12-12T05:57:49.904Z" hostname="chromium" tests="2" failures="0" skipped="0" time="0.784" errors="0">
+<testcase name="A05 ship rule in the app: chat models are labelled Experimental on the Models screen, the chess-trained model is not" classname="model-labels.spec.ts" time="0.426">
+</testcase>
+<testcase name="A05 ship rule in the app: the Arena marks chat models as experimental and says why" classname="model-labels.spec.ts" time="0.358">
+</testcase>
+</testsuite>
+<testsuite name="models.spec.ts" timestamp="2026-12-12T05:57:49.904Z" hostname="chromium" tests="6" failures="0" skipped="0" time="109.636" errors="0">
+<testcase name="A12 add from a Hugging Face link: sha256 shown, template and context read from the file and overridable, unverified, plays in every seat" classname="models.spec.ts" time="40.947">
+</testcase>
+<testcase name="A12 refusals from a link: a public non-Hugging-Face URL, a page that is not GGUF, and a model over the size limit (refused before downloading it)" classname="models.spec.ts" time="0.465">
+</testcase>
+<testcase name="A12 add from a local file: sha256 shown, kept in this browser (still there after a reload), plays with no download" classname="models.spec.ts" time="20.172">
+</testcase>
+<testcase name="A12 move history in the prompt: offered when adding a model, kept with it, and recorded in the game" classname="models.spec.ts" time="12.609">
+</testcase>
+<testcase name="A12 refusals from a local file: not a GGUF file, and a file cut short" classname="models.spec.ts" time="0.55">
+</testcase>
+<testcase name="A14 local model server › A14 a local OpenAI-compatible server (real pinned GGUF) plays a game through the endpoint adapter; public addresses are refused before any request" classname="models.spec.ts" time="34.893">
+</testcase>
+</testsuite>
+<testsuite name="move-cues.spec.ts" timestamp="2026-12-12T05:57:49.904Z" hostname="chromium" tests="7" failures="0" skipped="0" time="8.095" errors="0">
+<testcase name="A10 move cues in play: tapping a piece marks the squares it can go to, and only those" classname="move-cues.spec.ts" time="0.722">
+</testcase>
+<testcase name="A10 move cues in guided (coach): tapping a piece marks the squares it can go to, and only those" classname="move-cues.spec.ts" time="0.738">
+</testcase>
+<testcase name="A10 move cues: starting to drag a piece marks its squares too, and a capture square is marked as a capture" classname="move-cues.spec.ts" time="0.506">
+</testcase>
+<testcase name="A10 last move: both squares are shaded for every player, and the shading follows each new move" classname="move-cues.spec.ts" time="1.58">
+</testcase>
+<testcase name="A10 last move in watch: model and bot moves are shaded the same way" classname="move-cues.spec.ts" time="0.441">
+</testcase>
+<testcase name="A10 slide: the moved piece glides to its square, and does not when the device asks for reduced motion" classname="move-cues.spec.ts" time="2.768">
+</testcase>
+<testcase name="A10 pacing: a computer reply waits a moment after your move, even when the opponent answers instantly" classname="move-cues.spec.ts" time="1.34">
+</testcase>
+</testsuite>
+<testsuite name="moves-panel.spec.ts" timestamp="2026-12-12T05:57:49.904Z" hostname="chromium" tests="2" failures="0" skipped="0" time="6.079" errors="0">
+<testcase name="A10 moves accordion: closed while you play, the page does not grow, the header shows the last move" classname="moves-panel.spec.ts" time="5.278">
+</testcase>
+<testcase name="A10 phone board: edge to edge, starting right under the header" classname="moves-panel.spec.ts" time="0.801">
+</testcase>
+</testsuite>
+<testsuite name="negative.spec.ts" timestamp="2026-12-12T05:57:49.904Z" hostname="chromium" tests="2" failures="0" skipped="0" time="4.675" errors="0">
+<testcase name="A08 negative: a tampered model download is refused with the checksum message and is not cached" classname="negative.spec.ts" time="4.483">
+</testcase>
+<testcase name="A08 negative: an unknown preset in the link fails closed with a message" classname="negative.spec.ts" time="0.192">
+</testcase>
+</testsuite>
+<testsuite name="offline.spec.ts" timestamp="2026-12-12T05:57:49.904Z" hostname="chromium" tests="2" failures="0" skipped="0" time="44.269" errors="0">
+<testcase name="A24 offline: after one visit, play, watch, guided and arena work with the network blocked, and no request leaves the browser" classname="offline.spec.ts" time="43.845">
+</testcase>
+<testcase name="A24 negative: offline, a model that was never downloaded fails closed with a visible message" classname="offline.spec.ts" time="0.424">
+</testcase>
+</testsuite>
+<testsuite name="pick-players.spec.ts" timestamp="2026-12-12T05:57:49.904Z" hostname="chromium" tests="5" failures="0" skipped="0" time="5.219" errors="0">
+<testcase name="A35 pick: the engine is one of the players, with no separate home card" classname="pick-players.spec.ts" time="0.18">
+</testcase>
+<testcase name="A35 pick: the play screen lists every player and switches to the one you choose" classname="pick-players.spec.ts" time="1.396">
+</testcase>
+<testcase name="A35 pick: you can take Black, and the engine moves first" classname="pick-players.spec.ts" time="1.115">
+</testcase>
+<testcase name="A35 pick: the watch screen lets you choose White and Black, the engine included" classname="pick-players.spec.ts" time="2.263">
+</testcase>
+<testcase name="A35 pick: the coach screen lets you choose the opponent and the coach" classname="pick-players.spec.ts" time="0.265">
+</testcase>
+</testsuite>
+<testsuite name="play.spec.ts" timestamp="2026-12-12T05:57:49.904Z" hostname="chromium" tests="8" failures="0" skipped="0" time="62.85" errors="0">
+<testcase name="A08 play: tap and drag moves against the real default model; the model replies with legal moves" classname="play.spec.ts" time="11.244">
+</testcase>
+<testcase name="A08 play: an illegal human move is refused and the board does not change" classname="play.spec.ts" time="6.529">
+</testcase>
+<testcase name="A08 play: undo takes back your move and the reply; resign and draw offer end or answer correctly" classname="play.spec.ts" time="9.213">
+</testcase>
+<testcase name="A08 play: checkmate is announced" classname="play.spec.ts" time="7.253">
+</testcase>
+<testcase name="A08 play: stalemate is announced" classname="play.spec.ts" time="7.323">
+</testcase>
+<testcase name="A08 play: insufficient material is announced" classname="play.spec.ts" time="6.923">
+</testcase>
+<testcase name="A08 play: fifty-move rule is announced" classname="play.spec.ts" time="7.038">
+</testcase>
+<testcase name="A08 play: threefold repetition is announced" classname="play.spec.ts" time="7.327">
+</testcase>
+</testsuite>
+<testsuite name="static.spec.ts" timestamp="2026-12-12T05:57:49.904Z" hostname="chromium" tests="1" failures="0" skipped="0" time="27.556" errors="0">
+<testcase name="A29 the production build on a plain static server: watch, play, guided and a tournament; every request goes to the site or Hugging Face" classname="static.spec.ts" time="27.556">
+</testcase>
+</testsuite>
+<testsuite name="ui-audit.spec.ts" timestamp="2026-12-12T05:57:49.904Z" hostname="chromium" tests="91" failures="0" skipped="0" time="156.461" errors="0">
+<testcase name="A31 ui-validate home-default-phone-light" classname="ui-audit.spec.ts" time="0.26">
+</testcase>
+<testcase name="A31 ui-validate home-default-phone-dark" classname="ui-audit.spec.ts" time="0.218">
+</testcase>
+<testcase name="A31 ui-validate home-default-desktop-light" classname="ui-audit.spec.ts" time="0.218">
+</testcase>
+<testcase name="A31 ui-validate home-default-desktop-dark" classname="ui-audit.spec.ts" time="0.2">
+</testcase>
+<testcase name="A31 ui-validate home-first_run-phone-light" classname="ui-audit.spec.ts" time="0.26">
+</testcase>
+<testcase name="A31 ui-validate home-first_run-phone-dark" classname="ui-audit.spec.ts" time="0.241">
+</testcase>
+<testcase name="A31 ui-validate home-first_run-desktop-light" classname="ui-audit.spec.ts" time="0.249">
+</testcase>
+<testcase name="A31 ui-validate home-first_run-desktop-dark" classname="ui-audit.spec.ts" time="0.249">
+</testcase>
+<testcase name="A31 ui-validate game-human_turn-phone-light" classname="ui-audit.spec.ts" time="0.307">
+</testcase>
+<testcase name="A31 ui-validate game-human_turn-phone-dark" classname="ui-audit.spec.ts" time="0.235">
+</testcase>
+<testcase name="A31 ui-validate game-human_turn-desktop-light" classname="ui-audit.spec.ts" time="0.307">
+</testcase>
+<testcase name="A31 ui-validate game-human_turn-desktop-dark" classname="ui-audit.spec.ts" time="0.29">
+</testcase>
+<testcase name="A31 ui-validate game-model_thinking-phone-light" classname="ui-audit.spec.ts" time="0.272">
+</testcase>
+<testcase name="A31 ui-validate game-model_thinking-phone-dark" classname="ui-audit.spec.ts" time="0.314">
+</testcase>
+<testcase name="A31 ui-validate game-model_thinking-desktop-light" classname="ui-audit.spec.ts" time="0.281">
+</testcase>
+<testcase name="A31 ui-validate game-model_thinking-desktop-dark" classname="ui-audit.spec.ts" time="0.296">
+</testcase>
+<testcase name="A31 ui-validate game-illegal_retry-phone-light" classname="ui-audit.spec.ts" time="0.282">
+</testcase>
+<testcase name="A31 ui-validate game-illegal_retry-phone-dark" classname="ui-audit.spec.ts" time="0.294">
+</testcase>
+<testcase name="A31 ui-validate game-illegal_retry-desktop-light" classname="ui-audit.spec.ts" time="0.286">
+</testcase>
+<testcase name="A31 ui-validate game-illegal_retry-desktop-dark" classname="ui-audit.spec.ts" time="0.277">
+</testcase>
+<testcase name="A31 ui-validate game-checkmate-phone-light" classname="ui-audit.spec.ts" time="0.264">
+</testcase>
+<testcase name="A31 ui-validate game-checkmate-phone-dark" classname="ui-audit.spec.ts" time="0.262">
+</testcase>
+<testcase name="A31 ui-validate game-checkmate-desktop-light" classname="ui-audit.spec.ts" time="0.26">
+</testcase>
+<testcase name="A31 ui-validate game-checkmate-desktop-dark" classname="ui-audit.spec.ts" time="0.312">
+</testcase>
+<testcase name="A31 ui-validate game-forfeit-phone-light" classname="ui-audit.spec.ts" time="1.018">
+</testcase>
+<testcase name="A31 ui-validate game-forfeit-phone-dark" classname="ui-audit.spec.ts" time="1.02">
+</testcase>
+<testcase name="A31 ui-validate game-forfeit-desktop-light" classname="ui-audit.spec.ts" time="1.016">
+</testcase>
+<testcase name="A31 ui-validate game-forfeit-desktop-dark" classname="ui-audit.spec.ts" time="1.017">
+</testcase>
+<testcase name="A31 ui-validate game-out_of_memory-phone-light" classname="ui-audit.spec.ts" time="0.298">
+</testcase>
+<testcase name="A31 ui-validate game-out_of_memory-phone-dark" classname="ui-audit.spec.ts" time="0.282">
+</testcase>
+<testcase name="A31 ui-validate game-out_of_memory-desktop-light" classname="ui-audit.spec.ts" time="0.273">
+</testcase>
+<testcase name="A31 ui-validate game-out_of_memory-desktop-dark" classname="ui-audit.spec.ts" time="0.28">
+</testcase>
+<testcase name="A31 ui-validate coach-hint-phone-light" classname="ui-audit.spec.ts" time="0.403">
+</testcase>
+<testcase name="A31 ui-validate coach-hint-phone-dark" classname="ui-audit.spec.ts" time="0.407">
+</testcase>
+<testcase name="A31 ui-validate coach-hint-desktop-light" classname="ui-audit.spec.ts" time="0.4">
+</testcase>
+<testcase name="A31 ui-validate coach-hint-desktop-dark" classname="ui-audit.spec.ts" time="0.401">
+</testcase>
+<testcase name="A31 ui-validate coach-verified_hint-phone-light" classname="ui-audit.spec.ts" time="0.466">
+</testcase>
+<testcase name="A31 ui-validate coach-verified_hint-phone-dark" classname="ui-audit.spec.ts" time="0.447">
+</testcase>
+<testcase name="A31 ui-validate coach-verified_hint-desktop-light" classname="ui-audit.spec.ts" time="0.44">
+</testcase>
+<testcase name="A31 ui-validate coach-verified_hint-desktop-dark" classname="ui-audit.spec.ts" time="0.488">
+</testcase>
+<testcase name="A31 ui-validate coach-rejected_hint-phone-light" classname="ui-audit.spec.ts" time="0.374">
+</testcase>
+<testcase name="A31 ui-validate coach-rejected_hint-phone-dark" classname="ui-audit.spec.ts" time="0.374">
+</testcase>
+<testcase name="A31 ui-validate coach-rejected_hint-desktop-light" classname="ui-audit.spec.ts" time="0.392">
+</testcase>
+<testcase name="A31 ui-validate coach-rejected_hint-desktop-dark" classname="ui-audit.spec.ts" time="0.364">
+</testcase>
+<testcase name="A31 ui-validate models-empty-phone-light" classname="ui-audit.spec.ts" time="0.203">
+</testcase>
+<testcase name="A31 ui-validate models-empty-phone-dark" classname="ui-audit.spec.ts" time="0.242">
+</testcase>
+<testcase name="A31 ui-validate models-empty-desktop-light" classname="ui-audit.spec.ts" time="0.231">
+</testcase>
+<testcase name="A31 ui-validate models-empty-desktop-dark" classname="ui-audit.spec.ts" time="0.209">
+</testcase>
+<testcase name="A31 ui-validate models-list-phone-light" classname="ui-audit.spec.ts" time="0.205">
+</testcase>
+<testcase name="A31 ui-validate models-list-phone-dark" classname="ui-audit.spec.ts" time="0.247">
+</testcase>
+<testcase name="A31 ui-validate models-list-desktop-light" classname="ui-audit.spec.ts" time="0.202">
+</testcase>
+<testcase name="A31 ui-validate models-list-desktop-dark" classname="ui-audit.spec.ts" time="0.26">
+</testcase>
+<testcase name="A31 ui-validate models-downloading-phone-light" classname="ui-audit.spec.ts" time="0.256">
+</testcase>
+<testcase name="A31 ui-validate models-downloading-phone-dark" classname="ui-audit.spec.ts" time="0.272">
+</testcase>
+<testcase name="A31 ui-validate models-downloading-desktop-light" classname="ui-audit.spec.ts" time="0.262">
+</testcase>
+<testcase name="A31 ui-validate models-downloading-desktop-dark" classname="ui-audit.spec.ts" time="0.258">
+</testcase>
+<testcase name="A31 ui-validate models-error-phone-light" classname="ui-audit.spec.ts" time="0.188">
+</testcase>
+<testcase name="A31 ui-validate models-error-phone-dark" classname="ui-audit.spec.ts" time="0.198">
+</testcase>
+<testcase name="A31 ui-validate models-error-desktop-light" classname="ui-audit.spec.ts" time="0.191">
+</testcase>
+<testcase name="A31 ui-validate models-error-desktop-dark" classname="ui-audit.spec.ts" time="0.204">
+</testcase>
+<testcase name="A31 ui-validate arena-empty-phone-light" classname="ui-audit.spec.ts" time="0.244">
+</testcase>
+<testcase name="A31 ui-validate arena-empty-phone-dark" classname="ui-audit.spec.ts" time="0.21">
+</testcase>
+<testcase name="A31 ui-validate arena-empty-desktop-light" classname="ui-audit.spec.ts" time="0.228">
+</testcase>
+<testcase name="A31 ui-validate arena-empty-desktop-dark" classname="ui-audit.spec.ts" time="0.2">
+</testcase>
+<testcase name="A31 ui-validate arena-running-phone-light" classname="ui-audit.spec.ts" time="0.261">
+</testcase>
+<testcase name="A31 ui-validate arena-running-phone-dark" classname="ui-audit.spec.ts" time="0.253">
+</testcase>
+<testcase name="A31 ui-validate arena-running-desktop-light" classname="ui-audit.spec.ts" time="0.251">
+</testcase>
+<testcase name="A31 ui-validate arena-running-desktop-dark" classname="ui-audit.spec.ts" time="0.242">
+</testcase>
+<testcase name="A31 ui-validate arena-results-phone-light" classname="ui-audit.spec.ts" time="0.543">
+</testcase>
+<testcase name="A31 ui-validate arena-results-phone-dark" classname="ui-audit.spec.ts" time="0.562">
+</testcase>
+<testcase name="A31 ui-validate arena-results-desktop-light" classname="ui-audit.spec.ts" time="0.56">
+</testcase>
+<testcase name="A31 ui-validate arena-results-desktop-dark" classname="ui-audit.spec.ts" time="0.544">
+</testcase>
+<testcase name="A31 ui-validate leaderboard-empty-phone-light" classname="ui-audit.spec.ts" time="0.249">
+</testcase>
+<testcase name="A31 ui-validate leaderboard-empty-phone-dark" classname="ui-audit.spec.ts" time="0.276">
+</testcase>
+<testcase name="A31 ui-validate leaderboard-empty-desktop-light" classname="ui-audit.spec.ts" time="0.258">
+</testcase>
+<testcase name="A31 ui-validate leaderboard-empty-desktop-dark" classname="ui-audit.spec.ts" time="0.247">
+</testcase>
+<testcase name="A31 ui-validate leaderboard-ratings-phone-light" classname="ui-audit.spec.ts" time="14.015">
+</testcase>
+<testcase name="A31 ui-validate leaderboard-ratings-phone-dark" classname="ui-audit.spec.ts" time="14.311">
+</testcase>
+<testcase name="A31 ui-validate leaderboard-ratings-desktop-light" classname="ui-audit.spec.ts" time="14.044">
+</testcase>
+<testcase name="A31 ui-validate leaderboard-ratings-desktop-dark" classname="ui-audit.spec.ts" time="14.278">
+</testcase>
+<testcase name="A31 ui-validate leaderboard-full-phone-light" classname="ui-audit.spec.ts" time="13.972">
+</testcase>
+<testcase name="A31 ui-validate leaderboard-full-phone-dark" classname="ui-audit.spec.ts" time="14.454">
+</testcase>
+<testcase name="A31 ui-validate leaderboard-full-desktop-light" classname="ui-audit.spec.ts" time="14.569">
+</testcase>
+<testcase name="A31 ui-validate leaderboard-full-desktop-dark" classname="ui-audit.spec.ts" time="14.937">
+</testcase>
+<testcase name="A31 every tab stop shows a focus ring: home" classname="ui-audit.spec.ts" time="0.286">
+</testcase>
+<testcase name="A31 every tab stop shows a focus ring: game" classname="ui-audit.spec.ts" time="0.329">
+</testcase>
+<testcase name="A31 every tab stop shows a focus ring: coach" classname="ui-audit.spec.ts" time="0.477">
+</testcase>
+<testcase name="A31 every tab stop shows a focus ring: models" classname="ui-audit.spec.ts" time="0.294">
+</testcase>
+<testcase name="A31 every tab stop shows a focus ring: arena" classname="ui-audit.spec.ts" time="0.695">
+</testcase>
+<testcase name="A31 every tab stop shows a focus ring: leaderboard" classname="ui-audit.spec.ts" time="14.006">
+</testcase>
+<testcase name="A31 calibration self-test: a clean page passes and every seeded mistake is caught" classname="ui-audit.spec.ts" time="0.444">
+</testcase>
+</testsuite>
+<testsuite name="watch.spec.ts" timestamp="2026-12-12T05:57:49.904Z" hostname="chromium" tests="2" failures="0" skipped="0" time="45.375" errors="0">
+<testcase name="A09 watch: one model against itself is downloaded once; pause, step and speed control the game" classname="watch.spec.ts" time="17.189">
+</testcase>
+<testcase name="A09 watch: a chat model explains its moves, and a fallback move after illegal replies is visibly flagged" classname="watch.spec.ts" time="28.186">
+</testcase>
+</testsuite>
+</testsuites>

@@ -3,7 +3,7 @@
 ## Current status
 
 - **Phase:** `BUILDING`. Builder: Claude in a Claude Code cloud session (`docs/runners/claude-cloud.md`); Hermes remains an alternative runner.
-- **Current slice:** S7h (pick the players, owner request on 2026-12-12, [#34](https://github.com/gokuljeyapaul/pawnstorm/issues/34)), `READY_FOR_MERGE` on `feature/pawnstorm/S7h-pick-players`. Previous: S7g (the built-in gambit engine) merged as [#33](https://github.com/gokuljeyapaul/pawnstorm/pull/33) (`e25084b`); `main` CI and the Pages deploy + live smoke are green after it.
+- **Current slice:** S7i (engine levels, owner request on 2026-12-12, [#36](https://github.com/gokuljeyapaul/pawnstorm/issues/36)), `READY_FOR_MERGE` on `feature/pawnstorm/S7i-stronger-engine`. Previous: S7h (pick the players) merged as [#35](https://github.com/gokuljeyapaul/pawnstorm/pull/35) (`ededeaa`); `main` CI and the Pages deploy + live smoke are green after it.
 - **Owner requests (2026-12-12):** you choose every player (the opponent, your colour, the coach, White and Black when watching), and the engine is one of the players, not a separate card; a stronger engine; colour themes, one for colour vision differences, named in neutral words. Each lands as its own slice (S7h, then S7i and S7j).
 - **Owner decisions (2026-12-11):** the built-in gambit engine ships with its network committed and served with the app (D17; only engine networks under 2 MB that are the owner's own MIT work); anything published to Hugging Face must be reusable by others; gambit's own language-model track is closed.
 - **Owner decisions (2026-12-07):** the last-move shading stays green; the move history in the prompt becomes a per-model setting (D6 amended).
@@ -29,7 +29,18 @@
 | S7e | A model can play from the board alone: its profile, or the Add-a-model screen, can leave the moves so far out of the prompt (some small models copy moves from that list); every game records which prompt each model had | MERGED | [#29](https://github.com/gokuljeyapaul/pawnstorm/pull/29), `21dffe8` | `docs/evidence/S7e/` |
 | S7f | The forfeit message counts what really happens: "Three illegal moves, so it forfeits" (one answer and two retries), in the personality and the app, checked against the retry limit | MERGED | [#30](https://github.com/gokuljeyapaul/pawnstorm/pull/30), `3da27dd` | `docs/evidence/S7f/` |
 | S7g | The built-in gambit engine plays you, plays the models and takes a seat in the arena: a home-screen card offers it apart from the language models; it searches in a background worker, its bundled network is checked against its pinned checksum before every load (a damaged file is refused with a message), and it works offline | MERGED | [#33](https://github.com/gokuljeyapaul/pawnstorm/pull/33), `e25084b` | `docs/evidence/S7g/` |
-| S7h | You pick the players: the opponent, your colour and the coach when you play, White and Black when you watch; every list holds the built-in engine, the bundled models, your own models and the ladder bots, and the engine's separate home card is gone | READY_FOR_MERGE | (this PR) | `docs/evidence/S7h/` |
+| S7h | You pick the players: the opponent, your colour and the coach when you play, White and Black when you watch; every list holds the built-in engine, the bundled models, your own models and the ladder bots, and the engine's separate home card is gone | MERGED | [#35](https://github.com/gokuljeyapaul/pawnstorm/pull/35), `ededeaa` | `docs/evidence/S7h/` |
+| S7i | The engine plays at four levels in every player list: easy, medium and strong (fixed positions per move, repeatable) and max (about 2 s a move on up to 4 threads), measured against each other | READY_FOR_MERGE | (this PR) | `docs/evidence/S7i/` |
+
+## S7i: engine levels
+
+- **Branch:** `feature/pawnstorm/S7i-stronger-engine`, issue [#36](https://github.com/gokuljeyapaul/pawnstorm/issues/36). The owner asked for a stronger and better engine.
+- **Feature:** every player list offers the engine at easy (1,000 positions per move), medium (20,000), strong (300,000, the S7g engine, still `engine:gambit`) and max. max thinks for about 2 s a move on up to 4 threads (one fewer than the device's cores) when the page is cross-origin isolated, else on one thread. Its helpers are gambit's Lazy SMP threads (`fast-threads.ts`, `fast-worker.ts`, copied from gambit@fd369ec, which also adds the time budget to the search). The arena offers the three repeatable levels only. Games record the level, the budget and the threads.
+- **RED:** `tests/unit/gambit-levels.test.ts` (3) and `tests/e2e/engine-levels.spec.ts` (4) failed with the S7i code set aside (`docs/evidence/S7i/red.log`, exit 1: unknown seat, no levels listed, the search had no time budget).
+- **GREEN:** `bash scripts/test.sh`: Vitest 1166 + 8, Playwright 164, exit 0 (`green.log`); demo and negatives exit 0. The first evidence run stopped at the license check: `docs/LICENSES.md` did not list the new helper-thread file; it was regenerated and the run repeated.
+- **Bench:** `docs/evidence/S7i/levels/levels.md`: max 14 of 16 against strong (12 wins, 4 draws), strong 8 of 8 against medium, medium 8 of 8 against easy, easy 6.5 of 8 against ladder L3.
+- **Acceptance:** A36 (new, owned by S0, delivered by S7i); every other ID re-runs (`docs/evidence/S7i/summary.json`).
+- **Limitations:** no level timed on a phone; max does not repeat exactly, so the arena leaves it out; the level gaps come from 8 to 16 games; even easy is stronger than every ladder bot.
 
 ## S7h: pick the players
 
