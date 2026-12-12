@@ -1,0 +1,140 @@
+$ npx vitest run --project fast tests/unit/themes.test.ts
+
+ RUN  v5.1.2 /home/user/pawnstorm-s7j
+
+ ❯ |fast| tests/unit/themes.test.ts (5 tests | 2 failed) 12ms
+   ❯ A37 colour themes (5)
+     × A37 themes: there are themes beyond the default, among them a colour-safe one 8ms
+     × A37 themes: colour-safe keeps the meaningful colours apart for every kind of colour vision 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |fast| tests/unit/themes.test.ts > A37 colour themes > A37 themes: there are themes beyond the default, among them a colour-safe one
+AssertionError: expected [] to deeply equal [ 'forest', 'ocean', …(2) ]
+
+- Expected
++ Received
+
+- [
+-   "forest",
+-   "ocean",
+-   "high-contrast",
+-   "colour-safe",
+- ]
++ []
+
+ ❯ tests/unit/themes.test.ts:49:37
+     47| describe('A37 colour themes', () => {
+     48|   it('A37 themes: there are themes beyond the default, among them a co…
+     49|     expect(themes.map((t) => t.id)).toEqual(['forest', 'ocean', 'high-…
+       |                                     ^
+     50|   });
+     51|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |fast| tests/unit/themes.test.ts > A37 colour themes > A37 themes: colour-safe keeps the meaningful colours apart for every kind of colour vision
+AssertionError: expected undefined to be truthy
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ tests/unit/themes.test.ts:69:15
+     67|   it('A37 themes: colour-safe keeps the meaningful colours apart for e…
+     68|     const t = themes.find((x) => x.id === 'colour-safe');
+     69|     expect(t).toBeTruthy();
+       |               ^
+     70|     const close: string[] = [];
+     71|     for (const [kind, m] of Object.entries(SIM)) for (const [what, a, …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed (5)
+   Start at  06:14:28
+   Duration  155ms (transform 45%, tests 25%, import 22%, worker 7%)
+
+exit_code=1
+
+$ npx playwright test tests/e2e/themes.spec.ts
+
+Running 2 tests using 1 worker
+
+[1/2] [chromium] › tests/e2e/themes.spec.ts:22:1 › A37 themes: Settings offers the themes, and a choice recolours the board and stays
+  1) [chromium] › tests/e2e/themes.spec.ts:22:1 › A37 themes: Settings offers the themes, and a choice recolours the board and stays 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 22
+    + Received  +  1
+
+    - Array [
+    -   Array [
+    -     "violet",
+    -     "Violet",
+    -   ],
+    -   Array [
+    -     "forest",
+    -     "Forest",
+    -   ],
+    -   Array [
+    -     "ocean",
+    -     "Ocean",
+    -   ],
+    -   Array [
+    -     "high-contrast",
+    -     "High contrast",
+    -   ],
+    -   Array [
+    -     "colour-safe",
+    -     "Colour-safe",
+    -   ],
+    - ]
+    + Array []
+
+      24 |   await page.getByText('Settings', { exact: true }).click();
+      25 |   const select = page.getByLabel('Theme');
+    > 26 |   expect(await select.locator('option').evaluateAll((os) => os.map((o) => [(o as HTMLOptionElement).value, o.textContent]))).toEqual([
+         |                                                                                                                              ^
+      27 |     ['violet', 'Violet'], ['forest', 'Forest'], ['ocean', 'Ocean'], ['high-contrast', 'High contrast'], ['colour-safe', 'Colour-safe'],
+      28 |   ]);
+      29 |   await select.selectOption('colour-safe');
+        at /home/user/pawnstorm-s7j/tests/e2e/themes.spec.ts:26:126
+
+    Error Context: test-results/themes-A37-themes-Settings-d559c-colours-the-board-and-stays-chromium/error-context.md
+
+    Error Context: test-results/themes-A37-themes-Settings-d559c-colours-the-board-and-stays-chromium/error-context.md
+
+
+[2/2] [chromium] › tests/e2e/themes.spec.ts:39:1 › A37 themes: Clear all data puts back the default theme
+  2) [chromium] › tests/e2e/themes.spec.ts:39:1 › A37 themes: Clear all data puts back the default theme 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.selectOption: Target page, context or browser has been closed
+    Call log:
+      - waiting for getByLabel('Theme')
+
+
+      41 |   page.on('dialog', (d) => void d.accept());
+      42 |   await page.getByText('Settings', { exact: true }).click();
+    > 43 |   await page.getByLabel('Theme').selectOption('forest');
+         |                                  ^
+      44 |   await expect(page.locator('html')).toHaveAttribute('data-theme', 'forest');
+      45 |   await page.getByRole('button', { name: 'Clear all data' }).click();
+      46 |   await expect(page.getByTestId('cleared')).toBeVisible({ timeout: 30_000 });
+        at /home/user/pawnstorm-s7j/tests/e2e/themes.spec.ts:43:34
+
+    Error Context: test-results/themes-A37-themes-Clear-all-data-puts-back-the-default-theme-chromium/error-context.md
+
+    Error Context: test-results/themes-A37-themes-Clear-all-data-puts-back-the-default-theme-chromium/error-context.md
+
+
+  2 failed
+    [chromium] › tests/e2e/themes.spec.ts:22:1 › A37 themes: Settings offers the themes, and a choice recolours the board and stays 
+    [chromium] › tests/e2e/themes.spec.ts:39:1 › A37 themes: Clear all data puts back the default theme 
+exit_code=1
