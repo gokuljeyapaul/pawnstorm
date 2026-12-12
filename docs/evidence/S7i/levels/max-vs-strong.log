@@ -1,0 +1,1859 @@
+
+=== Game 1/16: engine:gambit vs engine:gambit — op-01 Ruy Lopez
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.12"]
+[Round "-"]
+[White "engine:gambit"]
+[Black "engine:gambit"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Opening "op-01 Ruy Lopez"]
+[WhiteBot "gambit"]
+[WhiteBotDescription "gambit engine (max): S4 alpha-beta search with the N4 evaluation network, about 2 s per move, 3 threads (not exactly repeatable)"]
+[WhiteEngineSearch "S4"]
+[WhiteEngineLevel "max"]
+[WhiteEngineTimeMs "2000"]
+[WhiteEngineThreads "3"]
+[WhiteEngineNet "gambit-n4r2.bin"]
+[WhiteEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[BlackBot "gambit"]
+[BlackBotDescription "gambit engine (strong): S4 alpha-beta search with the N4 evaluation network, 300000 positions per move, one thread"]
+[BlackEngineSearch "S4"]
+[BlackEngineLevel "strong"]
+[BlackEngineNodes "300000"]
+[BlackEngineThreads "1"]
+[BlackEngineNet "gambit-n4r2.bin"]
+[BlackEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[PawnstormGameIndex "0"]
+[PawnstormSeed "1000"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-01"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6 {depth 10, 2504704 positions, 3 threads}
+dxc6 {depth 8, 300001 positions} 5. O-O
+{depth 10, 1529412 positions, 3 threads} Bg4 {depth 8, 300001 positions} 6. h3
+{depth 10, 2932736 positions, 3 threads} Bxf3 {depth 9, 300001 positions} 7.
+Qxf3 {depth 11, 2513920 positions, 3 threads} Qd7 {depth 9, 300001 positions}
+8. d3 {depth 10, 1584312 positions, 3 threads} O-O-O
+{depth 8, 300001 positions} 9. Nd2 {depth 11, 2509752 positions, 3 threads} c5
+{depth 9, 300001 positions} 10. Nc4 {depth 11, 3018752 positions, 3 threads} f6
+{depth 8, 300001 positions} 11. Qh5 {depth 11, 1747856 positions, 3 threads} g6
+{depth 8, 300001 positions} 12. Qh4 {depth 11, 2892636 positions, 3 threads} h5
+{depth 8, 300001 positions} 13. f4 {depth 10, 2908160 positions, 3 threads} b5
+{depth 8, 300001 positions} 14. Na5 {depth 10, 1511734 positions, 3 threads}
+Bd6 {depth 8, 300001 positions} 15. a4 {depth 11, 2819609 positions, 3 threads}
+bxa4 {depth 9, 300001 positions} 16. b3
+{depth 10, 2980864 positions, 3 threads} exf4 {depth 8, 300001 positions} 17.
+Rxa4 {depth 11, 2153348 positions, 3 threads} g5 {depth 9, 300001 positions}
+18. Qe1 {depth 10, 2836480 positions, 3 threads} Ne7
+{depth 8, 300001 positions} 19. Bb2 {depth 10, 1914397 positions, 3 threads}
+Qe6 {depth 7, 300001 positions} 20. Nc4
+{depth 10, 1984975 positions, 3 threads} f3 {depth 7, 300001 positions} 21.
+Rxf3 {depth 10, 2442416 positions, 3 threads} Bf4 {depth 7, 300001 positions}
+22. Qa1 {depth 10, 2195149 positions, 3 threads} Nc6
+{depth 6, 300001 positions} 23. Rxa6 {depth 8, 2715648 positions, 3 threads}
+Rh6 {depth 6, 300001 positions} 24. Qa3 {depth 8, 2159044 positions, 3 threads}
+Rg6 {depth 6, 300001 positions} 25. Qxc5
+{depth 8, 1674726 positions, 3 threads} f5 {depth 6, 300001 positions} 26. exf5
+{depth 8, 2527126 positions, 3 threads} Qe1+ {depth 6, 300001 positions} 27.
+Rf1 {depth 8, 1805148 positions, 3 threads} Qb4 {depth 6, 300001 positions} 28.
+Rxc6 {depth 9, 1993711 positions, 3 threads} Qxc5+ {depth 8, 300001 positions}
+29. Rxc5 {depth 10, 2826240 positions, 3 threads} Rh6
+{depth 9, 300001 positions} 30. f6 {depth 10, 2861056 positions, 3 threads} Rf8
+{depth 8, 300001 positions} 31. h4 {depth 10, 2840576 positions, 3 threads} Rg6
+{depth 8, 300001 positions} 32. g3 {depth 11, 2116667 positions, 3 threads}
+Bxg3 {depth 8, 300001 positions} 33. Rxg5
+{depth 12, 1749236 positions, 3 threads} Rxg5 {depth 10, 300001 positions} 34.
+hxg5 {depth 12, 2721434 positions, 3 threads} h4 {depth 10, 300001 positions}
+35. g6 {depth 12, 2397644 positions, 3 threads} h3 {depth 9, 300001 positions}
+36. g7 {depth 11, 2637824 positions, 3 threads} Rd8 {depth 9, 300001 positions}
+37. f7 {depth 9, 1766191 positions, 3 threads} h2+ {depth 7, 300001 positions}
+38. Kg2 {depth 8, 2784256 positions, 3 threads} Kb7 {depth 7, 300001 positions}
+39. f8=Q {depth 8, 2725888 positions, 3 threads} Bh4
+{depth 6, 300001 positions} 40. Na5+ {depth 7, 2753536 positions, 3 threads}
+Ka6 {depth 6, 300001 positions} 41. Qb4 {depth 7, 40533 positions, 3 threads}
+h1=Q+ {depth 6, 144550 positions} 42. Kxh1
+{depth 5, 14140 positions, 3 threads} Be1 {depth 3, 454 positions} 43. Qb7+
+{depth 2, 2209 positions, 3 threads} Kxa5 {depth 1, 75 positions} 44. Rf5+
+{depth 1, 1184 positions, 3 threads} Rd5 {depth 1, 49 positions} 45. Rxd5+
+{depth 1, 1118 positions, 3 threads} c5 {depth 1, 42 positions} 46. Rxc5#
+{depth 1, 1036 positions, 3 threads} 1-0
+
+Result: 1-0 (checkmate, 91 plies)
+Illegal moves: 0
+
+=== Game 2/16: engine:gambit vs engine:gambit — op-01 Ruy Lopez
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.12"]
+[Round "-"]
+[White "engine:gambit"]
+[Black "engine:gambit"]
+[Result "1/2-1/2"]
+[Termination "adjudication_max_plies"]
+[Opening "op-01 Ruy Lopez"]
+[WhiteBot "gambit"]
+[WhiteBotDescription "gambit engine (strong): S4 alpha-beta search with the N4 evaluation network, 300000 positions per move, one thread"]
+[WhiteEngineSearch "S4"]
+[WhiteEngineLevel "strong"]
+[WhiteEngineNodes "300000"]
+[WhiteEngineThreads "1"]
+[WhiteEngineNet "gambit-n4r2.bin"]
+[WhiteEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[BlackBot "gambit"]
+[BlackBotDescription "gambit engine (max): S4 alpha-beta search with the N4 evaluation network, about 2 s per move, 3 threads (not exactly repeatable)"]
+[BlackEngineSearch "S4"]
+[BlackEngineLevel "max"]
+[BlackEngineTimeMs "2000"]
+[BlackEngineThreads "3"]
+[BlackEngineNet "gambit-n4r2.bin"]
+[BlackEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[PawnstormGameIndex "1"]
+[PawnstormSeed "1001"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-01"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6 {depth 9, 300001 positions} dxc6
+{depth 9, 2709504 positions, 3 threads} 5. d3 {depth 8, 300001 positions} f6
+{depth 10, 1987377 positions, 3 threads} 6. O-O {depth 8, 300001 positions} Ne7
+{depth 10, 2853888 positions, 3 threads} 7. Nbd2 {depth 8, 300001 positions}
+Ng6 {depth 11, 2831360 positions, 3 threads} 8. Nb3 {depth 8, 300001 positions}
+Bg4 {depth 10, 2867200 positions, 3 threads} 9. h3 {depth 9, 300001 positions}
+Bxh3 {depth 10, 2700288 positions, 3 threads} 10. gxh3
+{depth 9, 300001 positions} Qd7 {depth 11, 2065660 positions, 3 threads} 11.
+Kh2 {depth 9, 300001 positions} a5 {depth 10, 2631680 positions, 3 threads} 12.
+a4 {depth 9, 300001 positions} b6 {depth 11, 2047537 positions, 3 threads} 13.
+Rg1 {depth 9, 300001 positions} O-O-O {depth 10, 2094941 positions, 3 threads}
+14. Nfd2 {depth 8, 300001 positions} Nf4
+{depth 10, 2946048 positions, 3 threads} 15. Qf3 {depth 8, 300001 positions}
+Bb4 {depth 10, 2489386 positions, 3 threads} 16. Nc4
+{depth 8, 300001 positions} Ne6 {depth 9, 2568269 positions, 3 threads} 17. c3
+{depth 8, 300001 positions} Qxd3 {depth 9, 1914507 positions, 3 threads} 18.
+Qxd3 {depth 9, 300001 positions} Rxd3 {depth 12, 2056505 positions, 3 threads}
+19. cxb4 {depth 9, 300001 positions} Rxb3
+{depth 12, 2408582 positions, 3 threads} 20. bxa5 {depth 10, 300001 positions}
+Rb4 {depth 11, 1554511 positions, 3 threads} 21. b3 {depth 9, 300001 positions}
+b5 {depth 11, 3132416 positions, 3 threads} 22. Nd2 {depth 9, 300001 positions}
+Rd8 {depth 11, 2951168 positions, 3 threads} 23. axb5
+{depth 9, 300001 positions} cxb5 {depth 12, 2076921 positions, 3 threads} 24.
+a6 {depth 8, 300001 positions} Rbd4 {depth 11, 2739200 positions, 3 threads}
+25. Rg2 {depth 7, 300001 positions} c6 {depth 9, 2830336 positions, 3 threads}
+26. Nf1 {depth 7, 300001 positions} Rd3
+{depth 10, 2759680 positions, 3 threads} 27. b4 {depth 8, 300001 positions} Rb3
+{depth 10, 1785803 positions, 3 threads} 28. Bd2 {depth 8, 300001 positions}
+Rbd3 {depth 9, 1855428 positions, 3 threads} 29. Be3
+{depth 8, 300001 positions} g6 {depth 10, 2075489 positions, 3 threads} 30. h4
+{depth 8, 300001 positions} Nd4 {depth 11, 2722840 positions, 3 threads} 31.
+Bxd4 {depth 9, 300001 positions} R3xd4 {depth 12, 2852864 positions, 3 threads}
+32. h5 {depth 9, 300001 positions} Rxb4
+{depth 12, 2836134 positions, 3 threads} 33. hxg6 {depth 10, 300001 positions}
+hxg6 {depth 12, 1565090 positions, 3 threads} 34. Rxg6
+{depth 10, 300001 positions} Ra4 {depth 11, 1580310 positions, 3 threads} 35.
+Rxa4 {depth 11, 300001 positions} bxa4 {depth 12, 2917376 positions, 3 threads}
+36. Rg7 {depth 11, 300001 positions} Kb8
+{depth 13, 2055201 positions, 3 threads} 37. Ne3 {depth 11, 300001 positions}
+Rd4 {depth 12, 1956584 positions, 3 threads} 38. Nf5
+{depth 8, 300001 positions} c5 {depth 11, 2366630 positions, 3 threads} 39.
+Nxd4 {depth 9, 300001 positions} exd4 {depth 12, 2390449 positions, 3 threads}
+40. Kg2 {depth 9, 300001 positions} c4 {depth 12, 2109780 positions, 3 threads}
+41. a7+ {depth 9, 300001 positions} Ka8
+{depth 13, 3075101 positions, 3 threads} 42. Rc7 {depth 9, 300001 positions} c3
+{depth 13, 1860321 positions, 3 threads} 43. Rc8+ {depth 10, 300001 positions}
+Kxa7 {depth 12, 3145728 positions, 3 threads} 44. Rc4
+{depth 11, 300001 positions} a3 {depth 14, 2542030 positions, 3 threads} 45.
+Kf1 {depth 10, 300001 positions} Kb6 {depth 14, 1939546 positions, 3 threads}
+46. Ke2 {depth 12, 300001 positions} Kb5
+{depth 14, 1538411 positions, 3 threads} 47. Rc7 {depth 11, 300001 positions}
+Kb4 {depth 14, 2060931 positions, 3 threads} 48. Kd3
+{depth 11, 300001 positions} a2 {depth 15, 1656368 positions, 3 threads} 49.
+Ra7 {depth 12, 300001 positions} Kb3 {depth 12, 2297950 positions, 3 threads}
+50. Rb7+ {depth 12, 300001 positions} Ka3
+{depth 15, 3040256 positions, 3 threads} 51. Kc2 {depth 14, 300001 positions}
+a1=N+ {depth 16, 2856869 positions, 3 threads} 52. Kd3
+{depth 14, 300001 positions} Nb3 {depth 15, 2933760 positions, 3 threads} 53.
+Rc7 {depth 14, 300001 positions} Kb2 {depth 15, 2061414 positions, 3 threads}
+54. f4 {depth 11, 300001 positions} Nc1+
+{depth 15, 1853401 positions, 3 threads} 55. Kxd4 {depth 12, 300001 positions}
+c2 {depth 15, 1819855 positions, 3 threads} 56. e5 {depth 12, 300001 positions}
+Ne2+ {depth 13, 1795338 positions, 3 threads} 57. Kd3
+{depth 11, 300001 positions} Nxf4+ {depth 13, 3163136 positions, 3 threads} 58.
+Kd2 {depth 11, 300001 positions} fxe5 {depth 15, 2831589 positions, 3 threads}
+59. Rxc2+ {depth 11, 300001 positions} Ka3
+{depth 13, 2888704 positions, 3 threads} 60. Rc5 {depth 13, 300001 positions}
+Ng6 {depth 14, 2980864 positions, 3 threads} 61. Kc3
+{depth 12, 300001 positions} Ka4 {depth 15, 1631284 positions, 3 threads} 62.
+Kc4 {depth 13, 300001 positions} e4 {depth 14, 2865152 positions, 3 threads}
+63. Rc7 {depth 12, 300001 positions} Ka5
+{depth 14, 1561342 positions, 3 threads} 64. Rg7 {depth 12, 300001 positions}
+Ne5+ {depth 15, 2097447 positions, 3 threads} 65. Kd5
+{depth 12, 300001 positions} Nd3 {depth 16, 2209545 positions, 3 threads} 66.
+Kxe4 {depth 12, 300001 positions} Nc5+ {depth 15, 3028992 positions, 3 threads}
+67. Kd5 {depth 12, 300001 positions} Kb4
+{depth 16, 2115860 positions, 3 threads} 68. Rg4+ {depth 11, 300001 positions}
+Kb5 {depth 14, 2499765 positions, 3 threads} 69. Rg1
+{depth 12, 300001 positions} Kb4 {depth 15, 3088384 positions, 3 threads} 70.
+Rb1+ {depth 12, 300001 positions} Nb3 {depth 16, 2279113 positions, 3 threads}
+71. Rf1 {depth 13, 300001 positions} Kc3
+{depth 16, 3057664 positions, 3 threads} 72. Rf3+ {depth 11, 300001 positions}
+Kb2 {depth 12, 1570449 positions, 3 threads} 73. Rg3
+{depth 9, 300001 positions} Kc2 {depth 14, 1626601 positions, 3 threads} 74.
+Rh3 {depth 11, 300001 positions} Nd2 {depth 14, 2135744 positions, 3 threads}
+75. Kd4 {depth 11, 300001 positions} Nb3+
+{depth 15, 2739706 positions, 3 threads} 76. Ke5 {depth 10, 300001 positions}
+Nd2 {depth 14, 2724276 positions, 3 threads} 77. Rg3
+{depth 10, 300001 positions} Nb3 {depth 15, 1851610 positions, 3 threads} 78.
+Kd6 {depth 11, 300001 positions} Nd2 {depth 15, 2016554 positions, 3 threads}
+79. Kc6 {depth 12, 300001 positions} Nf1
+{depth 16, 1902281 positions, 3 threads} 80. Rf3 {depth 13, 300001 positions}
+Nd2 {depth 16, 3076096 positions, 3 threads} 81. Rf7
+{depth 11, 300001 positions} Kd3 {depth 15, 1876409 positions, 3 threads} 82.
+Rd7+ {depth 12, 300001 positions} Ke3 {depth 13, 1798161 positions, 3 threads}
+83. Kd5 {depth 12, 300001 positions} Nf3
+{depth 15, 1597427 positions, 3 threads} 84. Rf7 {depth 12, 300001 positions}
+Ng5 {depth 13, 1741127 positions, 3 threads} 85. Rc7
+{depth 10, 300001 positions} Kf4 {depth 15, 1576096 positions, 3 threads} 86.
+Re7 {depth 11, 300001 positions} Kf5 {depth 15, 2457315 positions, 3 threads}
+87. Re8 {depth 12, 300001 positions} Nh7
+{depth 14, 1669664 positions, 3 threads} 88. Re5+ {depth 11, 300001 positions}
+Kf4 {depth 14, 2782081 positions, 3 threads} 89. Re7
+{depth 12, 300001 positions} Nf6+ {depth 16, 2102878 positions, 3 threads} 90.
+Ke6 {depth 12, 300001 positions} Ng4 {depth 17, 2166035 positions, 3 threads}
+91. Ra7 {depth 11, 300001 positions} Ne3
+{depth 16, 1492747 positions, 3 threads} 92. Ra4+ {depth 12, 300001 positions}
+Kf3 {depth 15, 2744349 positions, 3 threads} 93. Kf6
+{depth 11, 300001 positions} Ng4+ {depth 14, 1916077 positions, 3 threads} 94.
+Kg5 {depth 11, 300001 positions} Ne3 {depth 14, 2920448 positions, 3 threads}
+95. Rh4 {depth 11, 300001 positions} Nf1
+{depth 12, 2803712 positions, 3 threads} 96. Rf4+ {depth 12, 300001 positions}
+Ke2 {depth 15, 2651655 positions, 3 threads} 97. Rf7
+{depth 14, 300001 positions} Nd2 {depth 16, 2336169 positions, 3 threads} 98.
+Kf4 {depth 14, 300001 positions} Kd3 {depth 17, 2749440 positions, 3 threads}
+99. Rd7+ {depth 11, 300001 positions} Ke2
+{depth 14, 2341844 positions, 3 threads} 100. Re7+ {depth 12, 300001 positions}
+Kd3 {depth 12, 2044441 positions, 3 threads} 1/2-1/2
+
+Result: 1/2-1/2 (adjudication_max_plies, 200 plies)
+Illegal moves: 0
+
+=== Game 3/16: engine:gambit vs engine:gambit — op-02 Italian Game
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.12"]
+[Round "-"]
+[White "engine:gambit"]
+[Black "engine:gambit"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Opening "op-02 Italian Game"]
+[WhiteBot "gambit"]
+[WhiteBotDescription "gambit engine (max): S4 alpha-beta search with the N4 evaluation network, about 2 s per move, 3 threads (not exactly repeatable)"]
+[WhiteEngineSearch "S4"]
+[WhiteEngineLevel "max"]
+[WhiteEngineTimeMs "2000"]
+[WhiteEngineThreads "3"]
+[WhiteEngineNet "gambit-n4r2.bin"]
+[WhiteEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[BlackBot "gambit"]
+[BlackBotDescription "gambit engine (strong): S4 alpha-beta search with the N4 evaluation network, 300000 positions per move, one thread"]
+[BlackEngineSearch "S4"]
+[BlackEngineLevel "strong"]
+[BlackEngineNodes "300000"]
+[BlackEngineThreads "1"]
+[BlackEngineNet "gambit-n4r2.bin"]
+[BlackEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[PawnstormGameIndex "2"]
+[PawnstormSeed "1002"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-02"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 {depth 10, 1327774 positions, 3 threads}
+Nf6 {depth 8, 300001 positions} 5. d4 {depth 10, 1362698 positions, 3 threads}
+exd4 {depth 8, 300001 positions} 6. O-O {depth 8, 2543616 positions, 3 threads}
+O-O {depth 7, 300001 positions} 7. cxd4 {depth 8, 2744320 positions, 3 threads}
+d5 {depth 8, 300001 positions} 8. Bxd5 {depth 11, 2825501 positions, 3 threads}
+Nxd4 {depth 8, 300001 positions} 9. Nxd4
+{depth 10, 2795520 positions, 3 threads} c6 {depth 7, 300001 positions} 10. Nb3
+{depth 10, 1663402 positions, 3 threads} Bd6 {depth 8, 300001 positions} 11.
+Bg5 {depth 9, 1951133 positions, 3 threads} cxd5 {depth 8, 300001 positions}
+12. Nc3 {depth 10, 2837887 positions, 3 threads} Bg4
+{depth 7, 300001 positions} 13. f3 {depth 9, 2835456 positions, 3 threads} Be6
+{depth 7, 300001 positions} 14. exd5 {depth 9, 2785280 positions, 3 threads}
+Bf5 {depth 6, 300001 positions} 15. Qd4 {depth 9, 1790064 positions, 3 threads}
+Re8 {depth 7, 300001 positions} 16. Rae1
+{depth 9, 1697954 positions, 3 threads} Qb6 {depth 7, 300001 positions} 17.
+Rxe8+ {depth 10, 2644207 positions, 3 threads} Nxe8 {depth 8, 300001 positions}
+18. Re1 {depth 10, 2324835 positions, 3 threads} Bb4
+{depth 8, 300001 positions} 19. Qxb6 {depth 10, 1756338 positions, 3 threads}
+axb6 {depth 9, 300001 positions} 20. Be7
+{depth 12, 1981704 positions, 3 threads} Bd6 {depth 9, 300001 positions} 21.
+Bxd6 {depth 11, 2869248 positions, 3 threads} Nxd6 {depth 10, 300001 positions}
+22. Nd4 {depth 11, 2919424 positions, 3 threads} Bd3
+{depth 10, 300001 positions} 23. Re3 {depth 11, 1557994 positions, 3 threads}
+Bg6 {depth 10, 300001 positions} 24. Re7
+{depth 11, 1846980 positions, 3 threads} Rd8 {depth 9, 300001 positions} 25.
+Kf2 {depth 11, 2862080 positions, 3 threads} Bd3 {depth 9, 300001 positions}
+26. Rc7 {depth 11, 2204960 positions, 3 threads} Ba6
+{depth 7, 300001 positions} 27. b4 {depth 13, 2829906 positions, 3 threads} Ne8
+{depth 10, 300001 positions} 28. Re7 {depth 13, 2137697 positions, 3 threads}
+Kf8 {depth 10, 300001 positions} 29. Rxe8+
+{depth 12, 2743296 positions, 3 threads} Rxe8 {depth 11, 300001 positions} 30.
+b5 {depth 12, 2735104 positions, 3 threads} Rc8 {depth 10, 300001 positions}
+31. bxa6 {depth 13, 1415553 positions, 3 threads} bxa6
+{depth 10, 300001 positions} 32. Nc6 {depth 13, 2409767 positions, 3 threads}
+h5 {depth 9, 300001 positions} 33. Ke3 {depth 11, 1483172 positions, 3 threads}
+h4 {depth 9, 300001 positions} 34. Kd4 {depth 13, 1664792 positions, 3 threads}
+Rc7 {depth 10, 300001 positions} 35. Na4
+{depth 14, 1788328 positions, 3 threads} b5 {depth 11, 300001 positions} 36.
+Nc5 {depth 12, 2693120 positions, 3 threads} a5 {depth 11, 300001 positions}
+37. Nxa5 {depth 14, 2316480 positions, 3 threads} Ra7
+{depth 11, 300001 positions} 38. Ncb7 {depth 13, 2772992 positions, 3 threads}
+Ra8 {depth 11, 300001 positions} 39. d6
+{depth 14, 2600960 positions, 3 threads} Ke8 {depth 12, 300001 positions} 40.
+Kc5 {depth 13, 1712375 positions, 3 threads} Rc8+ {depth 10, 300001 positions}
+41. Kxb5 {depth 12, 1745814 positions, 3 threads} Rc2
+{depth 10, 300001 positions} 42. Nc5 {depth 13, 2238943 positions, 3 threads}
+Rb2+ {depth 10, 300001 positions} 43. Kc4
+{depth 12, 1972657 positions, 3 threads} Rc2+ {depth 10, 300001 positions} 44.
+Kb4 {depth 12, 2677760 positions, 3 threads} Rd2 {depth 11, 300001 positions}
+45. d7+ {depth 12, 2705408 positions, 3 threads} Rxd7
+{depth 11, 300001 positions} 46. Nxd7 {depth 13, 2891776 positions, 3 threads}
+Kxd7 {depth 11, 300001 positions} 47. a4
+{depth 12, 1838113 positions, 3 threads} Kd6 {depth 10, 300001 positions} 48.
+Nc4+ {depth 11, 2833408 positions, 3 threads} Kd5 {depth 9, 300001 positions}
+49. a5 {depth 11, 2310170 positions, 3 threads} f6 {depth 10, 300001 positions}
+50. Kb5 {depth 11, 2861056 positions, 3 threads} h3
+{depth 10, 300001 positions} 51. g4 {depth 12, 2283927 positions, 3 threads} f5
+{depth 10, 300001 positions} 52. gxf5 {depth 11, 2818048 positions, 3 threads}
+g5 {depth 10, 300001 positions} 53. a6 {depth 11, 1585982 positions, 3 threads}
+Kd4 {depth 10, 300001 positions} 54. a7
+{depth 10, 2881536 positions, 3 threads} Kd3 {depth 9, 300001 positions} 55.
+a8=Q {depth 9, 3116032 positions, 3 threads} Ke2 {depth 8, 300001 positions}
+56. Qe4+ {depth 8, 1971290 positions, 3 threads} Kf1
+{depth 7, 300001 positions} 57. Ne5 {depth 7, 518486 positions, 3 threads} Kg1
+{depth 7, 54749 positions} 58. Ng4 {depth 6, 111675 positions, 3 threads} Kf1
+{depth 5, 1711 positions} 59. Qe3 {depth 4, 6220 positions, 3 threads} Kg2
+{depth 3, 149 positions} 60. Qf2+ {depth 2, 384 positions, 3 threads} Kh1
+{depth 1, 33 positions} 61. Qf1# {depth 1, 102 positions, 3 threads} 1-0
+
+Result: 1-0 (checkmate, 121 plies)
+Illegal moves: 0
+
+=== Game 4/16: engine:gambit vs engine:gambit — op-02 Italian Game
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.12"]
+[Round "-"]
+[White "engine:gambit"]
+[Black "engine:gambit"]
+[Result "1/2-1/2"]
+[Termination "threefold_repetition"]
+[Opening "op-02 Italian Game"]
+[WhiteBot "gambit"]
+[WhiteBotDescription "gambit engine (strong): S4 alpha-beta search with the N4 evaluation network, 300000 positions per move, one thread"]
+[WhiteEngineSearch "S4"]
+[WhiteEngineLevel "strong"]
+[WhiteEngineNodes "300000"]
+[WhiteEngineThreads "1"]
+[WhiteEngineNet "gambit-n4r2.bin"]
+[WhiteEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[BlackBot "gambit"]
+[BlackBotDescription "gambit engine (max): S4 alpha-beta search with the N4 evaluation network, about 2 s per move, 3 threads (not exactly repeatable)"]
+[BlackEngineSearch "S4"]
+[BlackEngineLevel "max"]
+[BlackEngineTimeMs "2000"]
+[BlackEngineThreads "3"]
+[BlackEngineNet "gambit-n4r2.bin"]
+[BlackEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[PawnstormGameIndex "3"]
+[PawnstormSeed "1003"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-02"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 {depth 8, 300001 positions} Nf6
+{depth 9, 2766848 positions, 3 threads} 5. d4 {depth 8, 300001 positions} exd4
+{depth 9, 2718720 positions, 3 threads} 6. cxd4 {depth 8, 300001 positions} d5
+{depth 10, 2654114 positions, 3 threads} 7. Bxd5 {depth 7, 300001 positions}
+Nxd5 {depth 9, 1477483 positions, 3 threads} 8. exd5
+{depth 8, 300001 positions} Nxd4 {depth 9, 1655925 positions, 3 threads} 9.
+Nxd4 {depth 8, 300001 positions} Qxd5 {depth 9, 2551907 positions, 3 threads}
+10. Qe2+ {depth 7, 300001 positions} Be7
+{depth 8, 1952037 positions, 3 threads} 11. Nf3 {depth 8, 300001 positions} Be6
+{depth 9, 2536448 positions, 3 threads} 12. Nc3 {depth 8, 300001 positions} Bb4
+{depth 9, 2471936 positions, 3 threads} 13. O-O {depth 9, 300001 positions}
+Bxc3 {depth 11, 2120665 positions, 3 threads} 14. bxc3
+{depth 8, 300001 positions} O-O-O {depth 10, 2298060 positions, 3 threads} 15.
+Be3 {depth 8, 300001 positions} Rhe8 {depth 9, 2801664 positions, 3 threads}
+16. h3 {depth 8, 300001 positions} Qh5 {depth 9, 2798592 positions, 3 threads}
+17. Rfd1 {depth 8, 300001 positions} Bd5
+{depth 11, 2354337 positions, 3 threads} 18. Nd4 {depth 9, 300001 positions}
+Qxe2 {depth 12, 2107927 positions, 3 threads} 19. Nxe2
+{depth 8, 300001 positions} a5 {depth 10, 1601386 positions, 3 threads} 20. a4
+{depth 7, 300001 positions} f6 {depth 10, 2385717 positions, 3 threads} 21. h4
+{depth 8, 300001 positions} Re4 {depth 10, 1593524 positions, 3 threads} 22.
+Nf4 {depth 8, 300001 positions} Bc6 {depth 11, 1778307 positions, 3 threads}
+23. Rxd8+ {depth 9, 300001 positions} Kxd8
+{depth 10, 1501973 positions, 3 threads} 24. h5 {depth 9, 300001 positions} Ke8
+{depth 10, 2605056 positions, 3 threads} 25. Kh2 {depth 8, 300001 positions}
+Kf7 {depth 12, 2199244 positions, 3 threads} 26. Kg3
+{depth 9, 300001 positions} g5 {depth 11, 1687063 positions, 3 threads} 27. Nd3
+{depth 9, 300001 positions} b6 {depth 12, 2881379 positions, 3 threads} 28. Bd4
+{depth 10, 300001 positions} Rh4 {depth 12, 2057916 positions, 3 threads} 29.
+f3 {depth 8, 300001 positions} Be8 {depth 10, 2872320 positions, 3 threads} 30.
+Nf2 {depth 10, 300001 positions} f5 {depth 11, 2371719 positions, 3 threads}
+31. Nd3 {depth 8, 300001 positions} Rxh5
+{depth 10, 1693127 positions, 3 threads} 32. f4 {depth 8, 300001 positions} h6
+{depth 9, 2769920 positions, 3 threads} 33. Ne5+ {depth 8, 300001 positions}
+Ke6 {depth 9, 2670592 positions, 3 threads} 34. Nf3 {depth 9, 300001 positions}
+Kd5 {depth 10, 1939096 positions, 3 threads} 35. Be5
+{depth 9, 300001 positions} c5 {depth 11, 2858760 positions, 3 threads} 36.
+Rd1+ {depth 9, 300001 positions} Kc4 {depth 11, 1708591 positions, 3 threads}
+37. Rd6 {depth 10, 300001 positions} Bxa4
+{depth 12, 2624935 positions, 3 threads} 38. Rxb6 {depth 10, 300001 positions}
+Rh1 {depth 11, 2365877 positions, 3 threads} 39. fxg5
+{depth 9, 300001 positions} hxg5 {depth 11, 2688000 positions, 3 threads} 40.
+Nxg5 {depth 9, 300001 positions} Bb3 {depth 12, 2248126 positions, 3 threads}
+41. Nf3 {depth 9, 300001 positions} Rd1
+{depth 12, 2261392 positions, 3 threads} 42. Bd6 {depth 9, 300001 positions} a4
+{depth 11, 1801174 positions, 3 threads} 43. Ne5+ {depth 9, 300001 positions}
+Kd5 {depth 9, 2705408 positions, 3 threads} 44. Bc7 {depth 8, 300001 positions}
+Ke4 {depth 10, 1472747 positions, 3 threads} 45. Nc6
+{depth 8, 300001 positions} a3 {depth 12, 1576840 positions, 3 threads} 46.
+Rxb3 {depth 10, 300001 positions} a2 {depth 13, 1733850 positions, 3 threads}
+47. Ra3 {depth 10, 300001 positions} a1=Q
+{depth 14, 2089535 positions, 3 threads} 48. Rxa1 {depth 12, 300001 positions}
+Rxa1 {depth 13, 2687485 positions, 3 threads} 49. c4
+{depth 11, 300001 positions} Rc1 {depth 12, 2799616 positions, 3 threads} 50.
+Na5 {depth 12, 300001 positions} Rc3+ {depth 13, 1677689 positions, 3 threads}
+51. Kh2 {depth 11, 300001 positions} f4
+{depth 13, 2887680 positions, 3 threads} 52. Nb7 {depth 11, 300001 positions}
+Kf5 {depth 13, 1691393 positions, 3 threads} 53. Nd6+
+{depth 11, 300001 positions} Kg4 {depth 13, 1555400 positions, 3 threads} 54.
+Bb6 {depth 12, 300001 positions} Rc2 {depth 15, 2726897 positions, 3 threads}
+55. Kg1 {depth 12, 300001 positions} Kg3
+{depth 15, 2158908 positions, 3 threads} 56. Ne4+ {depth 11, 300001 positions}
+Kg4 {depth 13, 1800448 positions, 3 threads} 57. Nxc5
+{depth 11, 300001 positions} Rxc4 {depth 13, 2493541 positions, 3 threads} 58.
+Nd3 {depth 11, 300001 positions} Kf5 {depth 12, 2889728 positions, 3 threads}
+59. Kf1 {depth 11, 300001 positions} Rc3
+{depth 13, 1446007 positions, 3 threads} 60. Ne1 {depth 10, 300001 positions}
+Rc1 {depth 12, 1589745 positions, 3 threads} 61. Ke2
+{depth 11, 300001 positions} Rb1 {depth 12, 1743101 positions, 3 threads} 62.
+Bd4 {depth 12, 300001 positions} Kg4 {depth 15, 1651571 positions, 3 threads}
+63. Kf2 {depth 12, 300001 positions} Rc1
+{depth 14, 2876416 positions, 3 threads} 64. Be5 {depth 11, 300001 positions}
+Rc8 {depth 12, 1827397 positions, 3 threads} 65. Bd6
+{depth 10, 300001 positions} Ra8 {depth 14, 2672284 positions, 3 threads} 66.
+Nd3 {depth 11, 300001 positions} Ra2+ {depth 13, 2332250 positions, 3 threads}
+67. Kg1 {depth 11, 300001 positions} Rd2
+{depth 13, 2197733 positions, 3 threads} 68. Nf2+ {depth 12, 300001 positions}
+Kf5 {depth 14, 2166844 positions, 3 threads} 69. Bb8
+{depth 11, 300001 positions} Rb2 {depth 13, 1906889 positions, 3 threads} 70.
+Ba7 {depth 12, 300001 positions} Rb1+ {depth 15, 1935803 positions, 3 threads}
+71. Kh2 {depth 13, 300001 positions} Rb2
+{depth 16, 2655253 positions, 3 threads} 72. Bc5 {depth 13, 300001 positions}
+Rc2 {depth 16, 2963456 positions, 3 threads} 73. Ba7
+{depth 15, 300001 positions} Rb2 {depth 19, 2157799 positions, 3 threads} 74.
+Kg1 {depth 14, 300001 positions} Rb1+ {depth 19, 1527249 positions, 3 threads}
+75. Kh2 {depth 20, 300001 positions} Rb2
+{depth 20, 2517990 positions, 3 threads} 1/2-1/2
+
+Result: 1/2-1/2 (threefold_repetition, 150 plies)
+Illegal moves: 0
+
+=== Game 5/16: engine:gambit vs engine:gambit — op-03 Two Knights
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.12"]
+[Round "-"]
+[White "engine:gambit"]
+[Black "engine:gambit"]
+[Result "1/2-1/2"]
+[Termination "adjudication_max_plies"]
+[Opening "op-03 Two Knights"]
+[WhiteBot "gambit"]
+[WhiteBotDescription "gambit engine (max): S4 alpha-beta search with the N4 evaluation network, about 2 s per move, 3 threads (not exactly repeatable)"]
+[WhiteEngineSearch "S4"]
+[WhiteEngineLevel "max"]
+[WhiteEngineTimeMs "2000"]
+[WhiteEngineThreads "3"]
+[WhiteEngineNet "gambit-n4r2.bin"]
+[WhiteEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[BlackBot "gambit"]
+[BlackBotDescription "gambit engine (strong): S4 alpha-beta search with the N4 evaluation network, 300000 positions per move, one thread"]
+[BlackEngineSearch "S4"]
+[BlackEngineLevel "strong"]
+[BlackEngineNodes "300000"]
+[BlackEngineThreads "1"]
+[BlackEngineNet "gambit-n4r2.bin"]
+[BlackEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[PawnstormGameIndex "4"]
+[PawnstormSeed "1004"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-03"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. d4 {depth 10, 1539544 positions, 3 threads}
+exd4 {depth 8, 300001 positions} 5. O-O
+{depth 10, 2770944 positions, 3 threads} d6 {depth 8, 300001 positions} 6. Bb5
+{depth 10, 2861056 positions, 3 threads} Bd7 {depth 9, 300001 positions} 7.
+Bxc6 {depth 10, 1468505 positions, 3 threads} bxc6 {depth 9, 300001 positions}
+8. Re1 {depth 10, 2926592 positions, 3 threads} Be7 {depth 9, 300001 positions}
+9. Qxd4 {depth 10, 2949120 positions, 3 threads} O-O
+{depth 9, 300001 positions} 10. b3 {depth 10, 2898944 positions, 3 threads} Bg4
+{depth 8, 300001 positions} 11. Nbd2 {depth 10, 1544866 positions, 3 threads}
+c5 {depth 8, 300001 positions} 12. Qe3 {depth 10, 1946753 positions, 3 threads}
+Nd7 {depth 8, 300001 positions} 13. h3 {depth 10, 1693277 positions, 3 threads}
+Bxf3 {depth 8, 300001 positions} 14. Nxf3
+{depth 12, 2395468 positions, 3 threads} Bf6 {depth 9, 300001 positions} 15.
+Rb1 {depth 11, 2290470 positions, 3 threads} c4 {depth 9, 300001 positions} 16.
+bxc4 {depth 10, 2962432 positions, 3 threads} Re8 {depth 8, 300001 positions}
+17. Qd3 {depth 10, 2065325 positions, 3 threads} Qe7
+{depth 7, 300001 positions} 18. Ba3 {depth 10, 2166615 positions, 3 threads}
+Qe6 {depth 7, 300001 positions} 19. Red1
+{depth 9, 2932736 positions, 3 threads} Rab8 {depth 7, 300001 positions} 20.
+Rxb8 {depth 11, 1623361 positions, 3 threads} Rxb8 {depth 9, 300001 positions}
+21. Nd4 {depth 11, 2826240 positions, 3 threads} Bxd4
+{depth 8, 300001 positions} 22. Qxd4 {depth 11, 2597888 positions, 3 threads}
+h6 {depth 8, 300001 positions} 23. c5 {depth 12, 2084777 positions, 3 threads}
+Qxa2 {depth 9, 300001 positions} 24. cxd6
+{depth 11, 2133502 positions, 3 threads} cxd6 {depth 9, 300001 positions} 25.
+Bxd6 {depth 11, 1806659 positions, 3 threads} Rb1 {depth 9, 300001 positions}
+26. Rxb1 {depth 13, 2759817 positions, 3 threads} Qxb1+
+{depth 10, 300001 positions} 27. Kh2 {depth 12, 1708470 positions, 3 threads}
+Qxc2 {depth 10, 300001 positions} 28. Qxa7
+{depth 11, 2757632 positions, 3 threads} Qc6 {depth 10, 300001 positions} 29.
+Qc7 {depth 13, 1525099 positions, 3 threads} Qxc7 {depth 13, 300001 positions}
+30. Bxc7 {depth 15, 3043328 positions, 3 threads} Nc5
+{depth 12, 300001 positions} 31. f3 {depth 16, 2887069 positions, 3 threads} f6
+{depth 12, 300001 positions} 32. Bd6 {depth 14, 2799616 positions, 3 threads}
+Ne6 {depth 10, 300001 positions} 33. Kg3
+{depth 15, 2480626 positions, 3 threads} Nd4 {depth 11, 300001 positions} 34.
+Kf2 {depth 14, 2288880 positions, 3 threads} Kf7 {depth 12, 300001 positions}
+35. Ke3 {depth 14, 1344838 positions, 3 threads} Nc6
+{depth 12, 300001 positions} 36. f4 {depth 14, 2693120 positions, 3 threads}
+Ke6 {depth 11, 300001 positions} 37. Ba3
+{depth 13, 2718720 positions, 3 threads} g6 {depth 10, 300001 positions} 38.
+Kd3 {depth 13, 2649088 positions, 3 threads} Na5 {depth 11, 300001 positions}
+39. Bf8 {depth 14, 1526475 positions, 3 threads} h5
+{depth 13, 300001 positions} 40. Bb4 {depth 14, 2394693 positions, 3 threads}
+Nc6 {depth 10, 300001 positions} 41. Ba3
+{depth 13, 2762752 positions, 3 threads} f5 {depth 11, 300001 positions} 42. h4
+{depth 13, 1552851 positions, 3 threads} Nb8 {depth 12, 300001 positions} 43.
+e5 {depth 14, 2745425 positions, 3 threads} Kd5 {depth 13, 300001 positions}
+44. Bc1 {depth 16, 1709960 positions, 3 threads} Na6
+{depth 14, 300001 positions} 45. Be3 {depth 15, 1707985 positions, 3 threads}
+Nc7 {depth 15, 300001 positions} 46. Bb6
+{depth 17, 2033209 positions, 3 threads} Ne6 {depth 15, 300001 positions} 47.
+g3 {depth 17, 2077890 positions, 3 threads} Ng7 {depth 14, 300001 positions}
+48. Bd4 {depth 16, 1907731 positions, 3 threads} Ne6
+{depth 13, 300001 positions} 49. Be3 {depth 16, 1374994 positions, 3 threads}
+Ng7 {depth 13, 300001 positions} 50. Bc1
+{depth 15, 1365287 positions, 3 threads} Ne6 {depth 14, 300001 positions} 51.
+Ba3 {depth 17, 1412913 positions, 3 threads} Nd4 {depth 13, 300001 positions}
+52. Be7 {depth 15, 2054221 positions, 3 threads} Nf3
+{depth 13, 300001 positions} 53. Bd8 {depth 15, 2624512 positions, 3 threads}
+Nd4 {depth 14, 300001 positions} 54. Bb6
+{depth 14, 2849792 positions, 3 threads} Ne6 {depth 13, 300001 positions} 55.
+Kc3 {depth 15, 2673664 positions, 3 threads} Ng7 {depth 13, 300001 positions}
+56. Kb4 {depth 16, 1745158 positions, 3 threads} Ne6
+{depth 15, 300001 positions} 57. Kb5 {depth 17, 2193191 positions, 3 threads}
+Ng7 {depth 15, 300001 positions} 58. Ba5
+{depth 16, 2734080 positions, 3 threads} Ne6 {depth 14, 300001 positions} 59.
+Kb6 {depth 16, 2215102 positions, 3 threads} Nd4 {depth 13, 300001 positions}
+60. Kc7 {depth 17, 2076198 positions, 3 threads} Ke6
+{depth 14, 300001 positions} 61. Be1 {depth 14, 2810880 positions, 3 threads}
+Ke7 {depth 13, 300001 positions} 62. Bf2
+{depth 17, 2755903 positions, 3 threads} Ne2 {depth 13, 300001 positions} 63.
+Kc6 {depth 17, 2942976 positions, 3 threads} Ke6 {depth 13, 300001 positions}
+64. Be1 {depth 18, 1602195 positions, 3 threads} Nd4+
+{depth 14, 300001 positions} 65. Kc5 {depth 17, 1524452 positions, 3 threads}
+Ne2 {depth 15, 300001 positions} 66. Kc4
+{depth 17, 2945024 positions, 3 threads} Ng1 {depth 15, 300001 positions} 67.
+Bf2 {depth 18, 1939289 positions, 3 threads} Nf3 {depth 14, 300001 positions}
+68. Kc5 {depth 16, 2633723 positions, 3 threads} Nd2
+{depth 13, 300001 positions} 69. Kc6 {depth 16, 1474777 positions, 3 threads}
+Nf1 {depth 14, 300001 positions} 70. Kc7
+{depth 18, 2063540 positions, 3 threads} Nd2 {depth 15, 300001 positions} 71.
+Kd8 {depth 17, 2685952 positions, 3 threads} Ne4 {depth 15, 300001 positions}
+72. Be1 {depth 18, 1765466 positions, 3 threads} Kf7
+{depth 15, 300001 positions} 73. Kd7 {depth 18, 2545294 positions, 3 threads}
+Nc5+ {depth 14, 300001 positions} 74. Kd6
+{depth 17, 1471438 positions, 3 threads} Ne4+ {depth 13, 300001 positions} 75.
+Kd5 {depth 17, 2724864 positions, 3 threads} Ke7 {depth 15, 300001 positions}
+76. Bb4+ {depth 18, 1753612 positions, 3 threads} Ke8
+{depth 15, 300001 positions} 77. Ke6 {depth 19, 2157909 positions, 3 threads}
+Nxg3 {depth 15, 300001 positions} 78. Kf6
+{depth 18, 2886656 positions, 3 threads} Ne2 {depth 15, 300001 positions} 79.
+Bd2 {depth 18, 1432461 positions, 3 threads} Nd4 {depth 14, 300001 positions}
+80. Be3 {depth 18, 2716793 positions, 3 threads} Nf3
+{depth 14, 300001 positions} 81. Bf2 {depth 18, 1566139 positions, 3 threads}
+Nd2 {depth 16, 300001 positions} 82. Kxg6
+{depth 18, 1583633 positions, 3 threads} Ne4 {depth 15, 300001 positions} 83.
+Be1 {depth 17, 1765697 positions, 3 threads} Nc5 {depth 15, 300001 positions}
+84. Kxf5 {depth 16, 2488320 positions, 3 threads} Nd3
+{depth 14, 300001 positions} 85. Bc3 {depth 16, 2604032 positions, 3 threads}
+Ke7 {depth 11, 300001 positions} 86. e6
+{depth 13, 2403328 positions, 3 threads} Nf2 {depth 12, 300001 positions} 87.
+Bb4+ {depth 14, 2414592 positions, 3 threads} Ke8 {depth 13, 300001 positions}
+88. Kg6 {depth 16, 1478459 positions, 3 threads} Nd3
+{depth 12, 300001 positions} 89. Bd2 {depth 16, 1673519 positions, 3 threads}
+Kf8 {depth 12, 300001 positions} 90. f5
+{depth 14, 1183124 positions, 3 threads} Ne5+ {depth 12, 300001 positions} 91.
+Kh7 {depth 12, 2475008 positions, 3 threads} Ng4 {depth 12, 300001 positions}
+92. Bg5 {depth 14, 2460705 positions, 3 threads} Nf2
+{depth 11, 300001 positions} 93. f6 {depth 12, 2530304 positions, 3 threads}
+Ng4 {depth 10, 300001 positions} 94. Bh6+
+{depth 11, 2636800 positions, 3 threads} Ke8 {depth 9, 300001 positions} 95.
+f7+ {depth 9, 1939016 positions, 3 threads} Ke7 {depth 8, 300001 positions} 96.
+f8=Q+ {depth 8, 1634920 positions, 3 threads} Kxe6 {depth 8, 300001 positions}
+97. Qe8+ {depth 7, 1645086 positions, 3 threads} Kf6
+{depth 6, 300001 positions} 98. Qxh5 {depth 6, 2429952 positions, 3 threads}
+Nxh6 {depth 8, 300001 positions} 99. Kxh6
+{depth 9, 2713945 positions, 3 threads} Ke6 {depth 8, 300001 positions} 100.
+Qc5 {depth 7, 2629632 positions, 3 threads} Kd7 {depth 8, 300001 positions}
+1/2-1/2
+
+Result: 1/2-1/2 (adjudication_max_plies, 200 plies)
+Illegal moves: 0
+
+=== Game 6/16: engine:gambit vs engine:gambit — op-03 Two Knights
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.12"]
+[Round "-"]
+[White "engine:gambit"]
+[Black "engine:gambit"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Opening "op-03 Two Knights"]
+[WhiteBot "gambit"]
+[WhiteBotDescription "gambit engine (strong): S4 alpha-beta search with the N4 evaluation network, 300000 positions per move, one thread"]
+[WhiteEngineSearch "S4"]
+[WhiteEngineLevel "strong"]
+[WhiteEngineNodes "300000"]
+[WhiteEngineThreads "1"]
+[WhiteEngineNet "gambit-n4r2.bin"]
+[WhiteEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[BlackBot "gambit"]
+[BlackBotDescription "gambit engine (max): S4 alpha-beta search with the N4 evaluation network, about 2 s per move, 3 threads (not exactly repeatable)"]
+[BlackEngineSearch "S4"]
+[BlackEngineLevel "max"]
+[BlackEngineTimeMs "2000"]
+[BlackEngineThreads "3"]
+[BlackEngineNet "gambit-n4r2.bin"]
+[BlackEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[PawnstormGameIndex "5"]
+[PawnstormSeed "1005"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-03"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. d4 {depth 7, 300001 positions} exd4
+{depth 9, 1287721 positions, 3 threads} 5. O-O {depth 8, 300001 positions} Nxe4
+{depth 9, 1301206 positions, 3 threads} 6. Nc3 {depth 7, 300001 positions} Nxc3
+{depth 9, 1222169 positions, 3 threads} 7. Re1+ {depth 7, 300001 positions} Be7
+{depth 9, 1882299 positions, 3 threads} 8. bxc3 {depth 8, 300001 positions} d5
+{depth 10, 1868568 positions, 3 threads} 9. Bd3 {depth 8, 300001 positions} O-O
+{depth 9, 2360320 positions, 3 threads} 10. cxd4 {depth 7, 300001 positions}
+Bg4 {depth 9, 1394407 positions, 3 threads} 11. h3 {depth 8, 300001 positions}
+Bxf3 {depth 10, 2438144 positions, 3 threads} 12. Qxf3
+{depth 8, 300001 positions} Nxd4 {depth 10, 1796284 positions, 3 threads} 13.
+Qh5 {depth 7, 300001 positions} g6 {depth 10, 1746199 positions, 3 threads} 14.
+Qg4 {depth 8, 300001 positions} Bf6 {depth 10, 1824125 positions, 3 threads}
+15. Rb1 {depth 7, 300001 positions} Re8 {depth 9, 2535424 positions, 3 threads}
+16. Rxe8+ {depth 7, 300001 positions} Qxe8
+{depth 9, 2087347 positions, 3 threads} 17. Bh6 {depth 7, 300001 positions} Qc6
+{depth 9, 2624512 positions, 3 threads} 18. h4 {depth 7, 300001 positions} Qe6
+{depth 9, 1632814 positions, 3 threads} 19. Qxe6 {depth 9, 300001 positions}
+Nxe6 {depth 11, 1584514 positions, 3 threads} 20. Rxb7
+{depth 9, 300001 positions} a5 {depth 10, 1963233 positions, 3 threads} 21. h5
+{depth 9, 300001 positions} a4 {depth 11, 2327906 positions, 3 threads} 22. g3
+{depth 8, 300001 positions} gxh5 {depth 10, 1424717 positions, 3 threads} 23.
+Kf1 {depth 9, 300001 positions} Bg7 {depth 11, 2009774 positions, 3 threads}
+24. Be3 {depth 9, 300001 positions} c6 {depth 10, 2562048 positions, 3 threads}
+25. Bf5 {depth 8, 300001 positions} h6 {depth 11, 2781184 positions, 3 threads}
+26. Bd2 {depth 8, 300001 positions} a3 {depth 10, 2714624 positions, 3 threads}
+27. Bb4 {depth 8, 300001 positions} Nd4
+{depth 12, 1657228 positions, 3 threads} 28. Bd3 {depth 10, 300001 positions}
+h4 {depth 10, 2591744 positions, 3 threads} 29. gxh4
+{depth 10, 300001 positions} Bf8 {depth 11, 1843896 positions, 3 threads} 30.
+Bc3 {depth 10, 300001 positions} Ne6 {depth 12, 2103619 positions, 3 threads}
+31. Bf5 {depth 10, 300001 positions} Ra4
+{depth 11, 1760689 positions, 3 threads} 32. h5 {depth 9, 300001 positions} Rh4
+{depth 12, 1788816 positions, 3 threads} 33. Rb8 {depth 9, 300001 positions} d4
+{depth 11, 1318241 positions, 3 threads} 34. Bd2 {depth 8, 300001 positions}
+Kg7 {depth 11, 2032444 positions, 3 threads} 35. c3 {depth 8, 300001 positions}
+Bd6 {depth 10, 2634752 positions, 3 threads} 36. Rc8
+{depth 8, 300001 positions} Kf6 {depth 11, 1859550 positions, 3 threads} 37.
+Bd3 {depth 7, 300001 positions} Bf4 {depth 10, 2449408 positions, 3 threads}
+38. Be1 {depth 9, 300001 positions} Ke7
+{depth 10, 2150093 positions, 3 threads} 39. Rxc6 {depth 8, 300001 positions}
+Rxh5 {depth 10, 1681048 positions, 3 threads} 40. Ke2
+{depth 8, 300001 positions} Be5 {depth 9, 1154418 positions, 3 threads} 41. Be4
+{depth 8, 300001 positions} Rh4 {depth 8, 2073600 positions, 3 threads} 42. Bf3
+{depth 7, 300001 positions} Rh3 {depth 10, 1339751 positions, 3 threads} 43.
+Be4 {depth 8, 300001 positions} dxc3 {depth 9, 2198528 positions, 3 threads}
+44. Kd1 {depth 9, 300001 positions} Rh4
+{depth 10, 2038947 positions, 3 threads} 45. Rc4 {depth 8, 300001 positions}
+Rg4 {depth 10, 2306048 positions, 3 threads} 46. Kc2
+{depth 9, 300001 positions} f5 {depth 11, 1860427 positions, 3 threads} 47. Bd5
+{depth 9, 300001 positions} Nd4+ {depth 11, 1890949 positions, 3 threads} 48.
+Kd3 {depth 9, 300001 positions} Kd6 {depth 11, 2108416 positions, 3 threads}
+49. Bb7 {depth 9, 300001 positions} c2 {depth 11, 2166784 positions, 3 threads}
+50. Bb4+ {depth 9, 300001 positions} Ke6
+{depth 10, 2369536 positions, 3 threads} 51. Bxa3 {depth 8, 300001 positions}
+Rg1 {depth 11, 2476032 positions, 3 threads} 52. Rxd4
+{depth 8, 300001 positions} Bxd4 {depth 12, 2173838 positions, 3 threads} 53.
+Kxd4 {depth 10, 300001 positions} Rd1+ {depth 12, 1524649 positions, 3 threads}
+54. Ke3 {depth 10, 300001 positions} c1=Q+
+{depth 13, 2162092 positions, 3 threads} 55. Bxc1 {depth 11, 300001 positions}
+Rxc1 {depth 12, 2589696 positions, 3 threads} 56. Ba6
+{depth 8, 300001 positions} h5 {depth 12, 2669568 positions, 3 threads} 57. Kf4
+{depth 10, 300001 positions} h4 {depth 12, 2725888 positions, 3 threads} 58.
+Bd3 {depth 12, 300001 positions} Kf6 {depth 12, 2635776 positions, 3 threads}
+59. f3 {depth 13, 300001 positions} Rc5
+{depth 14, 2756608 positions, 3 threads} 60. a4 {depth 13, 300001 positions}
+Rd5 {depth 15, 2647111 positions, 3 threads} 61. Bb5
+{depth 13, 300001 positions} Rd4+ {depth 14, 2001051 positions, 3 threads} 62.
+Ke3 {depth 12, 300001 positions} h3 {depth 15, 2744650 positions, 3 threads}
+63. Kf2 {depth 12, 300001 positions} Rd2+
+{depth 12, 1467449 positions, 3 threads} 64. Ke3 {depth 10, 300001 positions}
+h2 {depth 12, 1324113 positions, 3 threads} 65. Kxd2
+{depth 9, 300001 positions} h1=Q {depth 12, 2277978 positions, 3 threads} 66.
+f4 {depth 7, 300001 positions} Qh2+ {depth 10, 1643371 positions, 3 threads}
+67. Kc3 {depth 7, 300001 positions} Qg3+
+{depth 10, 1726576 positions, 3 threads} 68. Bd3 {depth 8, 300001 positions}
+Qxf4 {depth 11, 1708825 positions, 3 threads} 69. a5
+{depth 7, 300001 positions} Qe5+ {depth 10, 2248544 positions, 3 threads} 70.
+Kb4 {depth 8, 300001 positions} Qb2+ {depth 11, 2394970 positions, 3 threads}
+71. Kc5 {depth 7, 300001 positions} Qc3+
+{depth 10, 2891776 positions, 3 threads} 72. Bc4 {depth 8, 300001 positions}
+Qxa5+ {depth 11, 2724078 positions, 3 threads} 73. Kd4
+{depth 8, 300001 positions} f4 {depth 10, 2939904 positions, 3 threads} 74. Bd5
+{depth 8, 300001 positions} Qxd5+ {depth 12, 1927328 positions, 3 threads} 75.
+Kxd5 {depth 11, 300001 positions} f3 {depth 14, 2239637 positions, 3 threads}
+76. Kd4 {depth 11, 300001 positions} f2
+{depth 10, 1758464 positions, 3 threads} 77. Kd3 {depth 9, 300001 positions}
+f1=Q+ {depth 9, 1810305 positions, 3 threads} 78. Kd4
+{depth 8, 300001 positions} Qf2+ {depth 9, 2596024 positions, 3 threads} 79.
+Kc3 {depth 7, 300001 positions} Qe3+ {depth 10, 2131314 positions, 3 threads}
+80. Kc4 {depth 8, 300001 positions} Qf4+
+{depth 7, 1622963 positions, 3 threads} 81. Kc3 {depth 8, 300001 positions} Ke5
+{depth 9, 2944000 positions, 3 threads} 82. Kd3 {depth 9, 300001 positions}
+Qd4+ {depth 9, 677089 positions, 3 threads} 83. Kc2 {depth 7, 300001 positions}
+Ke4 {depth 8, 497377 positions, 3 threads} 84. Kb3 {depth 7, 127932 positions}
+Kd3 {depth 6, 61677 positions, 3 threads} 85. Ka2 {depth 5, 1612 positions} Kc3
+{depth 4, 5094 positions, 3 threads} 86. Ka1 {depth 3, 116 positions} Kb3+
+{depth 2, 320 positions, 3 threads} 87. Kb1 {depth 1, 35 positions} Qb2#
+{depth 1, 180 positions, 3 threads} 0-1
+
+Result: 0-1 (checkmate, 174 plies)
+Illegal moves: 0
+
+=== Game 7/16: engine:gambit vs engine:gambit — op-04 Scotch
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.12"]
+[Round "-"]
+[White "engine:gambit"]
+[Black "engine:gambit"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Opening "op-04 Scotch"]
+[WhiteBot "gambit"]
+[WhiteBotDescription "gambit engine (max): S4 alpha-beta search with the N4 evaluation network, about 2 s per move, 3 threads (not exactly repeatable)"]
+[WhiteEngineSearch "S4"]
+[WhiteEngineLevel "max"]
+[WhiteEngineTimeMs "2000"]
+[WhiteEngineThreads "3"]
+[WhiteEngineNet "gambit-n4r2.bin"]
+[WhiteEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[BlackBot "gambit"]
+[BlackBotDescription "gambit engine (strong): S4 alpha-beta search with the N4 evaluation network, 300000 positions per move, one thread"]
+[BlackEngineSearch "S4"]
+[BlackEngineLevel "strong"]
+[BlackEngineNodes "300000"]
+[BlackEngineThreads "1"]
+[BlackEngineNet "gambit-n4r2.bin"]
+[BlackEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[PawnstormGameIndex "6"]
+[PawnstormSeed "1006"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-04"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 {depth 9, 1386011 positions, 3 threads}
+Nf6 {depth 8, 300001 positions} 5. O-O {depth 9, 1189390 positions, 3 threads}
+d6 {depth 8, 300001 positions} 6. Bb5 {depth 10, 1866962 positions, 3 threads}
+Bd7 {depth 9, 300001 positions} 7. Bxc6
+{depth 10, 2528256 positions, 3 threads} bxc6 {depth 9, 300001 positions} 8.
+Re1 {depth 10, 2761728 positions, 3 threads} Be7 {depth 9, 300001 positions} 9.
+Qxd4 {depth 11, 2308481 positions, 3 threads} O-O {depth 9, 300001 positions}
+10. b3 {depth 10, 2786304 positions, 3 threads} h6 {depth 8, 300001 positions}
+11. Bb2 {depth 10, 2018786 positions, 3 threads} c5 {depth 8, 300001 positions}
+12. Qd2 {depth 9, 2193917 positions, 3 threads} Be6 {depth 7, 300001 positions}
+13. h3 {depth 10, 2374129 positions, 3 threads} Rb8 {depth 8, 300001 positions}
+14. Nc3 {depth 10, 1948871 positions, 3 threads} c6 {depth 8, 300001 positions}
+15. e5 {depth 11, 1646610 positions, 3 threads} dxe5
+{depth 8, 300001 positions} 16. Qxd8 {depth 11, 1481203 positions, 3 threads}
+Rfxd8 {depth 9, 300001 positions} 17. Nxe5
+{depth 11, 2743396 positions, 3 threads} Rd6 {depth 8, 300001 positions} 18.
+Na4 {depth 10, 2436096 positions, 3 threads} Nd7 {depth 9, 300001 positions}
+19. Nc4 {depth 11, 1568262 positions, 3 threads} Rd5
+{depth 9, 300001 positions} 20. Ne3 {depth 9, 2494464 positions, 3 threads} Rd6
+{depth 8, 300001 positions} 21. Bc3 {depth 9, 1604845 positions, 3 threads} c4
+{depth 8, 300001 positions} 22. Nb2 {depth 10, 2053766 positions, 3 threads}
+cxb3 {depth 9, 300001 positions} 23. axb3
+{depth 11, 1580567 positions, 3 threads} Ra8 {depth 8, 300001 positions} 24.
+Nbc4 {depth 12, 2881536 positions, 3 threads} Bxc4 {depth 10, 300001 positions}
+25. Nxc4 {depth 12, 2696192 positions, 3 threads} Re6
+{depth 10, 300001 positions} 26. Rxe6 {depth 12, 2882560 positions, 3 threads}
+fxe6 {depth 10, 300001 positions} 27. Bd4
+{depth 11, 2814976 positions, 3 threads} a6 {depth 9, 300001 positions} 28. Kf1
+{depth 12, 1756228 positions, 3 threads} c5 {depth 9, 300001 positions} 29. Bb2
+{depth 11, 2072634 positions, 3 threads} Bh4 {depth 9, 300001 positions} 30.
+Rd1 {depth 13, 2270109 positions, 3 threads} Nf8 {depth 9, 300001 positions}
+31. Rd6 {depth 12, 2652160 positions, 3 threads} a5 {depth 9, 300001 positions}
+32. g3 {depth 12, 2782208 positions, 3 threads} Bd8
+{depth 10, 300001 positions} 33. h4 {depth 13, 2170895 positions, 3 threads} h5
+{depth 10, 300001 positions} 34. Rc6 {depth 13, 1633345 positions, 3 threads}
+a4 {depth 11, 300001 positions} 35. Rxc5
+{depth 12, 2759680 positions, 3 threads} Ng6 {depth 9, 300001 positions} 36.
+Rxh5 {depth 12, 2771968 positions, 3 threads} Be7 {depth 10, 300001 positions}
+37. bxa4 {depth 12, 2180066 positions, 3 threads} Rxa4
+{depth 10, 300001 positions} 38. Nd2 {depth 12, 1600876 positions, 3 threads}
+Rb4 {depth 10, 300001 positions} 39. Ba3
+{depth 13, 2278305 positions, 3 threads} Rd4 {depth 10, 300001 positions} 40.
+Nb3 {depth 13, 2518061 positions, 3 threads} Rd1+ {depth 10, 300001 positions}
+41. Ke2 {depth 13, 2298345 positions, 3 threads} Rh1
+{depth 11, 300001 positions} 42. Bxe7 {depth 13, 2552832 positions, 3 threads}
+Nxe7 {depth 11, 300001 positions} 43. Ra5
+{depth 13, 2166062 positions, 3 threads} Nf5 {depth 8, 300001 positions} 44. c3
+{depth 11, 2505728 positions, 3 threads} Kf7 {depth 9, 300001 positions} 45.
+Ra1 {depth 12, 2107778 positions, 3 threads} Rxa1 {depth 9, 300001 positions}
+46. Nxa1 {depth 13, 2581504 positions, 3 threads} Nd6
+{depth 11, 300001 positions} 47. Nb3 {depth 13, 2634752 positions, 3 threads}
+Ke7 {depth 10, 300001 positions} 48. Nd2
+{depth 13, 1392972 positions, 3 threads} e5 {depth 10, 300001 positions} 49. g4
+{depth 12, 1745115 positions, 3 threads} Nb7 {depth 10, 300001 positions} 50.
+h5 {depth 13, 1823345 positions, 3 threads} Nc5 {depth 11, 300001 positions}
+51. c4 {depth 13, 2219657 positions, 3 threads} Ke6
+{depth 12, 300001 positions} 52. Ke3 {depth 15, 1842809 positions, 3 threads}
+Nb7 {depth 11, 300001 positions} 53. f4
+{depth 14, 2695168 positions, 3 threads} exf4+ {depth 10, 300001 positions} 54.
+Kxf4 {depth 13, 2767872 positions, 3 threads} Nd8 {depth 11, 300001 positions}
+55. Nf3 {depth 13, 2684928 positions, 3 threads} Nb7
+{depth 11, 300001 positions} 56. g5 {depth 12, 1794209 positions, 3 threads}
+Nc5 {depth 12, 300001 positions} 57. Nd4+
+{depth 15, 2037355 positions, 3 threads} Kf7 {depth 13, 300001 positions} 58.
+Kf5 {depth 15, 2523134 positions, 3 threads} Nb7 {depth 12, 300001 positions}
+59. g6+ {depth 14, 2717696 positions, 3 threads} Kg8
+{depth 13, 300001 positions} 60. Ke6 {depth 16, 2848768 positions, 3 threads}
+Nc5+ {depth 14, 300001 positions} 61. Kd5
+{depth 16, 1821520 positions, 3 threads} Nd7 {depth 15, 300001 positions} 62.
+c5 {depth 16, 1645753 positions, 3 threads} Nf6+ {depth 15, 300001 positions}
+63. Ke6 {depth 15, 2251549 positions, 3 threads} Ne8
+{depth 15, 300001 positions} 64. Nb5 {depth 17, 1526517 positions, 3 threads}
+Nf6 {depth 15, 300001 positions} 65. c6 {depth 16, 801439 positions, 3 threads}
+Ne8 {depth 13, 300001 positions} 66. c7 {depth 14, 231174 positions, 3 threads}
+Nxc7+ {depth 13, 101288 positions} 67. Nxc7
+{depth 12, 114818 positions, 3 threads} Kf8 {depth 12, 83845 positions} 68. Nd5
+{depth 11, 150050 positions, 3 threads} Kg8 {depth 10, 20492 positions} 69.
+Ne7+ {depth 9, 37623 positions, 3 threads} Kf8 {depth 8, 2628 positions} 70.
+Kd6 {depth 8, 6049 positions, 3 threads} Ke8 {depth 7, 562 positions} 71. h6
+{depth 6, 1509 positions, 3 threads} gxh6 {depth 5, 182 positions} 72. g7
+{depth 4, 473 positions, 3 threads} Kf7 {depth 3, 86 positions} 73. g8=Q+
+{depth 2, 185 positions, 3 threads} Kf6 {depth 1, 33 positions} 74. Qg6#
+{depth 1, 291 positions, 3 threads} 1-0
+
+Result: 1-0 (checkmate, 147 plies)
+Illegal moves: 0
+
+=== Game 8/16: engine:gambit vs engine:gambit — op-04 Scotch
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.12"]
+[Round "-"]
+[White "engine:gambit"]
+[Black "engine:gambit"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Opening "op-04 Scotch"]
+[WhiteBot "gambit"]
+[WhiteBotDescription "gambit engine (strong): S4 alpha-beta search with the N4 evaluation network, 300000 positions per move, one thread"]
+[WhiteEngineSearch "S4"]
+[WhiteEngineLevel "strong"]
+[WhiteEngineNodes "300000"]
+[WhiteEngineThreads "1"]
+[WhiteEngineNet "gambit-n4r2.bin"]
+[WhiteEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[BlackBot "gambit"]
+[BlackBotDescription "gambit engine (max): S4 alpha-beta search with the N4 evaluation network, about 2 s per move, 3 threads (not exactly repeatable)"]
+[BlackEngineSearch "S4"]
+[BlackEngineLevel "max"]
+[BlackEngineTimeMs "2000"]
+[BlackEngineThreads "3"]
+[BlackEngineNet "gambit-n4r2.bin"]
+[BlackEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[PawnstormGameIndex "7"]
+[PawnstormSeed "1007"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-04"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 {depth 8, 300001 positions} Nf6
+{depth 9, 1280979 positions, 3 threads} 5. Nxc6 {depth 9, 300001 positions}
+bxc6 {depth 11, 2219681 positions, 3 threads} 6. e5 {depth 8, 300001 positions}
+Qe7 {depth 11, 1415302 positions, 3 threads} 7. Qe2 {depth 9, 300001 positions}
+Nd5 {depth 10, 2349056 positions, 3 threads} 8. g3 {depth 8, 300001 positions}
+f6 {depth 9, 1759063 positions, 3 threads} 9. c4 {depth 9, 300001 positions}
+Ba6 {depth 9, 1252877 positions, 3 threads} 10. Bg2 {depth 7, 300001 positions}
+Nb6 {depth 10, 1739405 positions, 3 threads} 11. b3 {depth 8, 300001 positions}
+Qxe5 {depth 10, 2255872 positions, 3 threads} 12. Qxe5+
+{depth 9, 300001 positions} fxe5 {depth 10, 1620981 positions, 3 threads} 13.
+O-O {depth 10, 300001 positions} d5 {depth 11, 1804016 positions, 3 threads}
+14. a4 {depth 8, 300001 positions} Bc5 {depth 11, 1566305 positions, 3 threads}
+15. a5 {depth 8, 300001 positions} Bd4 {depth 11, 1981575 positions, 3 threads}
+16. Ra3 {depth 9, 300001 positions} Nd7
+{depth 11, 2186871 positions, 3 threads} 17. Be3 {depth 7, 300001 positions}
+Bxe3 {depth 11, 2264782 positions, 3 threads} 18. fxe3
+{depth 9, 300001 positions} O-O-O {depth 11, 1472719 positions, 3 threads} 19.
+Nd2 {depth 9, 300001 positions} Nc5 {depth 10, 1365843 positions, 3 threads}
+20. Ra2 {depth 8, 300001 positions} Nd3
+{depth 11, 2045441 positions, 3 threads} 21. e4 {depth 8, 300001 positions}
+dxc4 {depth 10, 2539520 positions, 3 threads} 22. Nxc4
+{depth 8, 300001 positions} Rhf8 {depth 8, 2547712 positions, 3 threads} 23.
+Raa1 {depth 7, 300001 positions} Rxf1+ {depth 11, 1895082 positions, 3 threads}
+24. Bxf1 {depth 10, 300001 positions} Bxc4
+{depth 13, 2547712 positions, 3 threads} 25. bxc4 {depth 10, 300001 positions}
+Nc5 {depth 12, 2585600 positions, 3 threads} 26. a6
+{depth 10, 300001 positions} Kd7 {depth 11, 2454528 positions, 3 threads} 27.
+Bh3+ {depth 9, 300001 positions} Kd6 {depth 11, 2029859 positions, 3 threads}
+28. Kg2 {depth 9, 300001 positions} Rb8
+{depth 12, 1673552 positions, 3 threads} 29. Ra2 {depth 10, 300001 positions}
+g6 {depth 12, 1878180 positions, 3 threads} 30. Bg4 {depth 9, 300001 positions}
+Nxe4 {depth 12, 1878047 positions, 3 threads} 31. Bf3
+{depth 9, 300001 positions} Nc5 {depth 12, 2531328 positions, 3 threads} 32.
+Rd2+ {depth 9, 300001 positions} Ke7 {depth 11, 2306048 positions, 3 threads}
+33. Re2 {depth 10, 300001 positions} Rb6
+{depth 11, 2359296 positions, 3 threads} 34. Rxe5+ {depth 9, 300001 positions}
+Kd6 {depth 12, 2070045 positions, 3 threads} 35. Re2
+{depth 11, 300001 positions} Rxa6 {depth 12, 1959039 positions, 3 threads} 36.
+Rd2+ {depth 9, 300001 positions} Ke5 {depth 10, 2391040 positions, 3 threads}
+37. Bd5 {depth 9, 300001 positions} cxd5
+{depth 14, 2636800 positions, 3 threads} 38. Rxd5+ {depth 12, 300001 positions}
+Ke4 {depth 14, 1760384 positions, 3 threads} 39. Rxc5
+{depth 12, 300001 positions} c6 {depth 14, 2778112 positions, 3 threads} 40.
+Rg5 {depth 11, 300001 positions} Kd4 {depth 13, 2614272 positions, 3 threads}
+41. Rg4+ {depth 10, 300001 positions} Kd3
+{depth 12, 1987425 positions, 3 threads} 42. c5 {depth 11, 300001 positions}
+Ra2+ {depth 12, 2228367 positions, 3 threads} 43. Kg1
+{depth 9, 300001 positions} a5 {depth 12, 1592942 positions, 3 threads} 44. Rh4
+{depth 10, 300001 positions} h5 {depth 12, 2488042 positions, 3 threads} 45. g4
+{depth 10, 300001 positions} Ra4 {depth 14, 1811861 positions, 3 threads} 46.
+Rh3+ {depth 12, 300001 positions} Ke2 {depth 13, 2078104 positions, 3 threads}
+47. Rc3 {depth 12, 300001 positions} Rxg4+
+{depth 15, 2254653 positions, 3 threads} 48. Kh1 {depth 12, 300001 positions}
+a4 {depth 14, 2657919 positions, 3 threads} 49. Ra3
+{depth 11, 300001 positions} g5 {depth 13, 2181221 positions, 3 threads} 50. h3
+{depth 11, 300001 positions} Rf4 {depth 15, 2600236 positions, 3 threads} 51.
+Ra2+ {depth 10, 300001 positions} Kd3 {depth 12, 1468355 positions, 3 threads}
+52. Ra3+ {depth 11, 300001 positions} Kc2
+{depth 12, 2733056 positions, 3 threads} 53. Re3 {depth 11, 300001 positions}
+Rc4 {depth 12, 1466443 positions, 3 threads} 54. Kg2
+{depth 8, 300001 positions} h4 {depth 12, 1420365 positions, 3 threads} 55. Rf3
+{depth 9, 300001 positions} Rc3 {depth 13, 1595271 positions, 3 threads} 56.
+Rf2+ {depth 10, 300001 positions} Kb1 {depth 12, 1924524 positions, 3 threads}
+57. Rf1+ {depth 11, 300001 positions} Kb2
+{depth 13, 1456188 positions, 3 threads} 58. Rf7 {depth 11, 300001 positions}
+a3 {depth 13, 2001036 positions, 3 threads} 59. Rb7+
+{depth 12, 300001 positions} Rb3 {depth 13, 2613248 positions, 3 threads} 60.
+Rd7 {depth 12, 300001 positions} a2 {depth 14, 2376579 positions, 3 threads}
+61. Rd2+ {depth 11, 300001 positions} Ka3
+{depth 11, 2537472 positions, 3 threads} 62. Rd1 {depth 11, 300001 positions}
+Rb1 {depth 10, 2790400 positions, 3 threads} 63. Rd3+
+{depth 8, 300001 positions} Kb4 {depth 10, 2794496 positions, 3 threads} 64.
+Kf3 {depth 8, 300001 positions} a1=Q {depth 9, 2678459 positions, 3 threads}
+65. Kg4 {depth 8, 300001 positions} Rg1+
+{depth 10, 2444756 positions, 3 threads} 66. Kh5 {depth 7, 300001 positions} g4
+{depth 9, 2548736 positions, 3 threads} 67. Re3 {depth 7, 300001 positions}
+Qh8+ {depth 8, 194305 positions, 3 threads} 68. Kg6 {depth 6, 300001 positions}
+Qg8+ {depth 7, 94195 positions, 3 threads} 69. Kf6 {depth 6, 167287 positions}
+Rf1+ {depth 6, 72105 positions, 3 threads} 70. Rf3 {depth 5, 19700 positions}
+Rxf3+ {depth 5, 33479 positions, 3 threads} 71. Ke7 {depth 4, 4004 positions}
+Kxc5 {depth 4, 14782 positions, 3 threads} 72. hxg4 {depth 3, 146 positions}
+Rf7+ {depth 2, 374 positions, 3 threads} 73. Ke6 {depth 1, 34 positions} Qe8#
+{depth 1, 904 positions, 3 threads} 0-1
+
+Result: 0-1 (checkmate, 146 plies)
+Illegal moves: 0
+
+=== Game 9/16: engine:gambit vs engine:gambit — op-05 Four Knights
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.12"]
+[Round "-"]
+[White "engine:gambit"]
+[Black "engine:gambit"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Opening "op-05 Four Knights"]
+[WhiteBot "gambit"]
+[WhiteBotDescription "gambit engine (max): S4 alpha-beta search with the N4 evaluation network, about 2 s per move, 3 threads (not exactly repeatable)"]
+[WhiteEngineSearch "S4"]
+[WhiteEngineLevel "max"]
+[WhiteEngineTimeMs "2000"]
+[WhiteEngineThreads "3"]
+[WhiteEngineNet "gambit-n4r2.bin"]
+[WhiteEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[BlackBot "gambit"]
+[BlackBotDescription "gambit engine (strong): S4 alpha-beta search with the N4 evaluation network, 300000 positions per move, one thread"]
+[BlackEngineSearch "S4"]
+[BlackEngineLevel "strong"]
+[BlackEngineNodes "300000"]
+[BlackEngineThreads "1"]
+[BlackEngineNet "gambit-n4r2.bin"]
+[BlackEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[PawnstormGameIndex "8"]
+[PawnstormSeed "1008"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-05"]
+
+1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. Nxe5 {depth 10, 1625864 positions, 3 threads}
+Nxe5 {depth 9, 300001 positions} 5. d4 {depth 10, 2664448 positions, 3 threads}
+Ng6 {depth 9, 300001 positions} 6. e5 {depth 11, 2470414 positions, 3 threads}
+c6 {depth 8, 300001 positions} 7. exf6 {depth 10, 1471667 positions, 3 threads}
+Qxf6 {depth 8, 300001 positions} 8. h4 {depth 9, 1203883 positions, 3 threads}
+d5 {depth 8, 300001 positions} 9. Bg5 {depth 9, 1388433 positions, 3 threads}
+Qe6+ {depth 8, 300001 positions} 10. Qe2
+{depth 9, 1677315 positions, 3 threads} Qxe2+ {depth 8, 300001 positions} 11.
+Bxe2 {depth 10, 2448384 positions, 3 threads} Bd6 {depth 9, 300001 positions}
+12. h5 {depth 11, 2204672 positions, 3 threads} Nf4 {depth 9, 300001 positions}
+13. Bxf4 {depth 10, 2265088 positions, 3 threads} Bxf4
+{depth 10, 300001 positions} 14. g3 {depth 11, 1785798 positions, 3 threads}
+Bc7 {depth 9, 300001 positions} 15. Nd1
+{depth 10, 1319603 positions, 3 threads} O-O {depth 9, 300001 positions} 16. c3
+{depth 10, 2308096 positions, 3 threads} f5 {depth 9, 300001 positions} 17. f4
+{depth 11, 1706264 positions, 3 threads} Re8 {depth 9, 300001 positions} 18.
+Kf2 {depth 11, 2302976 positions, 3 threads} Re7 {depth 8, 300001 positions}
+19. Ne3 {depth 11, 1238092 positions, 3 threads} Bd7
+{depth 8, 300001 positions} 20. Bf3 {depth 11, 1844892 positions, 3 threads} h6
+{depth 8, 300001 positions} 21. a4 {depth 10, 2036033 positions, 3 threads}
+Rae8 {depth 8, 300001 positions} 22. Rhe1
+{depth 11, 2037423 positions, 3 threads} Kf8 {depth 8, 300001 positions} 23.
+Ng2 {depth 11, 2333530 positions, 3 threads} Re6 {depth 8, 300001 positions}
+24. Rxe6 {depth 11, 1329689 positions, 3 threads} Bxe6
+{depth 9, 300001 positions} 25. Nh4 {depth 12, 2461696 positions, 3 threads} a5
+{depth 9, 300001 positions} 26. Re1 {depth 12, 1447389 positions, 3 threads}
+Kf7 {depth 9, 300001 positions} 27. Be2
+{depth 12, 2527232 positions, 3 threads} Kf6 {depth 10, 300001 positions} 28.
+Ng6 {depth 12, 2269839 positions, 3 threads} Ra8 {depth 9, 300001 positions}
+29. Ne5 {depth 12, 2272117 positions, 3 threads} Ke7
+{depth 9, 300001 positions} 30. Bd3 {depth 12, 1873381 positions, 3 threads}
+Kf6 {depth 9, 300001 positions} 31. b3 {depth 11, 1934843 positions, 3 threads}
+Rd8 {depth 9, 300001 positions} 32. Kf3
+{depth 10, 2507776 positions, 3 threads} Bxe5 {depth 9, 300001 positions} 33.
+Rxe5 {depth 10, 1252434 positions, 3 threads} b6 {depth 9, 300001 positions}
+34. Ke2 {depth 11, 2582528 positions, 3 threads} Bd7
+{depth 8, 300001 positions} 35. Kd2 {depth 12, 1709912 positions, 3 threads} g5
+{depth 10, 300001 positions} 36. hxg6 {depth 12, 2265778 positions, 3 threads}
+Rg8 {depth 11, 300001 positions} 37. Ke3
+{depth 13, 1873681 positions, 3 threads} Rxg6 {depth 11, 300001 positions} 38.
+Kf2 {depth 12, 1392667 positions, 3 threads} Rg8 {depth 9, 300001 positions}
+39. Kg2 {depth 10, 2596864 positions, 3 threads} c5 {depth 8, 300001 positions}
+40. Kf2 {depth 12, 1857539 positions, 3 threads} c4
+{depth 10, 300001 positions} 41. bxc4 {depth 14, 1800489 positions, 3 threads}
+dxc4 {depth 12, 300001 positions} 42. Bxc4
+{depth 14, 1752029 positions, 3 threads} Rc8 {depth 12, 300001 positions} 43.
+Bb5 {depth 13, 2545664 positions, 3 threads} Bc6 {depth 11, 300001 positions}
+44. c4 {depth 13, 2566144 positions, 3 threads} Bxb5
+{depth 11, 300001 positions} 45. cxb5 {depth 14, 1640412 positions, 3 threads}
+Rc2+ {depth 10, 300001 positions} 46. Re2
+{depth 13, 2403014 positions, 3 threads} Rc4 {depth 13, 300001 positions} 47.
+d5 {depth 14, 1655608 positions, 3 threads} Rxa4 {depth 12, 300001 positions}
+48. Re6+ {depth 13, 2208006 positions, 3 threads} Kf7
+{depth 10, 300001 positions} 49. Rxb6 {depth 13, 2455552 positions, 3 threads}
+Rb4 {depth 11, 300001 positions} 50. Ke3
+{depth 13, 1425266 positions, 3 threads} a4 {depth 11, 300001 positions} 51.
+Kd3 {depth 13, 1961233 positions, 3 threads} a3 {depth 11, 300001 positions}
+52. Ra6 {depth 12, 2561024 positions, 3 threads} Rxb5
+{depth 10, 300001 positions} 53. Kc4 {depth 13, 2328808 positions, 3 threads}
+Rb1 {depth 10, 300001 positions} 54. Rxa3
+{depth 12, 2254577 positions, 3 threads} h5 {depth 10, 300001 positions} 55.
+Kc5 {depth 12, 1921183 positions, 3 threads} Rc1+ {depth 10, 300001 positions}
+56. Kd6 {depth 12, 1296156 positions, 3 threads} Kf6
+{depth 10, 300001 positions} 57. Kd7 {depth 12, 1640449 positions, 3 threads}
+Rc4 {depth 11, 300001 positions} 58. Ra6+
+{depth 14, 2522547 positions, 3 threads} Kg7 {depth 10, 300001 positions} 59.
+Rc6 {depth 13, 1846311 positions, 3 threads} Ra4 {depth 11, 300001 positions}
+60. d6 {depth 13, 1797129 positions, 3 threads} h4 {depth 11, 300001 positions}
+61. gxh4 {depth 13, 2665472 positions, 3 threads} Kf7
+{depth 11, 300001 positions} 62. Kc7 {depth 15, 2014167 positions, 3 threads}
+Ra7+ {depth 12, 300001 positions} 63. Kd8
+{depth 13, 1327048 positions, 3 threads} Ra8+ {depth 13, 300001 positions} 64.
+Rc8 {depth 15, 2183320 positions, 3 threads} Ra4 {depth 12, 300001 positions}
+65. d7 {depth 14, 2496512 positions, 3 threads} Rxf4
+{depth 12, 300001 positions} 66. Kc7 {depth 14, 2448420 positions, 3 threads}
+Rc4+ {depth 11, 300001 positions} 67. Kb6
+{depth 13, 1764318 positions, 3 threads} Rd4 {depth 12, 300001 positions} 68.
+d8=Q {depth 14, 2382816 positions, 3 threads} Rxd8 {depth 11, 300001 positions}
+69. Rxd8 {depth 13, 2936832 positions, 3 threads} f4
+{depth 9, 300001 positions} 70. Kc5 {depth 12, 2880512 positions, 3 threads} f3
+{depth 10, 300001 positions} 71. Rd3 {depth 10, 1280961 positions, 3 threads}
+f2 {depth 12, 300001 positions} 72. Rf3+
+{depth 14, 2437393 positions, 3 threads} Kg6 {depth 11, 300001 positions} 73.
+Rxf2 {depth 15, 1826017 positions, 3 threads} Kh5 {depth 11, 300001 positions}
+74. Rh2 {depth 14, 1691673 positions, 3 threads} Kg4
+{depth 12, 300001 positions} 75. h5 {depth 14, 2203754 positions, 3 threads}
+Kg3 {depth 11, 300001 positions} 76. Rb2
+{depth 12, 374144 positions, 3 threads} Kf4 {depth 11, 204750 positions} 77. h6
+{depth 10, 181243 positions, 3 threads} Kf3 {depth 9, 22628 positions} 78. h7
+{depth 8, 103636 positions, 3 threads} Ke3 {depth 7, 9200 positions} 79. h8=Q
+{depth 6, 48464 positions, 3 threads} Kf4 {depth 5, 4158 positions} 80. Rf2+
+{depth 4, 5703 positions, 3 threads} Kg4 {depth 4, 8567 positions} 81. Qh6
+{depth 4, 18053 positions, 3 threads} Kg3 {depth 3, 330 positions} 82. Qf4+
+{depth 2, 374 positions, 3 threads} Kh3 {depth 1, 42 positions} 83. Rh2#
+{depth 1, 206 positions, 3 threads} 1-0
+
+Result: 1-0 (checkmate, 165 plies)
+Illegal moves: 0
+
+=== Game 10/16: engine:gambit vs engine:gambit — op-05 Four Knights
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.12"]
+[Round "-"]
+[White "engine:gambit"]
+[Black "engine:gambit"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Opening "op-05 Four Knights"]
+[WhiteBot "gambit"]
+[WhiteBotDescription "gambit engine (strong): S4 alpha-beta search with the N4 evaluation network, 300000 positions per move, one thread"]
+[WhiteEngineSearch "S4"]
+[WhiteEngineLevel "strong"]
+[WhiteEngineNodes "300000"]
+[WhiteEngineThreads "1"]
+[WhiteEngineNet "gambit-n4r2.bin"]
+[WhiteEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[BlackBot "gambit"]
+[BlackBotDescription "gambit engine (max): S4 alpha-beta search with the N4 evaluation network, about 2 s per move, 3 threads (not exactly repeatable)"]
+[BlackEngineSearch "S4"]
+[BlackEngineLevel "max"]
+[BlackEngineTimeMs "2000"]
+[BlackEngineThreads "3"]
+[BlackEngineNet "gambit-n4r2.bin"]
+[BlackEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[PawnstormGameIndex "9"]
+[PawnstormSeed "1009"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-05"]
+
+1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. Bb5 {depth 7, 300001 positions} Nd4
+{depth 9, 1884517 positions, 3 threads} 5. Nxe5 {depth 7, 300001 positions} c6
+{depth 10, 1909641 positions, 3 threads} 6. Be2 {depth 8, 300001 positions} d5
+{depth 10, 1448164 positions, 3 threads} 7. d3 {depth 8, 300001 positions} Nxe2
+{depth 10, 1620461 positions, 3 threads} 8. Kxe2 {depth 8, 300001 positions}
+Bb4 {depth 9, 2464768 positions, 3 threads} 9. Re1 {depth 8, 300001 positions}
+d4 {depth 10, 2547712 positions, 3 threads} 10. Nb1 {depth 8, 300001 positions}
+Bxe1 {depth 10, 2498560 positions, 3 threads} 11. Qxe1
+{depth 9, 300001 positions} O-O {depth 11, 2519660 positions, 3 threads} 12.
+Kf1 {depth 9, 300001 positions} Re8 {depth 10, 2829312 positions, 3 threads}
+13. f4 {depth 9, 300001 positions} a5 {depth 10, 1427045 positions, 3 threads}
+14. Kg1 {depth 8, 300001 positions} c5 {depth 9, 2840576 positions, 3 threads}
+15. Na3 {depth 8, 300001 positions} Ra6
+{depth 10, 2163076 positions, 3 threads} 16. Bd2 {depth 8, 300001 positions}
+Nd7 {depth 9, 1347739 positions, 3 threads} 17. Nxd7
+{depth 8, 300001 positions} Bxd7 {depth 10, 1968216 positions, 3 threads} 18.
+Nc4 {depth 8, 300001 positions} h6 {depth 9, 2827264 positions, 3 threads} 19.
+Qg3 {depth 7, 300001 positions} b5 {depth 10, 1464157 positions, 3 threads} 20.
+Ne5 {depth 8, 300001 positions} f6 {depth 9, 1898453 positions, 3 threads} 21.
+Nf3 {depth 8, 300001 positions} f5 {depth 10, 2621950 positions, 3 threads} 22.
+Ne5 {depth 7, 300001 positions} Bc8 {depth 9, 1909682 positions, 3 threads} 23.
+Re1 {depth 7, 300001 positions} Rf6 {depth 9, 1302102 positions, 3 threads} 24.
+b3 {depth 7, 300001 positions} a4 {depth 9, 2681856 positions, 3 threads} 25.
+a3 {depth 7, 300001 positions} fxe4 {depth 10, 1462373 positions, 3 threads}
+26. dxe4 {depth 8, 300001 positions} d3
+{depth 10, 1861528 positions, 3 threads} 27. Nxd3 {depth 7, 300001 positions}
+axb3 {depth 10, 1912992 positions, 3 threads} 28. Bc3
+{depth 8, 300001 positions} bxc2 {depth 10, 2457296 positions, 3 threads} 29.
+Bxf6 {depth 8, 300001 positions} Qxf6 {depth 10, 2036375 positions, 3 threads}
+30. Nxc5 {depth 8, 300001 positions} Qd4+
+{depth 10, 2758656 positions, 3 threads} 31. Qf2 {depth 9, 300001 positions}
+Qd1 {depth 10, 2791424 positions, 3 threads} 32. Qe3
+{depth 8, 300001 positions} Rd8 {depth 10, 2795520 positions, 3 threads} 33.
+Nb3 {depth 8, 300001 positions} Rd3 {depth 13, 1667529 positions, 3 threads}
+34. Qc1 {depth 9, 300001 positions} Qxe1+
+{depth 14, 1568370 positions, 3 threads} 35. Qxe1 {depth 12, 300001 positions}
+Rxb3 {depth 14, 1465680 positions, 3 threads} 36. Kf2
+{depth 12, 300001 positions} Rb1 {depth 13, 2022243 positions, 3 threads} 37.
+Qd2 {depth 12, 300001 positions} c1=Q {depth 12, 2479090 positions, 3 threads}
+38. Qxc1 {depth 9, 300001 positions} Rxc1
+{depth 11, 2049396 positions, 3 threads} 39. h4 {depth 9, 300001 positions} Rc3
+{depth 10, 1502833 positions, 3 threads} 40. f5 {depth 9, 300001 positions}
+Rxa3 {depth 10, 2259089 positions, 3 threads} 41. Ke2
+{depth 9, 300001 positions} b4 {depth 10, 1743276 positions, 3 threads} 42. Kf2
+{depth 8, 300001 positions} b3 {depth 10, 2025674 positions, 3 threads} 43. e5
+{depth 8, 300001 positions} b2 {depth 9, 1046978 positions, 3 threads} 44. f6
+{depth 8, 237537 positions} b1=Q {depth 7, 103279 positions, 3 threads} 45. f7+
+{depth 6, 16923 positions} Kf8 {depth 5, 31826 positions, 3 threads} 46. e6
+{depth 5, 5225 positions} Qb2+ {depth 4, 13539 positions, 3 threads} 47. Kg1
+{depth 3, 794 positions} Qd4+ {depth 3, 2111 positions, 3 threads} 48. Kf1
+{depth 2, 203 positions} Ba6+ {depth 2, 486 positions, 3 threads} 49. Ke1
+{depth 1, 49 positions} Ra1# {depth 1, 893 positions, 3 threads} 0-1
+
+Result: 0-1 (checkmate, 98 plies)
+Illegal moves: 0
+
+=== Game 11/16: engine:gambit vs engine:gambit — op-06 Petrov
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.12"]
+[Round "-"]
+[White "engine:gambit"]
+[Black "engine:gambit"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Opening "op-06 Petrov"]
+[WhiteBot "gambit"]
+[WhiteBotDescription "gambit engine (max): S4 alpha-beta search with the N4 evaluation network, about 2 s per move, 3 threads (not exactly repeatable)"]
+[WhiteEngineSearch "S4"]
+[WhiteEngineLevel "max"]
+[WhiteEngineTimeMs "2000"]
+[WhiteEngineThreads "3"]
+[WhiteEngineNet "gambit-n4r2.bin"]
+[WhiteEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[BlackBot "gambit"]
+[BlackBotDescription "gambit engine (strong): S4 alpha-beta search with the N4 evaluation network, 300000 positions per move, one thread"]
+[BlackEngineSearch "S4"]
+[BlackEngineLevel "strong"]
+[BlackEngineNodes "300000"]
+[BlackEngineThreads "1"]
+[BlackEngineNet "gambit-n4r2.bin"]
+[BlackEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[PawnstormGameIndex "10"]
+[PawnstormSeed "1010"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-06"]
+
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 d6 4. Nf3 {depth 10, 1512146 positions, 3 threads}
+Nxe4 {depth 8, 300001 positions} 5. Qe2
+{depth 10, 1846724 positions, 3 threads} Qe7 {depth 9, 300001 positions} 6. Nc3
+{depth 10, 2247680 positions, 3 threads} Nxc3 {depth 9, 300001 positions} 7.
+dxc3 {depth 11, 1374477 positions, 3 threads} Qxe2+ {depth 9, 300001 positions}
+8. Bxe2 {depth 10, 2529280 positions, 3 threads} Nc6
+{depth 9, 300001 positions} 9. Be3 {depth 10, 2430976 positions, 3 threads} f6
+{depth 9, 300001 positions} 10. O-O-O {depth 10, 1512487 positions, 3 threads}
+Kf7 {depth 8, 300001 positions} 11. Rhe1
+{depth 10, 2689732 positions, 3 threads} Be6 {depth 8, 300001 positions} 12.
+Nd4 {depth 11, 1586016 positions, 3 threads} Nxd4 {depth 9, 300001 positions}
+13. Rxd4 {depth 10, 2812928 positions, 3 threads} Re8
+{depth 8, 300001 positions} 14. c4 {depth 10, 1730392 positions, 3 threads} h5
+{depth 8, 300001 positions} 15. Bf3 {depth 10, 2690048 positions, 3 threads} c6
+{depth 9, 300001 positions} 16. Rh4 {depth 10, 2600960 positions, 3 threads} g6
+{depth 8, 300001 positions} 17. a4 {depth 10, 1840067 positions, 3 threads} d5
+{depth 7, 300001 positions} 18. cxd5 {depth 12, 2589887 positions, 3 threads}
+Bxd5 {depth 9, 300001 positions} 19. Bxd5+
+{depth 12, 2139166 positions, 3 threads} cxd5 {depth 9, 300001 positions} 20.
+Rd1 {depth 12, 2635550 positions, 3 threads} Re5 {depth 10, 300001 positions}
+21. Bxa7 {depth 11, 2852864 positions, 3 threads} Bd6
+{depth 9, 300001 positions} 22. Rhd4 {depth 11, 2833408 positions, 3 threads}
+Ke6 {depth 9, 300001 positions} 23. Kb1
+{depth 11, 2657280 positions, 3 threads} Rc8 {depth 8, 300001 positions} 24.
+Bb6 {depth 11, 2676736 positions, 3 threads} g5 {depth 8, 300001 positions} 25.
+a5 {depth 11, 2451224 positions, 3 threads} f5 {depth 8, 300001 positions} 26.
+g3 {depth 10, 2722816 positions, 3 threads} g4 {depth 10, 300001 positions} 27.
+R4d3 {depth 10, 1679563 positions, 3 threads} f4 {depth 8, 300001 positions}
+28. gxf4 {depth 10, 1465763 positions, 3 threads} Rf5
+{depth 8, 300001 positions} 29. Re1+ {depth 10, 2078664 positions, 3 threads}
+Kd7 {depth 8, 300001 positions} 30. h3 {depth 11, 2162589 positions, 3 threads}
+Bxf4 {depth 9, 300001 positions} 31. Bd4
+{depth 10, 1778301 positions, 3 threads} Rf7 {depth 7, 300001 positions} 32.
+hxg4 {depth 11, 1856101 positions, 3 threads} hxg4 {depth 9, 300001 positions}
+33. Rb3 {depth 11, 1626026 positions, 3 threads} Kc7
+{depth 7, 300001 positions} 34. Re6 {depth 9, 1607472 positions, 3 threads} Kd7
+{depth 7, 300001 positions} 35. Rg6 {depth 11, 2618091 positions, 3 threads}
+Kc7 {depth 8, 300001 positions} 36. Rxg4
+{depth 11, 2201429 positions, 3 threads} Rcf8 {depth 8, 300001 positions} 37.
+Rb5 {depth 11, 2109528 positions, 3 threads} Re8 {depth 8, 300001 positions}
+38. Rxd5 {depth 10, 1419592 positions, 3 threads} Kb8
+{depth 8, 300001 positions} 39. Ka2 {depth 10, 2804736 positions, 3 threads}
+Bh2 {depth 8, 300001 positions} 40. Rg6 {depth 9, 2742272 positions, 3 threads}
+Rc7 {depth 8, 300001 positions} 41. Rh6
+{depth 11, 2688715 positions, 3 threads} Bf4 {depth 10, 300001 positions} 42.
+Rf6 {depth 12, 2372470 positions, 3 threads} Bh2 {depth 9, 300001 positions}
+43. Kb3 {depth 11, 2188636 positions, 3 threads} Rce7
+{depth 7, 300001 positions} 44. Rdf5 {depth 11, 1782772 positions, 3 threads}
+Bc7 {depth 8, 300001 positions} 45. Rf8
+{depth 11, 2787328 positions, 3 threads} Re6 {depth 9, 300001 positions} 46.
+Rxe8+ {depth 12, 2313988 positions, 3 threads} Rxe8 {depth 9, 300001 positions}
+47. c4 {depth 12, 1670464 positions, 3 threads} Bd6 {depth 9, 300001 positions}
+48. f4 {depth 12, 1965542 positions, 3 threads} Kc8
+{depth 10, 300001 positions} 49. Be5 {depth 13, 1755852 positions, 3 threads}
+Bxe5 {depth 11, 300001 positions} 50. Rxe5
+{depth 13, 1786878 positions, 3 threads} Rf8 {depth 10, 300001 positions} 51.
+f5 {depth 12, 1462714 positions, 3 threads} Rf6 {depth 10, 300001 positions}
+52. Rd5 {depth 13, 2989056 positions, 3 threads} Rh6
+{depth 11, 300001 positions} 53. Ka4 {depth 13, 2937856 positions, 3 threads}
+Kc7 {depth 11, 300001 positions} 54. b4
+{depth 13, 2897920 positions, 3 threads} Rh1 {depth 11, 300001 positions} 55.
+Re5 {depth 12, 1907033 positions, 3 threads} Kd6 {depth 10, 300001 positions}
+56. Re6+ {depth 13, 2314601 positions, 3 threads} Kd7
+{depth 11, 300001 positions} 57. c5 {depth 14, 2290971 positions, 3 threads}
+Rf1 {depth 9, 300001 positions} 58. Rd6+
+{depth 14, 2071754 positions, 3 threads} Ke8 {depth 10, 300001 positions} 59.
+Kb5 {depth 14, 1853540 positions, 3 threads} Rxf5 {depth 11, 300001 positions}
+60. Kb6 {depth 14, 2012616 positions, 3 threads} Rf4
+{depth 11, 300001 positions} 61. Kxb7 {depth 14, 2808832 positions, 3 threads}
+Rxb4+ {depth 11, 300001 positions} 62. Rb6
+{depth 12, 2394736 positions, 3 threads} Rc4 {depth 12, 300001 positions} 63.
+c6 {depth 13, 2093694 positions, 3 threads} Ke7 {depth 10, 300001 positions}
+64. a6 {depth 11, 2675712 positions, 3 threads} Kd6 {depth 9, 300001 positions}
+65. a7 {depth 10, 2708480 positions, 3 threads} Kd5 {depth 8, 300001 positions}
+66. a8=Q {depth 9, 2880512 positions, 3 threads} Ke4
+{depth 7, 300001 positions} 67. Qe8+ {depth 9, 2337843 positions, 3 threads}
+Kd3 {depth 6, 300001 positions} 68. Rb3+
+{depth 8, 1559134 positions, 3 threads} Kc2 {depth 5, 300001 positions} 69. Qe3
+{depth 6, 30084 positions, 3 threads} Kd1 {depth 5, 2845 positions} 70. Rd3+
+{depth 4, 6372 positions, 3 threads} Kc2 {depth 3, 553 positions} 71. Rd2+
+{depth 3, 1624 positions, 3 threads} Kb1 {depth 2, 650 positions} 72. Qb3+
+{depth 2, 401 positions, 3 threads} Ka1 {depth 1, 42 positions} 73. Qb2#
+{depth 1, 428 positions, 3 threads} 1-0
+
+Result: 1-0 (checkmate, 145 plies)
+Illegal moves: 0
+
+=== Game 12/16: engine:gambit vs engine:gambit — op-06 Petrov
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.12"]
+[Round "-"]
+[White "engine:gambit"]
+[Black "engine:gambit"]
+[Result "1/2-1/2"]
+[Termination "threefold_repetition"]
+[Opening "op-06 Petrov"]
+[WhiteBot "gambit"]
+[WhiteBotDescription "gambit engine (strong): S4 alpha-beta search with the N4 evaluation network, 300000 positions per move, one thread"]
+[WhiteEngineSearch "S4"]
+[WhiteEngineLevel "strong"]
+[WhiteEngineNodes "300000"]
+[WhiteEngineThreads "1"]
+[WhiteEngineNet "gambit-n4r2.bin"]
+[WhiteEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[BlackBot "gambit"]
+[BlackBotDescription "gambit engine (max): S4 alpha-beta search with the N4 evaluation network, about 2 s per move, 3 threads (not exactly repeatable)"]
+[BlackEngineSearch "S4"]
+[BlackEngineLevel "max"]
+[BlackEngineTimeMs "2000"]
+[BlackEngineThreads "3"]
+[BlackEngineNet "gambit-n4r2.bin"]
+[BlackEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[PawnstormGameIndex "11"]
+[PawnstormSeed "1011"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-06"]
+
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 d6 4. Nf3 {depth 8, 300001 positions} Nxe4
+{depth 10, 1444685 positions, 3 threads} 5. d4 {depth 8, 300001 positions} d5
+{depth 10, 2201291 positions, 3 threads} 6. Bd3 {depth 8, 300001 positions} Bd6
+{depth 10, 2426688 positions, 3 threads} 7. O-O {depth 8, 300001 positions} O-O
+{depth 9, 1460479 positions, 3 threads} 8. c4 {depth 8, 300001 positions} Re8
+{depth 9, 2024298 positions, 3 threads} 9. cxd5 {depth 7, 300001 positions} Bf5
+{depth 9, 1715308 positions, 3 threads} 10. Nc3 {depth 8, 300001 positions}
+Nxc3 {depth 10, 1693199 positions, 3 threads} 11. bxc3
+{depth 9, 300001 positions} Bxd3 {depth 10, 1926929 positions, 3 threads} 12.
+Qxd3 {depth 8, 300001 positions} Nd7 {depth 9, 2860032 positions, 3 threads}
+13. c4 {depth 8, 300001 positions} Nf6 {depth 9, 1999028 positions, 3 threads}
+14. a4 {depth 8, 300001 positions} Qc8 {depth 9, 2743092 positions, 3 threads}
+15. c5 {depth 8, 300001 positions} Bf8 {depth 10, 1722669 positions, 3 threads}
+16. Qb3 {depth 8, 300001 positions} Qf5
+{depth 10, 2078245 positions, 3 threads} 17. Qxb7 {depth 8, 300001 positions}
+Rab8 {depth 9, 2902016 positions, 3 threads} 18. Qc6
+{depth 8, 300001 positions} Nxd5 {depth 9, 1555998 positions, 3 threads} 19.
+Bd2 {depth 8, 300001 positions} Re6 {depth 10, 1905067 positions, 3 threads}
+20. Qd7 {depth 8, 300001 positions} Rb2 {depth 9, 1836965 positions, 3 threads}
+21. Qd8 {depth 8, 300001 positions} h6 {depth 8, 2605056 positions, 3 threads}
+22. h3 {depth 7, 300001 positions} Rxd2
+{depth 10, 1876676 positions, 3 threads} 23. Nxd2 {depth 8, 300001 positions}
+Nf4 {depth 10, 1393844 positions, 3 threads} 24. Ra3
+{depth 8, 300001 positions} Rg6 {depth 9, 2774016 positions, 3 threads} 25. Rg3
+{depth 7, 300001 positions} Ne2+ {depth 10, 2770944 positions, 3 threads} 26.
+Kh1 {depth 9, 300001 positions} Rxg3 {depth 12, 1592751 positions, 3 threads}
+27. fxg3 {depth 10, 300001 positions} Nxg3+
+{depth 11, 2800640 positions, 3 threads} 28. Kg1 {depth 10, 300001 positions}
+Qd3 {depth 12, 2061782 positions, 3 threads} 29. Rf2
+{depth 9, 300001 positions} Qe3 {depth 12, 2284342 positions, 3 threads} 30.
+Qxc7 {depth 9, 300001 positions} Ne2+ {depth 12, 2398248 positions, 3 threads}
+31. Kf1 {depth 10, 300001 positions} Ng3+
+{depth 13, 1638443 positions, 3 threads} 32. Kg1 {depth 18, 300001 positions}
+Ne2+ {depth 13, 1936438 positions, 3 threads} 33. Kf1
+{depth 15, 300001 positions} Ng3+ {depth 14, 2748205 positions, 3 threads} 34.
+Kg1 {depth 19, 300001 positions} 1/2-1/2
+
+Result: 1/2-1/2 (threefold_repetition, 67 plies)
+Illegal moves: 0
+
+=== Game 13/16: engine:gambit vs engine:gambit — op-07 Philidor
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.12"]
+[Round "-"]
+[White "engine:gambit"]
+[Black "engine:gambit"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Opening "op-07 Philidor"]
+[WhiteBot "gambit"]
+[WhiteBotDescription "gambit engine (max): S4 alpha-beta search with the N4 evaluation network, about 2 s per move, 3 threads (not exactly repeatable)"]
+[WhiteEngineSearch "S4"]
+[WhiteEngineLevel "max"]
+[WhiteEngineTimeMs "2000"]
+[WhiteEngineThreads "3"]
+[WhiteEngineNet "gambit-n4r2.bin"]
+[WhiteEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[BlackBot "gambit"]
+[BlackBotDescription "gambit engine (strong): S4 alpha-beta search with the N4 evaluation network, 300000 positions per move, one thread"]
+[BlackEngineSearch "S4"]
+[BlackEngineLevel "strong"]
+[BlackEngineNodes "300000"]
+[BlackEngineThreads "1"]
+[BlackEngineNet "gambit-n4r2.bin"]
+[BlackEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[PawnstormGameIndex "12"]
+[PawnstormSeed "1012"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-07"]
+
+1. e4 e5 2. Nf3 d6 3. d4 Nf6 4. dxe5 {depth 10, 2569216 positions, 3 threads}
+Nxe4 {depth 8, 300001 positions} 5. Qd5 {depth 8, 2622464 positions, 3 threads}
+Nc5 {depth 8, 300001 positions} 6. Ng5 {depth 9, 2320266 positions, 3 threads}
+Be6 {depth 8, 300001 positions} 7. Nxe6
+{depth 10, 2468434 positions, 3 threads} fxe6 {depth 9, 300001 positions} 8.
+Qf3 {depth 10, 1615303 positions, 3 threads} d5 {depth 8, 300001 positions} 9.
+Nc3 {depth 8, 1540676 positions, 3 threads} Qe7 {depth 7, 300001 positions} 10.
+Be3 {depth 9, 2322667 positions, 3 threads} Nc6 {depth 7, 300001 positions} 11.
+Bb5 {depth 9, 2470912 positions, 3 threads} O-O-O {depth 7, 300001 positions}
+12. Bxc6 {depth 10, 2587887 positions, 3 threads} bxc6
+{depth 8, 300001 positions} 13. O-O {depth 9, 2592768 positions, 3 threads} Nd7
+{depth 8, 300001 positions} 14. Qe2 {depth 10, 1621416 positions, 3 threads}
+Qb4 {depth 8, 300001 positions} 15. Bxa7
+{depth 10, 2042411 positions, 3 threads} Qa5 {depth 8, 300001 positions} 16.
+Be3 {depth 11, 2707786 positions, 3 threads} Nxe5 {depth 8, 300001 positions}
+17. Bf4 {depth 9, 2770944 positions, 3 threads} Ng6 {depth 7, 300001 positions}
+18. Qxe6+ {depth 10, 2871296 positions, 3 threads} Kb7
+{depth 7, 300001 positions} 19. Bg5 {depth 11, 1714605 positions, 3 threads}
+Rd6 {depth 9, 300001 positions} 20. Qe2
+{depth 11, 2874368 positions, 3 threads} h6 {depth 9, 300001 positions} 21. Bd2
+{depth 10, 2878464 positions, 3 threads} Qa6 {depth 9, 300001 positions} 22.
+Qxa6+ {depth 11, 2311529 positions, 3 threads} Kxa6 {depth 9, 300001 positions}
+23. Na4 {depth 11, 2874368 positions, 3 threads} Be7
+{depth 7, 300001 positions} 24. Bb4 {depth 10, 2839007 positions, 3 threads}
+Re6 {depth 10, 300001 positions} 25. Bxe7
+{depth 11, 2880512 positions, 3 threads} Rxe7 {depth 9, 300001 positions} 26.
+Rfe1 {depth 11, 2904064 positions, 3 threads} Rhe8 {depth 9, 300001 positions}
+27. Rxe7 {depth 12, 1507736 positions, 3 threads} Rxe7
+{depth 10, 300001 positions} 28. Kf1 {depth 12, 1705680 positions, 3 threads}
+Kb5 {depth 10, 300001 positions} 29. Nc3+
+{depth 12, 1971300 positions, 3 threads} Kc4 {depth 10, 300001 positions} 30.
+Re1 {depth 12, 2895872 positions, 3 threads} Rxe1+ {depth 11, 300001 positions}
+31. Kxe1 {depth 13, 1778708 positions, 3 threads} Nh4
+{depth 12, 300001 positions} 32. Kf1 {depth 13, 1814868 positions, 3 threads}
+c5 {depth 10, 300001 positions} 33. Nb1
+{depth 12, 2974720 positions, 3 threads} h5 {depth 10, 300001 positions} 34.
+Nd2+ {depth 11, 2874368 positions, 3 threads} Kb4 {depth 10, 300001 positions}
+35. a3+ {depth 13, 2374340 positions, 3 threads} Ka4
+{depth 10, 300001 positions} 36. Nb3 {depth 13, 3003392 positions, 3 threads}
+Kb5 {depth 10, 300001 positions} 37. a4+
+{depth 13, 2237883 positions, 3 threads} Kc6 {depth 10, 300001 positions} 38.
+a5 {depth 13, 1883826 positions, 3 threads} Nf5 {depth 12, 300001 positions}
+39. a6 {depth 13, 2881536 positions, 3 threads} c4 {depth 12, 300001 positions}
+40. Nc5 {depth 14, 2619398 positions, 3 threads} Kb6
+{depth 10, 300001 positions} 41. Ke1 {depth 12, 2769920 positions, 3 threads}
+h4 {depth 10, 300001 positions} 42. b4 {depth 12, 1772635 positions, 3 threads}
+cxb3 {depth 10, 300001 positions} 43. cxb3
+{depth 13, 2739200 positions, 3 threads} Nd4 {depth 11, 300001 positions} 44.
+f4 {depth 12, 2717696 positions, 3 threads} Nc2+ {depth 10, 300001 positions}
+45. Kd2 {depth 13, 2832384 positions, 3 threads} Nb4
+{depth 12, 300001 positions} 46. Ne6 {depth 14, 2452713 positions, 3 threads}
+Nxa6 {depth 12, 300001 positions} 47. Nxg7
+{depth 14, 1879993 positions, 3 threads} Nc5 {depth 11, 300001 positions} 48.
+Kc3 {depth 13, 2856960 positions, 3 threads} c6 {depth 12, 300001 positions}
+49. f5 {depth 14, 2839552 positions, 3 threads} Nd7
+{depth 11, 300001 positions} 50. Ne6 {depth 15, 2549530 positions, 3 threads}
+c5 {depth 11, 300001 positions} 51. Nf4
+{depth 15, 2023520 positions, 3 threads} Nf6 {depth 11, 300001 positions} 52.
+Ng6 {depth 14, 2990080 positions, 3 threads} Ne4+ {depth 11, 300001 positions}
+53. Kc2 {depth 12, 2175766 positions, 3 threads} c4
+{depth 12, 300001 positions} 54. Nxh4 {depth 14, 2118867 positions, 3 threads}
+Kc5 {depth 12, 300001 positions} 55. Nf3
+{depth 14, 2557326 positions, 3 threads} Nf6 {depth 12, 300001 positions} 56.
+h3 {depth 14, 2874368 positions, 3 threads} cxb3+ {depth 12, 300001 positions}
+57. Kxb3 {depth 14, 1617694 positions, 3 threads} Ne4
+{depth 12, 300001 positions} 58. Kc2 {depth 15, 1596537 positions, 3 threads}
+Ng3 {depth 12, 300001 positions} 59. Nd4
+{depth 15, 1890304 positions, 3 threads} Kd6 {depth 14, 300001 positions} 60.
+Kd2 {depth 15, 2718720 positions, 3 threads} Ke5 {depth 13, 300001 positions}
+61. Ke3 {depth 16, 2371251 positions, 3 threads} Kf6
+{depth 13, 300001 positions} 62. Kf4 {depth 16, 2022775 positions, 3 threads}
+Nh5+ {depth 14, 300001 positions} 63. Kf3
+{depth 16, 1891994 positions, 3 threads} Ke5 {depth 13, 300001 positions} 64.
+g4 {depth 15, 2848768 positions, 3 threads} Nf6 {depth 13, 300001 positions}
+65. Ke3 {depth 15, 2740224 positions, 3 threads} Ne4
+{depth 12, 300001 positions} 66. Nf3+ {depth 14, 2626560 positions, 3 threads}
+Kd6 {depth 10, 300001 positions} 67. Kf4
+{depth 14, 2733056 positions, 3 threads} Nc5 {depth 11, 300001 positions} 68.
+g5 {depth 14, 2399171 positions, 3 threads} d4 {depth 11, 300001 positions} 69.
+f6 {depth 14, 1766823 positions, 3 threads} d3 {depth 11, 300001 positions} 70.
+Kf5 {depth 14, 1664707 positions, 3 threads} Ne6 {depth 12, 300001 positions}
+71. g6 {depth 11, 2861056 positions, 3 threads} d2 {depth 11, 300001 positions}
+72. Nxd2 {depth 12, 1452107 positions, 3 threads} Nd4+
+{depth 10, 300001 positions} 73. Ke4 {depth 11, 2712576 positions, 3 threads}
+Ne2 {depth 10, 300001 positions} 74. g7
+{depth 10, 2676736 positions, 3 threads} Ke6 {depth 8, 300001 positions} 75.
+g8=Q+ {depth 10, 2764800 positions, 3 threads} Kxf6 {depth 7, 300001 positions}
+76. Qd8+ {depth 10, 1457478 positions, 3 threads} Kg6
+{depth 7, 300001 positions} 77. Qd3 {depth 10, 1562164 positions, 3 threads}
+Nc1 {depth 9, 300001 positions} 78. Qd6+
+{depth 9, 1442391 positions, 3 threads} Kf7 {depth 8, 300001 positions} 79. Kf5
+{depth 9, 1178298 positions, 3 threads} Nb3 {depth 7, 221458 positions} 80.
+Qc7+ {depth 4, 9776 positions, 3 threads} Kf8 {depth 5, 10266 positions} 81.
+Kf6 {depth 3, 1182 positions, 3 threads} Nxd2 {depth 2, 57 positions} 82. Qd8#
+{depth 1, 237 positions, 3 threads} 1-0
+
+Result: 1-0 (checkmate, 163 plies)
+Illegal moves: 0
+
+=== Game 14/16: engine:gambit vs engine:gambit — op-07 Philidor
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.12"]
+[Round "-"]
+[White "engine:gambit"]
+[Black "engine:gambit"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Opening "op-07 Philidor"]
+[WhiteBot "gambit"]
+[WhiteBotDescription "gambit engine (strong): S4 alpha-beta search with the N4 evaluation network, 300000 positions per move, one thread"]
+[WhiteEngineSearch "S4"]
+[WhiteEngineLevel "strong"]
+[WhiteEngineNodes "300000"]
+[WhiteEngineThreads "1"]
+[WhiteEngineNet "gambit-n4r2.bin"]
+[WhiteEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[BlackBot "gambit"]
+[BlackBotDescription "gambit engine (max): S4 alpha-beta search with the N4 evaluation network, about 2 s per move, 3 threads (not exactly repeatable)"]
+[BlackEngineSearch "S4"]
+[BlackEngineLevel "max"]
+[BlackEngineTimeMs "2000"]
+[BlackEngineThreads "3"]
+[BlackEngineNet "gambit-n4r2.bin"]
+[BlackEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[PawnstormGameIndex "13"]
+[PawnstormSeed "1013"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-07"]
+
+1. e4 e5 2. Nf3 d6 3. d4 Nf6 4. dxe5 {depth 8, 300001 positions} Nxe4
+{depth 10, 2265295 positions, 3 threads} 5. Bc4 {depth 8, 300001 positions} c6
+{depth 9, 1275692 positions, 3 threads} 6. Nbd2 {depth 8, 300001 positions}
+Nxd2 {depth 10, 1815887 positions, 3 threads} 7. Qxd2
+{depth 8, 300001 positions} d5 {depth 11, 1677610 positions, 3 threads} 8. Bd3
+{depth 9, 300001 positions} Bg4 {depth 9, 2715648 positions, 3 threads} 9. Nd4
+{depth 8, 300001 positions} Nd7 {depth 9, 1357557 positions, 3 threads} 10. h3
+{depth 8, 300001 positions} Bc5 {depth 9, 1494306 positions, 3 threads} 11. c3
+{depth 7, 300001 positions} Be6 {depth 9, 2656256 positions, 3 threads} 12. Qe3
+{depth 7, 300001 positions} Qc7 {depth 10, 1770957 positions, 3 threads} 13. b4
+{depth 8, 300001 positions} Bb6 {depth 10, 1327957 positions, 3 threads} 14. f4
+{depth 8, 300001 positions} O-O {depth 9, 1976001 positions, 3 threads} 15. O-O
+{depth 7, 300001 positions} c5 {depth 10, 1559921 positions, 3 threads} 16. Nb5
+{depth 7, 300001 positions} Qc6 {depth 9, 1582761 positions, 3 threads} 17.
+bxc5 {depth 8, 300001 positions} Nxc5 {depth 10, 1809560 positions, 3 threads}
+18. Kh2 {depth 8, 300001 positions} Nxd3
+{depth 9, 1564324 positions, 3 threads} 19. Qxd3 {depth 8, 300001 positions} d4
+{depth 9, 1727026 positions, 3 threads} 20. Nxd4 {depth 8, 300001 positions}
+Bxd4 {depth 11, 2285443 positions, 3 threads} 21. Qxd4
+{depth 8, 300001 positions} Rfd8 {depth 10, 2827264 positions, 3 threads} 22.
+Qf2 {depth 8, 300001 positions} Qxc3 {depth 9, 2718720 positions, 3 threads}
+23. Be3 {depth 8, 300001 positions} Rd3 {depth 9, 2646016 positions, 3 threads}
+24. Rac1 {depth 8, 300001 positions} Qa5
+{depth 10, 2231882 positions, 3 threads} 25. Qg3 {depth 7, 300001 positions}
+Bf5 {depth 9, 2639872 positions, 3 threads} 26. Qg5 {depth 7, 300001 positions}
+Bxh3 {depth 10, 2334649 positions, 3 threads} 27. e6
+{depth 7, 300001 positions} Qxa2 {depth 9, 1319424 positions, 3 threads} 28.
+exf7+ {depth 6, 300001 positions} Qxf7 {depth 9, 1757724 positions, 3 threads}
+29. Kxh3 {depth 7, 300001 positions} h6
+{depth 10, 2089846 positions, 3 threads} 30. Qc5 {depth 8, 300001 positions}
+Re8 {depth 10, 1443162 positions, 3 threads} 31. Rf3
+{depth 7, 300001 positions} b6 {depth 10, 1947060 positions, 3 threads} 32. Qc4
+{depth 9, 300001 positions} Rexe3 {depth 12, 2068138 positions, 3 threads} 33.
+Rxe3 {depth 9, 300001 positions} Rxe3+ {depth 11, 1543081 positions, 3 threads}
+34. Kg4 {depth 8, 300001 positions} a5 {depth 11, 2363113 positions, 3 threads}
+35. f5 {depth 9, 300001 positions} b5 {depth 11, 1483781 positions, 3 threads}
+36. Qxf7+ {depth 9, 300001 positions} Kxf7
+{depth 11, 1672083 positions, 3 threads} 37. Kf4 {depth 10, 300001 positions}
+Re7 {depth 13, 2735042 positions, 3 threads} 38. Rc6
+{depth 10, 300001 positions} Rb7 {depth 13, 2495515 positions, 3 threads} 39.
+f6 {depth 10, 300001 positions} b4 {depth 12, 1490197 positions, 3 threads} 40.
+fxg7 {depth 10, 300001 positions} Kxg7 {depth 13, 1599435 positions, 3 threads}
+41. Rc1 {depth 11, 300001 positions} b3
+{depth 12, 1645300 positions, 3 threads} 42. Ke3 {depth 11, 300001 positions}
+a4 {depth 12, 1900510 positions, 3 threads} 43. Rb1 {depth 9, 300001 positions}
+a3 {depth 12, 2763776 positions, 3 threads} 44. Kd2 {depth 9, 300001 positions}
+a2 {depth 11, 2900992 positions, 3 threads} 45. Ra1 {depth 9, 300001 positions}
+b2 {depth 9, 2885632 positions, 3 threads} 46. Rxa2 {depth 8, 300001 positions}
+b1=Q {depth 8, 1413822 positions, 3 threads} 47. Ra4
+{depth 6, 300001 positions} Rd7+ {depth 7, 1819774 positions, 3 threads} 48.
+Ke3 {depth 5, 300001 positions} Qb3+ {depth 7, 1609855 positions, 3 threads}
+49. Ke2 {depth 6, 300001 positions} Qxa4
+{depth 7, 2324238 positions, 3 threads} 50. Ke3 {depth 7, 237850 positions}
+Qb3+ {depth 5, 33382 positions, 3 threads} 51. Ke2 {depth 5, 34591 positions}
+Qg3 {depth 4, 9843 positions, 3 threads} 52. Kf1 {depth 3, 381 positions} Rd2
+{depth 2, 523 positions, 3 threads} 53. Kg1 {depth 1, 5 positions} Qxg2#
+{depth 1, 213 positions, 3 threads} 0-1
+
+Result: 0-1 (checkmate, 106 plies)
+Illegal moves: 0
+
+=== Game 15/16: engine:gambit vs engine:gambit — op-08 Vienna
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.12"]
+[Round "-"]
+[White "engine:gambit"]
+[Black "engine:gambit"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Opening "op-08 Vienna"]
+[WhiteBot "gambit"]
+[WhiteBotDescription "gambit engine (max): S4 alpha-beta search with the N4 evaluation network, about 2 s per move, 3 threads (not exactly repeatable)"]
+[WhiteEngineSearch "S4"]
+[WhiteEngineLevel "max"]
+[WhiteEngineTimeMs "2000"]
+[WhiteEngineThreads "3"]
+[WhiteEngineNet "gambit-n4r2.bin"]
+[WhiteEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[BlackBot "gambit"]
+[BlackBotDescription "gambit engine (strong): S4 alpha-beta search with the N4 evaluation network, 300000 positions per move, one thread"]
+[BlackEngineSearch "S4"]
+[BlackEngineLevel "strong"]
+[BlackEngineNodes "300000"]
+[BlackEngineThreads "1"]
+[BlackEngineNet "gambit-n4r2.bin"]
+[BlackEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[PawnstormGameIndex "14"]
+[PawnstormSeed "1014"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-08"]
+
+1. e4 e5 2. Nc3 Nf6 3. f4 d5 4. fxe5 {depth 10, 2001439 positions, 3 threads}
+Nxe4 {depth 8, 300001 positions} 5. Nf3
+{depth 10, 2336262 positions, 3 threads} Bb4 {depth 7, 300001 positions} 6. Bd3
+{depth 9, 2655232 positions, 3 threads} Nc6 {depth 8, 300001 positions} 7. Nxe4
+{depth 10, 1583774 positions, 3 threads} dxe4 {depth 8, 300001 positions} 8.
+Bxe4 {depth 10, 1529898 positions, 3 threads} Nxe5 {depth 7, 300001 positions}
+9. c3 {depth 9, 2612224 positions, 3 threads} Nxf3+ {depth 7, 300001 positions}
+10. Qxf3 {depth 9, 2327797 positions, 3 threads} Qh4+
+{depth 7, 300001 positions} 11. g3 {depth 8, 2368586 positions, 3 threads} Qh3
+{depth 9, 300001 positions} 12. cxb4 {depth 10, 2356535 positions, 3 threads}
+O-O {depth 8, 300001 positions} 13. d3 {depth 10, 2670592 positions, 3 threads}
+Re8 {depth 8, 300001 positions} 14. Be3
+{depth 10, 2543616 positions, 3 threads} Bg4 {depth 8, 300001 positions} 15.
+Qf1 {depth 11, 1619704 positions, 3 threads} Qh5 {depth 8, 300001 positions}
+16. Qf4 {depth 9, 2576384 positions, 3 threads} Rad8
+{depth 6, 300001 positions} 17. O-O {depth 8, 2654208 positions, 3 threads} Bh3
+{depth 6, 300001 positions} 18. Qxc7 {depth 8, 1848415 positions, 3 threads} h6
+{depth 6, 300001 positions} 19. Rxf7 {depth 7, 2525184 positions, 3 threads}
+Qxf7 {depth 9, 300001 positions} 20. Bh7+
+{depth 11, 1430266 positions, 3 threads} Kxh7 {depth 10, 300001 positions} 21.
+Qxf7 {depth 13, 2035687 positions, 3 threads} Rxe3 {depth 10, 300001 positions}
+22. Qh5 {depth 11, 2452480 positions, 3 threads} Be6
+{depth 10, 300001 positions} 23. Rd1 {depth 10, 2478080 positions, 3 threads}
+Rd5 {depth 10, 300001 positions} 24. Qh4
+{depth 11, 1612926 positions, 3 threads} Re2 {depth 8, 300001 positions} 25. b3
+{depth 10, 1409459 positions, 3 threads} Rg5 {depth 8, 300001 positions} 26.
+Rf1 {depth 10, 1847327 positions, 3 threads} Bd5 {depth 8, 300001 positions}
+27. Rf8 {depth 12, 2459209 positions, 3 threads} Rxa2
+{depth 7, 300001 positions} 28. Qf4 {depth 9, 2619392 positions, 3 threads}
+Rg2+ {depth 8, 300001 positions} 29. Kf1
+{depth 10, 2467840 positions, 3 threads} Ra2 {depth 7, 300001 positions} 30. h4
+{depth 10, 2071206 positions, 3 threads} Rg6 {depth 8, 300001 positions} 31. b5
+{depth 10, 2502656 positions, 3 threads} Bg2+ {depth 8, 300001 positions} 32.
+Ke1 {depth 10, 2444288 positions, 3 threads} Re6+ {depth 8, 300001 positions}
+33. Kd1 {depth 10, 1908944 positions, 3 threads} Bh3
+{depth 9, 300001 positions} 34. h5 {depth 10, 2626560 positions, 3 threads}
+Ra1+ {depth 8, 300001 positions} 35. Kd2
+{depth 9, 2467749 positions, 3 threads} Rf1 {depth 10, 300001 positions} 36.
+Qb8 {depth 12, 1404475 positions, 3 threads} Rxf8 {depth 10, 300001 positions}
+37. Qxf8 {depth 13, 2614910 positions, 3 threads} Rb6
+{depth 10, 300001 positions} 38. Qf7 {depth 13, 1941936 positions, 3 threads}
+Be6 {depth 11, 300001 positions} 39. Qg6+
+{depth 13, 1521469 positions, 3 threads} Kh8 {depth 10, 300001 positions} 40.
+Qe8+ {depth 11, 2655232 positions, 3 threads} Kh7 {depth 9, 300001 positions}
+41. b4 {depth 12, 1927054 positions, 3 threads} Bd5
+{depth 10, 300001 positions} 42. Qd7 {depth 12, 1615608 positions, 3 threads}
+Be6 {depth 10, 300001 positions} 43. Qe7
+{depth 14, 1810413 positions, 3 threads} Bd5 {depth 11, 300001 positions} 44.
+g4 {depth 12, 1575700 positions, 3 threads} Kh8 {depth 10, 300001 positions}
+45. g5 {depth 13, 1744174 positions, 3 threads} hxg5
+{depth 10, 300001 positions} 46. Qxg5 {depth 13, 2544475 positions, 3 threads}
+Bg8 {depth 10, 300001 positions} 47. Qe3
+{depth 12, 1964563 positions, 3 threads} Kh7 {depth 10, 300001 positions} 48.
+Qe4+ {depth 12, 2426880 positions, 3 threads} Kh8 {depth 9, 300001 positions}
+49. Kc1 {depth 12, 1840807 positions, 3 threads} Rh6
+{depth 10, 300001 positions} 50. Qxb7 {depth 14, 1914324 positions, 3 threads}
+Rxh5 {depth 11, 300001 positions} 51. Kd2
+{depth 12, 2638848 positions, 3 threads} Rh2+ {depth 10, 300001 positions} 52.
+Kc3 {depth 12, 1885098 positions, 3 threads} Ra2 {depth 11, 300001 positions}
+53. Qd7 {depth 12, 2637824 positions, 3 threads} Ra3+
+{depth 9, 300001 positions} 54. Kd2 {depth 11, 2375587 positions, 3 threads}
+Ra2+ {depth 10, 300001 positions} 55. Ke3
+{depth 10, 1410321 positions, 3 threads} Ra1 {depth 11, 300001 positions} 56.
+Qd4 {depth 11, 2529280 positions, 3 threads} Ra3 {depth 11, 300001 positions}
+57. Qh4+ {depth 14, 1968738 positions, 3 threads} Bh7
+{depth 9, 300001 positions} 58. Qd8+ {depth 15, 2619959 positions, 3 threads}
+Bg8 {depth 10, 300001 positions} 59. Qa8
+{depth 15, 1619131 positions, 3 threads} Ra2 {depth 10, 300001 positions} 60.
+Qh1+ {depth 15, 1746527 positions, 3 threads} Bh7 {depth 11, 300001 positions}
+61. Qf3 {depth 11, 2628608 positions, 3 threads} Bg8
+{depth 9, 300001 positions} 62. Qh5+ {depth 11, 1652870 positions, 3 threads}
+Bh7 {depth 11, 300001 positions} 63. Qe8+
+{depth 12, 1387168 positions, 3 threads} Bg8 {depth 9, 300001 positions} 64.
+Qe5 {depth 12, 1342225 positions, 3 threads} Bb3 {depth 10, 300001 positions}
+65. Qh5+ {depth 10, 2463744 positions, 3 threads} Kg8
+{depth 10, 300001 positions} 66. Qe8+ {depth 10, 2471936 positions, 3 threads}
+Kh7 {depth 8, 300001 positions} 67. Qe4+
+{depth 10, 2662400 positions, 3 threads} Kg8 {depth 8, 300001 positions} 68.
+Qf3 {depth 11, 1478394 positions, 3 threads} Kh7 {depth 8, 300001 positions}
+69. Kd4 {depth 11, 1408394 positions, 3 threads} Kg8
+{depth 9, 300001 positions} 70. Ke5 {depth 11, 2287327 positions, 3 threads}
+Rd2 {depth 9, 300001 positions} 71. d4 {depth 11, 1636724 positions, 3 threads}
+Ba2 {depth 9, 300001 positions} 72. Qa8+
+{depth 11, 1631052 positions, 3 threads} Kh7 {depth 9, 300001 positions} 73.
+Qxa7 {depth 11, 2443264 positions, 3 threads} Re2+ {depth 8, 300001 positions}
+74. Kd6 {depth 11, 2359984 positions, 3 threads} Re6+
+{depth 9, 300001 positions} 75. Kd7 {depth 11, 2600960 positions, 3 threads}
+Bb3 {depth 9, 300001 positions} 76. b6 {depth 11, 2426880 positions, 3 threads}
+Rf6 {depth 8, 300001 positions} 77. b7 {depth 10, 2266112 positions, 3 threads}
+Rf7+ {depth 7, 300001 positions} 78. Ke8
+{depth 10, 2375680 positions, 3 threads} Rf6 {depth 8, 300001 positions} 79.
+b8=Q {depth 9, 2508800 positions, 3 threads} Bd5 {depth 7, 300001 positions}
+80. Qe5 {depth 9, 1409147 positions, 3 threads} Bc6+
+{depth 8, 300001 positions} 81. Ke7 {depth 8, 704038 positions, 3 threads} Kg6
+{depth 8, 300001 positions} 82. Qa2 {depth 7, 80306 positions, 3 threads} Bd7
+{depth 6, 144048 positions} 83. Qg2+ {depth 5, 40345 positions, 3 threads} Bg4
+{depth 4, 5258 positions} 84. Qxg4+ {depth 4, 10998 positions, 3 threads} Kh7
+{depth 3, 1312 positions} 85. Qh2+ {depth 3, 2976 positions, 3 threads} Rh6
+{depth 2, 492 positions} 86. Qf5+ {depth 2, 524 positions, 3 threads} g6
+{depth 1, 60 positions} 87. Qf7+ {depth 1, 412 positions, 3 threads} Kh8
+{depth 1, 78 positions} 88. Qxh6# {depth 1, 440 positions, 3 threads} 1-0
+
+Result: 1-0 (checkmate, 175 plies)
+Illegal moves: 0
+
+=== Game 16/16: engine:gambit vs engine:gambit — op-08 Vienna
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.12"]
+[Round "-"]
+[White "engine:gambit"]
+[Black "engine:gambit"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Opening "op-08 Vienna"]
+[WhiteBot "gambit"]
+[WhiteBotDescription "gambit engine (strong): S4 alpha-beta search with the N4 evaluation network, 300000 positions per move, one thread"]
+[WhiteEngineSearch "S4"]
+[WhiteEngineLevel "strong"]
+[WhiteEngineNodes "300000"]
+[WhiteEngineThreads "1"]
+[WhiteEngineNet "gambit-n4r2.bin"]
+[WhiteEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[BlackBot "gambit"]
+[BlackBotDescription "gambit engine (max): S4 alpha-beta search with the N4 evaluation network, about 2 s per move, 3 threads (not exactly repeatable)"]
+[BlackEngineSearch "S4"]
+[BlackEngineLevel "max"]
+[BlackEngineTimeMs "2000"]
+[BlackEngineThreads "3"]
+[BlackEngineNet "gambit-n4r2.bin"]
+[BlackEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[PawnstormGameIndex "15"]
+[PawnstormSeed "1015"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-08"]
+
+1. e4 e5 2. Nc3 Nf6 3. f4 d5 4. fxe5 {depth 8, 300001 positions} Nxe4
+{depth 10, 2079302 positions, 3 threads} 5. Nf3 {depth 8, 300001 positions} Bb4
+{depth 9, 2725888 positions, 3 threads} 6. Bd3 {depth 7, 300001 positions} Nc6
+{depth 10, 2280146 positions, 3 threads} 7. Nxe4 {depth 7, 300001 positions}
+dxe4 {depth 10, 1492909 positions, 3 threads} 8. Bxe4
+{depth 8, 300001 positions} Nxe5 {depth 9, 2604032 positions, 3 threads} 9. c3
+{depth 8, 300001 positions} Nxf3+ {depth 8, 1505875 positions, 3 threads} 10.
+Bxf3 {depth 7, 300001 positions} O-O {depth 9, 2731008 positions, 3 threads}
+11. O-O {depth 8, 300001 positions} Bd6
+{depth 11, 2676533 positions, 3 threads} 12. d4 {depth 8, 300001 positions} a5
+{depth 10, 2019845 positions, 3 threads} 13. g3 {depth 8, 300001 positions} Bh3
+{depth 10, 1805094 positions, 3 threads} 14. Rf2 {depth 8, 300001 positions}
+Qe7 {depth 9, 1572396 positions, 3 threads} 15. Qe2 {depth 8, 300001 positions}
+Qd7 {depth 10, 1740888 positions, 3 threads} 16. Be3
+{depth 8, 300001 positions} c6 {depth 10, 2023465 positions, 3 threads} 17. Re1
+{depth 7, 300001 positions} Rfe8 {depth 9, 2370799 positions, 3 threads} 18.
+Bh5 {depth 7, 300001 positions} g6 {depth 10, 1522390 positions, 3 threads} 19.
+Bf3 {depth 8, 300001 positions} a4 {depth 10, 1533105 positions, 3 threads} 20.
+Qd2 {depth 7, 300001 positions} a3 {depth 10, 2418690 positions, 3 threads} 21.
+b3 {depth 7, 300001 positions} Bf8 {depth 9, 2696192 positions, 3 threads} 22.
+Qe2 {depth 7, 300001 positions} Re7 {depth 11, 1532838 positions, 3 threads}
+23. Bg2 {depth 8, 300001 positions} Bxg2
+{depth 11, 2572157 positions, 3 threads} 24. Rxg2 {depth 8, 300001 positions}
+c5 {depth 10, 2820096 positions, 3 threads} 25. Qd3 {depth 8, 300001 positions}
+cxd4 {depth 10, 2768896 positions, 3 threads} 26. cxd4
+{depth 9, 300001 positions} Qd5 {depth 11, 2277005 positions, 3 threads} 27. h3
+{depth 7, 300001 positions} Rae8 {depth 10, 1607796 positions, 3 threads} 28.
+Rge2 {depth 8, 300001 positions} Qf3 {depth 11, 1546130 positions, 3 threads}
+29. Kh2 {depth 9, 300001 positions} Re4
+{depth 12, 2037541 positions, 3 threads} 30. Rf2 {depth 9, 300001 positions}
+Rxe3 {depth 13, 2233814 positions, 3 threads} 31. Rxf3
+{depth 11, 300001 positions} Rxd3 {depth 14, 2465010 positions, 3 threads} 32.
+Rxe8 {depth 12, 300001 positions} Rxf3 {depth 13, 1450816 positions, 3 threads}
+33. Kg2 {depth 11, 300001 positions} Rd3
+{depth 13, 2810880 positions, 3 threads} 34. Re2 {depth 10, 300001 positions}
+Kg7 {depth 12, 2780160 positions, 3 threads} 35. Rc2
+{depth 9, 300001 positions} Rxd4 {depth 12, 2853888 positions, 3 threads} 36.
+Kf2 {depth 9, 300001 positions} Rd3 {depth 12, 1470609 positions, 3 threads}
+37. Kg2 {depth 9, 300001 positions} Bb4
+{depth 13, 2387078 positions, 3 threads} 38. Rc4 {depth 9, 300001 positions}
+Bd6 {depth 11, 1856491 positions, 3 threads} 39. g4 {depth 8, 300001 positions}
+Rd2+ {depth 11, 1797249 positions, 3 threads} 40. Kf3
+{depth 9, 300001 positions} Rxa2 {depth 13, 2230815 positions, 3 threads} 41.
+Rc8 {depth 10, 300001 positions} Rb2 {depth 11, 2673664 positions, 3 threads}
+42. Ke4 {depth 9, 300001 positions} Rxb3
+{depth 11, 2743296 positions, 3 threads} 43. Ra8 {depth 10, 300001 positions}
+Rb2 {depth 12, 1759001 positions, 3 threads} 44. Kd5
+{depth 9, 300001 positions} Rd2+ {depth 10, 1672555 positions, 3 threads} 45.
+Ke4 {depth 9, 300001 positions} a2 {depth 10, 2707456 positions, 3 threads} 46.
+Ra5 {depth 8, 300001 positions} h5 {depth 10, 2050073 positions, 3 threads} 47.
+gxh5 {depth 7, 300001 positions} f5+ {depth 10, 1835635 positions, 3 threads}
+48. Ke3 {depth 7, 300001 positions} Bc5+
+{depth 10, 2790400 positions, 3 threads} 49. Kf3 {depth 7, 300001 positions}
+Rf2+ {depth 11, 1945140 positions, 3 threads} 50. Kg3
+{depth 9, 300001 positions} f4+ {depth 10, 2822144 positions, 3 threads} 51.
+Kg4 {depth 9, 300001 positions} Bd4 {depth 11, 1457123 positions, 3 threads}
+52. hxg6 {depth 10, 300001 positions} a1=Q
+{depth 12, 2568443 positions, 3 threads} 53. Rxa1 {depth 10, 300001 positions}
+Bxa1 {depth 11, 1548307 positions, 3 threads} 54. h4
+{depth 9, 300001 positions} Kxg6 {depth 10, 2949120 positions, 3 threads} 55.
+h5+ {depth 9, 300001 positions} Kh6 {depth 10, 2886656 positions, 3 threads}
+56. Kf5 {depth 10, 300001 positions} Kxh5
+{depth 11, 1625571 positions, 3 threads} 57. Ke4 {depth 10, 300001 positions}
+Kg4 {depth 10, 2868224 positions, 3 threads} 58. Kd3
+{depth 9, 300001 positions} f3 {depth 11, 2965349 positions, 3 threads} 59. Kc4
+{depth 9, 300001 positions} Rd2 {depth 10, 1877175 positions, 3 threads} 60.
+Kb5 {depth 8, 300001 positions} f2 {depth 8, 256775 positions, 3 threads} 61.
+Kb6 {depth 7, 21639 positions} f1=Q {depth 6, 40302 positions, 3 threads} 62.
+Kc7 {depth 5, 3173 positions} Qf7+ {depth 4, 8060 positions, 3 threads} 63. Kb6
+{depth 3, 5250 positions} Bd4+ {depth 3, 2453 positions, 3 threads} 64. Kb5
+{depth 2, 234 positions} Rb2+ {depth 2, 625 positions, 3 threads} 65. Ka4
+{depth 1, 57 positions} Qa2# {depth 1, 600 positions, 3 threads} 0-1
+
+Result: 0-1 (checkmate, 130 plies)
+Illegal moves: 0
+
+Total illegal moves: 0

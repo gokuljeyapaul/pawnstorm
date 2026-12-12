@@ -92,7 +92,12 @@
     "group_engine": "Built-in engine",
     "group_models": "Language models",
     "group_yours": "Your models",
-    "group_bots": "Ladder bots"
+    "group_bots": "Ladder bots",
+    "engine_level": "{engine} ({level})",
+    "level_easy": "easy",
+    "level_medium": "medium",
+    "level_strong": "strong",
+    "level_max": "max"
   },
   "result": {
     "checkmate": "Checkmate. {winner} wins.",

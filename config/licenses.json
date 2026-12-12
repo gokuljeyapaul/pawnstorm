@@ -95,6 +95,12 @@
    ]
   },
   {
+   "pattern": "assets/fast-worker-*.js",
+   "from": [
+    "gambit engine"
+   ]
+  },
+  {
    "pattern": "assets/gambit-n4r2-*.bin",
    "from": [
     "gambit engine network"

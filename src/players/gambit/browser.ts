@@ -2,7 +2,7 @@
 // keeps it for offline use), checked against its pinned size and sha256, then handed to a worker.
 import netUrl from './gambit-n4r2.bin?url';
 import { makeEnginePlayer, type AskMove, type EngineMove } from './engine';
-import { checkNetwork } from './pin';
+import { checkNetwork, type Budget } from './pin';
 import type { Player } from '../types';
 
 let loaded: Promise<AskMove> | null = null;
@@ -29,16 +29,16 @@ async function start(damaged: string): Promise<AskMove> {
   worker.postMessage({ type: 'init', buf }, [buf]);
   await up;
   let id = 0;
-  return (game, ctx, nodes) => new Promise<EngineMove>((ok, fail) => {
+  return (game, ctx, budget) => new Promise<EngineMove>((ok, fail) => {
     const n = ++id;
     waiting.set(n, { ok, fail });
-    worker.postMessage({ type: 'move', id: n, game, fen: ctx.fen, uciHistory: ctx.uciHistory, nodes });
+    worker.postMessage({ type: 'move', id: n, game, fen: ctx.fen, uciHistory: ctx.uciHistory, budget });
   });
 }
 
 /** One worker for the page, started on first use; a failed start is retried on the next use. */
-export async function loadEngine(damaged: string): Promise<(nodes: number) => Player> {
+export async function loadEngine(damaged: string): Promise<(budget: Budget) => Player> {
   if (!loaded) { loaded = start(damaged); loaded.catch(() => { loaded = null; }); }
   const ask = await loaded;
-  return (nodes) => makeEnginePlayer(ask, nodes);
+  return (budget) => makeEnginePlayer(ask, budget);
 }

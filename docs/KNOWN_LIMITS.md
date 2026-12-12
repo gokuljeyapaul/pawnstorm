@@ -22,9 +22,11 @@ What pawnstorm does not do, or does only partly, with the measured numbers behin
 
 ## The built-in engine
 
-- The gambit engine is a search engine with a small network, not a language model. It is far stronger than every model here; it is listed apart and is never the default opponent.
-- It searches a fixed 300,000 positions per move on one thread: under half a second a move on the building host (4 cores). It has not been timed on a phone yet. There is no strength setting yet, and no multi-threaded play in the app.
-- It does not coach. Its strength is measured in the owner's gambit project (rated by matches against Stockfish limited by positions per move, on the building host); in this app it is checked only against ladder L3.
+- The gambit engine is a search engine with a small network, not a language model. It is far stronger than every model here; it is listed in its own group and is never the default opponent.
+- It plays at four levels. easy, medium and strong search a fixed 1,000, 20,000 and 300,000 positions per move on one thread, so their games repeat exactly. Even easy scored 6.5 of 8 against ladder L3: for a gentle game, pick a ladder bot.
+- max thinks for about 2 seconds a move on up to 4 threads (one thread fewer than the device has). It needs a page that can share memory between threads (cross-origin isolated); otherwise it thinks for 2 seconds on one thread. Its games do not repeat exactly, so the arena does not offer it.
+- None of the levels has been timed on a phone yet. strong takes under half a second a move on the building host (4 cores); on a slow phone it may take several seconds.
+- It does not coach. Its strength is measured in the owner's gambit project and, for the levels, against each other on the building host (`docs/evidence/S7i/levels/`).
 - In a game started from a custom position, repetition detection only sees the moves played in that game.
 
 ## The coach

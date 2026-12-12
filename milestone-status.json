@@ -2,7 +2,7 @@
  "schema_version": "1.0",
  "project": "pawnstorm",
  "phase": "BUILDING",
- "current_slice": "S7h",
+ "current_slice": "S7i",
  "owner_decisions": {
   "product_inference": "local CPU only: in-browser or loopback/LAN model server; open-weight presets pinned per project",
   "builder": "Claude in a Claude Code cloud session (build-time only; docs/runners/claude-cloud.md). Hermes via Ollama Cloud remains an alternative runner.",
@@ -14,7 +14,8 @@
   "forfeit_wording": "Keep two retries (a model forfeits after three illegal answers under the benchmark policy); PERSONALITY.md \u00a76 error body changed to \"Three illegal moves, so it forfeits. Harsh but fair.\" (owner, 2026-12-07, answering the S6 question on #8)",
   "engine_network": "The built-in gambit engine joins pawnstorm with its network committed and served with the app (option 2 on #32); plan D17 allows only engine networks under 2 MB that are the owner's own MIT work, pinned by sha256. Anything put on Hugging Face must be reusable by others (owner, 2026-12-11)",
   "own_language_models": "gambit's own language-model track is closed; its runs stay as the record for the article (owner, 2026-12-11)",
-  "pick_players": "2026-12-12: the user chooses every player (opponent, colour, coach; White and Black when watching); the engine is one of the players, not a separate home card"
+  "pick_players": "2026-12-12: the user chooses every player (opponent, colour, coach; White and Black when watching); the engine is one of the players, not a separate home card",
+  "engine_levels": "2026-12-12: a stronger and better engine: four levels (easy, medium, strong, max); max uses a time budget and threads"
  },
  "slices": {
   "S0": {
@@ -491,9 +492,9 @@
    "feature": "You pick the players: opponent, your colour and coach when you play, White and Black when you watch; every list holds the built-in engine, the bundled models, your models and the ladder bots; the engine's separate home card is gone",
    "issue": "https://github.com/gokuljeyapaul/pawnstorm/issues/34",
    "branch": "feature/pawnstorm/S7h-pick-players",
-   "state": "READY_FOR_MERGE",
-   "pr": null,
-   "merge_sha": null,
+   "state": "MERGED",
+   "pr": "https://github.com/gokuljeyapaul/pawnstorm/pull/35",
+   "merge_sha": "ededeaab7f603b21f199497666bee6c72bd1c343",
    "acceptance": [
     "A35",
     "A34"
@@ -504,6 +505,25 @@
     "The coach list has no engine yet: an engine coach must first be measured against the board-rules hints (A18).",
     "Changing a player mid-game starts a new game without asking.",
     "Bundled models are listed by file id, as in the game title."
+   ]
+  },
+  "S7i": {
+   "feature": "The engine plays at four levels in every player list: easy, medium and strong (fixed positions per move, repeatable) and max (about 2 s a move on up to 4 threads); measured against each other",
+   "issue": "https://github.com/gokuljeyapaul/pawnstorm/issues/36",
+   "branch": "feature/pawnstorm/S7i-stronger-engine",
+   "state": "READY_FOR_MERGE",
+   "pr": null,
+   "merge_sha": null,
+   "acceptance": [
+    "A36"
+   ],
+   "evidence": "docs/evidence/S7i/",
+   "owner_visual": {},
+   "limitations": [
+    "No level has been timed on a phone; max's strength depends on the device (fewer cores, slower moves).",
+    "max's games do not repeat exactly (clock and threads), so the arena and benchmarks leave it out.",
+    "The level gaps come from 8 to 16 games per match on the building host; they are rough.",
+    "Even easy is stronger than every ladder bot; the ladder bots stay the gentle opponents."
    ]
   }
  },
@@ -682,6 +702,11 @@
    "status": "PASS",
    "slice": "S7h",
    "tests": 5
+  },
+  "A36": {
+   "status": "PASS",
+   "slice": "S7i",
+   "tests": 7
   }
  },
  "owner_pending": [

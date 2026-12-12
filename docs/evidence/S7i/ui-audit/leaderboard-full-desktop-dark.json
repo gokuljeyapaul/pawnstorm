@@ -1,0 +1,13 @@
+{
+  "cell": "leaderboard-full-desktop-dark",
+  "screen": "leaderboard",
+  "path": "/leaderboard",
+  "state": "full",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "scheme": "dark",
+  "profile": "full",
+  "violations": []
+}

@@ -38,7 +38,7 @@ test('A35 pick: the play screen lists every player and switches to the one you c
   for (const v of EVERY) expect(listed).toContain(v);
   await opp.selectOption('engine:gambit');
   await expect.poll(() => hashParam(page, 'opponent')).toBe('engine:gambit');
-  await expect(page.locator('h1')).toHaveText('You vs gambit engine');
+  await expect(page.locator('h1')).toHaveText('You vs gambit engine (strong)');
   await expect(page.getByTestId('status')).toHaveAttribute('data-turn', 'human', { timeout: 60_000 });
   await tapMove(page, 'e2', 'e4');
   await expect.poll(() => plies(page), { timeout: 60_000 }).toBe(2);
@@ -62,7 +62,7 @@ test('A35 pick: the watch screen lets you choose White and Black, the engine inc
   await expect.poll(() => hashParam(page, 'white')).toBe('engine:gambit');
   await page.getByLabel('Black', { exact: true }).selectOption('ladder:L1');
   await expect.poll(() => hashParam(page, 'black')).toBe('ladder:L1');
-  await expect(page.locator('h1')).toHaveText('gambit engine vs Ladder L1');
+  await expect(page.locator('h1')).toHaveText('gambit engine (strong) vs Ladder L1');
   await page.getByRole('button', { name: 'Start match' }).click();
   await expect.poll(() => plies(page), { timeout: 60_000 }).toBeGreaterThanOrEqual(2);
   expect(errors).toEqual([]);

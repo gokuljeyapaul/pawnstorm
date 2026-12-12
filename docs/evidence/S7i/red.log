@@ -1,0 +1,218 @@
+$ npx vitest run --project fast tests/unit/gambit-levels.test.ts
+
+ RUN  v5.1.2 /home/user/pawnstorm-s7i
+
+ ❯ |fast| tests/unit/gambit-levels.test.ts (3 tests | 3 failed) 858ms
+   ❯ A36 engine levels (3)
+     × A36 levels: strong beats easy, and each game records its level and budget 428ms
+     × A36 levels: max thinks for its time budget on several threads and records both 409ms
+     × A36 levels: a time budget stops the search on time, after at least one full depth 18ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |fast| tests/unit/gambit-levels.test.ts > A36 engine levels > A36 levels: strong beats easy, and each game records its level and budget
+AssertionError: expected 'arena: unknown seat "engine:gambit:st…' not to match /unknown seat/
+
+- Expected:
+/unknown seat/
+
++ Received:
+"arena: unknown seat \"engine:gambit:strong\" for white: use preset:<id> (qwen2.5-0.5b, qwen3-0.6b, smollm2-360m, gemma3-1b, llama3.2-1b, lfm2.5-230m-chess) or ladder:L0..L3 or engine:gambit
+"
+
+ ❯ tests/unit/gambit-levels.test.ts:30:37
+     28|     const out = path.join(tmp, 'strong-easy.json');
+     29|     const r = arena(['--white', 'engine:gambit:strong', '--black', 'en…
+     30|     expect(r.stderr + r.stdout).not.toMatch(/unknown seat/);
+       |                                     ^
+     31|     expect(r.status).toBe(0);
+     32|     const games = JSON.parse(readFileSync(out, 'utf8')) as GameRecord[…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |fast| tests/unit/gambit-levels.test.ts > A36 engine levels > A36 levels: max thinks for its time budget on several threads and records both
+AssertionError: arena: unknown seat "engine:gambit:max" for white: use preset:<id> (qwen2.5-0.5b, qwen3-0.6b, smollm2-360m, gemma3-1b, llama3.2-1b, lfm2.5-230m-chess) or ladder:L0..L3 or engine:gambit
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ tests/unit/gambit-levels.test.ts:43:32
+     41|     const out = path.join(tmp, 'max.json');
+     42|     const r = arena(['--white', 'engine:gambit:max', '--black', 'ladde…
+     43|     expect(r.status, r.stderr).toBe(0);
+       |                                ^
+     44|     const [g] = JSON.parse(readFileSync(out, 'utf8')) as GameRecord[];
+     45|     const m = meta(g, true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |fast| tests/unit/gambit-levels.test.ts > A36 engine levels > A36 levels: a time budget stops the search on time, after at least one full depth
+TypeError: s.setTimeBudget is not a function
+ ❯ tests/unit/gambit-levels.test.ts:58:7
+     56|     const wn = await WasmNet.create(w);
+     57|     const s = new Search4((b) => b.cp(), 1e12);
+     58|     s.setTimeBudget(300);
+       |       ^
+     59|     const t0 = performance.now();
+     60|     const r = s.best(new EngineBoard(START, w, wn));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  04:45:09
+   Duration  1.09s (tests 88%, transform 10%, import 2%)
+
+exit_code=1
+
+$ npx playwright test tests/e2e/engine-levels.spec.ts
+
+Running 4 tests using 1 worker
+
+[1/4] [chromium] › tests/e2e/engine-levels.spec.ts:20:1 › A36 levels: the player lists offer the engine at four levels
+  1) [chromium] › tests/e2e/engine-levels.spec.ts:20:1 › A36 levels: the player lists offer the engine at four levels 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 13
+    + Received  +  1
+
+      Array [
+        Array [
+    -     "engine:gambit:easy",
+    -     "gambit engine (easy)",
+    -   ],
+    -   Array [
+    -     "engine:gambit:medium",
+    -     "gambit engine (medium)",
+    -   ],
+    -   Array [
+          "engine:gambit",
+    -     "gambit engine (strong)",
+    -   ],
+    -   Array [
+    -     "engine:gambit:max",
+    -     "gambit engine (max)",
+    +     "gambit engine",
+        ],
+      ]
+
+      20 | test('A36 levels: the player lists offer the engine at four levels', async () => {
+      21 |   const { page, errors } = await openApp(browser, `${isolated.url}#/play?opponent=ladder:L0`);
+    > 22 |   expect(await engineOptions(page, 'pick-opponent')).toEqual([
+         |                                                      ^
+      23 |     ['engine:gambit:easy', 'gambit engine (easy)'], ['engine:gambit:medium', 'gambit engine (medium)'],
+      24 |     ['engine:gambit', 'gambit engine (strong)'], ['engine:gambit:max', 'gambit engine (max)'],
+      25 |   ]);
+        at /home/user/pawnstorm-s7i/tests/e2e/engine-levels.spec.ts:22:54
+
+    Error Context: test-results/engine-levels-A36-levels-t-16d26-r-the-engine-at-four-levels-chromium/error-context.md
+
+    Error Context: test-results/engine-levels-A36-levels-t-16d26-r-the-engine-at-four-levels-chromium/error-context.md
+
+
+[2/4] [chromium] › tests/e2e/engine-levels.spec.ts:39:1 › A36 levels: max plays on several threads when the page is isolated
+  2) [chromium] › tests/e2e/engine-levels.spec.ts:39:1 › A36 levels: max plays on several threads when the page is isolated 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('h1')
+    Expected: "You vs gambit engine (max)"
+    Received: "You vs engine:gambit:max"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" locator('h1') with timeout 5000ms
+      - waiting for locator('h1')
+        14 × locator resolved to <h1>You vs engine:gambit:max</h1>
+           - unexpected value "You vs engine:gambit:max"
+
+
+      39 | test('A36 levels: max plays on several threads when the page is isolated', async () => {
+      40 |   const { page, errors } = await openApp(browser, `${isolated.url}#/play?opponent=engine:gambit:max`);
+    > 41 |   await expect(page.locator('h1')).toHaveText('You vs gambit engine (max)');
+         |                                    ^
+      42 |   expect(await page.evaluate(() => crossOriginIsolated)).toBe(true);
+      43 |   const cores = await page.evaluate(() => navigator.hardwareConcurrency);
+      44 |   expect(await playMax(page)).toBe(Math.max(1, Math.min(4, cores - 1)));
+        at /home/user/pawnstorm-s7i/tests/e2e/engine-levels.spec.ts:41:36
+
+    Error Context: test-results/engine-levels-A36-levels-m-aab34-s-when-the-page-is-isolated-chromium/error-context.md
+
+    Error Context: test-results/engine-levels-A36-levels-m-aab34-s-when-the-page-is-isolated-chromium/error-context.md
+
+
+[3/4] [chromium] › tests/e2e/engine-levels.spec.ts:48:1 › A36 levels: max still plays, on one thread, when the page is not isolated
+  3) [chromium] › tests/e2e/engine-levels.spec.ts:48:1 › A36 levels: max still plays, on one thread, when the page is not isolated 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  getByTestId('status')
+    Expected: "human"
+    Received: "error"
+    Timeout:  60000ms
+
+    Call log:
+      - Expect "toHaveAttribute" getByTestId('status') with timeout 60000ms
+      - waiting for getByTestId('status')
+        122 × locator resolved to <p class="status" data-turn="error" aria-live="polite" data-testid="status"></p>
+            - unexpected value "error"
+
+
+      30 |
+      31 | async function playMax(page: Page) {
+    > 32 |   await expect(page.getByTestId('status')).toHaveAttribute('data-turn', 'human', { timeout: 60_000 });
+         |                                            ^
+      33 |   await tapMove(page, 'e2', 'e4');
+      34 |   await expect.poll(() => plies(page), { timeout: 60_000 }).toBe(2);
+      35 |   await page.locator('details[data-how] summary').first().click();
+        at playMax (/home/user/pawnstorm-s7i/tests/e2e/engine-levels.spec.ts:32:44)
+        at /home/user/pawnstorm-s7i/tests/e2e/engine-levels.spec.ts:51:16
+
+    Error Context: test-results/engine-levels-A36-levels-m-a1a99-en-the-page-is-not-isolated-chromium/error-context.md
+
+    Error Context: test-results/engine-levels-A36-levels-m-a1a99-en-the-page-is-not-isolated-chromium/error-context.md
+
+
+[4/4] [chromium] › tests/e2e/engine-levels.spec.ts:55:1 › A36 levels: the arena offers the repeatable levels only
+  4) [chromium] › tests/e2e/engine-levels.spec.ts:55:1 › A36 levels: the arena offers the repeatable levels only 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('input[name=player][value="engine:gambit:easy"]')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('input[name=player][value="engine:gambit:easy"]') with timeout 5000ms
+      - waiting for locator('input[name=player][value="engine:gambit:easy"]')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      55 | test('A36 levels: the arena offers the repeatable levels only', async () => {
+      56 |   const { page } = await openApp(browser, `${isolated.url}#/arena`);
+    > 57 |   for (const v of ['engine:gambit:easy', 'engine:gambit:medium', 'engine:gambit']) await expect(page.locator(`input[name=player][value="${v}"]`)).toHaveCount(1);
+         |                                                                                                                                                   ^
+      58 |   await expect(page.locator('input[name=player][value="engine:gambit:max"]')).toHaveCount(0);
+      59 | });
+      60 |
+        at /home/user/pawnstorm-s7i/tests/e2e/engine-levels.spec.ts:57:147
+
+    Error Context: test-results/engine-levels-A36-levels-t-75e70--the-repeatable-levels-only-chromium/error-context.md
+
+    Error Context: test-results/engine-levels-A36-levels-t-75e70--the-repeatable-levels-only-chromium/error-context.md
+
+
+  4 failed
+    [chromium] › tests/e2e/engine-levels.spec.ts:20:1 › A36 levels: the player lists offer the engine at four levels 
+    [chromium] › tests/e2e/engine-levels.spec.ts:39:1 › A36 levels: max plays on several threads when the page is isolated 
+    [chromium] › tests/e2e/engine-levels.spec.ts:48:1 › A36 levels: max still plays, on one thread, when the page is not isolated 
+    [chromium] › tests/e2e/engine-levels.spec.ts:55:1 › A36 levels: the arena offers the repeatable levels only 
+exit_code=1
