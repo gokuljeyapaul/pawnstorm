@@ -40,7 +40,8 @@
 - **Feature:** a gear at the top right of the header opens Settings (a dialog) on every screen. Bots read Starter, Beginner, Casual and Improver bot (L0–L3 stay in benchmark data); every player list runs weakest to strongest with one plain line on the chosen player; presets show their names. Add model explains each way (a `.gguf` link with `/resolve/`; a file that never leaves the device; a server at localhost, with `OLLAMA_ORIGINS` and the https limit under Server setup). Inter (text) and Fraunces (headings) are bundled from pinned `@fontsource-variable` packages, Latin only. Home has a hero, three choice cards and three facts; the board shows coordinates; the game screen goes two-column from 760 px.
 - **Decisions:** OFL-1.1 joins the product license allowlist for the two fonts (the font files keep their license; it does not reach the app's code). The owner chose the fonts (2026-12-12), and `docs/PERSONALITY.md` §7 and `docs/personality.json` (`type`) follow. The home screen's settings disclosure is gone (§8).
 - **RED:** `tests/e2e/polish.spec.ts` failed before the implementation (`docs/evidence/S7k/red.log`, exit 1: no gear, system fonts, "Ladder L1", no help lines).
-- **Acceptance:** A38 (new, owned by S6, delivered by S7k); every other ID re-runs (`docs/evidence/S7k/summary.json`).
+- **GREEN:** `bash scripts/evidence.sh S7k` exit 0: Vitest 1171 + 8 passed, Playwright 213 passed (Chromium), negative tests 10 passed, demo OK; the UI audit is clean on phone, tablet, desktop and large desktop, light and dark.
+- **Acceptance:** A38 (new, owned by S6, delivered by S7k; 31 testcases); every other ID re-runs (`docs/evidence/S7k/summary.json`).
 - **Limitations:** the audit measures defects, not elegance (the owner's call); the tablet and large-desktop audit covers each screen's showcase state; the fonts cover Latin only.
 
 ## S7j: colour themes
