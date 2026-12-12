@@ -2,7 +2,7 @@
  "schema_version": "1.0",
  "project": "pawnstorm",
  "phase": "BUILDING",
- "current_slice": "S7i",
+ "current_slice": "S7j",
  "owner_decisions": {
   "product_inference": "local CPU only: in-browser or loopback/LAN model server; open-weight presets pinned per project",
   "builder": "Claude in a Claude Code cloud session (build-time only; docs/runners/claude-cloud.md). Hermes via Ollama Cloud remains an alternative runner.",
@@ -15,7 +15,8 @@
   "engine_network": "The built-in gambit engine joins pawnstorm with its network committed and served with the app (option 2 on #32); plan D17 allows only engine networks under 2 MB that are the owner's own MIT work, pinned by sha256. Anything put on Hugging Face must be reusable by others (owner, 2026-12-11)",
   "own_language_models": "gambit's own language-model track is closed; its runs stay as the record for the article (owner, 2026-12-11)",
   "pick_players": "2026-12-12: the user chooses every player (opponent, colour, coach; White and Black when watching); the engine is one of the players, not a separate home card",
-  "engine_levels": "2026-12-12: a stronger and better engine: four levels (easy, medium, strong, max); max uses a time budget and threads"
+  "engine_levels": "2026-12-12: a stronger and better engine: four levels (easy, medium, strong, max); max uses a time budget and threads",
+  "themes": "2026-12-12: colour themes, one for colour vision differences, named in neutral words; the themes are added to docs/personality.json at the owner's request"
  },
  "slices": {
   "S0": {
@@ -511,9 +512,9 @@
    "feature": "The engine plays at four levels in every player list: easy, medium and strong (fixed positions per move, repeatable) and max (about 2 s a move on up to 4 threads); measured against each other",
    "issue": "https://github.com/gokuljeyapaul/pawnstorm/issues/36",
    "branch": "feature/pawnstorm/S7i-stronger-engine",
-   "state": "READY_FOR_MERGE",
-   "pr": null,
-   "merge_sha": null,
+   "state": "MERGED",
+   "pr": "https://github.com/gokuljeyapaul/pawnstorm/pull/37",
+   "merge_sha": "51d98bf142ace7837c1003f61f5366ee71f1f1f2",
    "acceptance": [
     "A36"
    ],
@@ -524,6 +525,24 @@
     "max's games do not repeat exactly (clock and threads), so the arena and benchmarks leave it out.",
     "The level gaps come from 8 to 16 games per match on the building host; they are rough.",
     "Even easy is stronger than every ladder bot; the ladder bots stay the gentle opponents."
+   ]
+  },
+  "S7j": {
+   "feature": "Colour themes in Settings: Violet, Forest, Ocean, High contrast and Colour-safe (built for every kind of colour vision); each recolours the app and the board and passes the UI audit; the board's light square is on the right again",
+   "issue": "https://github.com/gokuljeyapaul/pawnstorm/issues/38",
+   "branch": "feature/pawnstorm/S7j-themes",
+   "state": "READY_FOR_MERGE",
+   "pr": null,
+   "merge_sha": null,
+   "acceptance": [
+    "A37"
+   ],
+   "evidence": "docs/evidence/S7j/",
+   "owner_visual": {},
+   "limitations": [
+    "Colour-safe is checked by simulation, not yet with people who have colour vision differences.",
+    "The theme audit covers the home and game screens on a phone; the other screens use the same tokens but are audited in the default theme only.",
+    "The chosen theme is kept in this browser only."
    ]
   }
  },
@@ -707,6 +726,11 @@
    "status": "PASS",
    "slice": "S7i",
    "tests": 7
+  },
+  "A37": {
+   "status": "PASS",
+   "slice": "S7j",
+   "tests": 23
   }
  },
  "owner_pending": [
