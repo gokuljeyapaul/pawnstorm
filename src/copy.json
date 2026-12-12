@@ -223,6 +223,8 @@
     "mode_free": "Free answer",
     "mode_constrained": "Constrained to legal moves",
     "need_two": "Pick at least two players.",
+    "selection": "{players} players, {games} games",
+    "selection_one": "Pick one more player.",
     "loading": "Loading {name}…",
     "progress": "Game {n} of {total}: {white} vs {black}, ply {ply}",
     "progress_done": "All {total} games played.",
