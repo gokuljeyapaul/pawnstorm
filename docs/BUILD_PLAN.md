@@ -142,6 +142,7 @@ Selection and **ship rules** (both by measurement on the building host, numbers 
 | A33 | P0 | web | UC01, UC02, UC10, UC11 | GitHub Pages: `npm run build:pages` builds `dist/` with base path `/pawnstorm/`; served under `/pawnstorm/` by a static server with no special headers, the app shell, the service worker (scope `/pawnstorm/`), deep links and assets load with no 404, the page is cross-origin isolated after its first reload, and a game plays a legal move with the smallest preset; `npm run smoke:pages -- <url>` runs the same checks against the live site after every deploy to `main`. | Playwright (subpath static server) + `pages` workflow smoke |
 | A34 | P0 | web | UC01, UC02, UC06, UC11 | Built-in engine (D17): it is listed in its own group in every player list and takes any seat (play, watch, arena); it plays only legal moves from a Web Worker and scores at least 3 of 4 against ladder L3; its network, bundled with the app, is checked against the pinned size and sha256 before use, and a damaged or cut-short file is refused with a visible message and no move; after one visit it plays with the network blocked; its games record the D10 engine metadata. | Vitest (arena CLI, real network) + Playwright |
 | A35 | P1 | web | UC01, UC02, UC03 | Pick the players: the play and coach screens let you choose the opponent and your colour, and the coach screen the coach; the watch screen lets you choose White and Black. Every player list holds the built-in engine, every bundled model, your own models and the ladder bots, grouped; a change starts a new game with the chosen players, and its address names them. | Playwright |
+| A36 | P1 | web | UC01, UC02, UC06 | Engine levels: the built-in engine plays at easy, medium and strong (fixed positions per move, one thread, repeatable) and max (a fixed time per move on up to four threads when the page is cross-origin isolated, one thread otherwise; not repeatable, so not in the arena); every player list offers the four levels; each game records the level, the budget and the threads; strong beats easy, and the levels are measured against each other on the building host. | Vitest (arena CLI) + Playwright + bench |
 
 ## Conformance
 
@@ -163,12 +164,13 @@ Capability first, UI polish last (`AGENTS.md`). Slices before S6 build screens f
 
 ### S0 — SLMs play legal chess: rules, move protocol, ladder, pick the default by measurement
 
-**Acceptance IDs:** A01, A02, A03, A04, A05, A06, A07, A34
+**Acceptance IDs:** A01, A02, A03, A04, A05, A06, A07, A34, A36
 
 Observable result: `npm run arena -- --white preset:<default> --black ladder:L1 --games 2` plays two real games in headless Chromium and prints the PGNs, the result and the illegal-move count; `docs/evidence/S0/model_selection.md` shows which model ships as the default opponent and why.
 
 - Scope: scaffold + real scripts, model manifest, rules wrapper, Player interface, wllama runtime, prompt profiles, move parser + illegal-move policy, ladder bots, arena CLI, selection bench; phase → `BUILDING`.
 - A34 (the built-in engine, D17) was added on 2026-12-11 by the owner's decision and is delivered by the follow-up slice S7g, next to the ladder bots it joins.
+- A36 (engine levels) was added on 2026-12-12 by the owner's request and is delivered by the follow-up slice S7i.
 
 ### S1 — Watch and play in the browser, phone-first
 

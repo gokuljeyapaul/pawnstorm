@@ -1,4 +1,4 @@
-// Copied unchanged (except this line and the import path) from gambit@1469781, gambit/engine/ts/fast-engine.ts.
+// Copied unchanged (except this line and the import path) from gambit@fd369ec, gambit/engine/ts/fast-engine.ts.
 // gambit engine, E4 (docs/ENGINE.md): the same evaluation network and the same alpha-beta search as
 // net-engine.ts, made fast. Own 0x88 board with
 //   - incremental network inputs: each move records the squares it changes; the first layer
@@ -718,6 +718,7 @@ export interface Search4Options {
   table?: SharedTable;   // share this table (threads); default: a private table
   stop?: Int32Array;     // threads: stop when stop[0] becomes 1
   depthOffset?: number;  // threads: helpers start iterative deepening deeper, to spread the work
+  clock?: () => number;  // a time budget's clock in ms (default performance.now)
 }
 
 export class Search4 {
@@ -737,6 +738,8 @@ export class Search4 {
   private mv = new Int32Array(SEG * SEG);
   private sc = new Float64Array(SEG * SEG);
   private rootBest = -1;
+  private deadline = Infinity; // a time budget: stop once the clock passes this, after depth 1
+  private clock: () => number;
 
   constructor(private evaluate: (b: Board) => number, private maxNodes = 200_000, private qDepth = 8, private maxDepth = 64, opts: Search4Options = {}) {
     const t = opts.table;
@@ -747,14 +750,23 @@ export class Search4 {
     }
     this.stop = opts.stop ?? null;
     this.depthOffset = opts.depthOffset ?? 0;
+    this.clock = opts.clock ?? (() => performance.now());
   }
+
+  /** search for about `ms` milliseconds per move instead of a fixed node budget (null: no time limit).
+   *  The node budget still applies; the first iteration always completes. */
+  private timeMs: number | null = null;
+  setTimeBudget(ms: number | null) { this.timeMs = ms; }
 
   /** change the node budget (threads: helpers search until told to stop) */
   setMaxNodes(n: number) { this.maxNodes = n; }
 
   private tick() {
     if (++this.nodes > this.maxNodes) throw new OutOfNodes();
-    if (this.stop && (this.nodes & 1023) === 0 && Atomics.load(this.stop, 0)) throw new OutOfNodes();
+    if ((this.nodes & 1023) === 0) {
+      if (this.stop && Atomics.load(this.stop, 0)) throw new OutOfNodes();
+      if (this.clock() > this.deadline) throw new OutOfNodes();
+    }
   }
 
   private isCapture(bd: Board, m: number) {
@@ -898,6 +910,8 @@ export class Search4 {
 
   best(bd: Board, history: number[] = []): SearchResult {
     this.nodes = 0; this.k0.fill(-1); this.k1.fill(-1);
+    const t0 = this.clock();
+    this.deadline = Infinity; // depth 1 always completes
     for (let i = 0; i < this.hist.length; i++) this.hist[i] >>= 2; // age the history
     const root = new Int32Array(SEG);
     const n = bd.legal(root, 0);
@@ -909,6 +923,10 @@ export class Search4 {
       let v: number;
       try { v = this.negamax(bd, d, -INF, INF, 0, false); } catch (e) { if (e instanceof OutOfNodes) break; throw e; }
       if (this.rootBest >= 0) res = { move: this.rootBest, uci: bd.uci(this.rootBest), depth: d, score: v, nodes: this.nodes };
+      if (this.timeMs !== null) {
+        this.deadline = t0 + this.timeMs;
+        if (this.clock() > t0 + this.timeMs / 2) break; // the next depth would not finish in time
+      }
       if (Math.abs(v) > MATE_BOUND) break;
     }
     res.nodes = this.nodes;

@@ -5,7 +5,7 @@ import copy from '../copy.json';
 import { h } from './dom';
 import { presetIds } from '../players/preset';
 import { listUserModels, USER_PREFIX } from './user-models';
-import { GAMBIT } from '../players/gambit/pin';
+import { ENGINE_LEVEL_SEATS } from '../players/gambit/pin';
 
 export type Groups = [group: string, values: string[]][];
 
@@ -13,7 +13,7 @@ const yours = () => listUserModels().map((p) => `${USER_PREFIX}${p.id}`);
 
 export function playerGroups(): Groups {
   return [
-    [copy.game.group_engine, [GAMBIT.seat]],
+    [copy.game.group_engine, ENGINE_LEVEL_SEATS],
     [copy.game.group_models, presetIds().map((id) => `preset:${id}`)],
     [copy.game.group_yours, yours()],
     [copy.game.group_bots, ['ladder:L0', 'ladder:L1', 'ladder:L2', 'ladder:L3']],

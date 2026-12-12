@@ -8,4 +8,5 @@ CI_MODEL="$(python3 scripts/smoke_model.py)"
 npm run -s arena -- --white "preset:$CI_MODEL" --black ladder:L1 --games 2 --max-plies "${DEMO_MAX_PLIES:-20}" --policy casual --quiet
 npm run -s arena -- --white ladder:L3 --black ladder:L1 --games 1 --quiet
 npm run -s arena -- --white engine:gambit --black ladder:L3 --games 2 --quiet
+npm run -s arena -- --white engine:gambit:medium --black engine:gambit:easy --games 2 --quiet
 echo "demo OK"

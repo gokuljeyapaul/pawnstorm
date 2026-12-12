@@ -3,7 +3,7 @@
 // tab; watch the standings live; every result is stored on this device, listed with filters, and
 // exported as PGN, JSON or a plain-text summary.
 import copy from '../copy.json';
-import { ENGINE_SEAT, GAMBIT } from '../players/gambit/pin';
+import { ENGINE_SEAT, REPEATABLE_ENGINE_SEATS } from '../players/gambit/pin';
 import openingsJson from '../../fixtures/openings.json';
 import puzzlesText from '../../fixtures/puzzles.jsonl?raw';
 import { button, fill, h } from './dom';
@@ -23,7 +23,8 @@ const BT = copy.buttons;
 const HOW = copy.how;
 const openings = (openingsJson as { openings: { id: string; name: string; moves: string[] }[] }).openings;
 const puzzles = parsePuzzles(puzzlesText);
-const LADDER = ['ladder:L0', 'ladder:L1', 'ladder:L2', 'ladder:L3', GAMBIT.seat];
+// the engine's repeatable levels only: max thinks on the clock and on several threads (A36)
+const LADDER = ['ladder:L0', 'ladder:L1', 'ladder:L2', 'ladder:L3', ...REPEATABLE_ENGINE_SEATS];
 
 function allPlayers(): string[] {
   return [...LADDER, ...presetIds().map((id) => `preset:${id}`), ...listUserModels().map((p) => `${USER_PREFIX}${p.id}`), ...(__TEST_HOOKS__ ? arenaFixtures : [])];

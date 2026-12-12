@@ -1,0 +1,524 @@
+
+=== Game 1/8: engine:gambit vs engine:gambit — op-01 Ruy Lopez
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.12"]
+[Round "-"]
+[White "engine:gambit"]
+[Black "engine:gambit"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Opening "op-01 Ruy Lopez"]
+[WhiteBot "gambit"]
+[WhiteBotDescription "gambit engine (medium): S4 alpha-beta search with the N4 evaluation network, 20000 positions per move, one thread"]
+[WhiteEngineSearch "S4"]
+[WhiteEngineLevel "medium"]
+[WhiteEngineNodes "20000"]
+[WhiteEngineThreads "1"]
+[WhiteEngineNet "gambit-n4r2.bin"]
+[WhiteEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[BlackBot "gambit"]
+[BlackBotDescription "gambit engine (easy): S4 alpha-beta search with the N4 evaluation network, 1000 positions per move, one thread"]
+[BlackEngineSearch "S4"]
+[BlackEngineLevel "easy"]
+[BlackEngineNodes "1000"]
+[BlackEngineThreads "1"]
+[BlackEngineNet "gambit-n4r2.bin"]
+[BlackEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[PawnstormGameIndex "0"]
+[PawnstormSeed "1000"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-01"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6 {depth 6, 20001 positions} dxc6
+{depth 3, 1001 positions} 5. Qe2 {depth 5, 20001 positions} Bg4
+{depth 2, 1001 positions} 6. d3 {depth 5, 20001 positions} c5
+{depth 2, 1001 positions} 7. Nbd2 {depth 5, 20001 positions} Ne7
+{depth 2, 1001 positions} 8. h3 {depth 6, 20001 positions} Be6
+{depth 2, 1001 positions} 9. Nxe5 {depth 5, 20001 positions} Qd6
+{depth 2, 1001 positions} 10. Ndc4 {depth 6, 20001 positions} Qd8
+{depth 2, 1001 positions} 11. Kd1 {depth 4, 20001 positions} b5
+{depth 2, 1001 positions} 12. Na5 {depth 5, 20001 positions} Rg8
+{depth 1, 1001 positions} 13. Bf4 {depth 4, 20001 positions} c4
+{depth 2, 1001 positions} 14. Re1 {depth 4, 20001 positions} cxd3
+{depth 2, 1001 positions} 15. Nxd3 {depth 5, 20001 positions} Ng6
+{depth 2, 1001 positions} 16. Bg3 {depth 5, 20001 positions} Bb4
+{depth 2, 1001 positions} 17. Nc6 {depth 5, 20001 positions} Qg5
+{depth 2, 1001 positions} 18. Ncxb4 {depth 5, 20001 positions} Rf8
+{depth 2, 1001 positions} 19. Bxc7 {depth 4, 20001 positions} a5
+{depth 2, 1001 positions} 20. Nc6 {depth 4, 20001 positions} Qxg2
+{depth 2, 1001 positions} 21. Nd4 {depth 4, 20001 positions} a4
+{depth 2, 1001 positions} 22. Nxb5 {depth 5, 20001 positions} Rd8
+{depth 2, 1001 positions} 23. Bxd8 {depth 6, 20001 positions} h5
+{depth 2, 1001 positions} 24. Ba5 {depth 4, 20001 positions} Qh2
+{depth 2, 1001 positions} 25. Nc7+ {depth 4, 20001 positions} Qxc7
+{depth 1, 1001 positions} 26. Bxc7 {depth 6, 20001 positions} Kd7
+{depth 2, 1001 positions} 27. Nc5+ {depth 5, 20001 positions} Kxc7
+{depth 2, 1001 positions} 28. Qb5 {depth 5, 20001 positions} Rd8+
+{depth 2, 1001 positions} 29. Kc1 {depth 4, 20001 positions} Bc8
+{depth 2, 1001 positions} 30. Qa5+ {depth 4, 20001 positions} Kc6
+{depth 1, 1001 positions} 31. Qxd8 {depth 5, 20001 positions} Be6
+{depth 2, 1001 positions} 32. Nxe6 {depth 4, 20001 positions} fxe6
+{depth 3, 1001 positions} 33. Qe8+ {depth 4, 20001 positions} Kc7
+{depth 1, 1001 positions} 34. Qxg6 {depth 5, 20001 positions} h4
+{depth 2, 1001 positions} 35. Qxe6 {depth 4, 20001 positions} g5
+{depth 2, 1001 positions} 36. Qe7+ {depth 4, 20001 positions} Kb8
+{depth 1, 1001 positions} 37. Rd1 {depth 4, 8913 positions} Kc8
+{depth 2, 91 positions} 38. Rd8# {depth 1, 41 positions} 1-0
+
+Result: 1-0 (checkmate, 75 plies)
+Illegal moves: 0
+
+=== Game 2/8: engine:gambit vs engine:gambit — op-01 Ruy Lopez
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.12"]
+[Round "-"]
+[White "engine:gambit"]
+[Black "engine:gambit"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Opening "op-01 Ruy Lopez"]
+[WhiteBot "gambit"]
+[WhiteBotDescription "gambit engine (easy): S4 alpha-beta search with the N4 evaluation network, 1000 positions per move, one thread"]
+[WhiteEngineSearch "S4"]
+[WhiteEngineLevel "easy"]
+[WhiteEngineNodes "1000"]
+[WhiteEngineThreads "1"]
+[WhiteEngineNet "gambit-n4r2.bin"]
+[WhiteEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[BlackBot "gambit"]
+[BlackBotDescription "gambit engine (medium): S4 alpha-beta search with the N4 evaluation network, 20000 positions per move, one thread"]
+[BlackEngineSearch "S4"]
+[BlackEngineLevel "medium"]
+[BlackEngineNodes "20000"]
+[BlackEngineThreads "1"]
+[BlackEngineNet "gambit-n4r2.bin"]
+[BlackEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[PawnstormGameIndex "1"]
+[PawnstormSeed "1001"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-01"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6 {depth 3, 1001 positions} dxc6
+{depth 6, 20001 positions} 5. d3 {depth 2, 1001 positions} f6
+{depth 4, 20001 positions} 6. Nbd2 {depth 2, 1001 positions} Ne7
+{depth 6, 20001 positions} 7. h3 {depth 2, 1001 positions} Be6
+{depth 6, 20001 positions} 8. Qe2 {depth 2, 1001 positions} Ng6
+{depth 5, 20001 positions} 9. a4 {depth 2, 1001 positions} Nf4
+{depth 6, 20001 positions} 10. Qd1 {depth 2, 1001 positions} Nxg2+
+{depth 5, 20001 positions} 11. Kf1 {depth 2, 1001 positions} Nf4
+{depth 6, 20001 positions} 12. Nb3 {depth 1, 1001 positions} Ng6
+{depth 4, 20001 positions} 13. Ne1 {depth 1, 1001 positions} Qd7
+{depth 5, 20001 positions} 14. h4 {depth 1, 1001 positions} c5
+{depth 4, 20001 positions} 15. h5 {depth 1, 1001 positions} Bh3+
+{depth 4, 20001 positions} 16. Kg1 {depth 1, 1001 positions} Nh4
+{depth 5, 20001 positions} 17. Ng2 {depth 2, 1001 positions} Bg4
+{depth 5, 20001 positions} 18. Bg5 {depth 2, 1001 positions} Bxd1
+{depth 4, 20001 positions} 19. Rxh4 {depth 2, 1001 positions} Bxc2
+{depth 5, 20001 positions} 20. Bxf6 {depth 2, 1001 positions} gxf6
+{depth 5, 20001 positions} 21. Nd2 {depth 2, 1001 positions} Qxd3
+{depth 5, 20001 positions} 22. h6 {depth 2, 1001 positions} Qxd2
+{depth 5, 20001 positions} 23. Rh2 {depth 2, 1001 positions} Rg8
+{depth 4, 20001 positions} 24. b3 {depth 2, 1001 positions} Bxe4
+{depth 4, 20001 positions} 25. a5 {depth 2, 1001 positions} Qc3
+{depth 4, 20001 positions} 26. Rd1 {depth 2, 1001 positions} Rxg2+
+{depth 4, 20001 positions} 27. Rxg2 {depth 2, 1001 positions} Qf3
+{depth 4, 614 positions} 28. Rd8+ {depth 3, 409 positions} Rxd8
+{depth 2, 108 positions} 29. Rg8 {depth 2, 70 positions} Qh1#
+{depth 1, 41 positions} 0-1
+
+Result: 0-1 (checkmate, 58 plies)
+Illegal moves: 0
+
+=== Game 3/8: engine:gambit vs engine:gambit — op-02 Italian Game
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.12"]
+[Round "-"]
+[White "engine:gambit"]
+[Black "engine:gambit"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Opening "op-02 Italian Game"]
+[WhiteBot "gambit"]
+[WhiteBotDescription "gambit engine (medium): S4 alpha-beta search with the N4 evaluation network, 20000 positions per move, one thread"]
+[WhiteEngineSearch "S4"]
+[WhiteEngineLevel "medium"]
+[WhiteEngineNodes "20000"]
+[WhiteEngineThreads "1"]
+[WhiteEngineNet "gambit-n4r2.bin"]
+[WhiteEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[BlackBot "gambit"]
+[BlackBotDescription "gambit engine (easy): S4 alpha-beta search with the N4 evaluation network, 1000 positions per move, one thread"]
+[BlackEngineSearch "S4"]
+[BlackEngineLevel "easy"]
+[BlackEngineNodes "1000"]
+[BlackEngineThreads "1"]
+[BlackEngineNet "gambit-n4r2.bin"]
+[BlackEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[PawnstormGameIndex "2"]
+[PawnstormSeed "1002"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-02"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 {depth 5, 20001 positions} Nf6
+{depth 2, 1001 positions} 5. d4 {depth 5, 20001 positions} exd4
+{depth 2, 1001 positions} 6. O-O {depth 5, 20001 positions} Nxe4
+{depth 2, 1001 positions} 7. Re1 {depth 5, 20001 positions} d5
+{depth 2, 1001 positions} 8. cxd4 {depth 4, 20001 positions} dxc4
+{depth 2, 1001 positions} 9. Nc3 {depth 4, 20001 positions} O-O
+{depth 2, 1001 positions} 10. Rxe4 {depth 5, 20001 positions} Bf5
+{depth 2, 1001 positions} 11. Rf4 {depth 5, 20001 positions} Nxd4
+{depth 2, 1001 positions} 12. Rxd4 {depth 6, 20001 positions} Bxd4
+{depth 3, 1001 positions} 13. Qxd4 {depth 6, 20001 positions} Re8
+{depth 3, 1001 positions} 14. Qxc4 {depth 5, 20001 positions} Qd1+
+{depth 1, 1001 positions} 15. Nxd1 {depth 4, 20001 positions} Rad8
+{depth 2, 1001 positions} 16. Ne3 {depth 5, 20001 positions} Bg6
+{depth 2, 1001 positions} 17. Qxc7 {depth 5, 20001 positions} Rd3
+{depth 2, 1001 positions} 18. Bd2 {depth 5, 20001 positions} Be4
+{depth 2, 1001 positions} 19. Ne5 {depth 5, 20001 positions} Bd5
+{depth 2, 1001 positions} 20. Nxd5 {depth 5, 20001 positions} Rf3
+{depth 2, 1001 positions} 21. Ne7+ {depth 4, 20001 positions} Kh8
+{depth 1, 1001 positions} 22. gxf3 {depth 5, 20001 positions} h6
+{depth 2, 1001 positions} 23. Nxf7+ {depth 2, 171 positions} Kh7
+{depth 1, 69 positions} 24. Qc2+ {depth 1, 59 positions} g6
+{depth 1, 67 positions} 25. Qxg6# {depth 1, 66 positions} 1-0
+
+Result: 1-0 (checkmate, 49 plies)
+Illegal moves: 0
+
+=== Game 4/8: engine:gambit vs engine:gambit — op-02 Italian Game
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.12"]
+[Round "-"]
+[White "engine:gambit"]
+[Black "engine:gambit"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Opening "op-02 Italian Game"]
+[WhiteBot "gambit"]
+[WhiteBotDescription "gambit engine (easy): S4 alpha-beta search with the N4 evaluation network, 1000 positions per move, one thread"]
+[WhiteEngineSearch "S4"]
+[WhiteEngineLevel "easy"]
+[WhiteEngineNodes "1000"]
+[WhiteEngineThreads "1"]
+[WhiteEngineNet "gambit-n4r2.bin"]
+[WhiteEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[BlackBot "gambit"]
+[BlackBotDescription "gambit engine (medium): S4 alpha-beta search with the N4 evaluation network, 20000 positions per move, one thread"]
+[BlackEngineSearch "S4"]
+[BlackEngineLevel "medium"]
+[BlackEngineNodes "20000"]
+[BlackEngineThreads "1"]
+[BlackEngineNet "gambit-n4r2.bin"]
+[BlackEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[PawnstormGameIndex "3"]
+[PawnstormSeed "1003"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-02"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 {depth 2, 1001 positions} Nge7
+{depth 4, 20001 positions} 5. d4 {depth 3, 1001 positions} exd4
+{depth 5, 20001 positions} 6. cxd4 {depth 2, 1001 positions} d5
+{depth 5, 20001 positions} 7. exd5 {depth 3, 1001 positions} Bb4+
+{depth 5, 20001 positions} 8. Nc3 {depth 2, 1001 positions} Nxd5
+{depth 5, 20001 positions} 9. O-O {depth 2, 1001 positions} Bxc3
+{depth 5, 20001 positions} 10. Bg5 {depth 2, 1001 positions} Qd7
+{depth 4, 20001 positions} 11. bxc3 {depth 2, 1001 positions} O-O
+{depth 5, 20001 positions} 12. Re1 {depth 2, 1001 positions} h6
+{depth 5, 20001 positions} 13. Bxh6 {depth 1, 1001 positions} gxh6
+{depth 6, 20001 positions} 14. Qd2 {depth 2, 1001 positions} Kg7
+{depth 5, 20001 positions} 15. Re5 {depth 2, 1001 positions} Nxe5
+{depth 6, 20001 positions} 16. dxe5 {depth 2, 1001 positions} Rd8
+{depth 5, 20001 positions} 17. Re1 {depth 2, 1001 positions} Qe7
+{depth 5, 20001 positions} 18. Bxd5 {depth 2, 1001 positions} c6
+{depth 5, 20001 positions} 19. Nh4 {depth 2, 1001 positions} Qxh4
+{depth 5, 20001 positions} 20. g3 {depth 2, 1001 positions} Rxd5
+{depth 6, 20001 positions} 21. Qb2 {depth 2, 1001 positions} Qd8
+{depth 6, 20001 positions} 22. c4 {depth 2, 1001 positions} Rd2
+{depth 6, 20001 positions} 23. Qc3 {depth 2, 1001 positions} Rxa2
+{depth 5, 20001 positions} 24. Qf3 {depth 2, 1001 positions} Bh3
+{depth 5, 20001 positions} 25. g4 {depth 2, 1001 positions} Qh4
+{depth 5, 20001 positions} 26. Kh1 {depth 2, 1001 positions} Rxf2
+{depth 5, 20001 positions} 27. Qe4 {depth 2, 1001 positions} Bg2+
+{depth 5, 20001 positions} 28. Qxg2 {depth 3, 1001 positions} Rxg2
+{depth 6, 20001 positions} 29. Kxg2 {depth 3, 1001 positions} Qxe1
+{depth 5, 20001 positions} 30. h4 {depth 2, 1001 positions} Qe2+
+{depth 4, 20001 positions} 31. Kh3 {depth 2, 1001 positions} a5
+{depth 4, 20001 positions} 32. c5 {depth 2, 1001 positions} Qxe5
+{depth 4, 20001 positions} 33. g5 {depth 2, 1001 positions} Qe3+
+{depth 4, 20001 positions} 34. Kg2 {depth 1, 1001 positions} Qe2+
+{depth 4, 20001 positions} 35. Kg3 {depth 1, 1001 positions} hxg5
+{depth 4, 20001 positions} 36. h5 {depth 2, 1001 positions} Kh6
+{depth 4, 20001 positions} 37. Kh3 {depth 3, 1001 positions} Re8
+{depth 3, 456 positions} 38. Kg3 {depth 2, 86 positions} Re3#
+{depth 1, 43 positions} 0-1
+
+Result: 0-1 (checkmate, 76 plies)
+Illegal moves: 0
+
+=== Game 5/8: engine:gambit vs engine:gambit — op-03 Two Knights
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.12"]
+[Round "-"]
+[White "engine:gambit"]
+[Black "engine:gambit"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Opening "op-03 Two Knights"]
+[WhiteBot "gambit"]
+[WhiteBotDescription "gambit engine (medium): S4 alpha-beta search with the N4 evaluation network, 20000 positions per move, one thread"]
+[WhiteEngineSearch "S4"]
+[WhiteEngineLevel "medium"]
+[WhiteEngineNodes "20000"]
+[WhiteEngineThreads "1"]
+[WhiteEngineNet "gambit-n4r2.bin"]
+[WhiteEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[BlackBot "gambit"]
+[BlackBotDescription "gambit engine (easy): S4 alpha-beta search with the N4 evaluation network, 1000 positions per move, one thread"]
+[BlackEngineSearch "S4"]
+[BlackEngineLevel "easy"]
+[BlackEngineNodes "1000"]
+[BlackEngineThreads "1"]
+[BlackEngineNet "gambit-n4r2.bin"]
+[BlackEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[PawnstormGameIndex "4"]
+[PawnstormSeed "1004"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-03"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. d3 {depth 5, 20001 positions} Bc5
+{depth 2, 1001 positions} 5. c3 {depth 5, 20001 positions} O-O
+{depth 2, 1001 positions} 6. O-O {depth 5, 20001 positions} d6
+{depth 2, 1001 positions} 7. a4 {depth 4, 20001 positions} Re8
+{depth 1, 1001 positions} 8. b4 {depth 5, 20001 positions} Bb6
+{depth 2, 1001 positions} 9. a5 {depth 5, 20001 positions} d5
+{depth 2, 1001 positions} 10. exd5 {depth 5, 20001 positions} Nxd5
+{depth 2, 1001 positions} 11. axb6 {depth 6, 20001 positions} Nxb6
+{depth 2, 1001 positions} 12. Bxf7+ {depth 5, 20001 positions} Kxf7
+{depth 1, 1001 positions} 13. b5 {depth 5, 20001 positions} Kg8
+{depth 2, 1001 positions} 14. bxc6 {depth 5, 20001 positions} bxc6
+{depth 2, 1001 positions} 15. Ng5 {depth 4, 20001 positions} h6
+{depth 2, 1001 positions} 16. Qb3+ {depth 5, 20001 positions} Nd5
+{depth 2, 1001 positions} 17. Nf3 {depth 5, 20001 positions} Rf8
+{depth 2, 1001 positions} 18. Nxe5 {depth 5, 20001 positions} Qe7
+{depth 2, 1001 positions} 19. Nxc6 {depth 4, 20001 positions} Qd7
+{depth 1, 1001 positions} 20. Qxd5+ {depth 5, 20001 positions} Rf7
+{depth 1, 1001 positions} 21. Qxd7 {depth 5, 20001 positions} Rxd7
+{depth 2, 1001 positions} 22. Ne5 {depth 5, 20001 positions} Rd5
+{depth 2, 1001 positions} 23. f4 {depth 6, 20001 positions} Bf5
+{depth 2, 1001 positions} 24. c4 {depth 5, 20001 positions} Rd6
+{depth 2, 1001 positions} 25. g4 {depth 6, 20001 positions} Bxd3
+{depth 3, 1001 positions} 26. Nxd3 {depth 6, 20001 positions} Rxd3
+{depth 3, 1001 positions} 27. Re1 {depth 5, 20001 positions} Rb8
+{depth 2, 1001 positions} 28. Be3 {depth 6, 20001 positions} a6
+{depth 2, 1001 positions} 29. Rxa6 {depth 6, 20001 positions} c5
+{depth 2, 1001 positions} 30. f5 {depth 5, 20001 positions} Rdd8
+{depth 2, 1001 positions} 31. Bxc5 {depth 5, 20001 positions} Rdc8
+{depth 2, 1001 positions} 32. Ba7 {depth 5, 20001 positions} Rb3
+{depth 2, 1001 positions} 33. Rae6 {depth 5, 20001 positions} Rf8
+{depth 2, 1001 positions} 34. Re8 {depth 5, 20001 positions} Rxe8
+{depth 3, 1001 positions} 35. Rxe8+ {depth 6, 20001 positions} Kf7
+{depth 2, 1001 positions} 36. Rb8 {depth 6, 20001 positions} Rf3
+{depth 3, 1001 positions} 37. Rb7+ {depth 5, 20001 positions} Kg8
+{depth 2, 1001 positions} 38. Bb8 {depth 6, 20001 positions} h5
+{depth 2, 1001 positions} 39. Nd2 {depth 6, 20001 positions} Re3
+{depth 3, 1001 positions} 40. Kf2 {depth 7, 20001 positions} Rc3
+{depth 2, 1001 positions} 41. Rxg7+ {depth 6, 20001 positions} Kf8
+{depth 2, 1001 positions} 42. Bd6+ {depth 6, 20001 positions} Ke8
+{depth 2, 1001 positions} 43. f6 {depth 5, 20001 positions} Kd8
+{depth 3, 1001 positions} 44. f7 {depth 5, 20001 positions} Kd7
+{depth 3, 1001 positions} 45. f8=Q+ {depth 3, 415 positions} Kc6
+{depth 2, 603 positions} 46. Qe8+ {depth 2, 162 positions} Kxd6
+{depth 1, 49 positions} 47. Ne4# {depth 1, 47 positions} 1-0
+
+Result: 1-0 (checkmate, 93 plies)
+Illegal moves: 0
+
+=== Game 6/8: engine:gambit vs engine:gambit — op-03 Two Knights
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.12"]
+[Round "-"]
+[White "engine:gambit"]
+[Black "engine:gambit"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Opening "op-03 Two Knights"]
+[WhiteBot "gambit"]
+[WhiteBotDescription "gambit engine (easy): S4 alpha-beta search with the N4 evaluation network, 1000 positions per move, one thread"]
+[WhiteEngineSearch "S4"]
+[WhiteEngineLevel "easy"]
+[WhiteEngineNodes "1000"]
+[WhiteEngineThreads "1"]
+[WhiteEngineNet "gambit-n4r2.bin"]
+[WhiteEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[BlackBot "gambit"]
+[BlackBotDescription "gambit engine (medium): S4 alpha-beta search with the N4 evaluation network, 20000 positions per move, one thread"]
+[BlackEngineSearch "S4"]
+[BlackEngineLevel "medium"]
+[BlackEngineNodes "20000"]
+[BlackEngineThreads "1"]
+[BlackEngineNet "gambit-n4r2.bin"]
+[BlackEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[PawnstormGameIndex "5"]
+[PawnstormSeed "1005"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-03"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. O-O {depth 2, 1001 positions} Nxe4
+{depth 6, 20001 positions} 5. Nxe5 {depth 2, 1001 positions} Nxe5
+{depth 5, 20001 positions} 6. Bd5 {depth 2, 1001 positions} Qh4
+{depth 4, 20001 positions} 7. d4 {depth 2, 1001 positions} Ng4
+{depth 4, 20001 positions} 8. Bf4 {depth 2, 1001 positions} Ngf6
+{depth 4, 20001 positions} 9. Qf3 {depth 2, 1001 positions} Bd6
+{depth 4, 20001 positions} 10. Bxd6 {depth 1, 1001 positions} Nxd6
+{depth 5, 20001 positions} 11. Re1+ {depth 1, 1001 positions} Kd8
+{depth 4, 20001 positions} 12. Bb3 {depth 2, 1001 positions} Qxd4
+{depth 5, 20001 positions} 13. Nc3 {depth 2, 1001 positions} Re8
+{depth 4, 20001 positions} 14. Rxe8+ {depth 1, 1001 positions} Nfxe8
+{depth 3, 20001 positions} 15. Re1 {depth 2, 1001 positions} Nf6
+{depth 4, 20001 positions} 16. Qg3 {depth 2, 1001 positions} Ng4
+{depth 5, 20001 positions} 17. Bxf7 {depth 2, 1001 positions} Nxf7
+{depth 4, 20001 positions} 18. Kf1 {depth 2, 1001 positions} b5
+{depth 4, 20001 positions} 19. Qh4+ {depth 2, 1001 positions} g5
+{depth 5, 20001 positions} 20. Qxg4 {depth 2, 1001 positions} Qxg4
+{depth 6, 20001 positions} 21. Ne4 {depth 2, 1001 positions} Bb7
+{depth 6, 20001 positions} 22. f3 {depth 3, 1001 positions} Qf4
+{depth 6, 20001 positions} 23. Nxg5 {depth 2, 1001 positions} Nxg5
+{depth 4, 20001 positions} 24. c3 {depth 2, 1001 positions} Nxf3
+{depth 4, 20001 positions} 25. gxf3 {depth 2, 1001 positions} Qxf3+
+{depth 2, 125 positions} 26. Kg1 {depth 1, 40 positions} Qg2#
+{depth 1, 39 positions} 0-1
+
+Result: 0-1 (checkmate, 52 plies)
+Illegal moves: 0
+
+=== Game 7/8: engine:gambit vs engine:gambit — op-04 Scotch
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.12"]
+[Round "-"]
+[White "engine:gambit"]
+[Black "engine:gambit"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Opening "op-04 Scotch"]
+[WhiteBot "gambit"]
+[WhiteBotDescription "gambit engine (medium): S4 alpha-beta search with the N4 evaluation network, 20000 positions per move, one thread"]
+[WhiteEngineSearch "S4"]
+[WhiteEngineLevel "medium"]
+[WhiteEngineNodes "20000"]
+[WhiteEngineThreads "1"]
+[WhiteEngineNet "gambit-n4r2.bin"]
+[WhiteEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[BlackBot "gambit"]
+[BlackBotDescription "gambit engine (easy): S4 alpha-beta search with the N4 evaluation network, 1000 positions per move, one thread"]
+[BlackEngineSearch "S4"]
+[BlackEngineLevel "easy"]
+[BlackEngineNodes "1000"]
+[BlackEngineThreads "1"]
+[BlackEngineNet "gambit-n4r2.bin"]
+[BlackEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[PawnstormGameIndex "6"]
+[PawnstormSeed "1006"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-04"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 {depth 5, 20001 positions} Nf6
+{depth 2, 1001 positions} 5. Nc3 {depth 5, 20001 positions} Bb4
+{depth 3, 1001 positions} 6. Nxc6 {depth 5, 20001 positions} dxc6
+{depth 3, 1001 positions} 7. Qxd8+ {depth 6, 20001 positions} Kxd8
+{depth 2, 1001 positions} 8. Bg5 {depth 5, 20001 positions} Bxc3+
+{depth 3, 1001 positions} 9. bxc3 {depth 6, 20001 positions} Ke8
+{depth 3, 1001 positions} 10. f3 {depth 6, 20001 positions} Nd7
+{depth 3, 1001 positions} 11. Bf4 {depth 6, 20001 positions} f6
+{depth 3, 1001 positions} 12. Bxc7 {depth 6, 20001 positions} Nc5
+{depth 3, 1001 positions} 13. O-O-O {depth 6, 20001 positions} Kf7
+{depth 2, 1001 positions} 14. c4 {depth 5, 20001 positions} Rg8
+{depth 2, 1001 positions} 15. Bd6 {depth 6, 20001 positions} b6
+{depth 3, 1001 positions} 16. Be2 {depth 5, 20001 positions} Be6
+{depth 2, 1001 positions} 17. h4 {depth 5, 20001 positions} Rad8
+{depth 2, 1001 positions} 18. Bxc5 {depth 5, 20001 positions} bxc5
+{depth 2, 1001 positions} 19. g3 {depth 6, 20001 positions} Rd4
+{depth 3, 1001 positions} 20. Rxd4 {depth 6, 20001 positions} cxd4
+{depth 3, 1001 positions} 21. Rd1 {depth 6, 20001 positions} c5
+{depth 3, 1001 positions} 22. c3 {depth 7, 20001 positions} g5
+{depth 3, 1001 positions} 23. cxd4 {depth 7, 20001 positions} cxd4
+{depth 3, 1001 positions} 24. Rxd4 {depth 6, 20001 positions} gxh4
+{depth 3, 1001 positions} 25. gxh4 {depth 6, 20001 positions} Rg2
+{depth 3, 1001 positions} 26. Kd2 {depth 7, 20001 positions} Rh2
+{depth 3, 1001 positions} 27. c5 {depth 6, 20001 positions} Rxh4
+{depth 3, 1001 positions} 28. c6 {depth 6, 20001 positions} h5
+{depth 3, 1001 positions} 29. c7 {depth 7, 20001 positions} Ke7
+{depth 3, 1001 positions} 30. Rd8 {depth 6, 20001 positions} Rh1
+{depth 3, 1001 positions} 31. Bc4 {depth 5, 20001 positions} Bh3
+{depth 2, 1001 positions} 32. f4 {depth 4, 20001 positions} Rb1
+{depth 2, 1001 positions} 33. f5 {depth 5, 20001 positions} Bxf5
+{depth 2, 1001 positions} 34. exf5 {depth 5, 20001 positions} Rh1
+{depth 2, 1001 positions} 35. c8=Q {depth 5, 6719 positions} Rh2+
+{depth 4, 650 positions} 36. Be2 {depth 3, 159 positions} Rxe2+
+{depth 3, 97 positions} 37. Kxe2 {depth 2, 58 positions} a5
+{depth 2, 44 positions} 38. Qc7# {depth 1, 35 positions} 1-0
+
+Result: 1-0 (checkmate, 75 plies)
+Illegal moves: 0
+
+=== Game 8/8: engine:gambit vs engine:gambit — op-04 Scotch
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.12"]
+[Round "-"]
+[White "engine:gambit"]
+[Black "engine:gambit"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Opening "op-04 Scotch"]
+[WhiteBot "gambit"]
+[WhiteBotDescription "gambit engine (easy): S4 alpha-beta search with the N4 evaluation network, 1000 positions per move, one thread"]
+[WhiteEngineSearch "S4"]
+[WhiteEngineLevel "easy"]
+[WhiteEngineNodes "1000"]
+[WhiteEngineThreads "1"]
+[WhiteEngineNet "gambit-n4r2.bin"]
+[WhiteEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[BlackBot "gambit"]
+[BlackBotDescription "gambit engine (medium): S4 alpha-beta search with the N4 evaluation network, 20000 positions per move, one thread"]
+[BlackEngineSearch "S4"]
+[BlackEngineLevel "medium"]
+[BlackEngineNodes "20000"]
+[BlackEngineThreads "1"]
+[BlackEngineNet "gambit-n4r2.bin"]
+[BlackEngineNetSha256 "3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206"]
+[PawnstormGameIndex "7"]
+[PawnstormSeed "1007"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-04"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 {depth 2, 1001 positions} Nf6
+{depth 5, 20001 positions} 5. Nc3 {depth 2, 1001 positions} Bb4
+{depth 6, 20001 positions} 6. Nb5 {depth 2, 1001 positions} Nxe4
+{depth 4, 20001 positions} 7. Qd3 {depth 2, 1001 positions} d5
+{depth 4, 20001 positions} 8. Qxd5 {depth 2, 1001 positions} O-O
+{depth 5, 20001 positions} 9. Qxd8 {depth 2, 1001 positions} Rxd8
+{depth 5, 20001 positions} 10. a3 {depth 2, 1001 positions} Nxc3
+{depth 5, 20001 positions} 11. bxc3 {depth 2, 1001 positions} Ba5
+{depth 5, 20001 positions} 12. Bd3 {depth 2, 1001 positions} a6
+{depth 4, 20001 positions} 13. O-O {depth 2, 1001 positions} axb5
+{depth 5, 20001 positions} 14. Re1 {depth 2, 1001 positions} Bxc3
+{depth 5, 20001 positions} 15. Bb2 {depth 2, 1001 positions} Bxb2
+{depth 6, 20001 positions} 16. Rad1 {depth 2, 1001 positions} Bc3
+{depth 6, 20001 positions} 17. Re4 {depth 2, 1001 positions} Bf5
+{depth 5, 20001 positions} 18. Rf4 {depth 2, 1001 positions} Bxd3
+{depth 6, 20001 positions} 19. Rf3 {depth 2, 1001 positions} Bxc2
+{depth 5, 20001 positions} 20. Rc1 {depth 3, 1001 positions} Rxa3
+{depth 5, 20001 positions} 21. Rxc2 {depth 1, 1001 positions} Rd1#
+{depth 1, 49 positions} 0-1
+
+Result: 0-1 (checkmate, 42 plies)
+Illegal moves: 0
+
+Total illegal moves: 0

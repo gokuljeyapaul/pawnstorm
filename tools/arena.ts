@@ -13,7 +13,9 @@ import { illegalStats } from './bench_stats';
 import { runTournament, type TournamentResult, type TournamentSettings } from '../src/bench/tournament';
 import { parsePuzzles, runPuzzles, type PuzzleResult } from '../src/bench/puzzles';
 import { summaryText } from '../src/bench/export';
-import { ENGINE_SEAT, EngineFileError, checkNetwork, engineNodes } from '../src/players/gambit/pin';
+import { ENGINE_SEAT, EngineFileError, checkNetwork, engineBudget } from '../src/players/gambit/pin';
+import { nodeSpawner } from '../src/players/gambit/fast-threads';
+import { availableParallelism } from 'node:os';
 import { EngineCore, makeEnginePlayer, type AskMove } from '../src/players/gambit/engine';
 import type { Player } from '../src/players/types';
 import copyJson from '../src/copy.json';
@@ -33,7 +35,9 @@ Usage: npm run arena -- --white <seat> --black <seat> [options]
 Seats:
   preset:<id>      a pinned preset model (${manifest.map((m) => m.id).join(', ')})
   ladder:L0..L3    built-in ladder bots: ladder:L0 random, L1 greedy, L2 minimax d2, L3 alpha-beta d3
-  engine:gambit[:<nodes>]  the built-in gambit engine (default 300000 positions per move; runs in Node)
+  engine:gambit[:<level>|:<nodes>]  the built-in gambit engine (runs in Node): levels easy (1000
+                   positions per move), medium (20000), strong (300000, the default) and max (about
+                   2 s per move on up to 4 threads; not exactly repeatable), or a number of positions
 
 Options:
   --games <n>          games to play, colours swap every game (default 2)
@@ -84,11 +88,12 @@ async function startEngine(): Promise<AskMove> {
   const b = readFileSync(file);
   const buf = b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer;
   try { await checkNetwork(buf, copyJson.game.engine_damaged); } catch (e) { if (e instanceof EngineFileError) fail(e.message, 5); throw e; }
-  const core = await EngineCore.create(buf);
-  return async (game, ctx, nodes) => core.move(game, ctx.fen, ctx.uciHistory, nodes);
+  // max's helper threads: worker_threads running gambit's helper through tsx
+  const core = await EngineCore.create(buf, await nodeSpawner(path.join(ROOT, 'src/players/gambit/fast-worker.ts')));
+  return async (game, ctx, budget) => core.move(game, ctx.fen, ctx.uciHistory, budget);
 }
 async function makeBot(spec: string, seed: number): Promise<Player> {
-  if (ENGINE_SEAT.test(spec)) return makeEnginePlayer(await (engine ??= startEngine()), engineNodes(spec));
+  if (ENGINE_SEAT.test(spec)) return makeEnginePlayer(await (engine ??= startEngine()), engineBudget(spec, availableParallelism(), true));
   return makeLadderPlayer(spec.slice(7) as LadderLevel, seed);
 }
 
