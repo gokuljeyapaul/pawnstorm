@@ -2,7 +2,7 @@
  "schema_version": "1.0",
  "project": "pawnstorm",
  "phase": "BUILDING",
- "current_slice": "S7j",
+ "current_slice": "S7k",
  "owner_decisions": {
   "product_inference": "local CPU only: in-browser or loopback/LAN model server; open-weight presets pinned per project",
   "builder": "Claude in a Claude Code cloud session (build-time only; docs/runners/claude-cloud.md). Hermes via Ollama Cloud remains an alternative runner.",
@@ -531,9 +531,9 @@
    "feature": "Colour themes in Settings: Violet, Forest, Ocean, High contrast and Colour-safe (built for every kind of colour vision); each recolours the app and the board and passes the UI audit; the board's light square is on the right again",
    "issue": "https://github.com/gokuljeyapaul/pawnstorm/issues/38",
    "branch": "feature/pawnstorm/S7j-themes",
-   "state": "READY_FOR_MERGE",
-   "pr": null,
-   "merge_sha": null,
+   "state": "MERGED",
+   "pr": "https://github.com/gokuljeyapaul/pawnstorm/pull/39",
+   "merge_sha": "8721ae8f2250a4a91275b02e2ae23273862240fc",
    "acceptance": [
     "A37"
    ],
@@ -543,6 +543,24 @@
     "Colour-safe is checked by simulation, not yet with people who have colour vision differences.",
     "The theme audit covers the home and game screens on a phone; the other screens use the same tokens but are audited in the default theme only.",
     "The chosen theme is kept in this browser only."
+   ]
+  },
+  "S7k": {
+   "feature": "Polish: Settings behind a gear at the top right of every screen; bots named Starter, Beginner, Casual and Improver bot, player lists weakest to strongest with a line on each pick; presets show their names; Add model says what each way needs; Inter and Fraunces bundled; new home, board coordinates; UI audit also at tablet and large-desktop widths",
+   "issue": "https://github.com/gokuljeyapaul/pawnstorm/issues/40",
+   "branch": "feature/pawnstorm/S7k-polish",
+   "state": "READY_FOR_MERGE",
+   "pr": null,
+   "merge_sha": null,
+   "acceptance": [
+    "A38"
+   ],
+   "evidence": "docs/evidence/S7k/",
+   "owner_visual": {},
+   "limitations": [
+    "The audit measures defects, not elegance; that is the owner's call.",
+    "The tablet and large-desktop audit covers each screen's showcase state.",
+    "The bundled fonts cover Latin only."
    ]
   }
  },
@@ -731,6 +749,11 @@
    "status": "PASS",
    "slice": "S7j",
    "tests": 23
+  },
+  "A38": {
+   "status": "PASS",
+   "slice": "S7k",
+   "tests": 0
   }
  },
  "owner_pending": [
