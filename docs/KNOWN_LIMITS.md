@@ -14,7 +14,7 @@ What pawnstorm does not do, or does only partly, with the measured numbers behin
 
 ## Ratings are relative to this app's ladder
 
-- Ratings are ladder-anchored (the L0 bot is 0). They are **not FIDE or chess-site ratings**, and the leaderboard and the arena bench say so.
+- Ratings are ladder-anchored (the L0 bot, shown as Starter bot, is 0). They are **not FIDE or chess-site ratings**, and the leaderboard and the arena bench say so.
 - Every rating comes with a 95% confidence interval. A player only gets a number once its games link it to the anchor.
   - A player that wins or loses every game against the rest has no finite rating.
   - This is the case for L2 and LFM2.5-230M-Chess in the S4 tournament, where both scored 36 of 40 points.
@@ -25,6 +25,11 @@ What pawnstorm does not do, or does only partly, with the measured numbers behin
 - Settings offers five themes: Violet (the default), Forest, Ocean, High contrast and Colour-safe. The choice is kept in this browser only.
 - Colour-safe is checked by simulation (protanopia, deuteranopia and tritanopia at full strength), not yet with people who have colour vision differences. The pieces keep their usual white and black in every theme.
 - On the board, check is a ring round the king's square and the last move a shaded pair of squares, so they differ in shape as well as colour in every theme.
+
+## Fonts
+
+- Inter (text) and Fraunces (headings) ship with the app, Latin characters only (about 85 KB together). A name in another script, such as a model you added, falls back to the device's own font.
+- The chess pieces are Unicode symbols drawn with the device's fonts, so they look slightly different from one device to another.
 
 ## The built-in engine
 

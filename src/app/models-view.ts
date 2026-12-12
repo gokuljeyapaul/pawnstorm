@@ -18,6 +18,12 @@ const BT = copy.buttons;
 const SAMPLING = { temperature: 0, top_p: 1, seed: 1, max_tokens: 48, retry_temperature: 0.8 };
 const DEFAULT_CTX = 2048;
 
+/** a copy line with one {slot} shown as code */
+function withCode(s: string, slot: string, code: string): (string | HTMLElement)[] {
+  const [before, after = ''] = s.split(`{${slot}}`);
+  return [before, h('code', {}, code), after];
+}
+
 type Pending =
   | { kind: 'gguf'; source: ProfileSource; meta: GgufMeta; blob: Blob; suggestedName: string }
   | { kind: 'endpoint'; base: string; models: string[] };
@@ -38,7 +44,7 @@ export function modelsView(): { el: HTMLElement; dispose(): void } {
 
   // --- Hugging Face link
   const hfInput = h('input', { id: 'hf-url', type: 'url', inputmode: 'url', autocomplete: 'off', spellcheck: 'false', placeholder: M.hf_placeholder }) as HTMLInputElement;
-  const hfForm = h('form', { class: 'add-row' }, h('label', { for: 'hf-url' }, M.hf_label), hfInput, button(BT.check_link, () => {}, { type: 'submit' })) as HTMLFormElement;
+  const hfForm = h('form', { class: 'add-row' }, h('label', { for: 'hf-url' }, M.hf_label), h('p', { class: 'muted', 'data-testid': 'hf-help' }, M.hf_help), h('div', { class: 'row' }, hfInput, button(BT.check_link, () => {}, { type: 'submit' }))) as HTMLFormElement;
   hfForm.addEventListener('submit', (e) => { e.preventDefault(); void run(async () => {
     const url = parseHfLink(hfInput.value);
     if (!url) return fail(M.bad_link);
@@ -49,7 +55,7 @@ export function modelsView(): { el: HTMLElement; dispose(): void } {
 
   // --- local file
   const fileInput = h('input', { id: 'model-file', type: 'file', accept: '.gguf' }) as HTMLInputElement;
-  const fileRow = h('div', { class: 'add-row' }, h('label', { for: 'model-file' }, M.file_label), fileInput);
+  const fileRow = h('div', { class: 'add-row' }, h('label', { for: 'model-file' }, M.file_label), h('p', { class: 'muted', 'data-testid': 'file-help' }, M.file_help), fileInput);
   fileInput.addEventListener('change', () => { const f = fileInput.files?.[0]; if (f) void run(async () => {
     setState('downloading');
     progress.textContent = M.checking;
@@ -60,7 +66,11 @@ export function modelsView(): { el: HTMLElement; dispose(): void } {
 
   // --- model server
   const serverInput = h('input', { id: 'server-url', type: 'url', inputmode: 'url', autocomplete: 'off', spellcheck: 'false', placeholder: M.server_placeholder }) as HTMLInputElement;
-  const serverForm = h('form', { class: 'add-row' }, h('label', { for: 'server-url' }, M.server_label), serverInput, button(BT.connect, () => {}, { type: 'submit' }), h('p', { class: 'muted' }, M.server_help)) as HTMLFormElement;
+  const serverForm = h('form', { class: 'add-row' }, h('label', { for: 'server-url' }, M.server_label),
+    h('div', { 'data-testid': 'server-help' }, h('p', { class: 'muted' }, M.server_help),
+      h('details', { class: 'how', 'data-how': '' }, h('summary', {}, M.server_how),
+        h('p', {}, ...withCode(M.server_allow, 'setting', `OLLAMA_ORIGINS=${location.origin}`)), h('p', {}, M.server_lan))),
+    h('div', { class: 'row' }, serverInput, button(BT.connect, () => {}, { type: 'submit' }))) as HTMLFormElement;
   serverForm.addEventListener('submit', (e) => { e.preventDefault(); void run(async () => {
     const c = checkEndpoint(serverInput.value); // checked here, before anything is sent
     if (!c.ok) return fail(c.message);
@@ -159,12 +169,12 @@ export function modelsView(): { el: HTMLElement; dispose(): void } {
     const li = h('li', { 'data-model-id': id },
       h('div', { class: 'model-head' },
         h('span', { class: 'model-name' }, name),
-        h('span', { class: `badge${badge === M.unverified ? ' unverified' : badge === M.experimental ? ' experimental' : ''}`, 'data-testid': 'badge' }, badge),
-        h('span', { class: 'muted size' }, detail)),
+        h('span', { class: `badge${badge === M.unverified ? ' unverified' : badge === M.experimental ? ' experimental' : ''}`, 'data-testid': 'badge' }, badge)),
+      h('div', { class: 'model-meta' }, h('span', { class: 'muted size' }, detail)),
       h('div', { class: 'model-actions' },
         h('a', { class: 'button', href: `#/play?opponent=${encodeURIComponent(seat)}` }, BT.model_play),
-        h('a', { class: 'button', href: `#/watch?white=${encodeURIComponent(seat)}&black=${encodeURIComponent(seat)}` }, BT.model_watch),
-        h('a', { class: 'button', href: `#/coach?opponent=${encodeURIComponent(DEFAULT_OPPONENT)}&coach=${encodeURIComponent(seat)}` }, BT.model_coach),
+        h('a', { class: 'button ghost', href: `#/watch?white=${encodeURIComponent(seat)}&black=${encodeURIComponent(seat)}` }, BT.model_watch),
+        h('a', { class: 'button ghost', href: `#/coach?opponent=${encodeURIComponent(DEFAULT_OPPONENT)}&coach=${encodeURIComponent(seat)}` }, BT.model_coach),
         onRemove ? button(BT.remove, onRemove, { class: 'danger' }) : ''));
     return li;
   }
@@ -193,7 +203,7 @@ export function modelsView(): { el: HTMLElement; dispose(): void } {
           void deletePresetDownload(id).then(() => { del.remove(); mark.remove(); });
         }, { class: 'danger' });
         const mark = h('span', { class: 'badge', 'data-testid': 'downloaded' }, M.downloaded);
-        li.querySelector('[data-testid=badge]')!.after(mark);
+        li.querySelector('.model-meta')!.prepend(mark);
         actions.append(del);
       });
     }

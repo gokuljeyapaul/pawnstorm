@@ -1,7 +1,7 @@
 // A seat in a game: `human`, `preset:<id>` (bundled, pinned), `user:<id>` (added by the user,
 // unverified), `ladder:L0`..`L3` (the built-in bots) or `engine:gambit` (the built-in engine, D17).
 // Any model can take any seat.
-import { getPreset, makePresetPlayer, deviceString } from '../players/preset';
+import { getPreset, makePresetPlayer, deviceString, isChessTrained } from '../players/preset';
 import { makeModelPlayer } from '../players/model-player';
 import { makeLadderPlayer } from '../players/ladder-player';
 import { limits } from '../players/preset';
@@ -26,12 +26,21 @@ export function seatLabel(spec: string, you: string): string {
   if (spec === 'human') return you;
   if (__TEST_HOOKS__ && fixtureLabels.has(spec)) return fixtureLabels.get(spec)!;
   if (spec.startsWith(USER_PREFIX)) return getUserModel(spec.slice(USER_PREFIX.length))?.name ?? spec.slice(USER_PREFIX.length);
-  if (spec.startsWith('ladder:')) return `Ladder ${spec.slice(7)}`;
+  if (/^ladder:L[0-3]$/.test(spec)) return copy.bots[spec.slice(7) as LadderLevel].name;
   if (ENGINE_SEAT.test(spec)) {
     const level = engineLevel(spec);
     return level ? fill(copy.game.engine_level, { engine: copy.how.engine_seat, level: copy.game[`level_${level}`] }) : copy.how.engine_seat;
   }
-  return getPreset(spec.replace(/^preset:/, ''))?.file.id ?? spec.replace(/^preset:/, '');
+  return getPreset(spec.replace(/^preset:/, ''))?.profile.name ?? spec.replace(/^preset:/, '');
+}
+
+/** one plain line on what a player is like, shown under the list it was picked from (A38) */
+export function seatAbout(spec: string): string {
+  if (/^ladder:L[0-3]$/.test(spec)) return copy.bots[spec.slice(7) as LadderLevel].about;
+  if (ENGINE_SEAT.test(spec)) return copy.about[`engine_${engineLevel(spec) ?? 'strong'}`];
+  if (spec.startsWith(USER_PREFIX)) return copy.about.yours;
+  if (spec.startsWith('preset:')) return isChessTrained(spec.slice(7)) ? copy.about.chess : copy.about.experimental;
+  return '';
 }
 
 /** games use the casual illegal-move policy and each model's own move mode; benchmarks pass their own */

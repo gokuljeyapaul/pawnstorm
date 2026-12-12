@@ -74,7 +74,7 @@ async function smallTournament(page: Page, seed: string) {
 }
 async function clearAll(page: Page, keepModels: boolean) {
   await page.goto(server.url);
-  await page.getByText('Settings').click();
+  await page.getByRole('button', { name: 'Settings' }).click();
   const keep = page.getByLabel('Keep downloaded models');
   if (keepModels) await keep.check(); else await keep.uncheck();
   let message = '';

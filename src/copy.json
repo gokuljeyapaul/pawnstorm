@@ -53,7 +53,16 @@
     "theme_ocean": "Ocean",
     "theme_high_contrast": "High contrast",
     "theme_colour_safe": "Colour-safe",
-    "theme_note": "Colour-safe uses blue and orange, which stay distinct for every kind of colour vision."
+    "theme_note": "Colour-safe uses blue and orange, which stay distinct for every kind of colour vision.",
+    "facts": [
+      "Runs on your device. No account, no server.",
+      "Every game records exactly which model played.",
+      "Works offline once a model is downloaded."
+    ],
+    "facts_label": "Why pawnstorm",
+    "play_title": "Beat a robot",
+    "guided_title": "Bring a coach",
+    "watch_title": "Ringside seat"
   },
   "nav": {
     "home": "pawnstorm",
@@ -61,7 +70,8 @@
     "models": "Models",
     "leaderboard": "Leaderboard",
     "arena": "Arena",
-    "label": "Main"
+    "label": "Main",
+    "settings": "Settings"
   },
   "game": {
     "title_play": "You vs {model}",
@@ -99,7 +109,7 @@
     "group_engine": "Built-in engine",
     "group_models": "Language models",
     "group_yours": "Your models",
-    "group_bots": "Ladder bots",
+    "group_bots": "Bots",
     "engine_level": "{engine} ({level})",
     "level_easy": "easy",
     "level_medium": "medium",
@@ -119,14 +129,13 @@
   },
   "models": {
     "title": "Models",
-    "add_body": "Add a GGUF from Hugging Face or this device, or a model server.",
-    "own_license": "Check its license first.",
+    "add_body": "Three ways to add a model.",
     "hf_label": "Hugging Face link",
     "hf_placeholder": "https://huggingface.co/…/resolve/main/model.gguf",
     "file_label": "Model file on this device",
     "server_label": "Model server address",
     "server_placeholder": "http://localhost:11434",
-    "server_help": "Ollama, llama.cpp and LM Studio work. Allow this page in the server's CORS settings.",
+    "server_help": "Ollama, llama.cpp or LM Studio running on this computer, at localhost.",
     "server_model": "Model on the server",
     "downloading": "Downloading… {loaded} of {total}",
     "checking": "Checking the file…",
@@ -176,7 +185,13 @@
     "why_size": "the server didn't say how large the file is",
     "why_part": "a part of the file came back the wrong size",
     "why_network": "the connection dropped",
-    "engine_name": "gambit engine"
+    "engine_name": "gambit engine",
+    "hf_help": "Paste a link to a .gguf file, the kind with /resolve/ in it.",
+    "file_help": "Pick a .gguf file. It never leaves this device.",
+    "server_allow": "Allow this site first. For Ollama, start it with {setting}.",
+    "server_lan": "From the https site, a server on another machine needs https too: browsers block plain http there.",
+    "own_license": "Check its license first.",
+    "server_how": "Server setup"
   },
   "coach": {
     "title": "You vs {model}, with a coach",
@@ -304,7 +319,8 @@
     "export_pgn": "Export PGN",
     "export_json": "Export JSON",
     "export_text": "Export text",
-    "delete": "Delete"
+    "delete": "Delete",
+    "close": "Close"
   },
   "how": {
     "title": "How this works",
@@ -329,5 +345,32 @@
     },
     "engine_file": "{name}: {file}, part of the app",
     "engine_seat": "gambit engine"
+  },
+  "bots": {
+    "L0": {
+      "name": "Starter bot",
+      "about": "Moves at random. Good for learning the rules."
+    },
+    "L1": {
+      "name": "Beginner bot",
+      "about": "Grabs any piece it can, but never plans ahead."
+    },
+    "L2": {
+      "name": "Casual bot",
+      "about": "Thinks about your best reply before it moves."
+    },
+    "L3": {
+      "name": "Improver bot",
+      "about": "Thinks a little further ahead and rarely hangs a piece."
+    }
+  },
+  "about": {
+    "engine_easy": "The engine's gentlest level, and still stronger than every bot.",
+    "engine_medium": "Searches twenty times deeper than easy. It won every test game against it.",
+    "engine_strong": "The standard level. It won every test game against medium.",
+    "engine_max": "Thinks for about two seconds a move. The strongest player here.",
+    "chess": "A small language model trained on chess. It plays real moves.",
+    "experimental": "A general chat model. Weak at chess, and it often tries illegal moves.",
+    "yours": "Your own model. Unverified, so results are yours to judge."
   }
 }

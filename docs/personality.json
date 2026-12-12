@@ -230,11 +230,11 @@
     }
   ],
   "type": {
-    "body": "humanist",
-    "display": "rounded",
+    "body": "neo-grotesque",
+    "display": "serif",
     "stacks": [
-      "\"Avenir Next\", Avenir, \"Segoe UI\", Candara, \"Trebuchet MS\", sans-serif",
-      "ui-rounded, \"SF Pro Rounded\", \"Arial Rounded MT Bold\", system-ui, sans-serif",
+      "\"Inter Variable\", Inter, \"Segoe UI\", system-ui, sans-serif",
+      "\"Fraunces Variable\", Fraunces, Georgia, serif",
       "ui-monospace, \"SF Mono\", Menlo, Consolas, monospace"
     ],
     "scale": [

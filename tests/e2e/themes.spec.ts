@@ -1,4 +1,4 @@
-// A37 — colour themes in real Chromium: Settings offers the themes; a choice recolours the app and the
+// A37 — colour themes in real Chromium: Settings (behind the header gear) offers the themes; a choice recolours the app and the
 // board at once, stays after a reload and goes with "Clear all data"; and every theme passes the
 // in-repo ui-validate (profile "full", its own palette) on the home and game screens, phone, light and dark.
 import { test, expect, type Browser } from '@playwright/test';
@@ -21,7 +21,7 @@ const rgbOf = (hex: string) => `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i,
 
 test('A37 themes: Settings offers the themes, and a choice recolours the board and stays', async () => {
   const { page, errors } = await openApp(browser, `${server.url}#/`);
-  await page.getByText('Settings', { exact: true }).click();
+  await page.getByRole('button', { name: 'Settings' }).click();
   const select = page.getByLabel('Theme');
   expect(await select.locator('option').evaluateAll((os) => os.map((o) => [(o as HTMLOptionElement).value, o.textContent]))).toEqual([
     ['violet', 'Violet'], ['forest', 'Forest'], ['ocean', 'Ocean'], ['high-contrast', 'High contrast'], ['colour-safe', 'Colour-safe'],
@@ -40,7 +40,7 @@ test('A37 themes: Settings offers the themes, and a choice recolours the board a
 test('A37 themes: Clear all data puts back the default theme', async () => {
   const { page } = await openApp(browser, `${server.url}#/`);
   page.on('dialog', (d) => void d.accept());
-  await page.getByText('Settings', { exact: true }).click();
+  await page.getByRole('button', { name: 'Settings' }).click();
   await page.getByLabel('Theme').selectOption('forest');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'forest');
   await page.getByRole('button', { name: 'Clear all data' }).click();

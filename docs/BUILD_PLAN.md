@@ -143,6 +143,7 @@ Selection and **ship rules** (both by measurement on the building host, numbers 
 | A34 | P0 | web | UC01, UC02, UC06, UC11 | Built-in engine (D17): it is listed in its own group in every player list and takes any seat (play, watch, arena); it plays only legal moves from a Web Worker and scores at least 3 of 4 against ladder L3; its network, bundled with the app, is checked against the pinned size and sha256 before use, and a damaged or cut-short file is refused with a visible message and no move; after one visit it plays with the network blocked; its games record the D10 engine metadata. | Vitest (arena CLI, real network) + Playwright |
 | A35 | P1 | web | UC01, UC02, UC03 | Pick the players: the play and coach screens let you choose the opponent and your colour, and the coach screen the coach; the watch screen lets you choose White and Black. Every player list holds the built-in engine, every bundled model, your own models and the ladder bots, grouped; a change starts a new game with the chosen players, and its address names them. | Playwright |
 | A37 | P1 | web | UC02, UC10 | Colour themes: Settings offers the default violet and the themes in `docs/personality.json` (Forest, Ocean, High contrast, Colour-safe); a choice recolours the app and the board at once, stays after a reload and goes with "Clear all data"; every theme keeps text at 4.5:1 in light and dark and passes `ui-validate` (profile `full`, its own palette) on the home and game screens; Colour-safe keeps the last move, check, success and danger colours apart (ΔE ≥ 20) under simulated protanopia, deuteranopia and tritanopia. | Vitest + Playwright |
+| A38 | P1 | web | UC02, UC10 | Polish (owner request): a Settings gear at the top right of the header opens Settings on every screen; text is set in the bundled Inter and headings in the bundled Fraunces, loaded from the app itself; the ladder bots are named for players (Starter, Beginner, Casual and Improver bot), the opponent lists run from weakest to strongest with one line on the chosen player, and presets show their names; "Add model" says what each way needs and where it works; `ui-validate` (profile `full`) also passes at a tablet (820×1180, phone rules) and a large desktop (1600×1000). | Playwright |
 | A36 | P1 | web | UC01, UC02, UC06 | Engine levels: the built-in engine plays at easy, medium and strong (fixed positions per move, one thread, repeatable) and max (a fixed time per move on up to four threads when the page is cross-origin isolated, one thread otherwise; not repeatable, so not in the arena); every player list offers the four levels; each game records the level, the budget and the threads; strong beats easy, and the levels are measured against each other on the building host. | Vitest (arena CLI) + Playwright + bench |
 
 ## Conformance
@@ -207,9 +208,10 @@ Observable result: the production `dist/` runs every mode from a plain static se
 
 ### S6 — UI/UX: the pawnstorm personality, validated
 
-**Acceptance IDs:** A31, A32
+**Acceptance IDs:** A31, A32, A38
 
 Observable result: every screen follows `docs/PERSONALITY.md` (voice, palette, type, the one primary action per screen); `ui-validate` reports zero violations across all screens × states × phone/desktop × light/dark, and the before/after gallery is committed for the owner.
+- A38 (polish: Settings gear, bundled fonts, plain bot names, add-model help, tablet and large-desktop audit) was added on 2026-12-12 by the owner's request and is delivered by the follow-up slice S7k.
 
 ### S7 — Conformance, licenses, demo
 
