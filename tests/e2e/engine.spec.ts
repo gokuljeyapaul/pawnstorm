@@ -1,4 +1,4 @@
-// A34 — the built-in gambit engine in real Chromium: the home screen offers it apart from the models, you can
+// A34 — the built-in gambit engine in real Chromium: every player list offers it in its own group, you can
 // play it (it answers with legal moves from a background worker, using the network bundled with the
 // app, whose checksum the "How this works" panel shows), it takes a seat in the arena, and a damaged
 // network file is refused with a clear message instead of a move.
@@ -16,12 +16,11 @@ test.describe.configure({ timeout: 5 * 60_000 });
 
 const waitHumanTurn = (page: import('@playwright/test').Page) => expect(page.getByTestId('status')).toHaveAttribute('data-turn', 'human', { timeout: 60_000 });
 
-test('A34 engine: offered on the home screen, apart from the language models, with a play link', async () => {
+test('A34 engine: listed with every other player on the play screen; the default opponent is still a language model', async () => {
   const { page, errors } = await openApp(browser, `${server.url}#/`);
-  const card = page.getByTestId('engine');
-  await expect(card).toBeVisible();
-  await expect(card.getByRole('link', { name: 'Play the engine' })).toHaveAttribute('href', /opponent=engine%3Agambit/);
-  await expect(page.getByRole('link', { name: 'Play', exact: true })).toHaveAttribute('href', /opponent=preset(:|%3A)/); // the default opponent is still a language model
+  await expect(page.getByRole('link', { name: 'Play', exact: true })).toHaveAttribute('href', /opponent=preset(:|%3A)/);
+  await page.getByRole('link', { name: 'Play', exact: true }).click();
+  await expect(page.locator('select#pick-opponent optgroup[label="Built-in engine"] option[value="engine:gambit"]')).toHaveCount(1);
   expect(errors).toEqual([]);
 });
 

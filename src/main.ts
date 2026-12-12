@@ -1,5 +1,4 @@
 import copy from './copy.json';
-import { GAMBIT } from './players/gambit/pin';
 import './app/style.css';
 import { ensureIsolation } from './app/isolation';
 import { gameView } from './app/game-view';
@@ -27,10 +26,7 @@ function homeView(): HTMLElement {
     h('div', { class: 'choices' },
       choice(B.play, copy.home.play_body, h('a', { class: 'button primary big', href: `#/play?opponent=${DEFAULT_OPPONENT}` }, B.play)),
       choice(B.guided, copy.home.guided_body, h('a', { class: 'button big', href: `#/coach?opponent=${DEFAULT_OPPONENT}&coach=${DEFAULT_COACH}` }, B.guided)),
-      choice(B.watch, copy.home.watch_body, h('a', { class: 'button big', href: `#/watch?white=${DEFAULT_OPPONENT}&black=${DEFAULT_OPPONENT}` }, B.watch)),
-      // the built-in engine (D17): apart from the language models, never the default opponent
-      h('div', { class: 'card choice', 'data-testid': 'engine' }, h('h2', {}, copy.home.engine_title), h('p', {}, copy.home.engine_body),
-        h('a', { class: 'button big', href: `#/play?opponent=${encodeURIComponent(GAMBIT.seat)}` }, B.play_engine))),
+      choice(B.watch, copy.home.watch_body, h('a', { class: 'button big', href: `#/watch?white=${DEFAULT_OPPONENT}&black=${DEFAULT_OPPONENT}` }, B.watch))),
     settingsPanel());
 }
 

@@ -36,8 +36,8 @@
     }
   },
   "home": {
-    "play_body": "You against the default model. Tap or drag to move.",
-    "watch_body": "Two small models fight it out, reasons and all.",
+    "play_body": "You against a model or the built-in engine. Pick your opponent, then tap or drag.",
+    "watch_body": "Pick any two players and watch them fight it out, reasons and all.",
     "guided_body": "Play with a coach beside you. Every hint is checked against the board first.",
     "settings": "Settings",
     "keep_models": "Keep downloaded models",
@@ -46,9 +46,7 @@
     "clear_confirm_keep": "Bundled model files stay, so no waiting next time.",
     "cleared": "All cleared. Fresh start, like day one.",
     "first_run": "New here? Tap Play. You move first, and the model talks big. 👋",
-    "headline": "Small models. Big chess egos.",
-    "engine_title": "Built-in engine",
-    "engine_body": "A search engine with a small network, not a language model. Far stronger than the models here."
+    "headline": "Small models. Big chess egos."
   },
   "nav": {
     "home": "pawnstorm",
@@ -88,7 +86,13 @@
     "out_of_memory": "This model needs more memory than this device can spare. Try a smaller one.",
     "forfeit_title": "That model tripped",
     "board_label": "Chess board",
-    "engine_damaged": "The engine's network file is damaged, so it can't play. Reload the page to try again."
+    "engine_damaged": "The engine's network file is damaged, so it can't play. Reload the page to try again.",
+    "opponent": "Opponent",
+    "you_play": "You play",
+    "group_engine": "Built-in engine",
+    "group_models": "Language models",
+    "group_yours": "Your models",
+    "group_bots": "Ladder bots"
   },
   "result": {
     "checkmate": "Checkmate. {winner} wins.",
@@ -176,7 +180,8 @@
     "from_rules": "Built from board facts.",
     "deepest": "That's the deepest hint for this position.",
     "blunder": "Careful: {text}",
-    "coach_failed": "The coach model didn't load, so hints come from board rules."
+    "coach_failed": "The coach model didn't load, so hints come from board rules.",
+    "pick": "Coach"
   },
   "arena": {
     "title": "Arena",
@@ -287,8 +292,7 @@
     "export_pgn": "Export PGN",
     "export_json": "Export JSON",
     "export_text": "Export text",
-    "delete": "Delete",
-    "play_engine": "Play the engine"
+    "delete": "Delete"
   },
   "how": {
     "title": "How this works",

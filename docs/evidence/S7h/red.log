@@ -1,0 +1,138 @@
+
+Running 5 tests using 1 worker
+
+[1/5] [chromium] › tests/e2e/pick-players.spec.ts:22:1 › A35 pick: the engine is one of the players, with no separate home card
+  1) [chromium] › tests/e2e/pick-players.spec.ts:22:1 › A35 pick: the engine is one of the players, with no separate home card 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('engine')
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByTestId('engine') with timeout 5000ms
+      - waiting for getByTestId('engine')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      23 |   const { page, errors } = await openApp(browser, `${server.url}#/`);
+      24 |   await expect(page.getByRole('link', { name: 'Play', exact: true })).toBeVisible();
+    > 25 |   await expect(page.getByTestId('engine')).toHaveCount(0);
+         |                                            ^
+      26 |   await expect(page.getByRole('link', { name: 'Play the engine' })).toHaveCount(0);
+      27 |   expect(errors).toEqual([]);
+      28 | });
+        at /home/user/pawnstorm/tests/e2e/pick-players.spec.ts:25:44
+
+    Error Context: test-results/pick-players-A35-pick-the--d0980--with-no-separate-home-card-chromium/error-context.md
+
+    Error Context: test-results/pick-players-A35-pick-the--d0980--with-no-separate-home-card-chromium/error-context.md
+
+
+[2/5] [chromium] › tests/e2e/pick-players.spec.ts:30:1 › A35 pick: the play screen lists every player and switches to the one you choose
+  2) [chromium] › tests/e2e/pick-players.spec.ts:30:1 › A35 pick: the play screen lists every player and switches to the one you choose 
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator: getByLabel('Opponent')
+    Expected: "ladder:L0"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveValue" getByLabel('Opponent') with timeout 5000ms
+      - waiting for getByLabel('Opponent')
+
+
+      31 |   const { page, errors } = await openApp(browser, `${server.url}#/play?opponent=ladder:L0`);
+      32 |   const opp = page.getByLabel('Opponent');
+    > 33 |   await expect(opp).toHaveValue('ladder:L0');
+         |                     ^
+      34 |   const listed = await values(page, 'pick-opponent');
+      35 |   for (const v of EVERY) expect(listed).toContain(v);
+      36 |   await opp.selectOption('engine:gambit');
+        at /home/user/pawnstorm/tests/e2e/pick-players.spec.ts:33:21
+
+    Error Context: test-results/pick-players-A35-pick-the--3d450-tches-to-the-one-you-choose-chromium/error-context.md
+
+    Error Context: test-results/pick-players-A35-pick-the--3d450-tches-to-the-one-you-choose-chromium/error-context.md
+
+
+[3/5] [chromium] › tests/e2e/pick-players.spec.ts:45:1 › A35 pick: you can take Black, and the engine moves first
+  3) [chromium] › tests/e2e/pick-players.spec.ts:45:1 › A35 pick: you can take Black, and the engine moves first 
+
+    Test timeout of 180000ms exceeded.
+
+    Error: locator.selectOption: Target page, context or browser has been closed
+    Call log:
+      - waiting for getByLabel('You play')
+
+
+      45 | test('A35 pick: you can take Black, and the engine moves first', async () => {
+      46 |   const { page, errors } = await openApp(browser, `${server.url}#/play?opponent=engine:gambit`);
+    > 47 |   await page.getByLabel('You play').selectOption('b');
+         |                                     ^
+      48 |   await expect.poll(() => hashParam(page, 'human')).toBe('b');
+      49 |   await expect.poll(() => plies(page), { timeout: 60_000 }).toBe(1);
+      50 |   await expect(page.getByTestId('status')).toHaveAttribute('data-turn', 'human', { timeout: 60_000 });
+        at /home/user/pawnstorm/tests/e2e/pick-players.spec.ts:47:37
+
+    Error Context: test-results/pick-players-A35-pick-you--c336b--and-the-engine-moves-first-chromium/error-context.md
+
+    Error Context: test-results/pick-players-A35-pick-you--c336b--and-the-engine-moves-first-chromium/error-context.md
+
+
+[4/5] [chromium] › tests/e2e/pick-players.spec.ts:55:1 › A35 pick: the watch screen lets you choose White and Black, the engine included
+  4) [chromium] › tests/e2e/pick-players.spec.ts:55:1 › A35 pick: the watch screen lets you choose White and Black, the engine included 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected value: "engine:gambit"
+    Received array: []
+
+      55 | test('A35 pick: the watch screen lets you choose White and Black, the engine included', async () => {
+      56 |   const { page, errors } = await openApp(browser, `${server.url}#/watch?white=ladder:L0&black=ladder:L0`);
+    > 57 |   for (const id of ['pick-white', 'pick-black']) { const listed = await values(page, id); for (const v of EVERY) expect(listed).toContain(v); }
+         |                                                                                                                                 ^
+      58 |   await page.getByLabel('White').selectOption('engine:gambit');
+      59 |   await expect.poll(() => hashParam(page, 'white')).toBe('engine:gambit');
+      60 |   await page.getByLabel('Black').selectOption('ladder:L1');
+        at /home/user/pawnstorm/tests/e2e/pick-players.spec.ts:57:129
+
+    Error Context: test-results/pick-players-A35-pick-the--6358d-d-Black-the-engine-included-chromium/error-context.md
+
+    Error Context: test-results/pick-players-A35-pick-the--6358d-d-Black-the-engine-included-chromium/error-context.md
+
+
+[5/5] [chromium] › tests/e2e/pick-players.spec.ts:68:1 › A35 pick: the coach screen lets you choose the opponent and the coach
+  5) [chromium] › tests/e2e/pick-players.spec.ts:68:1 › A35 pick: the coach screen lets you choose the opponent and the coach 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected value: "engine:gambit"
+    Received array: []
+
+      69 |   const { page, errors } = await openApp(browser, `${server.url}#/coach?opponent=ladder:L0&coach=rules`);
+      70 |   const listed = await values(page, 'pick-opponent');
+    > 71 |   for (const v of EVERY) expect(listed).toContain(v);
+         |                                         ^
+      72 |   const coaches = await values(page, 'pick-coach');
+      73 |   expect(coaches).toContain('rules');
+      74 |   for (const v of PRESETS) expect(coaches).toContain(v);
+        at /home/user/pawnstorm/tests/e2e/pick-players.spec.ts:71:41
+
+    Error Context: test-results/pick-players-A35-pick-the--e0f1b--the-opponent-and-the-coach-chromium/error-context.md
+
+    Error Context: test-results/pick-players-A35-pick-the--e0f1b--the-opponent-and-the-coach-chromium/error-context.md
+
+
+  5 failed
+    [chromium] › tests/e2e/pick-players.spec.ts:22:1 › A35 pick: the engine is one of the players, with no separate home card 
+    [chromium] › tests/e2e/pick-players.spec.ts:30:1 › A35 pick: the play screen lists every player and switches to the one you choose 
+    [chromium] › tests/e2e/pick-players.spec.ts:45:1 › A35 pick: you can take Black, and the engine moves first 
+    [chromium] › tests/e2e/pick-players.spec.ts:55:1 › A35 pick: the watch screen lets you choose White and Black, the engine included 
+    [chromium] › tests/e2e/pick-players.spec.ts:68:1 › A35 pick: the coach screen lets you choose the opponent and the coach 
+exit_code=1

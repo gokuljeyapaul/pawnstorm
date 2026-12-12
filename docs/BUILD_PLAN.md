@@ -140,7 +140,8 @@ Selection and **ship rules** (both by measurement on the building host, numbers 
 | A31 | P0 | web | UC01, UC02, UC03, UC04, UC06, UC08, UC10 | Every screen in `docs/personality.json`, in every listed state (`?ui-state=`), at 390×844 and 1280×800 in light and dark, passes `ui-validate` with the `full` profile and zero violations (copy leaks, one primary action, kit-only colour/type/spacing, clipping, contrast, tap targets, height budget, repeats, structure); the validator's calibration self-test passes; the colour-literal scan is empty; every tab stop shows a focus ring. | Playwright JUnit (one case per cell) + `docs/evidence/<slice>/ui-audit/*.json` + `ui-selftest.log` |
 | A32 | P0 | web | UC01, UC02, UC03, UC04, UC06, UC08, UC10 | Every visible string comes from the single copy file, which passes the copy audit against `docs/personality.json` (required states, banned words, no internal detail, voice limits); internal details (model choice, paths, codes) appear only inside a "How this works" disclosure; the `?ui-state=` hook is absent from the production build. | Playwright + pytest |
 | A33 | P0 | web | UC01, UC02, UC10, UC11 | GitHub Pages: `npm run build:pages` builds `dist/` with base path `/pawnstorm/`; served under `/pawnstorm/` by a static server with no special headers, the app shell, the service worker (scope `/pawnstorm/`), deep links and assets load with no 404, the page is cross-origin isolated after its first reload, and a game plays a legal move with the smallest preset; `npm run smoke:pages -- <url>` runs the same checks against the live site after every deploy to `main`. | Playwright (subpath static server) + `pages` workflow smoke |
-| A34 | P0 | web | UC01, UC02, UC06, UC11 | Built-in engine (D17): it is listed apart from the language models and takes any seat (play, watch, arena); it plays only legal moves from a Web Worker and scores at least 3 of 4 against ladder L3; its network, bundled with the app, is checked against the pinned size and sha256 before use, and a damaged or cut-short file is refused with a visible message and no move; after one visit it plays with the network blocked; its games record the D10 engine metadata. | Vitest (arena CLI, real network) + Playwright |
+| A34 | P0 | web | UC01, UC02, UC06, UC11 | Built-in engine (D17): it is listed in its own group in every player list and takes any seat (play, watch, arena); it plays only legal moves from a Web Worker and scores at least 3 of 4 against ladder L3; its network, bundled with the app, is checked against the pinned size and sha256 before use, and a damaged or cut-short file is refused with a visible message and no move; after one visit it plays with the network blocked; its games record the D10 engine metadata. | Vitest (arena CLI, real network) + Playwright |
+| A35 | P1 | web | UC01, UC02, UC03 | Pick the players: the play and coach screens let you choose the opponent and your colour, and the coach screen the coach; the watch screen lets you choose White and Black. Every player list holds the built-in engine, every bundled model, your own models and the ladder bots, grouped; a change starts a new game with the chosen players, and its address names them. | Playwright |
 
 ## Conformance
 
@@ -171,9 +172,10 @@ Observable result: `npm run arena -- --white preset:<default> --black ladder:L1 
 
 ### S1 — Watch and play in the browser, phone-first
 
-**Acceptance IDs:** A08, A09, A10, A11, A30, A33
+**Acceptance IDs:** A08, A09, A10, A11, A30, A33, A35
 
 Observable result: in the browser (laptop or phone), the user watches two SLMs play with their reasons shown, and plays a full game against the default model by tap or drag, multi-threaded even from a static host that can't set special headers, and the game is live at https://gokuljeyapaul.github.io/pawnstorm/ (first Pages deploy).
+- A35 (pick the players) was added on 2026-12-12 by the owner's request and is delivered by the follow-up slice S7h.
 
 ### S2 — Plug and play: add any local model
 
