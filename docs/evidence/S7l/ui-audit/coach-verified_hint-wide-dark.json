@@ -1,0 +1,24 @@
+{
+  "cell": "coach-verified_hint-wide-dark",
+  "screen": "coach",
+  "path": "/coach",
+  "state": "verified_hint",
+  "viewport": {
+    "width": 1600,
+    "height": 1000
+  },
+  "scheme": "dark",
+  "profile": "full",
+  "violations": [
+    {
+      "check": "colour",
+      "detail": "background rgb(30, 26, 40)",
+      "where": "div.eval-track"
+    },
+    {
+      "check": "colour",
+      "detail": "background rgb(255, 255, 255)",
+      "where": "div.eval-fill"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "cell": "home-first_run-phone-dark",
+  "screen": "home",
+  "path": "/",
+  "state": "first_run",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scheme": "dark",
+  "profile": "full",
+  "violations": []
+}

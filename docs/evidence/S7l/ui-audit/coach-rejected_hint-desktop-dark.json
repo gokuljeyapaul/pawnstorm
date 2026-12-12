@@ -1,0 +1,24 @@
+{
+  "cell": "coach-rejected_hint-desktop-dark",
+  "screen": "coach",
+  "path": "/coach",
+  "state": "rejected_hint",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "scheme": "dark",
+  "profile": "full",
+  "violations": [
+    {
+      "check": "colour",
+      "detail": "background rgb(30, 26, 40)",
+      "where": "div.eval-track"
+    },
+    {
+      "check": "colour",
+      "detail": "background rgb(255, 255, 255)",
+      "where": "div.eval-fill"
+    }
+  ]
+}

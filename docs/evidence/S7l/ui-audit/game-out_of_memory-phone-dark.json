@@ -1,0 +1,24 @@
+{
+  "cell": "game-out_of_memory-phone-dark",
+  "screen": "game",
+  "path": "/play",
+  "state": "out_of_memory",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scheme": "dark",
+  "profile": "full",
+  "violations": [
+    {
+      "check": "colour",
+      "detail": "background rgb(30, 26, 40)",
+      "where": "div.eval-track"
+    },
+    {
+      "check": "colour",
+      "detail": "background rgb(255, 255, 255)",
+      "where": "div.eval-fill"
+    }
+  ]
+}

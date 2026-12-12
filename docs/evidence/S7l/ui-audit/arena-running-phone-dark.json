@@ -1,0 +1,29 @@
+{
+  "cell": "arena-running-phone-dark",
+  "screen": "arena",
+  "path": "/arena",
+  "state": "running",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scheme": "dark",
+  "profile": "full",
+  "violations": [
+    {
+      "check": "radius",
+      "detail": "radius 22px",
+      "where": "label.chip \"Qwen2.5 0.5B InstructExperimental\""
+    },
+    {
+      "check": "radius",
+      "detail": "radius 22px",
+      "where": "label.chip \"SmolLM2 360M InstructExperimental\""
+    },
+    {
+      "check": "height",
+      "detail": "1863px tall (budget 1800px)",
+      "where": "page"
+    }
+  ]
+}

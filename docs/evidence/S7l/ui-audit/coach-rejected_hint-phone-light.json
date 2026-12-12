@@ -1,0 +1,13 @@
+{
+  "cell": "coach-rejected_hint-phone-light",
+  "screen": "coach",
+  "path": "/coach",
+  "state": "rejected_hint",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scheme": "light",
+  "profile": "full",
+  "violations": []
+}

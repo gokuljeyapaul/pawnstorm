@@ -1,0 +1,24 @@
+{
+  "cell": "game-human_turn-tablet-dark",
+  "screen": "game",
+  "path": "/play",
+  "state": "human_turn",
+  "viewport": {
+    "width": 820,
+    "height": 1180
+  },
+  "scheme": "dark",
+  "profile": "full",
+  "violations": [
+    {
+      "check": "colour",
+      "detail": "background rgb(30, 26, 40)",
+      "where": "div.eval-track"
+    },
+    {
+      "check": "colour",
+      "detail": "background rgb(255, 255, 255)",
+      "where": "div.eval-fill"
+    }
+  ]
+}
