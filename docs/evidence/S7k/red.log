@@ -1,0 +1,192 @@
+$ npx playwright test tests/e2e/polish.spec.ts
+
+Running 7 tests using 1 worker
+
+  ✘  1 [chromium] › tests/e2e/polish.spec.ts:21:3 › A38 Settings: a gear at the top right of every screen opens Settings (390px) (5.1s)
+  ✘  2 [chromium] › tests/e2e/polish.spec.ts:21:3 › A38 Settings: a gear at the top right of every screen opens Settings (1280px) (5.1s)
+  ✘  3 [chromium] › tests/e2e/polish.spec.ts:46:1 › A38 Settings: a theme picked in the gear panel applies at once and stays (2.0m)
+  ✘  4 [chromium] › tests/e2e/polish.spec.ts:55:1 › A38 fonts: Inter for text and Fraunces for headings, loaded from the app itself (229ms)
+  ✘  5 [chromium] › tests/e2e/polish.spec.ts:70:1 › A38 players: bots are named for players, the list runs weakest to strongest, and a line says what the pick does (245ms)
+  ✘  6 [chromium] › tests/e2e/polish.spec.ts:91:1 › A38 arena: players are grouped as in the opponent list, with plain bot names (206ms)
+  ✘  7 [chromium] › tests/e2e/polish.spec.ts:99:1 › A38 add model: each way says what it needs and where it works (5.3s)
+
+
+  1) [chromium] › tests/e2e/polish.spec.ts:21:3 › A38 Settings: a gear at the top right of every screen opens Settings (390px) 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('banner').getByRole('button', { name: 'Settings' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('banner').getByRole('button', { name: 'Settings' }) with timeout 5000ms
+      - waiting for getByRole('banner').getByRole('button', { name: 'Settings' })
+
+
+      24 |       await page.goto(`${server.url}${s}`);
+      25 |       const gear = page.getByRole('banner').getByRole('button', { name: 'Settings' });
+    > 26 |       await expect(gear).toBeVisible();
+         |                          ^
+      27 |       const box = (await gear.boundingBox())!;
+      28 |       const brand = (await page.getByRole('banner').getByRole('link', { name: 'pawnstorm' }).boundingBox())!;
+      29 |       expect(Math.abs(box.y - brand.y), 'the gear sits on the brand\'s row').toBeLessThan(24);
+        at /home/user/pawnstorm/tests/e2e/polish.spec.ts:26:26
+
+    Error Context: test-results/polish-A38-Settings-a-gear-8491c-creen-opens-Settings-390px--chromium/error-context.md
+
+    Error Context: test-results/polish-A38-Settings-a-gear-8491c-creen-opens-Settings-390px--chromium/error-context.md
+
+  2) [chromium] › tests/e2e/polish.spec.ts:21:3 › A38 Settings: a gear at the top right of every screen opens Settings (1280px) 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('banner').getByRole('button', { name: 'Settings' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('banner').getByRole('button', { name: 'Settings' }) with timeout 5000ms
+      - waiting for getByRole('banner').getByRole('button', { name: 'Settings' })
+
+
+      24 |       await page.goto(`${server.url}${s}`);
+      25 |       const gear = page.getByRole('banner').getByRole('button', { name: 'Settings' });
+    > 26 |       await expect(gear).toBeVisible();
+         |                          ^
+      27 |       const box = (await gear.boundingBox())!;
+      28 |       const brand = (await page.getByRole('banner').getByRole('link', { name: 'pawnstorm' }).boundingBox())!;
+      29 |       expect(Math.abs(box.y - brand.y), 'the gear sits on the brand\'s row').toBeLessThan(24);
+        at /home/user/pawnstorm/tests/e2e/polish.spec.ts:26:26
+
+    Error Context: test-results/polish-A38-Settings-a-gear-69330-reen-opens-Settings-1280px--chromium/error-context.md
+
+    Error Context: test-results/polish-A38-Settings-a-gear-69330-reen-opens-Settings-1280px--chromium/error-context.md
+
+  3) [chromium] › tests/e2e/polish.spec.ts:46:1 › A38 Settings: a theme picked in the gear panel applies at once and stays 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.click: Target page, context or browser has been closed
+    Call log:
+      - waiting for getByRole('button', { name: 'Settings' })
+
+
+      46 | test('A38 Settings: a theme picked in the gear panel applies at once and stays', async () => {
+      47 |   const { page } = await openApp(browser, `${server.url}#/arena`);
+    > 48 |   await page.getByRole('button', { name: 'Settings' }).click();
+         |                                                        ^
+      49 |   await page.getByRole('dialog').getByLabel('Theme').selectOption('ocean');
+      50 |   await expect(page.locator('html')).toHaveAttribute('data-theme', 'ocean');
+      51 |   await page.reload();
+        at /home/user/pawnstorm/tests/e2e/polish.spec.ts:48:56
+
+    Error Context: test-results/polish-A38-Settings-a-them-ab998-l-applies-at-once-and-stays-chromium/error-context.md
+
+    Error Context: test-results/polish-A38-Settings-a-them-ab998-l-applies-at-once-and-stays-chromium/error-context.md
+
+  4) [chromium] › tests/e2e/polish.spec.ts:55:1 › A38 fonts: Inter for text and Fraunces for headings, loaded from the app itself 
+
+    Error: expect(received).toMatch(expected)
+
+    Expected pattern: /^"?Inter Variable"?/
+    Received string:  "\"Avenir Next\", Avenir, \"Segoe UI\", Candara, \"Trebuchet MS\", sans-serif"
+
+      59 |   await page.reload();
+      60 |   await page.evaluate(() => document.fonts.ready);
+    > 61 |   expect(await page.evaluate(() => getComputedStyle(document.body).fontFamily)).toMatch(/^"?Inter Variable"?/);
+         |                                                                                 ^
+      62 |   expect(await page.locator('h1').evaluate((el) => getComputedStyle(el).fontFamily)).toMatch(/^"?Fraunces Variable"?/);
+      63 |   expect(await page.evaluate(() => document.fonts.check('16px "Inter Variable"') && document.fonts.check('32px "Fraunces Variable"'))).toBe(true);
+      64 |   expect(await page.evaluate(() => [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/"/g, '')).sort())).toEqual(expect.arrayContaining(['Fraunces Variable', 'Inter Variable']));
+        at /home/user/pawnstorm/tests/e2e/polish.spec.ts:61:81
+
+    Error Context: test-results/polish-A38-fonts-Inter-for-33455--loaded-from-the-app-itself-chromium/error-context.md
+
+    Error Context: test-results/polish-A38-fonts-Inter-for-33455--loaded-from-the-app-itself-chromium/error-context.md
+
+  5) [chromium] › tests/e2e/polish.spec.ts:70:1 › A38 players: bots are named for players, the list runs weakest to strongest, and a line says what the pick does 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: -1
+
+      73 |   await expect(pick).toBeVisible();
+      74 |   const groups = await pick.locator('optgroup').evaluateAll((gs) => gs.map((g) => (g as HTMLOptGroupElement).label));
+    > 75 |   expect(groups.indexOf('Bots')).toBe(0);
+         |                                  ^
+      76 |   expect(groups.indexOf('Built-in engine')).toBe(groups.length - 1);
+      77 |   expect(await pick.locator('optgroup[label="Bots"] option').evaluateAll((os) => os.map((o) => [(o as HTMLOptionElement).value, o.textContent]))).toEqual([
+      78 |     ['ladder:L0', 'Starter bot'], ['ladder:L1', 'Beginner bot'], ['ladder:L2', 'Casual bot'], ['ladder:L3', 'Improver bot'],
+        at /home/user/pawnstorm/tests/e2e/polish.spec.ts:75:34
+
+    Error Context: test-results/polish-A38-players-bots-ar-d8f6d-ine-says-what-the-pick-does-chromium/error-context.md
+
+    Error Context: test-results/polish-A38-players-bots-ar-d8f6d-ine-says-what-the-pick-does-chromium/error-context.md
+
+  6) [chromium] › tests/e2e/polish.spec.ts:91:1 › A38 arena: players are grouped as in the opponent list, with plain bot names 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 5
+    + Received  + 1
+
+    - Array [
+    -   "Bots",
+    -   "Language models",
+    -   "Built-in engine",
+    - ]
+    + Array []
+
+      92 |   const { page } = await openApp(browser, `${server.url}#/arena`);
+      93 |   const legends = await page.locator('fieldset.players fieldset legend').allTextContents();
+    > 94 |   expect(legends).toEqual(['Bots', 'Language models', 'Built-in engine']);
+         |                   ^
+      95 |   await expect(page.locator('label[for="p-ladder:L2"]')).toContainText('Casual bot');
+      96 |   await expect(page.getByText('Ladder L0')).toHaveCount(0);
+      97 | });
+        at /home/user/pawnstorm/tests/e2e/polish.spec.ts:94:19
+
+    Error Context: test-results/polish-A38-arena-players-a-5785d-t-list-with-plain-bot-names-chromium/error-context.md
+
+    Error Context: test-results/polish-A38-arena-players-a-5785d-t-list-with-plain-bot-names-chromium/error-context.md
+
+  7) [chromium] › tests/e2e/polish.spec.ts:99:1 › A38 add model: each way says what it needs and where it works 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('hf-help')
+    Expected substring: ".gguf"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByTestId('hf-help') with timeout 5000ms
+      - waiting for getByTestId('hf-help')
+
+
+      100 |   const { page } = await openApp(browser, `${server.url}#/models`);
+      101 |   await page.getByText('Add model', { exact: true }).click();
+    > 102 |   await expect(page.getByTestId('hf-help')).toContainText('.gguf');
+          |                                             ^
+      103 |   await expect(page.getByTestId('file-help')).toContainText('never leaves this device');
+      104 |   const server_ = page.getByTestId('server-help');
+      105 |   await expect(server_).toContainText('localhost');
+        at /home/user/pawnstorm/tests/e2e/polish.spec.ts:102:45
+
+    Error Context: test-results/polish-A38-add-model-each--56d46-it-needs-and-where-it-works-chromium/error-context.md
+
+    Error Context: test-results/polish-A38-add-model-each--56d46-it-needs-and-where-it-works-chromium/error-context.md
+
+  7 failed
+    [chromium] › tests/e2e/polish.spec.ts:21:3 › A38 Settings: a gear at the top right of every screen opens Settings (390px) 
+    [chromium] › tests/e2e/polish.spec.ts:21:3 › A38 Settings: a gear at the top right of every screen opens Settings (1280px) 
+    [chromium] › tests/e2e/polish.spec.ts:46:1 › A38 Settings: a theme picked in the gear panel applies at once and stays 
+    [chromium] › tests/e2e/polish.spec.ts:55:1 › A38 fonts: Inter for text and Fraunces for headings, loaded from the app itself 
+    [chromium] › tests/e2e/polish.spec.ts:70:1 › A38 players: bots are named for players, the list runs weakest to strongest, and a line says what the pick does 
+    [chromium] › tests/e2e/polish.spec.ts:91:1 › A38 arena: players are grouped as in the opponent list, with plain bot names 
+    [chromium] › tests/e2e/polish.spec.ts:99:1 › A38 add model: each way says what it needs and where it works 
+exit code: 1
