@@ -59,7 +59,7 @@ export async function serve(opts: { root: string; headers?: 'coop-coep' | 'none'
   });
   await new Promise<void>((r) => server.listen(opts.port ?? 0, '127.0.0.1', r));
   const port = (server.address() as AddressInfo).port;
-  return { url: `http://127.0.0.1:${port}${base}`, requests, close: () => new Promise((r) => server.close(() => r())) };
+  return { url: `http://127.0.0.1:${port}${base}`, requests, close: () => new Promise((r) => { server.close(() => r()); server.closeAllConnections(); }) };
 }
 
 export interface LoadedInfo { presetId: string; threads: number; multithread: boolean; nCtx: number; runtime: string; runtimeVersion: string; crossOriginIsolated: boolean; }

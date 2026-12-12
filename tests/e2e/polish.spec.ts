@@ -90,6 +90,7 @@ test('A38 players: bots are named for players, the list runs weakest to stronges
 
 test('A38 arena: players are grouped as in the opponent list, with plain bot names', async () => {
   const { page } = await openApp(browser, `${server.url}#/arena`);
+  await expect(page.locator('fieldset.players fieldset legend').first()).toBeVisible();
   const legends = await page.locator('fieldset.players fieldset legend').allTextContents();
   expect(legends).toEqual(['Bots', 'Language models', 'Built-in engine']);
   await expect(page.locator('label[for="p-ladder:L2"]')).toContainText('Casual bot');

@@ -69,7 +69,7 @@ export const plies = async (page: Page) => Number(await page.locator('[data-test
 /** The models screen keeps its add form behind the "Add model" button (S6): open it. */
 export async function openAddModel(page: Page) {
   const panel = page.locator('details.add-panel');
-  if (!(await panel.evaluate((d) => (d as HTMLDetailsElement).open))) await panel.locator('summary').click();
+  if (!(await panel.evaluate((d) => (d as HTMLDetailsElement).open))) await panel.locator(':scope > summary').click();
 }
 
 /** Open a disclosure (details[data-testid=<id>]) if it is closed; clicking it again would close it. */
