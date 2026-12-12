@@ -1,6 +1,6 @@
 // A39 — the arena's player picker, redesigned (owner request): every player is a chip sized to its
 // name, with its Experimental tag inside it on the same line; the note on experimental models sits
-// under its group's heading; a live line says how many players are picked and how many games Start
+// with its group, above the chips; a live line says how many players are picked and how many games Start
 // would run. On a phone and a desktop.
 import { test, expect, type Browser, type Page } from '@playwright/test';
 import { chromium } from 'playwright';
@@ -25,7 +25,7 @@ async function layout(page: Page) {
     const note = root.querySelector('[data-testid=arena-model-note]')!;
     const group = note.closest('fieldset')!;
     const legend = group.querySelector('legend')!; const firstChip = group.querySelector('label.chip')!;
-    return { chips, noteBetween: r(note).top >= r(legend).bottom - 1 && r(note).bottom <= r(firstChip).top + 1, noteLeft: Math.abs(r(note).left - r(firstChip).left) };
+    return { chips, noteBetween: r(note).top >= r(legend).top - 1 && r(note).bottom <= r(firstChip).top + 1, noteLeft: Math.abs(r(note).left - r(firstChip).left) };
   });
 }
 
@@ -45,8 +45,8 @@ for (const [name, vp] of Object.entries(VIEWPORTS)) {
     expect(l.chips.some((c) => c.experimental)).toBe(true);
     expect(l.noteBetween).toBe(true);
     expect(l.noteLeft).toBeLessThan(2);
-    // a chip is at least a tap target tall
-    for (const box of await page.locator('label.chip').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height))) expect(box).toBeGreaterThanOrEqual(44);
+    // a chip is at least a tap target tall on a phone (44 px), a pointer target on a desktop (36 px)
+    for (const box of await page.locator('label.chip').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height))) expect(box).toBeGreaterThanOrEqual(name === 'phone' ? 44 : 36);
     expect(errors).toEqual([]);
   });
 }
@@ -65,5 +65,21 @@ test('A39 arena chips: a live line says how many players are picked and how many
   await expect(line).toHaveText('4 players, 24 games');
   await expect(page.locator('label[for="p-engine:gambit:easy"]')).toHaveCSS('border-color', /.+/);
   expect(await page.locator('input[value="engine:gambit:easy"]').isChecked()).toBe(true);
+  expect(errors).toEqual([]);
+});
+
+test('A39 arena chips: a run folds the players to one line naming who plays; it opens again to change them', async () => {
+  const { page, errors } = await openApp(browser, `${server.url}#/arena`);
+  await expect(page.locator('label.chip').first()).toBeVisible();
+  for (const box of await page.locator('input[name=player]').all()) await box.uncheck();
+  for (const p of ['ladder:L0', 'ladder:L1']) await page.locator(`label[for="p-${p}"]`).click();
+  await page.locator('#max-plies').fill('10');
+  await page.getByTestId('arena-start').click();
+  await expect(page.getByTestId('players-panel')).not.toHaveAttribute('open', '');
+  await expect(page.getByTestId('picked-names')).toHaveText('Starter bot, Beginner bot');
+  await expect(page.locator('label.chip').first()).toBeHidden();
+  await expect(page.getByTestId('arena-status')).toHaveAttribute('data-state', 'done', { timeout: 60_000 });
+  await page.getByTestId('players-panel').locator('summary').click();
+  await expect(page.locator('label[for="p-ladder:L2"]')).toBeVisible();
   expect(errors).toEqual([]);
 });

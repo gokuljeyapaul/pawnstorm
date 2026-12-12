@@ -31,7 +31,8 @@ type Evaluate = (fen: string, uciHistory: string[]) => Promise<EngineEval>;
 
 export function createEvalBar(load: () => Promise<Evaluate>) {
   const fillEl = h('div', { class: 'eval-fill' });
-  const track = h('div', { class: 'eval-track', 'aria-hidden': 'true' }, fillEl);
+  // artwork, like the board: the pieces' own colours stand for White and Black
+  const track = h('div', { class: 'eval-track', 'aria-hidden': 'true', 'data-art': '' }, fillEl);
   const text = h('p', { class: 'eval-text' }, '');
   const el = h('div', { class: 'eval', 'data-testid': 'eval', 'data-state': 'pending', role: 'group', 'aria-label': E.eval_title }, track, text);
   let evaluate: Promise<Evaluate> | null = null;

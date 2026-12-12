@@ -122,6 +122,12 @@ export function arenaView(): { el: HTMLElement; dispose(): void } {
   });
   const boxes = groups.flatMap((g) => g.boxes);
   const summary = h('p', { class: 'muted selection', 'data-testid': 'arena-selection', 'aria-live': 'polite' }, '');
+  // the players, open while you pick; a run folds them to one line naming who plays (open it to change)
+  const pickedNames = h('p', { class: 'muted picked-names', 'data-testid': 'picked-names', hidden: '' }, '');
+  const playersPanel = h('details', { class: 'players-panel', open: '', 'data-testid': 'players-panel' },
+    h('summary', {}, h('span', { class: 'players-title' }, A.players)),
+    h('fieldset', { class: 'players', 'aria-label': A.players }, ...groups.map((g) => g.el))) as HTMLDetailsElement;
+  playersPanel.addEventListener('toggle', () => { pickedNames.hidden = playersPanel.open; });
   const picked = () => boxes.map((b) => b.querySelector('input') as HTMLInputElement).filter((i) => i.checked).map((i) => i.value);
   const gpp = h('input', { id: 'games-per-pair', type: 'number', min: '2', step: '2', value: '2', inputmode: 'numeric' }) as HTMLInputElement;
   const plies = h('input', { id: 'max-plies', type: 'number', min: '10', max: '200', value: '200', inputmode: 'numeric' }) as HTMLInputElement;
@@ -140,6 +146,7 @@ export function arenaView(): { el: HTMLElement; dispose(): void } {
     const per = Math.max(2, Math.round(Number(gpp.value) / 2) * 2);
     summary.textContent = n < 2 ? A.selection_one : fill(A.selection, { players: n, games: (n * (n - 1)) / 2 * per });
     summary.dataset.players = String(n);
+    pickedNames.textContent = picked().map(label).join(', ');
   };
 
   async function runT() {
@@ -150,6 +157,7 @@ export function arenaView(): { el: HTMLElement; dispose(): void } {
     tAbort = new AbortController();
     const signal = AbortSignal.any ? AbortSignal.any([ac.signal, tAbort.signal]) : tAbort.signal;
     start.disabled = true; stop.hidden = false; status.dataset.state = 'running'; status.textContent = '';
+    playersPanel.open = false;
     live.replaceChildren();
     progress.textContent = fill(A.progress, { n: 1, total, white: label(players[0]), black: label(players[1]), ply: 0 });
     const seats = new Seats({ policy: 'benchmark', mode: s.mode }, (name) => { loading.textContent = name ? fill(A.loading, { name }) : ''; });
@@ -204,7 +212,7 @@ export function arenaView(): { el: HTMLElement; dispose(): void } {
 
   root.append(
     h('form', { class: 'card arena-form' },
-      h('fieldset', { class: 'players' }, h('legend', {}, A.players), ...groups.map((g) => g.el)),
+      playersPanel, pickedNames,
       h('div', { class: 'field-row' }, field('games-per-pair', A.games_per_pair, gpp), field('max-plies', A.max_plies, plies)),
       h('details', { class: 'more-settings', 'data-testid': 'more-settings' }, h('summary', {}, A.more_settings), h('p', { class: 'muted' }, A.intro), field('seed', A.seed, seed), field('move-mode', A.mode, mode)),
       h('div', { class: 'actions' }, start, stop, summary)),
