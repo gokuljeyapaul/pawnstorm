@@ -53,7 +53,7 @@ app.before(offlineBanner());
 function header(path: string): HTMLElement {
   const link = (href: string, text: string) => h('a', { href, ...(path === href.slice(1) ? { 'aria-current': 'page' } : {}) }, text);
   return h('header', { class: 'top' }, h('div', { class: 'top-inner' },
-    h('a', { href: '#/', class: 'brand', 'aria-label': copy.nav.home, ...(path === '/' ? { 'aria-current': 'page' } : {}) }, h('span', { class: 'brand-mark', 'aria-hidden': 'true' }, '\u265E\uFE0E'), h('span', { class: 'brand-name' }, copy.nav.home)),
+    h('a', { href: '#/', class: 'brand', 'aria-label': copy.nav.home, ...(path === '/' ? { 'aria-current': 'page' } : {}) }, h('span', { class: 'brand-mark', 'aria-hidden': 'true' }), h('span', { class: 'brand-name' }, copy.nav.home)),
     h('nav', { 'aria-label': copy.nav.label }, link('#/arena', copy.nav.arena), link('#/leaderboard', copy.nav.leaderboard), link('#/models', copy.nav.models)),
     settingsButton()));
 }

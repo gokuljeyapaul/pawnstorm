@@ -5,11 +5,12 @@ import { button, h } from './dom';
 import { clearAllData } from './data';
 import { applyTheme, currentTheme, THEMES } from './theme';
 
-const SVG = 'http://www.w3.org/2000/svg';
+/** a stroked line icon; the HTML parser puts the svg in its own namespace */
 function icon(paths: string[]): SVGSVGElement {
-  const svg = document.createElementNS(SVG, 'svg');
-  for (const [k, v] of Object.entries({ viewBox: '0 0 24 24', width: '20', height: '20', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.8', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true', focusable: 'false' })) svg.setAttribute(k, v);
-  for (const d of paths) { const p = document.createElementNS(SVG, 'path'); p.setAttribute('d', d); svg.append(p); }
+  const box = document.createElement('div');
+  box.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"></svg>';
+  const svg = box.firstElementChild as SVGSVGElement;
+  for (const d of paths) { const p = svg.ownerDocument.createElementNS(svg.namespaceURI, 'path'); p.setAttribute('d', d); svg.append(p); }
   return svg;
 }
 const GEAR = [
