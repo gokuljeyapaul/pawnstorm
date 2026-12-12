@@ -20,6 +20,7 @@ import { button, fill, h } from './dom';
 import { getPreset } from '../players/preset';
 import { ENGINE_SEAT, GAMBIT } from '../players/gambit/pin';
 import { saveResult } from '../bench/store';
+import { coachGroups, pickField, playerGroups } from './pick';
 import { fingerprintOf } from '../bench/fingerprint';
 import type { MoveMode } from '../game/types';
 
@@ -166,7 +167,19 @@ export function gameView(mode: Mode, params: URLSearchParams): { el: HTMLElement
     if (flagState) { flagBox.textContent = fill(copy.coach.blunder, { text: flagState.text }); flagBox.dataset.source = flagState.source; }
   }
 
-  const side = h('div', { class: 'side' }, status, notice, result, mode === 'guided' ? coachPanel : '', controls, playing ? typed : '', movesPanel, h('div', { class: 'actions' }, pgnBtn), how);
+  // pick the players (A35): any change starts a new game with the chosen players
+  const pick = (k: string, v: string) => go({ [k]: v });
+  const picks = h('div', { class: 'picks', 'data-testid': 'picks' }, ...(playing
+    ? [
+      pickField('pick-opponent', copy.game.opponent, playerGroups(), specs[human === 'w' ? 'b' : 'w'], label, (v) => pick('opponent', v)),
+      pickField('pick-side', copy.game.you_play, [['', ['w', 'b']]], human, (c) => (c === 'w' ? copy.game.white : copy.game.black), (v) => pick('human', v)),
+      ...(mode === 'guided' ? [pickField('pick-coach', copy.coach.pick, coachGroups(), coachSpec, coachLabel, (v) => pick('coach', v))] : []),
+    ]
+    : [
+      pickField('pick-white', copy.game.white, playerGroups(), specs.w, label, (v) => pick('white', v)),
+      pickField('pick-black', copy.game.black, playerGroups(), specs.b, label, (v) => pick('black', v)),
+    ]));
+  const side = h('div', { class: 'side' }, picks, status, notice, result, mode === 'guided' ? coachPanel : '', controls, playing ? typed : '', movesPanel, h('div', { class: 'actions' }, pgnBtn), how);
   root.append(title, h('div', { class: 'game-layout' }, h('div', { class: 'board-wrap' }, board.el), side));
 
   // a finished game (including a resignation or an agreed draw) is kept on this device (D8, A25)
@@ -315,9 +328,12 @@ export function gameView(mode: Mode, params: URLSearchParams): { el: HTMLElement
     console.warn('[pawnstorm]', detail);
   }
   /** a fresh game with the same players: drops any preset moves or position from the address */
-  function newGame() {
+  function newGame() { go({}); }
+  /** a new game: the same address with the changes, without preset moves, position or seed */
+  function go(changes: Record<string, string>) {
     const p = new URLSearchParams(params);
     for (const k of ['moves', 'fen', 'seed']) p.delete(k);
+    for (const [k, v] of Object.entries(changes)) p.set(k, v);
     const next = `#${location.hash.slice(1).split('?')[0]}?${p.toString()}`;
     if (location.hash === next) dispatchEvent(new HashChangeEvent('hashchange')); else location.hash = next;
   }

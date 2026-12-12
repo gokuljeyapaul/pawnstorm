@@ -16,7 +16,10 @@ test.beforeAll(async () => { server = await startServer(); browser = await chrom
 test.afterAll(async () => { await browser?.close(); await server?.close(); });
 test.describe.configure({ timeout: 3 * 60_000 });
 
-const values = (page: Page, id: string) => page.locator(`select#${id} option`).evaluateAll((os) => os.map((o) => (o as HTMLOptionElement).value));
+async function values(page: Page, id: string): Promise<string[]> {
+  await expect(page.locator(`select#${id}`)).toBeVisible();
+  return page.locator(`select#${id} option`).evaluateAll((os) => os.map((o) => (o as HTMLOptionElement).value));
+}
 const hashParam = (page: Page, k: string) => page.evaluate((key) => new URLSearchParams(location.hash.split('?')[1] ?? '').get(key), k);
 
 test('A35 pick: the engine is one of the players, with no separate home card', async () => {
@@ -55,9 +58,9 @@ test('A35 pick: you can take Black, and the engine moves first', async () => {
 test('A35 pick: the watch screen lets you choose White and Black, the engine included', async () => {
   const { page, errors } = await openApp(browser, `${server.url}#/watch?white=ladder:L0&black=ladder:L0`);
   for (const id of ['pick-white', 'pick-black']) { const listed = await values(page, id); for (const v of EVERY) expect(listed).toContain(v); }
-  await page.getByLabel('White').selectOption('engine:gambit');
+  await page.getByLabel('White', { exact: true }).selectOption('engine:gambit');
   await expect.poll(() => hashParam(page, 'white')).toBe('engine:gambit');
-  await page.getByLabel('Black').selectOption('ladder:L1');
+  await page.getByLabel('Black', { exact: true }).selectOption('ladder:L1');
   await expect.poll(() => hashParam(page, 'black')).toBe('ladder:L1');
   await expect(page.locator('h1')).toHaveText('gambit engine vs Ladder L1');
   await page.getByRole('button', { name: 'Start match' }).click();
