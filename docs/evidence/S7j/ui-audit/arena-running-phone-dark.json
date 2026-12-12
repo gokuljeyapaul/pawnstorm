@@ -1,0 +1,13 @@
+{
+  "cell": "arena-running-phone-dark",
+  "screen": "arena",
+  "path": "/arena",
+  "state": "running",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scheme": "dark",
+  "profile": "full",
+  "violations": []
+}

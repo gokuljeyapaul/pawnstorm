@@ -142,6 +142,7 @@ Selection and **ship rules** (both by measurement on the building host, numbers 
 | A33 | P0 | web | UC01, UC02, UC10, UC11 | GitHub Pages: `npm run build:pages` builds `dist/` with base path `/pawnstorm/`; served under `/pawnstorm/` by a static server with no special headers, the app shell, the service worker (scope `/pawnstorm/`), deep links and assets load with no 404, the page is cross-origin isolated after its first reload, and a game plays a legal move with the smallest preset; `npm run smoke:pages -- <url>` runs the same checks against the live site after every deploy to `main`. | Playwright (subpath static server) + `pages` workflow smoke |
 | A34 | P0 | web | UC01, UC02, UC06, UC11 | Built-in engine (D17): it is listed in its own group in every player list and takes any seat (play, watch, arena); it plays only legal moves from a Web Worker and scores at least 3 of 4 against ladder L3; its network, bundled with the app, is checked against the pinned size and sha256 before use, and a damaged or cut-short file is refused with a visible message and no move; after one visit it plays with the network blocked; its games record the D10 engine metadata. | Vitest (arena CLI, real network) + Playwright |
 | A35 | P1 | web | UC01, UC02, UC03 | Pick the players: the play and coach screens let you choose the opponent and your colour, and the coach screen the coach; the watch screen lets you choose White and Black. Every player list holds the built-in engine, every bundled model, your own models and the ladder bots, grouped; a change starts a new game with the chosen players, and its address names them. | Playwright |
+| A37 | P1 | web | UC02, UC10 | Colour themes: Settings offers the default violet and the themes in `docs/personality.json` (Forest, Ocean, High contrast, Colour-safe); a choice recolours the app and the board at once, stays after a reload and goes with "Clear all data"; every theme keeps text at 4.5:1 in light and dark and passes `ui-validate` (profile `full`, its own palette) on the home and game screens; Colour-safe keeps the last move, check, success and danger colours apart (ΔE ≥ 20) under simulated protanopia, deuteranopia and tritanopia. | Vitest + Playwright |
 | A36 | P1 | web | UC01, UC02, UC06 | Engine levels: the built-in engine plays at easy, medium and strong (fixed positions per move, one thread, repeatable) and max (a fixed time per move on up to four threads when the page is cross-origin isolated, one thread otherwise; not repeatable, so not in the arena); every player list offers the four levels; each game records the level, the budget and the threads; strong beats easy, and the levels are measured against each other on the building host. | Vitest (arena CLI) + Playwright + bench |
 
 ## Conformance
@@ -174,10 +175,11 @@ Observable result: `npm run arena -- --white preset:<default> --black ladder:L1 
 
 ### S1 — Watch and play in the browser, phone-first
 
-**Acceptance IDs:** A08, A09, A10, A11, A30, A33, A35
+**Acceptance IDs:** A08, A09, A10, A11, A30, A33, A35, A37
 
 Observable result: in the browser (laptop or phone), the user watches two SLMs play with their reasons shown, and plays a full game against the default model by tap or drag, multi-threaded even from a static host that can't set special headers, and the game is live at https://gokuljeyapaul.github.io/pawnstorm/ (first Pages deploy).
 - A35 (pick the players) was added on 2026-12-12 by the owner's request and is delivered by the follow-up slice S7h.
+- A37 (colour themes) was added on 2026-12-12 by the owner's request and is delivered by the follow-up slice S7j.
 
 ### S2 — Plug and play: add any local model
 

@@ -60,6 +60,13 @@ def personality_errors(p: dict | None) -> list[str]:
         for k, v in pal.items():
             if not re.fullmatch(r"#[0-9a-fA-F]{6}", str(v)):
                 errs.append(f"personality.json: palette.{theme}.{k} must be #rrggbb")
+    for t in p.get("themes") or []:  # optional extra themes: the same palette keys, plus board colours
+        for scheme in ("light", "dark"):
+            pal = (t.get("palette") or {}).get(scheme) or {}
+            if set(pal) != PALETTE_KEYS or not all(re.fullmatch(r"#[0-9a-fA-F]{6}", str(v)) for v in pal.values()):
+                errs.append(f"personality.json: theme {t.get('id')} palette.{scheme} must have exactly the palette keys, as #rrggbb")
+        if set(t.get("art") or {}) != {"sq-light", "sq-dark", "last"}:
+            errs.append(f"personality.json: theme {t.get('id')} art must be sq-light, sq-dark and last")
     if (p.get("type") or {}).get("scale") != [12, 14, 16, 20, 24, 32, 40]:
         errs.append("personality.json: type.scale must be [12, 14, 16, 20, 24, 32, 40]")
     if p.get("space_unit") != 4:

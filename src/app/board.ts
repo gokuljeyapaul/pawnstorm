@@ -45,7 +45,7 @@ export function createBoard(orientation: Color, onMove: (uci: string) => void): 
     const sq = `${f}${r}`;
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = `sq ${(FILES.indexOf(f) + r) % 2 === 1 ? 'light' : 'dark'}`;
+    b.className = `sq ${(FILES.indexOf(f) + r) % 2 === 0 ? 'light' : 'dark'}`;
     b.dataset.square = sq;
     b.tabIndex = -1;
     b.addEventListener('focus', () => setTabStop(sq));

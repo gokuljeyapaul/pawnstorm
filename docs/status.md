@@ -3,7 +3,7 @@
 ## Current status
 
 - **Phase:** `BUILDING`. Builder: Claude in a Claude Code cloud session (`docs/runners/claude-cloud.md`); Hermes remains an alternative runner.
-- **Current slice:** S7i (engine levels, owner request on 2026-12-12, [#36](https://github.com/gokuljeyapaul/pawnstorm/issues/36)), `READY_FOR_MERGE` on `feature/pawnstorm/S7i-stronger-engine`. Previous: S7h (pick the players) merged as [#35](https://github.com/gokuljeyapaul/pawnstorm/pull/35) (`ededeaa`); `main` CI and the Pages deploy + live smoke are green after it.
+- **Current slice:** S7j (colour themes, owner request on 2026-12-12, [#38](https://github.com/gokuljeyapaul/pawnstorm/issues/38)), `READY_FOR_MERGE` on `feature/pawnstorm/S7j-themes`. Previous: S7i (engine levels) merged as [#37](https://github.com/gokuljeyapaul/pawnstorm/pull/37) (`51d98bf`); `main` CI and the Pages deploy + live smoke are green after it.
 - **Owner requests (2026-12-12):** you choose every player (the opponent, your colour, the coach, White and Black when watching), and the engine is one of the players, not a separate card; a stronger engine; colour themes, one for colour vision differences, named in neutral words. Each lands as its own slice (S7h, then S7i and S7j).
 - **Owner decisions (2026-12-11):** the built-in gambit engine ships with its network committed and served with the app (D17; only engine networks under 2 MB that are the owner's own MIT work); anything published to Hugging Face must be reusable by others; gambit's own language-model track is closed.
 - **Owner decisions (2026-12-07):** the last-move shading stays green; the move history in the prompt becomes a per-model setting (D6 amended).
@@ -30,7 +30,18 @@
 | S7f | The forfeit message counts what really happens: "Three illegal moves, so it forfeits" (one answer and two retries), in the personality and the app, checked against the retry limit | MERGED | [#30](https://github.com/gokuljeyapaul/pawnstorm/pull/30), `3da27dd` | `docs/evidence/S7f/` |
 | S7g | The built-in gambit engine plays you, plays the models and takes a seat in the arena: a home-screen card offers it apart from the language models; it searches in a background worker, its bundled network is checked against its pinned checksum before every load (a damaged file is refused with a message), and it works offline | MERGED | [#33](https://github.com/gokuljeyapaul/pawnstorm/pull/33), `e25084b` | `docs/evidence/S7g/` |
 | S7h | You pick the players: the opponent, your colour and the coach when you play, White and Black when you watch; every list holds the built-in engine, the bundled models, your own models and the ladder bots, and the engine's separate home card is gone | MERGED | [#35](https://github.com/gokuljeyapaul/pawnstorm/pull/35), `ededeaa` | `docs/evidence/S7h/` |
-| S7i | The engine plays at four levels in every player list: easy, medium and strong (fixed positions per move, repeatable) and max (about 2 s a move on up to 4 threads), measured against each other | READY_FOR_MERGE | (this PR) | `docs/evidence/S7i/` |
+| S7i | The engine plays at four levels in every player list: easy, medium and strong (fixed positions per move, repeatable) and max (about 2 s a move on up to 4 threads), measured against each other | MERGED | [#37](https://github.com/gokuljeyapaul/pawnstorm/pull/37), `51d98bf` | `docs/evidence/S7i/` |
+| S7j | Colour themes in Settings: Violet, Forest, Ocean, High contrast and Colour-safe (built for every kind of colour vision); each recolours the app and the board, and every theme passes the UI audit; the board's light square is on the right again | READY_FOR_MERGE | (this PR) | `docs/evidence/S7j/` |
+
+## S7j: colour themes
+
+- **Branch:** `feature/pawnstorm/S7j-themes`, issue [#38](https://github.com/gokuljeyapaul/pawnstorm/issues/38). The owner asked for a few themes, one for people with colour vision differences, named in neutral words.
+- **Feature:** Settings has a Theme list: Violet (the default), Forest, Ocean, High contrast and Colour-safe. The themes live in `docs/personality.json` (`themes`, owner request), each with light and dark palettes and board colours; `tools/gen_tokens.ts` writes them into `tokens.css` under `html[data-theme]`. The choice is kept in this browser, applied before the first screen, and goes with Clear all data. Colour-safe uses blue and orange (Okabe–Ito). `docs/PERSONALITY.md` (§7) records the themes and the naming rule.
+- **Found and fixed:** the board drew a1 as a light square (every square's colour was swapped). The light square is on the right again; the theme test checks a1 and h1.
+- **RED:** `tests/unit/themes.test.ts` (2 of 5) and `tests/e2e/themes.spec.ts` failed with the S7j code set aside (`docs/evidence/S7j/red.log`, exit 1: no themes, no Theme list).
+- **GREEN:** `bash scripts/test.sh`: Vitest 1171 + 8, Playwright 182, exit 0 (`green.log`); demo and negatives exit 0. Owner-visual: `docs/evidence/S7j/owner/` (every theme, light and dark, phone).
+- **Acceptance:** A37 (new, owned by S1, delivered by S7j); every other ID re-runs (`docs/evidence/S7j/summary.json`).
+- **Limitations:** Colour-safe is checked by simulation, not yet with people who have colour vision differences; the theme audit covers the home and game screens on a phone.
 
 ## S7i: engine levels
 

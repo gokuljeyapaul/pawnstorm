@@ -56,6 +56,7 @@ These exact strings go into the copy file's `states`.
 
 - **Accent:** `#6d28d9` light / `#c4a5ff` dark. Violet: royal, a little mischievous.
 - **Palette:** in `personality.json`, light and dark. Every text pair the kit uses reaches 4.5:1 (checked when drafted, and measured again by `ui-validate`).
+- **Themes** (owner request, 2026-12-12): violet is the default; Forest, Ocean, High contrast and Colour-safe are in `personality.json` (`themes`), each with light and dark palettes and its own board colours, chosen in Settings. Colour-safe uses blue and orange (the Okabe–Ito colours), which stay distinct for every kind of colour vision. Theme names describe the colours, never the people who use them.
 - **Type:** body humanist, headings rounded, mono for numbers and amounts. Local fonts only.
 - **Radius:** round [12, 20]. **Density:** cozy. **Motion:** lively.
 
