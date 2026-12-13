@@ -2,7 +2,7 @@
  "schema_version": "1.0",
  "project": "pawnstorm",
  "phase": "BUILDING",
- "current_slice": "S7l",
+ "current_slice": "S7m",
  "owner_decisions": {
   "product_inference": "local CPU only: in-browser or loopback/LAN model server; open-weight presets pinned per project",
   "builder": "Claude in a Claude Code cloud session (build-time only; docs/runners/claude-cloud.md). Hermes via Ollama Cloud remains an alternative runner.",
@@ -11,7 +11,7 @@
   "project_license": "MIT (owner agreed to the recommendation, 2026-12-06; issue #11)",
   "prompt_history": "Per-model setting promptHistory full|none, offered when adding a model; D6 amended (owner, 2026-12-07)",
   "last_move_colour": "Green (the palette success colour) for the last-move shading; the amber alternative is closed (owner, 2026-12-07)",
-  "forfeit_wording": "Keep two retries (a model forfeits after three illegal answers under the benchmark policy); PERSONALITY.md \u00a76 error body changed to \"Three illegal moves, so it forfeits. Harsh but fair.\" (owner, 2026-12-07, answering the S6 question on #8)",
+  "forfeit_wording": "Keep two retries (a model forfeits after three illegal answers under the benchmark policy); PERSONALITY.md §6 error body changed to \"Three illegal moves, so it forfeits. Harsh but fair.\" (owner, 2026-12-07, answering the S6 question on #8)",
   "engine_network": "The built-in gambit engine joins pawnstorm with its network committed and served with the app (option 2 on #32); plan D17 allows only engine networks under 2 MB that are the owner's own MIT work, pinned by sha256. Anything put on Hugging Face must be reusable by others (owner, 2026-12-11)",
   "own_language_models": "gambit's own language-model track is closed; its runs stay as the record for the article (owner, 2026-12-11)",
   "pick_players": "2026-12-12: the user chooses every player (opponent, colour, coach; White and Black when watching); the engine is one of the players, not a separate home card",
@@ -348,7 +348,7 @@
     "The demo was recorded on a 4-core cloud CPU in headless Chromium; phone speed is not shown (A11 is the owner's device run).",
     "The tournament in the demo is small (2 games per pairing, 60-ply limit), so its ratings show 'needs more games'; the full numbers are in docs/evidence/S4/arena_bench.md.",
     "License facts for npm packages come from package-lock.json license fields; the 3 non-OSI model licenses (Gemma, Llama 3.2, LFM Open License) are listed for the owner, and pawnstorm's own license awaits the owner (#11).",
-    "The PERSONALITY.md \u00a76 error-body wording ('Two illegal moves') vs the three answers a model actually gets stays open for the owner (raised in S6).",
+    "The PERSONALITY.md §6 error-body wording ('Two illegal moves') vs the three answers a model actually gets stays open for the owner (raised in S6).",
     "The first CI run of this PR failed one ui-validate cell (models error state, phone, 1801 px against the 1800 px budget): CI's fonts render about 24 px taller than the building host's. Fixed by shorter add-form copy and hiding the empty 'Your models' heading; that state now measures 1713 px on the building host. The demo and the full evidence were re-run on the fixed tree."
    ]
   },
@@ -453,7 +453,7 @@
    ]
   },
   "S7f": {
-   "feature": "The forfeit message counts what really happens: 'Three illegal moves, so it forfeits' (one answer plus two retries), in PERSONALITY.md \u00a76 and the app's copy, checked against config/limits.json",
+   "feature": "The forfeit message counts what really happens: 'Three illegal moves, so it forfeits' (one answer plus two retries), in PERSONALITY.md §6 and the app's copy, checked against config/limits.json",
    "issue": null,
    "branch": "feature/pawnstorm/S7f-forfeit-wording",
    "state": "MERGED",
@@ -567,18 +567,40 @@
    "feature": "Engine with gambit's measured search additions (asp+rfp+fut+lmp+delta); a who's-ahead bar under the board (the engine's evaluation from White's side, hidden by a Settings switch, fail closed); arena players as chips with a live count, folded to one line during a run; arena CLI --openings-file",
    "issue": "https://github.com/gokuljeyapaul/pawnstorm/issues/42",
    "branch": "feature/pawnstorm/S7l-engine-eval-arena",
-   "state": "READY_FOR_MERGE",
-   "pr": null,
-   "merge_sha": null,
+   "state": "MERGED",
+   "pr": "https://github.com/gokuljeyapaul/pawnstorm/pull/43",
+   "merge_sha": "3a4894583d393fb681458440eaf23da75e4c953c",
    "acceptance": [
     "A39"
    ],
    "evidence": "docs/evidence/S7l/",
-   "owner_visual": {},
+   "owner_visual": {
+    "arena": "ok (owner, 2026-12-13, in chat; recorded on #42)",
+    "whos_ahead": "ok (owner, 2026-12-13, in chat; recorded on #42)",
+    "settings_switch": "ok (owner, 2026-12-13, in chat; recorded on #42)"
+   },
    "limitations": [
     "Who's ahead is a short search (40,000 positions): a quick read, not a deep analysis, and not timed on a phone.",
     "At the fast watch speed the bar mostly says it is thinking; it never shows an older position's score instead.",
     "The evaluation is the gambit network's own, not a Stockfish or site evaluation."
+   ]
+  },
+  "S7m": {
+   "feature": "Engine speed-up and safer captures from gambit: about 1.19x more positions per second with identical play at equal positions (G6), static exchange evaluation in the capture search (G7, +37 Elo over 400 games in gambit), recorded in every game as asp+rfp+fut+lmp+delta+seeq; the network-format version 2 reader; the bundled network is unchanged",
+   "issue": "https://github.com/gokuljeyapaul/pawnstorm/issues/44",
+   "branch": "feature/pawnstorm/S7m-engine-speed-see",
+   "state": "READY_FOR_MERGE",
+   "pr": null,
+   "merge_sha": null,
+   "acceptance": [
+    "A40"
+   ],
+   "evidence": "docs/evidence/S7m/",
+   "owner_visual": {},
+   "limitations": [
+    "The speed-up and the +37 Elo were measured in gambit on the building host (Node, 200 ms per move), not on a phone.",
+    "The bundled network is unchanged: neither network from gambit's deeper self-play beat it (-20 and -15 Elo over 400 games).",
+    "The version 2 network reader is tested in gambit (golden evaluations); pawnstorm ships no version 2 network yet."
    ]
   }
  },
