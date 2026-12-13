@@ -1,0 +1,13 @@
+{
+  "cell": "arena-empty-phone-light",
+  "screen": "arena",
+  "path": "/arena",
+  "state": "empty",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scheme": "light",
+  "profile": "full",
+  "violations": []
+}

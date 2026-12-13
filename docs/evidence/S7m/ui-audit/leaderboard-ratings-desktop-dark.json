@@ -1,0 +1,13 @@
+{
+  "cell": "leaderboard-ratings-desktop-dark",
+  "screen": "leaderboard",
+  "path": "/leaderboard",
+  "state": "ratings",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "scheme": "dark",
+  "profile": "full",
+  "violations": []
+}

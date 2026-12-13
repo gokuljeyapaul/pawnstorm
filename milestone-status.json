@@ -799,6 +799,11 @@
    "status": "PASS",
    "slice": "S7l",
    "tests": 20
+  },
+  "A40": {
+   "status": "PASS",
+   "slice": "S7m",
+   "tests": 2
   }
  },
  "owner_pending": [
