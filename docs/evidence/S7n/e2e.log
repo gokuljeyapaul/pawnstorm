@@ -1,0 +1,560 @@
+# E2E/DEMO: uncapped observable result + scripts/demo.sh — 2026-12-13T20:07:52Z — 68ce621 (+ working tree), source digest 8faec3bcdc72c76ceb4675c8a6ecb89fcdef66cf61fd838893b385eae7987825
+$ npm run arena -- --white preset:lfm2.5-230m-chess --black ladder:L1 --games 2 --quiet
+[arena] loaded lfm2.5-230m-chess in 1822 ms
+[arena] game 1/2 model:lfm2.5-230m-chess vs ladder:L1: 1-0 (checkmate, 41 plies)
+[arena] game 2/2 ladder:L1 vs model:lfm2.5-230m-chess: 0-1 (checkmate, 80 plies)
+
+=== Game 1/2: model:lfm2.5-230m-chess vs ladder:L1 — op-01 Ruy Lopez
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.13"]
+[Round "-"]
+[White "model:lfm2.5-230m-chess"]
+[Black "ladder:L1"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Opening "op-01 Ruy Lopez"]
+[WhiteModelId "lfm2.5-230m-chess"]
+[WhiteModelName "LFM2.5 230M Chess"]
+[WhiteFile "LFM2.5-230M-Chess.Q5_K_M.gguf"]
+[WhiteSha256 "d9951f640ea38f1c52a2969f6cdfe1d8dc436065fb7cb4279e9e45a84100c57b"]
+[WhiteQuant "Q5_K_M"]
+[WhiteVerified "true"]
+[WhiteRuntime "wllama"]
+[WhiteRuntimeVersion "4.0.0"]
+[WhiteThreads "2"]
+[WhiteMultithread "true"]
+[WhiteNCtx "256"]
+[WhiteTemperature "0"]
+[WhiteTopP "1"]
+[WhiteSeed "1000"]
+[WhiteMaxTokens "1"]
+[WhiteMoveMode "constrained"]
+[WhiteIllegalPolicy "benchmark"]
+[WhitePromptProfile "chess-tokens-v2"]
+[WhiteAppVersion "0.1.0"]
+[WhiteDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[BlackBot "L1"]
+[BlackBotDescription "greedy: best immediate material, random tie-break"]
+[BlackSeed "1500"]
+[PawnstormGameIndex "0"]
+[PawnstormSeed "1000"]
+[PawnstormAppVersion "0.1.0"]
+[PawnstormMoveMode "listed"]
+[PawnstormIllegalPolicy "benchmark"]
+[PawnstormDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-01"]
+[PawnstormWallMs "20382"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. c4 {I rate my winning chances at about 49%.}
+axb5 5. cxb5 {I rate my winning chances at about 24%.} Rxa2 6. Rxa2
+{I rate my winning chances at about 54%.} h5 7. bxc6
+{I rate my winning chances at about 82%.} dxc6 8. Nxe5
+{I rate my winning chances at about 85%.} Qxd2+ 9. Kxd2
+{I rate my winning chances at about 98%.} Bh3 10. gxh3
+{I rate my winning chances at about 98%.} f5 11. Qb3
+{I rate my winning chances at about 98%.} fxe4 12. Qxb7
+{I rate my winning chances at about 99%.} Ne7 13. Ra8+
+{I rate my winning chances at about 99%.} Nc8 14. Rxc8+
+{I rate my winning chances at about 99%.} Ke7 15. Qxc7+
+{I rate my winning chances at about 99%.} Ke6 16. Qf7+
+{I rate my winning chances at about 99%.} Kxe5 17. Re1
+{I rate my winning chances at about 99%.} Be7 18. Qxe7+
+{I rate my winning chances at about 99%.} Kd5 19. Nc3+
+{I rate my winning chances at about 99%.} Kc4 20. Rxe4+
+{I rate my winning chances at about 99%.} Kb3 21. Rb4#
+{I rate my winning chances at about 98%.} 1-0
+
+Result: 1-0 (checkmate, 41 plies)
+Illegal moves: 0 — model:lfm2.5-230m-chess: 0 illegal/unparseable replies over 18 turns (first-try failures 0, flagged moves 0)
+
+=== Game 2/2: ladder:L1 vs model:lfm2.5-230m-chess — op-01 Ruy Lopez
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.13"]
+[Round "-"]
+[White "ladder:L1"]
+[Black "model:lfm2.5-230m-chess"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Opening "op-01 Ruy Lopez"]
+[WhiteBot "L1"]
+[WhiteBotDescription "greedy: best immediate material, random tie-break"]
+[WhiteSeed "1001"]
+[BlackModelId "lfm2.5-230m-chess"]
+[BlackModelName "LFM2.5 230M Chess"]
+[BlackFile "LFM2.5-230M-Chess.Q5_K_M.gguf"]
+[BlackSha256 "d9951f640ea38f1c52a2969f6cdfe1d8dc436065fb7cb4279e9e45a84100c57b"]
+[BlackQuant "Q5_K_M"]
+[BlackVerified "true"]
+[BlackRuntime "wllama"]
+[BlackRuntimeVersion "4.0.0"]
+[BlackThreads "2"]
+[BlackMultithread "true"]
+[BlackNCtx "256"]
+[BlackTemperature "0"]
+[BlackTopP "1"]
+[BlackSeed "1501"]
+[BlackMaxTokens "1"]
+[BlackMoveMode "constrained"]
+[BlackIllegalPolicy "benchmark"]
+[BlackPromptProfile "chess-tokens-v2"]
+[BlackAppVersion "0.1.0"]
+[BlackDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[PawnstormGameIndex "1"]
+[PawnstormSeed "1001"]
+[PawnstormAppVersion "0.1.0"]
+[PawnstormMoveMode "listed"]
+[PawnstormIllegalPolicy "benchmark"]
+[PawnstormDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-01"]
+[PawnstormWallMs "42633"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6 Bd6
+{I rate my winning chances at about 49%.} 5. Bxb7 Bxb7
+{I rate my winning chances at about 45%.} 6. Nxe5 Bxe5
+{I rate my winning chances at about 77%.} 7. f3 Qh4+
+{I rate my winning chances at about 80%.} 8. Ke2 Bxe4
+{I rate my winning chances at about 80%.} 9. fxe4 Qxe4+
+{I rate my winning chances at about 88%.} 10. Kf1 Qf4+
+{I rate my winning chances at about 98%.} 11. Ke1 Qg3+
+{I rate my winning chances at about 99%.} 12. hxg3 Nf6
+{I rate my winning chances at about 9%.} 13. Rxh7 Rxh7
+{I rate my winning chances at about 13%.} 14. a4 Rh1+
+{I rate my winning chances at about 51%.} 15. Ke2 Rxd1
+{I rate my winning chances at about 87%.} 16. Kxd1 Ng4
+{I rate my winning chances at about 57%.} 17. d4 Nf2+
+{I rate my winning chances at about 66%.} 18. Ke1 Nd3+
+{I rate my winning chances at about 80%.} 19. cxd3 Bxd4
+{I rate my winning chances at about 26%.} 20. Be3 Bxe3
+{I rate my winning chances at about 76%.} 21. Ra2 Rb8
+{I rate my winning chances at about 88%.} 22. Ke2 Bc1
+{I rate my winning chances at about 88%.} 23. Nd2 Rxb2
+{I rate my winning chances at about 87%.} 24. Rxb2 Bxb2
+{I rate my winning chances at about 15%.} 25. Nb1 Bd4
+{I rate my winning chances at about 82%.} 26. Kf3 d5
+{I rate my winning chances at about 82%.} 27. Na3 Kd7
+{I rate my winning chances at about 88%.} 28. Nb1 a5
+{I rate my winning chances at about 88%.} 29. Kf4 c5
+{I rate my winning chances at about 82%.} 30. Kf3 c4
+{I rate my winning chances at about 82%.} 31. dxc4 dxc4
+{I rate my winning chances at about 82%.} 32. g4 Kc6
+{I rate my winning chances at about 87%.} 33. g3 Kc5
+{I rate my winning chances at about 88%.} 34. Ke2 Bb2
+{I rate my winning chances at about 82%.} 35. Na3 Bxa3
+{I rate my winning chances at about 93%.} 36. Kd1 c3
+{I rate my winning chances at about 96%.} 37. Kc2 Kc4
+{I rate my winning chances at about 95%.} 38. Kb1 Kb3
+{I rate my winning chances at about 99%.} 39. g5 c2+
+{I rate my winning chances at about 99%.} 40. Ka1 c1=Q#
+{I rate my winning chances at about 99%.} 0-1
+
+Result: 0-1 (checkmate, 80 plies)
+Illegal moves: 0 — model:lfm2.5-230m-chess: 0 illegal/unparseable replies over 37 turns (first-try failures 0, flagged moves 0)
+
+Total illegal moves: 0
+exit_code=0
+
+$ bash scripts/demo.sh
+[arena] loaded lfm2.5-230m-chess in 1906 ms
+[arena] game 1/2 model:lfm2.5-230m-chess vs ladder:L1: 1/2-1/2 (adjudication_max_plies, 20 plies)
+[arena] game 2/2 ladder:L1 vs model:lfm2.5-230m-chess: 1/2-1/2 (adjudication_max_plies, 20 plies)
+
+=== Game 1/2: model:lfm2.5-230m-chess vs ladder:L1 — op-01 Ruy Lopez
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.13"]
+[Round "-"]
+[White "model:lfm2.5-230m-chess"]
+[Black "ladder:L1"]
+[Result "1/2-1/2"]
+[Termination "adjudication_max_plies"]
+[Opening "op-01 Ruy Lopez"]
+[WhiteModelId "lfm2.5-230m-chess"]
+[WhiteModelName "LFM2.5 230M Chess"]
+[WhiteFile "LFM2.5-230M-Chess.Q5_K_M.gguf"]
+[WhiteSha256 "d9951f640ea38f1c52a2969f6cdfe1d8dc436065fb7cb4279e9e45a84100c57b"]
+[WhiteQuant "Q5_K_M"]
+[WhiteVerified "true"]
+[WhiteRuntime "wllama"]
+[WhiteRuntimeVersion "4.0.0"]
+[WhiteThreads "2"]
+[WhiteMultithread "true"]
+[WhiteNCtx "256"]
+[WhiteTemperature "0"]
+[WhiteTopP "1"]
+[WhiteSeed "1000"]
+[WhiteMaxTokens "1"]
+[WhiteMoveMode "constrained"]
+[WhiteIllegalPolicy "casual"]
+[WhitePromptProfile "chess-tokens-v2"]
+[WhiteAppVersion "0.1.0"]
+[WhiteDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[BlackBot "L1"]
+[BlackBotDescription "greedy: best immediate material, random tie-break"]
+[BlackSeed "1500"]
+[PawnstormGameIndex "0"]
+[PawnstormSeed "1000"]
+[PawnstormAppVersion "0.1.0"]
+[PawnstormMoveMode "listed"]
+[PawnstormIllegalPolicy "casual"]
+[PawnstormDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[PawnstormMaxPlies "20"]
+[PawnstormOpening "op-01"]
+[PawnstormWallMs "7914"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. c4 {I rate my winning chances at about 49%.}
+axb5 5. cxb5 {I rate my winning chances at about 24%.} Rxa2 6. Rxa2
+{I rate my winning chances at about 54%.} h5 7. bxc6
+{I rate my winning chances at about 82%.} dxc6 8. Nxe5
+{I rate my winning chances at about 85%.} Qxd2+ 9. Kxd2
+{I rate my winning chances at about 98%.} Bh3 10. gxh3
+{I rate my winning chances at about 98%.} f5 1/2-1/2
+
+Result: 1/2-1/2 (adjudication_max_plies, 20 plies)
+Illegal moves: 0 — model:lfm2.5-230m-chess: 0 illegal/unparseable replies over 7 turns (first-try failures 0, flagged moves 0)
+
+=== Game 2/2: ladder:L1 vs model:lfm2.5-230m-chess — op-01 Ruy Lopez
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.13"]
+[Round "-"]
+[White "ladder:L1"]
+[Black "model:lfm2.5-230m-chess"]
+[Result "1/2-1/2"]
+[Termination "adjudication_max_plies"]
+[Opening "op-01 Ruy Lopez"]
+[WhiteBot "L1"]
+[WhiteBotDescription "greedy: best immediate material, random tie-break"]
+[WhiteSeed "1001"]
+[BlackModelId "lfm2.5-230m-chess"]
+[BlackModelName "LFM2.5 230M Chess"]
+[BlackFile "LFM2.5-230M-Chess.Q5_K_M.gguf"]
+[BlackSha256 "d9951f640ea38f1c52a2969f6cdfe1d8dc436065fb7cb4279e9e45a84100c57b"]
+[BlackQuant "Q5_K_M"]
+[BlackVerified "true"]
+[BlackRuntime "wllama"]
+[BlackRuntimeVersion "4.0.0"]
+[BlackThreads "2"]
+[BlackMultithread "true"]
+[BlackNCtx "256"]
+[BlackTemperature "0"]
+[BlackTopP "1"]
+[BlackSeed "1501"]
+[BlackMaxTokens "1"]
+[BlackMoveMode "constrained"]
+[BlackIllegalPolicy "casual"]
+[BlackPromptProfile "chess-tokens-v2"]
+[BlackAppVersion "0.1.0"]
+[BlackDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[PawnstormGameIndex "1"]
+[PawnstormSeed "1001"]
+[PawnstormAppVersion "0.1.0"]
+[PawnstormMoveMode "listed"]
+[PawnstormIllegalPolicy "casual"]
+[PawnstormDevice "4 cores, 16 GB; Linux x86_64; Chrome/158.0.8127.36; isolated=true"]
+[PawnstormMaxPlies "20"]
+[PawnstormOpening "op-01"]
+[PawnstormWallMs "7576"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6 Bd6
+{I rate my winning chances at about 49%.} 5. Bxb7 Bxb7
+{I rate my winning chances at about 45%.} 6. Nxe5 Bxe5
+{I rate my winning chances at about 77%.} 7. f3 Qh4+
+{I rate my winning chances at about 80%.} 8. Ke2 Bxe4
+{I rate my winning chances at about 80%.} 9. fxe4 Qxe4+
+{I rate my winning chances at about 88%.} 10. Kf1 Qf4+
+{I rate my winning chances at about 98%.} 1/2-1/2
+
+Result: 1/2-1/2 (adjudication_max_plies, 20 plies)
+Illegal moves: 0 — model:lfm2.5-230m-chess: 0 illegal/unparseable replies over 7 turns (first-try failures 0, flagged moves 0)
+
+Total illegal moves: 0
+
+=== Game 1/1: ladder:L3 vs ladder:L1 — op-01 Ruy Lopez
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.13"]
+[Round "-"]
+[White "ladder:L3"]
+[Black "ladder:L1"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Opening "op-01 Ruy Lopez"]
+[WhiteBot "L3"]
+[WhiteBotDescription "alpha-beta depth 3, material + simple mobility"]
+[WhiteSeed "1000"]
+[BlackBot "L1"]
+[BlackBotDescription "greedy: best immediate material, random tie-break"]
+[BlackSeed "1500"]
+[PawnstormGameIndex "0"]
+[PawnstormSeed "1000"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-01"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 a5 5. Bb5 Ra6 6. b4 axb4 7. Bxa6 bxa6 8.
+Qe2 Qe7 9. Qc4 d6 10. Qxc6+ Qd7 11. Qa8 f5 12. exf5 Qxf5 13. Nh4 Qxf2+ 14. Kxf2
+e4 15. Qxc8+ Ke7 16. Ke3 g5 17. Nf5+ Kf7 18. Bb2 g4 19. Bxh8 g3 20. hxg3 h6 21.
+Nh4 Be7 22. Qxc7 Kf8 23. Qb8+ Bd8 24. Qxd8+ Kf7 25. Qd7+ Kf8 26. Ng6# 1-0
+
+Result: 1-0 (checkmate, 51 plies)
+Illegal moves: 0
+
+Total illegal moves: 0
+
+=== Game 1/2: engine:gambit vs ladder:L3 — op-01 Ruy Lopez
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.13"]
+[Round "-"]
+[White "engine:gambit"]
+[Black "ladder:L3"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Opening "op-01 Ruy Lopez"]
+[WhiteBot "gambit"]
+[WhiteBotDescription "gambit engine (strong): S4 alpha-beta search (with asp+rfp+fut+lmp+delta+seeq) with the N4 evaluation network, 300000 positions per move, one thread"]
+[WhiteEngineSearch "S4"]
+[WhiteEngineSearchExt "asp+rfp+fut+lmp+delta+seeq"]
+[WhiteEngineLevel "strong"]
+[WhiteEngineNodes "300000"]
+[WhiteEngineThreads "1"]
+[WhiteEngineNet "gambit-g13-r1.bin"]
+[WhiteEngineNetSha256 "4e1f14f2083bef3bd240627a189d3c0654743b31816244f1986adf0dff3dfb27"]
+[BlackBot "L3"]
+[BlackBotDescription "alpha-beta depth 3, material + simple mobility"]
+[BlackSeed "1500"]
+[PawnstormGameIndex "0"]
+[PawnstormSeed "1000"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-01"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 {depth 10, 300001 positions} Nb4 5. Nxe5
+{depth 10, 300001 positions} Qh4 6. O-O {depth 10, 300001 positions} Qxe4 7.
+Re1 {depth 11, 300001 positions} Qd4 8. Nc6+ {depth 10, 300001 positions} Ne7
+9. Nxd4 {depth 11, 300001 positions} b5 10. Bb3 {depth 11, 300001 positions} c5
+11. Nf5 {depth 10, 300001 positions} Kd8 12. Nd6 {depth 11, 300001 positions}
+f5 13. d4 {depth 10, 300001 positions} cxd4 14. Qxd4
+{depth 10, 300001 positions} Nbd5 15. Nf7+ {depth 11, 300001 positions} Kc7 16.
+Bf4+ {depth 9, 252943 positions} Nxf4 17. Qd6+ {depth 3, 755 positions} Kb7 18.
+Nd8+ {depth 2, 175 positions} Ka7 19. Qc7+ {depth 1, 58 positions} Bb7 20.
+Qxb7# {depth 1, 51 positions} 1-0
+
+Result: 1-0 (checkmate, 39 plies)
+Illegal moves: 0
+
+=== Game 2/2: ladder:L3 vs engine:gambit — op-01 Ruy Lopez
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.13"]
+[Round "-"]
+[White "ladder:L3"]
+[Black "engine:gambit"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Opening "op-01 Ruy Lopez"]
+[WhiteBot "L3"]
+[WhiteBotDescription "alpha-beta depth 3, material + simple mobility"]
+[WhiteSeed "1001"]
+[BlackBot "gambit"]
+[BlackBotDescription "gambit engine (strong): S4 alpha-beta search (with asp+rfp+fut+lmp+delta+seeq) with the N4 evaluation network, 300000 positions per move, one thread"]
+[BlackEngineSearch "S4"]
+[BlackEngineSearchExt "asp+rfp+fut+lmp+delta+seeq"]
+[BlackEngineLevel "strong"]
+[BlackEngineNodes "300000"]
+[BlackEngineThreads "1"]
+[BlackEngineNet "gambit-g13-r1.bin"]
+[BlackEngineNetSha256 "4e1f14f2083bef3bd240627a189d3c0654743b31816244f1986adf0dff3dfb27"]
+[PawnstormGameIndex "1"]
+[PawnstormSeed "1001"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-01"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 {depth 10, 300001 positions} 5. b4
+Bxb4 {depth 10, 300001 positions} 6. c3 Be7 {depth 11, 300001 positions} 7. Qb3
+b5 {depth 11, 300001 positions} 8. Ng5 d5 {depth 10, 300001 positions} 9. exd5
+bxa4 {depth 10, 300001 positions} 10. Qxa4 Qxd5 {depth 12, 300001 positions}
+11. c4 Qxg2 {depth 12, 300001 positions} 12. Rf1 h6
+{depth 11, 300001 positions} 13. f3 Bd7 {depth 11, 300001 positions} 14. Nxf7
+Nd4 {depth 10, 300001 positions} 15. Nd6+ Bxd6 {depth 9, 300001 positions} 16.
+Rf2 Qh1+ {depth 8, 100829 positions} 17. Rf1 Nxf3+ {depth 7, 11826 positions}
+18. Kf2 Ng4+ {depth 6, 45320 positions} 19. Ke2 Nd4+ {depth 5, 2890 positions}
+20. Ke1 Qe4+ {depth 1, 49 positions} 21. Kd1 Bxa4# {depth 1, 58 positions} 0-1
+
+Result: 0-1 (checkmate, 42 plies)
+Illegal moves: 0
+
+Total illegal moves: 0
+
+=== Game 1/2: engine:gambit vs engine:gambit — op-01 Ruy Lopez
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.13"]
+[Round "-"]
+[White "engine:gambit"]
+[Black "engine:gambit"]
+[Result "1-0"]
+[Termination "checkmate"]
+[Opening "op-01 Ruy Lopez"]
+[WhiteBot "gambit"]
+[WhiteBotDescription "gambit engine (medium): S4 alpha-beta search (with asp+rfp+fut+lmp+delta+seeq) with the N4 evaluation network, 20000 positions per move, one thread"]
+[WhiteEngineSearch "S4"]
+[WhiteEngineSearchExt "asp+rfp+fut+lmp+delta+seeq"]
+[WhiteEngineLevel "medium"]
+[WhiteEngineNodes "20000"]
+[WhiteEngineThreads "1"]
+[WhiteEngineNet "gambit-g13-r1.bin"]
+[WhiteEngineNetSha256 "4e1f14f2083bef3bd240627a189d3c0654743b31816244f1986adf0dff3dfb27"]
+[BlackBot "gambit"]
+[BlackBotDescription "gambit engine (easy): S4 alpha-beta search (with asp+rfp+fut+lmp+delta+seeq) with the N4 evaluation network, 1000 positions per move, one thread"]
+[BlackEngineSearch "S4"]
+[BlackEngineSearchExt "asp+rfp+fut+lmp+delta+seeq"]
+[BlackEngineLevel "easy"]
+[BlackEngineNodes "1000"]
+[BlackEngineThreads "1"]
+[BlackEngineNet "gambit-g13-r1.bin"]
+[BlackEngineNetSha256 "4e1f14f2083bef3bd240627a189d3c0654743b31816244f1986adf0dff3dfb27"]
+[PawnstormGameIndex "0"]
+[PawnstormSeed "1000"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-01"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6 {depth 7, 20001 positions} dxc6
+{depth 4, 1001 positions} 5. O-O {depth 7, 20001 positions} Bd6
+{depth 3, 1001 positions} 6. d4 {depth 7, 20001 positions} exd4
+{depth 3, 1001 positions} 7. e5 {depth 7, 20001 positions} Be7
+{depth 4, 1001 positions} 8. Re1 {depth 7, 20001 positions} c5
+{depth 3, 1001 positions} 9. c3 {depth 7, 20001 positions} dxc3
+{depth 3, 1001 positions} 10. Qc2 {depth 7, 20001 positions} cxb2
+{depth 4, 1001 positions} 11. Bxb2 {depth 7, 20001 positions} Nh6
+{depth 3, 1001 positions} 12. Rd1 {depth 7, 20001 positions} Bd7
+{depth 3, 1001 positions} 13. e6 {depth 9, 20001 positions} fxe6
+{depth 4, 1001 positions} 14. Bxg7 {depth 8, 20001 positions} Bf6
+{depth 3, 1001 positions} 15. Bxh8 {depth 7, 20001 positions} Bxh8
+{depth 4, 1001 positions} 16. Nc3 {depth 7, 20001 positions} Nf7
+{depth 3, 1001 positions} 17. Qxh7 {depth 7, 20001 positions} Bxc3
+{depth 4, 1001 positions} 18. Rac1 {depth 7, 20001 positions} Bd4
+{depth 4, 1001 positions} 19. Nxd4 {depth 7, 20001 positions} cxd4
+{depth 4, 1001 positions} 20. Rxd4 {depth 7, 20001 positions} Qg5
+{depth 4, 1001 positions} 21. Rxc7 {depth 8, 20001 positions} Rd8
+{depth 3, 1001 positions} 22. h4 {depth 8, 20001 positions} Qe5
+{depth 4, 1001 positions} 23. Qg8+ {depth 8, 20001 positions} Ke7
+{depth 4, 1001 positions} 24. Qxd8+ {depth 8, 20001 positions} Nxd8
+{depth 2, 1001 positions} 25. Rcxd7+ {depth 8, 20001 positions} Kf6
+{depth 3, 1001 positions} 26. Rxd8 {depth 8, 20001 positions} b5
+{depth 3, 1001 positions} 27. g3 {depth 7, 20001 positions} b4
+{depth 3, 1001 positions} 28. Rf4+ {depth 6, 20001 positions} Ke7
+{depth 3, 1001 positions} 29. Ra8 {depth 8, 20001 positions} a5
+{depth 3, 1001 positions} 30. Ra7+ {depth 7, 20001 positions} Kd6
+{depth 3, 1001 positions} 31. h5 {depth 7, 20001 positions} Qd5
+{depth 3, 1001 positions} 32. Ra6+ {depth 7, 20001 positions} Ke5
+{depth 2, 1001 positions} 33. h6 {depth 8, 20001 positions} Qxa2
+{depth 3, 1001 positions} 34. Rxb4 {depth 8, 20001 positions} Kf6
+{depth 3, 1001 positions} 35. h7 {depth 8, 20001 positions} Qa1+
+{depth 3, 1001 positions} 36. Kg2 {depth 7, 20001 positions} Kg6
+{depth 2, 1001 positions} 37. Rh4 {depth 8, 20001 positions} Qh8
+{depth 2, 1001 positions} 38. Rxe6+ {depth 8, 20001 positions} Kg7
+{depth 2, 1001 positions} 39. Kh2 {depth 8, 20001 positions} Kf7
+{depth 4, 1001 positions} 40. Rhh6 {depth 9, 20001 positions} Kg7
+{depth 3, 1001 positions} 41. Ref6 {depth 10, 20001 positions} a4
+{depth 4, 1001 positions} 42. Rhg6+ {depth 10, 20001 positions} Kxh7
+{depth 4, 1001 positions} 43. Rh6+ {depth 11, 20001 positions} Kg7
+{depth 3, 1001 positions} 44. Rg6+ {depth 10, 20001 positions} Kf7
+{depth 5, 1001 positions} 45. Rxh8 {depth 10, 20001 positions} Kxg6
+{depth 5, 1001 positions} 46. Ra8 {depth 9, 20001 positions} a3
+{depth 4, 1001 positions} 47. Kg2 {depth 7, 20001 positions} Kf7
+{depth 4, 1001 positions} 48. Rxa3 {depth 8, 20001 positions} Ke6
+{depth 3, 1001 positions} 49. Kf3 {depth 7, 20001 positions} Kf6
+{depth 4, 1001 positions} 50. Ra8 {depth 7, 20001 positions} Kg7
+{depth 3, 1001 positions} 51. Ra4 {depth 7, 20001 positions} Kf7
+{depth 4, 1001 positions} 52. Ke4 {depth 7, 20001 positions} Kg7
+{depth 3, 1001 positions} 53. Ra7+ {depth 6, 20001 positions} Kg8
+{depth 3, 1001 positions} 54. Ke5 {depth 9, 20001 positions} Kf8
+{depth 5, 1001 positions} 55. f3 {depth 8, 20001 positions} Kg8
+{depth 4, 1001 positions} 56. Kf6 {depth 6, 681 positions} Kh8
+{depth 5, 523 positions} 57. Kg6 {depth 3, 194 positions} Kg8
+{depth 2, 24 positions} 58. Ra8# {depth 1, 21 positions} 1-0
+
+Result: 1-0 (checkmate, 115 plies)
+Illegal moves: 0
+
+=== Game 2/2: engine:gambit vs engine:gambit — op-01 Ruy Lopez
+[Event "pawnstorm game"]
+[Site "pawnstorm"]
+[Date "2026.12.13"]
+[Round "-"]
+[White "engine:gambit"]
+[Black "engine:gambit"]
+[Result "0-1"]
+[Termination "checkmate"]
+[Opening "op-01 Ruy Lopez"]
+[WhiteBot "gambit"]
+[WhiteBotDescription "gambit engine (easy): S4 alpha-beta search (with asp+rfp+fut+lmp+delta+seeq) with the N4 evaluation network, 1000 positions per move, one thread"]
+[WhiteEngineSearch "S4"]
+[WhiteEngineSearchExt "asp+rfp+fut+lmp+delta+seeq"]
+[WhiteEngineLevel "easy"]
+[WhiteEngineNodes "1000"]
+[WhiteEngineThreads "1"]
+[WhiteEngineNet "gambit-g13-r1.bin"]
+[WhiteEngineNetSha256 "4e1f14f2083bef3bd240627a189d3c0654743b31816244f1986adf0dff3dfb27"]
+[BlackBot "gambit"]
+[BlackBotDescription "gambit engine (medium): S4 alpha-beta search (with asp+rfp+fut+lmp+delta+seeq) with the N4 evaluation network, 20000 positions per move, one thread"]
+[BlackEngineSearch "S4"]
+[BlackEngineSearchExt "asp+rfp+fut+lmp+delta+seeq"]
+[BlackEngineLevel "medium"]
+[BlackEngineNodes "20000"]
+[BlackEngineThreads "1"]
+[BlackEngineNet "gambit-g13-r1.bin"]
+[BlackEngineNetSha256 "4e1f14f2083bef3bd240627a189d3c0654743b31816244f1986adf0dff3dfb27"]
+[PawnstormGameIndex "1"]
+[PawnstormSeed "1001"]
+[PawnstormMaxPlies "200"]
+[PawnstormOpening "op-01"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6 {depth 4, 1001 positions} dxc6
+{depth 7, 20001 positions} 5. d3 {depth 3, 1001 positions} Bd6
+{depth 7, 20001 positions} 6. Nbd2 {depth 3, 1001 positions} Ne7
+{depth 7, 20001 positions} 7. Qe2 {depth 3, 1001 positions} O-O
+{depth 6, 20001 positions} 8. Nh4 {depth 3, 1001 positions} f6
+{depth 6, 20001 positions} 9. Qh5 {depth 3, 1001 positions} g6
+{depth 6, 20001 positions} 10. Qf3 {depth 3, 1001 positions} f5
+{depth 6, 20001 positions} 11. Qe2 {depth 2, 1001 positions} Nd5
+{depth 6, 20001 positions} 12. Nhf3 {depth 2, 1001 positions} Nf4
+{depth 8, 20001 positions} 13. Qf1 {depth 3, 1001 positions} Bb4
+{depth 7, 20001 positions} 14. Kd1 {depth 3, 1001 positions} fxe4
+{depth 7, 20001 positions} 15. Nxe4 {depth 4, 1001 positions} Bg4
+{depth 8, 20001 positions} 16. Bxf4 {depth 4, 1001 positions} Rxf4
+{depth 7, 20001 positions} 17. c3 {depth 2, 1001 positions} Rxe4
+{depth 8, 20001 positions} 18. Kc2 {depth 5, 1001 positions} Bxf3
+{depth 8, 20001 positions} 19. gxf3 {depth 4, 1001 positions} Rf4
+{depth 8, 20001 positions} 20. cxb4 {depth 3, 1001 positions} Rxb4
+{depth 7, 20001 positions} 21. Rc1 {depth 2, 1001 positions} Qd4
+{depth 8, 20001 positions} 22. b3 {depth 4, 1001 positions} a5
+{depth 6, 20001 positions} 23. Qe2 {depth 2, 1001 positions} a4
+{depth 8, 20001 positions} 24. Rhd1 {depth 2, 1001 positions} axb3+
+{depth 8, 20001 positions} 25. Kd2 {depth 3, 1001 positions} Rxa2+
+{depth 9, 20001 positions} 26. Ke1 {depth 4, 1001 positions} Rxe2+
+{depth 10, 20001 positions} 27. Kxe2 {depth 4, 1001 positions} Ra4
+{depth 9, 20001 positions} 28. Rd2 {depth 3, 1001 positions} Ra2
+{depth 9, 20001 positions} 29. Rxa2 {depth 3, 1001 positions} bxa2
+{depth 8, 20001 positions} 30. Kf1 {depth 3, 1001 positions} a1=Q
+{depth 9, 20001 positions} 31. Rxa1 {depth 4, 1001 positions} Qxa1+
+{depth 7, 20001 positions} 32. Kg2 {depth 4, 1001 positions} b5
+{depth 7, 20001 positions} 33. Kh3 {depth 3, 1001 positions} b4
+{depth 7, 20001 positions} 34. f4 {depth 3, 1001 positions} Qf1+
+{depth 6, 20001 positions} 35. Kg3 {depth 2, 1001 positions} exf4+
+{depth 5, 20001 positions} 36. Kf3 {depth 2, 1001 positions} Qxd3+
+{depth 5, 20001 positions} 37. Kg4 {depth 2, 1001 positions} Qd1+
+{depth 5, 20001 positions} 38. f3 {depth 2, 1001 positions} Qd7+
+{depth 5, 20001 positions} 39. Kg5 {depth 1, 1001 positions} Qf5+
+{depth 2, 154 positions} 40. Kh4 {depth 1, 31 positions} Qh5#
+{depth 1, 29 positions} 0-1
+
+Result: 0-1 (checkmate, 80 plies)
+Illegal moves: 0
+
+Total illegal moves: 0
+demo OK
+exit_code=0
