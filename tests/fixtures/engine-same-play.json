@@ -1,0 +1,47 @@
+{
+ "note": "searches of the built-in engine before the G6 speed-up (gambit@b1b713d, pawnstorm main 3a48945), 20,000 positions, additions asp+rfp+fut+lmp+delta, fresh search per position",
+ "searches": [
+  {
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "uci": "g1f3",
+   "depth": 6,
+   "score": 24.540305137634277,
+   "nodes": 20001
+  },
+  {
+   "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+   "uci": "d2d3",
+   "depth": 6,
+   "score": 22.322988510131836,
+   "nodes": 20001
+  },
+  {
+   "fen": "r2q1rk1/pp2bppp/2n1pn2/3p4/2PP4/2N1PN2/PP3PPP/R1BQ1RK1 w - - 0 10",
+   "uci": "c4d5",
+   "depth": 7,
+   "score": 30.84426522254944,
+   "nodes": 20001
+  },
+  {
+   "fen": "8/5pk1/6p1/3R4/7P/6P1/r4PK1/8 b - - 0 40",
+   "uci": "g7h6",
+   "depth": 7,
+   "score": -98.90577793121338,
+   "nodes": 20001
+  },
+  {
+   "fen": "r1b2rk1/ppq1bppp/2n1pn2/2pp4/3P4/2PBPN2/PP1N1PPP/R2QK2R w KQ - 0 9",
+   "uci": "d4c5",
+   "depth": 6,
+   "score": -186.90146207809448,
+   "nodes": 20001
+  },
+  {
+   "fen": "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+   "uci": "d1d8",
+   "depth": 1,
+   "score": 99999,
+   "nodes": 24
+  }
+ ]
+}

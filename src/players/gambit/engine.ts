@@ -17,7 +17,8 @@ export interface EngineMove { uci: string; depth: number; score: number; nodes: 
 export interface EngineEval { fen: string; cp: number; mate: number | null; depth: number; nodes: number }
 
 /** the search additions measured in gambit (G3, docs/ENGINE.md): +201 Elo for all six at equal time;
- *  the five that each helped are on, in play, in the arena and in "who's ahead" */
+ *  the five that each helped are on, and since A40 static exchange evaluation in the capture search
+ *  (G7, +37 at equal time); all of them in play, in the arena and in "who's ahead" */
 export const SEARCH_EXT = EXT_RECOMMENDED;
 export const SEARCH_EXT_NAME = Object.keys(EXT_RECOMMENDED).join('+');
 /** positions searched for "who's ahead": about a tenth of a second on the building host */

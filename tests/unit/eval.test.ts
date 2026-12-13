@@ -65,10 +65,10 @@ describe('A39 who\'s ahead: the engine\'s evaluation', () => {
 });
 
 describe('A39 engine update: the search additions measured in gambit', () => {
-  it('A39 engine: plays and records the recommended additions (asp+rfp+fut+lmp+delta)', async () => {
-    expect(SEARCH_EXT_NAME).toBe('asp+rfp+fut+lmp+delta');
+  it('A39 engine: plays and records the recommended additions (asp+rfp+fut+lmp+delta, and seeq from A40)', async () => {
+    expect(SEARCH_EXT_NAME).toBe('asp+rfp+fut+lmp+delta+seeq');
     const p = makeEnginePlayer((game, ctx, budget) => core.move(game, ctx.fen, ctx.uciHistory, budget), { level: 'medium', nodes: 20_000, timeMs: null, threads: 1 });
-    expect(p.metadata().engine_search_ext).toBe('asp+rfp+fut+lmp+delta');
+    expect(p.metadata().engine_search_ext).toBe('asp+rfp+fut+lmp+delta+seeq');
     expect(String(p.metadata().bot_description)).toMatch(/asp\+rfp\+fut\+lmp\+delta/);
   });
   it('A39 engine: a search with the additions finds the mate in one', async () => {

@@ -1,4 +1,4 @@
-// Copied unchanged (except this line and the import path) from gambit@b1b713d, gambit/engine/ts/fast-worker.ts.
+// Copied unchanged (except this line and the import path) from gambit@591d9c0, gambit/engine/ts/fast-worker.ts.
 // gambit engine, threads (docs/ENGINE.md, "Threads"): a helper thread of a Lazy SMP search. It searches
 // the same position as the main thread, sharing the main thread's transposition table, until the
 // main thread raises the stop flag; the main thread alone picks the move. Runs as a Web Worker in the

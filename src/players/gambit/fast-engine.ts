@@ -1,4 +1,4 @@
-// Copied unchanged (except this line and the import path) from gambit@b1b713d, gambit/engine/ts/fast-engine.ts.
+// Copied unchanged (except this line and the import path) from gambit@591d9c0, gambit/engine/ts/fast-engine.ts.
 // gambit engine, E4 (docs/ENGINE.md): the same evaluation network and the same alpha-beta search as
 // net-engine.ts, made fast. Own 0x88 board with
 //   - incremental network inputs: each move records the squares it changes; the first layer
@@ -19,10 +19,14 @@ const K = 400;
 const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 const P = 1, N = 2, B = 3, R = 4, Q = 5, KING = 6;
 const ORDER_VAL = [0, 100, 320, 330, 500, 900, 0];
+const SEE_VAL = [0, 100, 320, 330, 500, 900, 20000];
 const N_OFF = [-33, -31, -18, -14, 14, 18, 31, 33];
 const B_OFF = [-17, -15, 15, 17];
 const R_OFF = [-16, -1, 1, 16];
 const K_OFF = [-17, -16, -15, -1, 1, 15, 16, 17];
+// G6: ALIGN[a - b + 119] is 1 when 0x88 squares a and b share a rank, file or diagonal
+const ALIGN = new Uint8Array(239);
+for (const d of [-17, -15, 15, 17, -16, -1, 1, 16]) for (let k = 1; k < 8; k++) ALIGN[d * k + 119] = 1;
 const WK = 1, WQ = 2, BK = 4, BQ = 8;
 const F_NONE = 0, F_EP = 1, F_CASTLE = 2, F_DOUBLE = 3;
 const mk = (f: number, t: number, promo = 0, flag = F_NONE) => f | (t << 7) | (promo << 14) | (flag << 17);
@@ -65,18 +69,23 @@ export class Weights {
   readonly w1: Float32Array; readonly b1: Float32Array; readonly w2: Float32Array;
   readonly b2: Float32Array; readonly w3: Float32Array; readonly b3: number;
   readonly b3v: Float32Array; readonly w4: Float32Array; readonly b4: number; // N4 only
+  readonly nob: number;             // N4 output buckets (G9, file version 2; 1 for version 1): w4 is [nob][32]
+  readonly b4s: Float32Array;       // N4 output bias per output bucket (b4 = b4s[0])
   constructor(buf: ArrayBuffer) {
     const head = new Int32Array(buf, 0, Math.min(4, buf.byteLength >> 2));
     let o = 0;
     let f: Float32Array;
     const take = (n: number) => { const a = f.subarray(o, o + n); if (a.length !== n) throw new Error('gambit net: file too short'); o += n; return a; };
     if (head[0] === N4_MAGIC) {
-      if (head[1] !== 1) throw new Error(`gambit net: N4 version ${head[1]} not supported`);
+      if (head[1] !== 1 && head[1] !== 2) throw new Error(`gambit net: N4 version ${head[1]} not supported`);
       this.n4 = true; this.nb = head[2]; const h = this.h = head[3];
       this.table = new Int32Array(buf.slice(16, 16 + 256));
-      f = new Float32Array(buf, 16 + 256);
+      // version 2 (G9): int32 [output buckets, 0, 0, 0] after the table
+      this.nob = head[1] === 2 ? new Int32Array(buf, 272, 1)[0] : 1;
+      if (!(this.nob >= 1 && this.nob <= 32)) throw new Error(`gambit net: ${this.nob} output buckets`);
+      f = new Float32Array(buf, head[1] === 2 ? 288 : 272);
       this.w1 = take(this.nb * 768 * h); this.b1 = take(h); this.w2 = take(2 * h * 32); this.b2 = take(32);
-      this.w3 = take(32 * 32); this.b3v = take(32); this.w4 = take(32); this.b4 = take(1)[0]; this.b3 = 0;
+      this.w3 = take(32 * 32); this.b3v = take(32); this.w4 = take(32 * this.nob); this.b4s = take(this.nob); this.b4 = this.b4s[0]; this.b3 = 0;
       if (o !== f.length) throw new Error(`gambit net: N4 file has ${f.length - o} extra floats`);
     } else {
       f = new Float32Array(buf);
@@ -84,7 +93,7 @@ export class Weights {
       if (!Number.isInteger(h) || h <= 0) throw new Error(`gambit net: unexpected size ${f.length} floats`);
       this.n4 = false; this.nb = 1; this.h = h; this.table = new Int32Array(64);
       this.w1 = take(768 * h); this.b1 = take(h); this.w2 = take(h * 32); this.b2 = take(32); this.w3 = take(32); this.b3 = take(1)[0];
-      this.b3v = new Float32Array(0); this.w4 = new Float32Array(0); this.b4 = 0;
+      this.b3v = new Float32Array(0); this.w4 = new Float32Array(0); this.b4 = 0; this.nob = 1; this.b4s = new Float32Array(1);
     }
   }
 }
@@ -103,7 +112,7 @@ export class WasmNet {
     if (quant) {
       if (!w.n4) throw new Error('gambit engine: quantized evaluation needs an N4 network');
       const h = w.h, QA = 512, QB = 4096;
-      const nq = w.w1.length + h + 32 * 2 * h, nf = 32 + 32 * 32 + 32 + 32 + 1;
+      const nq = w.w1.length + h + 32 * 2 * h, nf = 32 + 32 * 32 + 32 + 33 * w.nob;
       const qp = ex.alloc(nq * 2), fp = ex.alloc(nf * 4), accPtr = ex.alloc(MAXL * 2 * h * 2), opsPtr = ex.alloc(4 * 64);
       if (!qp || !fp || !accPtr || !opsPtr) throw new Error('gambit engine: WebAssembly memory');
       const q = new Int16Array(ex.memory.buffer, qp, nq);
@@ -113,19 +122,18 @@ export class WasmNet {
       const o2 = w.w1.length + h; // w2 is [2h][32]; stored transposed, [32][2h]
       for (let i = 0; i < 2 * h; i++) for (let j = 0; j < 32; j++) q[o2 + j * 2 * h + i] = clip(w.w2[i * 32 + j] * QB);
       const f = new Float32Array(ex.memory.buffer, fp, nf);
-      f.set(w.b2, 0); f.set(w.w3, 32); f.set(w.b3v, 32 + 1024); f.set(w.w4, 32 + 1024 + 32); f[nf - 1] = w.b4;
-      ex.init4q(h, w.nb, qp, fp);
+      f.set(w.b2, 0); f.set(w.w3, 32); f.set(w.b3v, 32 + 1024); f.set(w.w4, 32 + 1024 + 32); f.set(w.b4s, 32 + 1024 + 32 + 32 * w.nob);
+      ex.init4q(h, w.nb, w.nob, qp, fp);
       return new WasmNet(w, ex, accPtr, opsPtr, new Int32Array(ex.memory.buffer, opsPtr, 64), true);
     }
-    const parts = w.n4 ? [w.w1, w.b1, w.w2, w.b2, w.w3, w.b3v, w.w4] : [w.w1, w.b1, w.w2, w.b2, w.w3];
-    const n = parts.reduce((a, p) => a + p.length, 0) + 1;
+    const parts = w.n4 ? [w.w1, w.b1, w.w2, w.b2, w.w3, w.b3v, w.w4, w.b4s] : [w.w1, w.b1, w.w2, w.b2, w.w3, new Float32Array([w.b3])];
+    const n = parts.reduce((a, p) => a + p.length, 0);
     const wp = ex.alloc(n * 4), accPtr = ex.alloc(MAXL * 2 * w.h * 4), opsPtr = ex.alloc(4 * 64);
     if (!wp || !accPtr || !opsPtr) throw new Error('gambit engine: WebAssembly memory');
     const f = new Float32Array(ex.memory.buffer, wp, n);
     let o = 0;
     for (const part of parts) { f.set(part, o); o += part.length; }
-    f[o] = w.n4 ? w.b4 : w.b3;
-    if (w.n4) ex.init4(w.h, w.nb, wp); else ex.init(w.h, wp);
+    if (w.n4) ex.init4(w.h, w.nb, w.nob, wp); else ex.init(w.h, wp);
     return new WasmNet(w, ex, accPtr, opsPtr, new Int32Array(ex.memory.buffer, opsPtr, 64), false);
   }
 
@@ -133,15 +141,15 @@ export class WasmNet {
   refresh(dst: number, n: number) { if (this.quant) this.ex.refreshq(dst, this.opsPtr, n); else this.ex.refresh(dst, this.opsPtr, n); }
   update(dst: number, src: number, n: number) { if (this.quant) this.ex.updateq(dst, src, this.opsPtr, n); else this.ex.update(dst, src, this.opsPtr, n); }
   forward(acc: number) { return this.ex.forward(acc); }
-  forward4(stm: number, opp: number) { return this.quant ? this.ex.forward4q(stm, opp) : this.ex.forward4(stm, opp); }
+  forward4(stm: number, opp: number, ob: number) { return this.quant ? this.ex.forward4q(stm, opp, ob) : this.ex.forward4(stm, opp, ob); }
 }
 interface WasmExports {
   memory: WebAssembly.Memory;
-  alloc(bytes: number): number; init(h: number, w: number): void; init4(h: number, nb: number, w: number): void;
+  alloc(bytes: number): number; init(h: number, w: number): void; init4(h: number, nb: number, nob: number, w: number): void;
   refresh(dst: number, feats: number, n: number): void; update(dst: number, src: number, ops: number, n: number): void;
-  forward(acc: number): number; forward4(stm: number, opp: number): number;
-  init4q(h: number, nb: number, wq: number, f: number): void; refreshq(dst: number, feats: number, n: number): void;
-  updateq(dst: number, src: number, ops: number, n: number): void; forward4q(stm: number, opp: number): number;
+  forward(acc: number): number; forward4(stm: number, opp: number, ob: number): number;
+  init4q(h: number, nb: number, nob: number, wq: number, f: number): void; refreshq(dst: number, feats: number, n: number): void;
+  updateq(dst: number, src: number, ops: number, n: number): void; forward4q(stm: number, opp: number, ob: number): number;
 }
 
 const MAXL = 300;   // undo levels (search ply plus game moves made on this board)
@@ -152,6 +160,7 @@ export class Board {
   turn = 1; castling = 0; ep = -1; half = 0;
   kw = -1; kb = -1;
   h0 = 0; h1 = 0;
+  ph = 0; // G7: hash of the pawns alone (correction history)
   cnt = new Int8Array(13); // pieces by code + 6
   sp = 0;
   private dN = new Uint8Array(MAXL);
@@ -159,11 +168,14 @@ export class Board {
   private dOld = new Int8Array(MAXL * MAXD);
   private dNew = new Int8Array(MAXL * MAXD);
   private uCast = new Int8Array(MAXL); private uEp = new Int16Array(MAXL); private uHalf = new Int16Array(MAXL);
-  private uH0 = new Uint32Array(MAXL); private uH1 = new Uint32Array(MAXL);
+  private uH0 = new Uint32Array(MAXL); private uH1 = new Uint32Array(MAXL); private uPh = new Uint32Array(MAXL);
   private uKw = new Int16Array(MAXL); private uKb = new Int16Array(MAXL);
   // accumulators: level x point of view (0 white, 1 black) x h
   private acc: Float32Array | null = null;
   private accOk = new Uint8Array(MAXL * 2); // per level and point of view
+  // G6: per level, whether the side to move is in check (-1: not yet known), and the move that led there
+  private chk = new Int8Array(MAXL).fill(-1);
+  private mvFrom = new Int16Array(MAXL); private mvKing = new Uint8Array(MAXL);
   // N4: per level and point of view, the king bucket * 2 + mirror flag (0 for N1-N3)
   private kKey = new Int16Array(MAXL * 2);
   private n4 = false;
@@ -201,11 +213,14 @@ export class Board {
 
   private rehash() {
     let a = 0, c = 0;
+    this.ph = 0;
     for (let s = 0; s < 128; s++) {
       if (s & 0x88) { s += 7; continue; }
       const p = this.b[s];
       if (p) { a ^= ZP0[(p + 6) * 128 + s]; c ^= ZP1[(p + 6) * 128 + s]; }
+      if (p === P || p === -P) this.ph ^= ZP0[(p + 6) * 128 + s];
     }
+    this.ph >>>= 0;
     a ^= ZC[0][this.castling]; c ^= ZC[1][this.castling];
     if (this.ep >= 0) { a ^= ZE[0][this.ep]; c ^= ZE[1][this.ep]; }
     if (this.turn === -1) { a ^= ZS[0]; c ^= ZS[1]; }
@@ -234,7 +249,60 @@ export class Board {
     return false;
   }
 
-  inCheck(): boolean { return this.attacked(this.turn === 1 ? this.kw : this.kb, -this.turn); }
+  /** G7: the least valuable piece of side `by` attacking `sq` on the board as it stands, or -1 */
+  private lva(sq: number, by: number): number {
+    const b = this.b, pd = by === 1 ? -16 : 16;
+    let s = sq + pd - 1;
+    if (!(s & 0x88) && b[s] === P * by) return s;
+    s = sq + pd + 1;
+    if (!(s & 0x88) && b[s] === P * by) return s;
+    const kn = N * by;
+    for (let i = 0; i < 8; i++) { s = sq + N_OFF[i]; if (!(s & 0x88) && b[s] === kn) return s; }
+    let best = -1, bv = 99;
+    for (let i = 0; i < 4; i++) {
+      const d = B_OFF[i];
+      for (s = sq + d; !(s & 0x88); s += d) { const p = b[s]; if (p) { if (p === B * by && bv > B) { best = s; bv = B; } else if (p === Q * by && bv > Q) { best = s; bv = Q; } break; } }
+      const e = R_OFF[i];
+      for (s = sq + e; !(s & 0x88); s += e) { const p = b[s]; if (p) { if (p === R * by && bv > R) { best = s; bv = R; } else if (p === Q * by && bv > Q) { best = s; bv = Q; } break; } }
+    }
+    if (best >= 0) return best;
+    const kg = KING * by;
+    for (let i = 0; i < 8; i++) { s = sq + K_OFF[i]; if (!(s & 0x88) && b[s] === kg) return s; }
+    return -1;
+  }
+
+  /** G7: static exchange evaluation of capture m for the side to move, in centipawns (swap list;
+   *  pieces are lifted off the board while counting, so x-ray attackers join in, then put back) */
+  see(m: number): number {
+    const b = this.b, f = mFrom(m), t = mTo(m), gain = this.seeGain, lifted = this.seeSq, val = this.seeVal;
+    let n = 0, d = 0;
+    gain[0] = mFlag(m) === F_EP ? SEE_VAL[P] : SEE_VAL[Math.abs(b[t])];
+    let onSq = SEE_VAL[Math.abs(b[f])];
+    lifted[n] = f; val[n++] = b[f]; b[f] = 0;
+    let side = -this.turn;
+    for (;;) {
+      const a = this.lva(t, side);
+      if (a < 0) break;
+      d++;
+      gain[d] = onSq - gain[d - 1];
+      if (Math.max(-gain[d - 1], gain[d]) < 0) break;
+      onSq = SEE_VAL[Math.abs(b[a])];
+      lifted[n] = a; val[n++] = b[a]; b[a] = 0;
+      side = -side;
+    }
+    while (n > 0) { n--; b[lifted[n]] = val[n]; }
+    for (; d > 0; d--) gain[d - 1] = -Math.max(-gain[d - 1], gain[d]); // every entry is a capture that can happen
+    return gain[0];
+  }
+  private seeGain = new Int32Array(40); private seeSq = new Int16Array(40); private seeVal = new Int8Array(40);
+
+  inCheck(): boolean {
+    const L = this.sp, c = this.chk[L];
+    if (c >= 0) return c === 1;
+    const v = this.attacked(this.turn === 1 ? this.kw : this.kb, -this.turn);
+    this.chk[L] = v ? 1 : 0;
+    return v;
+  }
 
   /** pseudo-legal moves into out[at..], in net-engine.ts's (pawnstorm FastBoard's) order; returns the end */
   pseudo(out: Int32Array, at: number): number {
@@ -321,6 +389,8 @@ export class Board {
     this.cnt[old + 6]--; this.cnt[np + 6]++;
     if (old) { this.h0 ^= ZP0[(old + 6) * 128 + s]; this.h1 ^= ZP1[(old + 6) * 128 + s]; }
     if (np) { this.h0 ^= ZP0[(np + 6) * 128 + s]; this.h1 ^= ZP1[(np + 6) * 128 + s]; }
+    if (old === P || old === -P) this.ph = (this.ph ^ ZP0[(old + 6) * 128 + s]) >>> 0;
+    if (np === P || np === -P) this.ph = (this.ph ^ ZP0[(np + 6) * 128 + s]) >>> 0;
   }
 
   make(m: number): void {
@@ -328,8 +398,9 @@ export class Board {
     const L = ++this.sp;
     this.dN[L] = 0; this.accOk[2 * L] = 0; this.accOk[2 * L + 1] = 0;
     this.uCast[L] = this.castling; this.uEp[L] = this.ep; this.uHalf[L] = this.half;
-    this.uH0[L] = this.h0; this.uH1[L] = this.h1; this.uKw[L] = this.kw; this.uKb[L] = this.kb;
+    this.uH0[L] = this.h0; this.uH1[L] = this.h1; this.uKw[L] = this.kw; this.uKb[L] = this.kb; this.uPh[L] = this.ph;
     const moving = b[f];
+    this.chk[L] = -1; this.mvFrom[L] = f; this.mvKing[L] = moving === KING || moving === -KING || flag === F_EP ? 1 : 0;
     let captured = b[t];
     this.set(t, promo ? promo * us : moving);
     this.set(f, 0);
@@ -354,10 +425,10 @@ export class Board {
   /** pass the move (null-move pruning); undone by unmake() */
   makeNull(): void {
     const L = ++this.sp;
-    this.dN[L] = 0; this.accOk[2 * L] = 0; this.accOk[2 * L + 1] = 0;
+    this.dN[L] = 0; this.accOk[2 * L] = 0; this.accOk[2 * L + 1] = 0; this.chk[L] = -1; this.mvKing[L] = 1;
     this.kKey[2 * L] = this.kKey[2 * L - 2]; this.kKey[2 * L + 1] = this.kKey[2 * L - 1];
     this.uCast[L] = this.castling; this.uEp[L] = this.ep; this.uHalf[L] = this.half;
-    this.uH0[L] = this.h0; this.uH1[L] = this.h1; this.uKw[L] = this.kw; this.uKb[L] = this.kb;
+    this.uH0[L] = this.h0; this.uH1[L] = this.h1; this.uKw[L] = this.kw; this.uKb[L] = this.kb; this.uPh[L] = this.ph;
     let h0 = this.h0 ^ ZS[0], h1 = this.h1 ^ ZS[1];
     if (this.ep >= 0) { h0 ^= ZE[0][this.ep]; h1 ^= ZE[1][this.ep]; this.ep = -1; }
     this.h0 = h0 >>> 0; this.h1 = h1 >>> 0;
@@ -366,7 +437,13 @@ export class Board {
   }
 
   /** after make(): did the side that just moved leave its own king attacked (an illegal move)? */
-  leftInCheck(): boolean { return this.attacked(this.turn === 1 ? this.kb : this.kw, this.turn); }
+  leftInCheck(): boolean {
+    const L = this.sp, k = this.turn === 1 ? this.kb : this.kw;
+    // G6: a move that is not a king move or en passant, made while not in check, can expose the king
+    // only along a line through the square it left; otherwise it cannot be illegal
+    if (!this.mvKing[L] && this.chk[L - 1] === 0 && !ALIGN[this.mvFrom[L] - k + 119]) return false;
+    return this.attacked(k, this.turn);
+  }
 
   /** the side to move has a piece other than pawns and king (null move is unsafe without one) */
   hasPieces(): boolean {
@@ -383,6 +460,7 @@ export class Board {
     }
     this.castling = this.uCast[L]; this.ep = this.uEp[L]; this.half = this.uHalf[L];
     this.h0 = this.uH0[L]; this.h1 = this.uH1[L]; this.kw = this.uKw[L]; this.kb = this.uKb[L];
+    this.ph = this.uPh[L]; // a null move left it unchanged, so this is right for both
     this.turn = -this.turn;
     this.sp = L - 1;
   }
@@ -499,7 +577,7 @@ export class Board {
   logit(): number {
     const stm = this.turn === 1 ? 0 : 1;
     this.ensure();
-    if (this.wn) return this.n4 ? this.wn.forward4(this.wn.acc(this.sp, stm), this.wn.acc(this.sp, 1 - stm)) : this.wn.forward(this.wn.acc(this.sp, stm));
+    if (this.wn) return this.n4 ? this.wn.forward4(this.wn.acc(this.sp, stm), this.wn.acc(this.sp, 1 - stm), this.outBucket()) : this.wn.forward(this.wn.acc(this.sp, stm));
     const net = this.net!, h = net.h, acc = this.acc!, w2 = net.w2, hid = this.hid;
     hid.set(net.b2);
     const parts = this.n4 ? 2 : 1;
@@ -526,9 +604,20 @@ export class Board {
       if (a > 1) a = 1;
       for (let j = 0; j < 32; j++) h2[j] += a * w3[i * 32 + j];
     }
-    let out = net.b4;
-    for (let j = 0; j < 32; j++) { const v = h2[j]; out += (v < 0 ? 0 : v > 1 ? 1 : v) * net.w4[j]; }
+    const ob = this.outBucket(), w4 = net.w4;
+    let out = net.b4s[ob];
+    for (let j = 0; j < 32; j++) { const v = h2[j]; out += (v < 0 ? 0 : v > 1 ? 1 : v) * w4[ob * 32 + j]; }
     return out;
+  }
+
+  /** G9: the N4 output bucket, by the number of pieces on the board (kings included): with nob buckets,
+   *  min(nob - 1, floor((pieces - 1) * nob / 32)); 0 for a network without output buckets */
+  outBucket(): number {
+    const nob = this.net ? this.net.nob : 1;
+    if (nob === 1) return 0;
+    const c = this.cnt;
+    const pieces = 64 - c[6]; // c[6] counts the empty squares
+    return Math.min(nob - 1, Math.floor((pieces - 1) * nob / 32));
   }
 
   cp(): number { return K * this.logit(); }
@@ -730,10 +819,19 @@ export interface SearchExt {
   lmp?: boolean;   // late move pruning: near the leaves, late quiet moves are skipped
   delta?: boolean; // delta pruning in quiescence: captures that cannot bring the score near alpha are skipped
   malus?: boolean; // history malus: quiet moves tried before a cutoff lose history
+  // G7
+  cmh?: boolean;   // countermove: the quiet move that last refuted the opponent's move is tried right after the killers
+  seeq?: boolean;  // quiescence skips captures that lose material by static exchange evaluation
+  corr?: boolean;  // correction history: the static score is corrected by how far searches found it off, by pawn structure
+  sing?: boolean;  // singular extension: the table move is searched one ply deeper when every other move falls well short
+  // G8 (time budget only)
+  part?: boolean;  // a depth cut short by the clock still counts: a root move that beat the previous best is played
+  tm?: boolean;    // stop sooner when the best move has been stable for several depths, think longer when it changes or the score drops
 }
-export const EXT_ALL: SearchExt = { asp: true, rfp: true, fut: true, lmp: true, delta: true, malus: true };
-/** the set measured to help (G3, docs/ENGINE.md): everything but the history malus, which showed no gain */
-export const EXT_RECOMMENDED: SearchExt = { asp: true, rfp: true, fut: true, lmp: true, delta: true };
+export const EXT_ALL: SearchExt = { asp: true, rfp: true, fut: true, lmp: true, delta: true, malus: true, cmh: true, seeq: true, corr: true, sing: true, part: true, tm: true };
+/** the set measured to help (docs/ENGINE.md): G3's additions but the history malus, which showed no gain, and
+ *  G7's SEE in quiescence (+37 Elo over 400 games); the other G7 additions showed no clear gain and stay off */
+export const EXT_RECOMMENDED: SearchExt = { asp: true, rfp: true, fut: true, lmp: true, delta: true, seeq: true };
 /** "asp+rfp" -> { asp: true, rfp: true }; "all" and "rec" (recommended) are shorthands; unknown names are refused */
 export function parseExt(spec: string): SearchExt {
   const x: SearchExt = {};
@@ -745,6 +843,9 @@ export function parseExt(spec: string): SearchExt {
   }
   return x;
 }
+
+const EC_SIZE = 1 << 18, EC_MASK = EC_SIZE - 1;
+const CORR_SIZE = 1 << 14, CORR_UNIT = 256, CORR_MAX = 300;
 
 export class Search4 {
   nodes = 0;
@@ -765,8 +866,37 @@ export class Search4 {
   private rootBest = -1;
   private ext: SearchExt;
   private qs = new Int32Array(SEG * 64); // malus: quiet moves tried at each ply before a cutoff
+  private prev = new Int32Array(SEG).fill(-1);  // G7: the move that led to each ply (-1: root or null move)
+  private cm = new Int32Array(128 * 128).fill(-1); // G7 cmh: refutation of a move, by its from and to squares
+  private corrT = new Int32Array(2 * CORR_SIZE);   // G7 corr: correction x CORR_UNIT, by side to move and pawn hash
+  private excl = new Int32Array(SEG).fill(-1);     // G7 sing: a move left out at this ply (the singular test)
+  private rootPartial = -1; // G8 part: in the current depth, the last root move that raised alpha
   private deadline = Infinity; // a time budget: stop once the clock passes this, after depth 1
   private clock: () => number;
+  // G6: an evaluation cache. The search evaluates many positions more than once (re-searches,
+  // iterative deepening, transpositions); the static score depends on the position only, so a hit
+  // returns exactly what the network would. Same moves and node counts, less time (docs/ENGINE.md, G6).
+  private ecKey = new Uint32Array(EC_SIZE);
+  private ecChk = new Uint32Array(EC_SIZE);
+  private ecVal = new Float64Array(EC_SIZE);
+
+  private ev(bd: Board): number {
+    const slot = bd.h0 & EC_MASK, k = bd.h0 | 1, c = bd.h1; // h0 | 1: a zero key marks an empty slot
+    if (this.ecKey[slot] === k && this.ecChk[slot] === c) return this.ecVal[slot];
+    const v = this.evaluate(bd);
+    this.ecKey[slot] = k; this.ecChk[slot] = c; this.ecVal[slot] = v;
+    return v;
+  }
+
+  /** G7 corr: the correction (cp) for this position */
+  private corrOf(bd: Board): number {
+    return this.ext.corr ? this.corrT[(bd.turn === 1 ? 0 : CORR_SIZE) + (bd.ph & (CORR_SIZE - 1))] / CORR_UNIT : 0;
+  }
+  private corrUpdate(bd: Board, diff: number, depth: number) {
+    const i = (bd.turn === 1 ? 0 : CORR_SIZE) + (bd.ph & (CORR_SIZE - 1));
+    const d = Math.max(-CORR_MAX, Math.min(CORR_MAX, diff)) * CORR_UNIT, w = Math.min(depth + 1, 16);
+    this.corrT[i] = Math.round((this.corrT[i] * (256 - w) + d * w) / 256);
+  }
 
   constructor(private evaluate: (b: Board) => number, private maxNodes = 200_000, private qDepth = 8, private maxDepth = 64, opts: Search4Options = {}) {
     const t = opts.table;
@@ -804,6 +934,7 @@ export class Search4 {
 
   private order(bd: Board, at: number, end: number, ttMove: number, ply: number) {
     const mv = this.mv, sc = this.sc, ka = this.k0[ply], kb = this.k1[ply], hist = this.hist;
+    const pm = this.ext.cmh ? this.prev[ply] : -1, cmv = pm >= 0 ? this.cm[mFrom(pm) * 128 + mTo(pm)] : -1;
     for (let i = at; i < end; i++) {
       const m = mv[i];
       let s: number;
@@ -814,6 +945,7 @@ export class Search4 {
         else if (mPromo(m)) s = 1e6;
         else if (m === ka) s = 2e5;
         else if (m === kb) s = 1.5e5;
+        else if (m === cmv) s = 1.2e5;
         else s = Math.min(hist[mFrom(m) * 128 + mTo(m)], 1e5 - 1);
       }
       let j = i;
@@ -829,12 +961,12 @@ export class Search4 {
 
   private quiesce(bd: Board, alpha: number, beta: number, ply: number, qd: number): number {
     this.tick();
-    if (ply >= SEG - 20) return this.evaluate(bd); // far beyond any real line: keep inside the buffers
+    if (ply >= SEG - 20) return this.ev(bd); // far beyond any real line: keep inside the buffers
     const inCheck = bd.inCheck();
     const at = ply * SEG, mv = this.mv;
     let end: number, stand = -INF;
     if (!inCheck) {
-      stand = this.evaluate(bd);
+      stand = this.ev(bd) + this.corrOf(bd);
       if (stand >= beta || qd <= 0) return stand;
       if (stand > alpha) alpha = stand;
       const all = bd.pseudo(mv, at);
@@ -843,13 +975,15 @@ export class Search4 {
     } else {
       end = bd.pseudo(mv, at);
       if (!hasLegal(bd, mv, at, end)) return -(MATE - ply);
-      if (qd <= 0) return this.evaluate(bd);
+      if (qd <= 0) return this.ev(bd);
     }
     let best = inCheck ? -INF : alpha;
     this.order(bd, at, end, -1, ply);
     const delta = this.ext.delta ? stand : -INF; // the stand-pat score (not in check)
     for (let i = at; i < end; i++) {
       if (delta > -INF && !mPromo(mv[i]) && delta + ORDER_VAL[Math.abs(bd.b[mTo(mv[i])]) || 1] + 200 <= alpha) continue;
+      if (this.ext.seeq && !inCheck && !mPromo(mv[i]) &&
+          SEE_VAL[Math.abs(bd.b[mFrom(mv[i])])] > SEE_VAL[Math.abs(bd.b[mTo(mv[i])]) || 1] && bd.see(mv[i]) < 0) continue;
       bd.make(mv[i]);
       if (bd.leftInCheck()) { bd.unmake(); continue; }
       let v: number;
@@ -867,15 +1001,15 @@ export class Search4 {
     const inCheck = bd.inCheck();
     if (inCheck && ply < 60) depth++; // check extension
     if (depth <= 0) return this.quiesce(bd, alpha, beta, ply, this.qDepth);
-    if (ply >= SEG - 20) return this.evaluate(bd);
+    if (ply >= SEG - 20) return this.ev(bd);
     this.tick();
     const h2 = bd.h1, slot = h1 & TT_MASK, pv = beta - alpha > 1.01;
     let ttMove = -1;
-    const a0 = alpha;
+    const a0 = alpha, ex = this.excl[ply]; // ex >= 0: the singular test, which leaves that move out
     if (this.ttKey[slot] === h2 && this.ttDepth[slot] >= 0 &&
         (!this.ttChk || this.ttChk[slot] === ttCheck(h2, this.ttDepth[slot], this.ttFlag[slot], this.ttMove[slot], this.ttVal[slot]))) {
       ttMove = this.ttMove[slot];
-      if (this.ttDepth[slot] >= depth && ply > 0 && !pv) {
+      if (this.ttDepth[slot] >= depth && ply > 0 && !pv && ex < 0) {
         let v = this.ttVal[slot];
         if (v > MATE_BOUND) v -= ply; else if (v < -MATE_BOUND) v += ply;
         const f = this.ttFlag[slot];
@@ -883,17 +1017,31 @@ export class Search4 {
       }
     }
     const x = this.ext;
-    let stat = -INF; // static score, for the pruning near the leaves (G3)
-    if ((x.rfp || x.fut || x.lmp) && !inCheck && !pv && ply > 0 && depth <= 6) stat = this.evaluate(bd);
-    if (x.rfp && stat > -INF && Math.abs(beta) < MATE_BOUND && stat - 90 * depth >= beta) return stat;
+    const near = (x.rfp || x.fut || x.lmp) && !inCheck && !pv && ply > 0 && depth <= 6;
+    const raw = !inCheck && (x.corr || near) ? this.ev(bd) : -INF; // the network's score (G7 corr learns its error)
+    let stat = -INF; // static score, for the pruning near the leaves (G3), corrected when corr is on (G7)
+    if (near) stat = raw + this.corrOf(bd);
+    if (x.rfp && ex < 0 && stat > -INF && Math.abs(beta) < MATE_BOUND && stat - 90 * depth >= beta) return stat;
     // null move: if passing still holds beta, a real move will too (not in check, not without pieces)
-    if (allowNull && !pv && !inCheck && depth >= 3 && ply > 0 && bd.hasPieces()) {
+    if (allowNull && ex < 0 && !pv && !inCheck && depth >= 3 && ply > 0 && bd.hasPieces()) {
       const r = depth >= 6 ? 3 : 2;
       this.path.push(h1);
       bd.makeNull();
+      this.prev[ply + 1] = -1;
       let v: number;
       try { v = -this.negamax(bd, depth - 1 - r, -beta, -beta + 1, ply + 1, false); } finally { bd.unmake(); this.path.pop(); }
       if (v >= beta) return v > MATE_BOUND ? beta : v;
+    }
+    // G7 sing: if every move but the table move falls well short of its score, the table move is
+    // singular (forced) and is searched one ply deeper
+    let singular = false;
+    if (x.sing && ex < 0 && ply > 0 && depth >= 7 && ttMove >= 0 && this.ttKey[slot] === h2 && this.ttDepth[slot] >= depth - 3 &&
+        this.ttFlag[slot] !== UPPER && Math.abs(this.ttVal[slot]) < MATE_BOUND) {
+      const sb = this.ttVal[slot] - 2 * depth;
+      this.excl[ply] = ttMove;
+      let v: number;
+      try { v = this.negamax(bd, (depth - 1) >> 1, sb - 1, sb, ply, false); } finally { this.excl[ply] = -1; }
+      singular = v < sb;
     }
     const at = ply * SEG, mv = this.mv;
     const end = bd.pseudo(mv, at);
@@ -904,30 +1052,34 @@ export class Search4 {
     try {
       for (let i = at; i < end; i++) {
         const m = mv[i];
+        if (m === ex) continue;
         const quiet = !this.isCapture(bd, m) && !mPromo(m);
         bd.make(m);
         if (bd.leftInCheck()) { bd.unmake(); continue; }
         if (quiet && tried > 0 && stat > -INF && depth <= 3 && best > -MATE_BOUND && !bd.inCheck() &&
             ((x.lmp && tried >= 4 + 3 * depth * depth) || (x.fut && stat + 100 + 150 * depth <= alpha))) { bd.unmake(); continue; }
         tried++;
+        this.prev[ply + 1] = m;
+        const d1 = singular && m === ttMove ? depth : depth - 1;
         let v: number;
         try {
-          if (tried === 1) v = -this.negamax(bd, depth - 1, -beta, -alpha, ply + 1, true);
+          if (tried === 1) v = -this.negamax(bd, d1, -beta, -alpha, ply + 1, true);
           else {
             // late move reduction: quiet, late, not a killer, not giving check
             let r = 0;
             if (depth >= 3 && quiet && tried > 3 && !inCheck && m !== this.k0[ply] && m !== this.k1[ply] && !bd.inCheck())
               r = tried > 8 && depth >= 5 ? 2 : 1;
-            v = -this.negamax(bd, depth - 1 - r, -alpha - 1, -alpha, ply + 1, true);
-            if (r && v > alpha) v = -this.negamax(bd, depth - 1, -alpha - 1, -alpha, ply + 1, true);
-            if (v > alpha && v < beta) v = -this.negamax(bd, depth - 1, -beta, -alpha, ply + 1, true);
+            v = -this.negamax(bd, d1 - r, -alpha - 1, -alpha, ply + 1, true);
+            if (r && v > alpha) v = -this.negamax(bd, d1, -alpha - 1, -alpha, ply + 1, true);
+            if (v > alpha && v < beta) v = -this.negamax(bd, d1, -beta, -alpha, ply + 1, true);
           }
         } finally { bd.unmake(); }
         if (v > best) { best = v; bestMove = m; }
-        if (v > alpha) alpha = v;
+        if (v > alpha) { alpha = v; if (ply === 0) this.rootPartial = m; }
         if (alpha >= beta) {
           if (quiet) {
             if (m !== this.k0[ply]) { this.k1[ply] = this.k0[ply]; this.k0[ply] = m; }
+            if (x.cmh) { const pm = this.prev[ply]; if (pm >= 0) this.cm[mFrom(pm) * 128 + mTo(pm)] = m; }
             this.hist[mFrom(m) * 128 + mTo(m)] += depth * depth;
             if (x.malus) for (let k = 0; k < nq; k++) {
               const q = this.qs[qb + k], hi = mFrom(q) * 128 + mTo(q);
@@ -939,8 +1091,13 @@ export class Search4 {
         if (quiet && x.malus && nq < 64) this.qs[qb + nq++] = m;
       }
     } finally { this.path.pop(); }
-    if (!tried) return inCheck ? -(MATE - ply) : 0;
+    if (!tried) return ex >= 0 ? alpha : inCheck ? -(MATE - ply) : 0; // singular test: no other move, so it fails low
     if (ply === 0) this.rootBest = bestMove;
+    if (ex >= 0) return best; // the singular test's result is not this position's score: not stored
+    if (x.corr && raw > -INF && Math.abs(best) < MATE_BOUND && (bestMove < 0 || (!this.isCapture(bd, bestMove) && !mPromo(bestMove)))) {
+      const c = raw + this.corrOf(bd); // only a score that says where the true value lies relative to the static one
+      if (!(best >= beta && best <= c) && !(best <= a0 && best >= c)) this.corrUpdate(bd, best - raw, depth);
+    }
     if (this.ttKey[slot] !== h2 || depth >= this.ttDepth[slot]) {
       this.ttKey[slot] = h2; this.ttDepth[slot] = Math.min(depth, 127); this.ttMove[slot] = bestMove;
       this.ttFlag[slot] = best <= a0 ? UPPER : best >= beta ? LOWER : EXACT;
@@ -951,7 +1108,7 @@ export class Search4 {
   }
 
   best(bd: Board, history: number[] = []): SearchResult {
-    this.nodes = 0; this.k0.fill(-1); this.k1.fill(-1);
+    this.nodes = 0; this.k0.fill(-1); this.k1.fill(-1); this.prev[0] = -1; this.excl.fill(-1);
     const t0 = this.clock();
     this.deadline = Infinity; // depth 1 always completes
     for (let i = 0; i < this.hist.length; i++) this.hist[i] >>= 2; // age the history
@@ -959,10 +1116,10 @@ export class Search4 {
     const n = bd.legal(root, 0);
     if (!n) throw new Error('gambit engine: no legal moves');
     let res: SearchResult = { move: root[0], uci: bd.uci(root[0]), depth: 0, score: 0, nodes: 0 };
-    let prev = 0;
+    let prev = 0, stable = 0;
     for (let d = 1 + this.depthOffset; d <= this.maxDepth; d++) {
       this.path = history.slice();
-      this.rootBest = -1;
+      this.rootBest = -1; this.rootPartial = -1;
       let v: number;
       try {
         if (this.ext.asp && d >= 5 && Math.abs(prev) < MATE_BOUND) {
@@ -975,12 +1132,28 @@ export class Search4 {
             break;
           }
         } else v = this.negamax(bd, d, -INF, INF, 0, false);
-      } catch (e) { if (e instanceof OutOfNodes) break; throw e; }
+      } catch (e) {
+        if (!(e instanceof OutOfNodes)) throw e;
+        // G8 part: the clock cut this depth short; a root move that already beat the previous best is better informed
+        if (this.ext.part && this.timeMs !== null && this.rootPartial >= 0 && this.rootPartial !== res.move)
+          res = { move: this.rootPartial, uci: bd.uci(this.rootPartial), depth: res.depth, score: res.score, nodes: this.nodes };
+        break;
+      }
+      const drop = d > 1 && v < prev - 30;
       prev = v;
-      if (this.rootBest >= 0) res = { move: this.rootBest, uci: bd.uci(this.rootBest), depth: d, score: v, nodes: this.nodes };
+      if (this.rootBest >= 0) {
+        stable = this.rootBest === res.move ? stable + 1 : 0;
+        res = { move: this.rootBest, uci: bd.uci(this.rootBest), depth: d, score: v, nodes: this.nodes };
+      }
       if (this.timeMs !== null) {
-        this.deadline = t0 + this.timeMs;
-        if (this.clock() > t0 + this.timeMs / 2) break; // the next depth would not finish in time
+        let f = 1; // G8 tm: scale this move's time by how settled the search looks
+        if (this.ext.tm && d >= 4) {
+          // first try (0.55 / 0.8 / 1 / 1.3) used 16% less time on average and lost; these are scaled to spend the same
+          f = stable >= 4 ? 0.65 : stable >= 2 ? 0.95 : stable === 0 ? 1.55 : 1.2;
+          if (drop) f *= 1.3;
+        }
+        this.deadline = t0 + this.timeMs * Math.max(1, f);
+        if (this.clock() > t0 + this.timeMs * f / 2) break; // the next depth would not finish in time
       }
       if (Math.abs(v) > MATE_BOUND) break;
     }
