@@ -1,0 +1,13 @@
+{
+  "cell": "game-human_turn-desktop-dark",
+  "screen": "game",
+  "path": "/play",
+  "state": "human_turn",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "scheme": "dark",
+  "profile": "full",
+  "violations": []
+}

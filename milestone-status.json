@@ -2,7 +2,7 @@
  "schema_version": "1.0",
  "project": "pawnstorm",
  "phase": "BUILDING",
- "current_slice": "S7m",
+ "current_slice": "S7n",
  "owner_decisions": {
   "product_inference": "local CPU only: in-browser or loopback/LAN model server; open-weight presets pinned per project",
   "builder": "Claude in a Claude Code cloud session (build-time only; docs/runners/claude-cloud.md). Hermes via Ollama Cloud remains an alternative runner.",
@@ -589,9 +589,9 @@
    "feature": "Engine speed-up and safer captures from gambit: about 1.19x more positions per second with identical play at equal positions (G6), static exchange evaluation in the capture search (G7, +37 Elo over 400 games in gambit), recorded in every game as asp+rfp+fut+lmp+delta+seeq; the network-format version 2 reader; the bundled network is unchanged",
    "issue": "https://github.com/gokuljeyapaul/pawnstorm/issues/44",
    "branch": "feature/pawnstorm/S7m-engine-speed-see",
-   "state": "READY_FOR_MERGE",
-   "pr": null,
-   "merge_sha": null,
+   "state": "MERGED",
+   "pr": "https://github.com/gokuljeyapaul/pawnstorm/pull/45",
+   "merge_sha": "22e1fbb072ad332871ca40b618552b6580c854ec",
    "acceptance": [
     "A40"
    ],
@@ -601,6 +601,23 @@
     "The speed-up and the +37 Elo were measured in gambit on the building host (Node, 200 ms per move), not on a phone.",
     "The bundled network is unchanged: neither network from gambit's deeper self-play beat it (-20 and -15 Elo over 400 games).",
     "The version 2 network reader is tested in gambit (golden evaluations); pawnstorm ships no version 2 network yet."
+   ]
+  },
+  "S7n": {
+   "feature": "Stronger engine network from gambit: gambit-g13-r1.bin (the N4 recipe on 70.3M Lichess positions, five times the data, then one round of its own self-play), +182 Elo (95% +149 to +217) over the previous network in 400 games at 200 ms per move in gambit; pinned by size and sha256, recorded in every game; the previous file is refused",
+   "issue": "https://github.com/gokuljeyapaul/pawnstorm/issues/46",
+   "branch": "feature/pawnstorm/S7n-engine-network",
+   "state": "READY_FOR_MERGE",
+   "pr": null,
+   "merge_sha": null,
+   "acceptance": [
+    "A41"
+   ],
+   "evidence": "docs/evidence/S7n/",
+   "owner_visual": {},
+   "limitations": [
+    "The +182 Elo was measured in gambit on the building host (Node, 200 ms per move, one thread), not on a phone.",
+    "Same size and format as the previous network, so speed and the levels' positions per move are unchanged."
    ]
   }
  },
@@ -804,6 +821,11 @@
    "status": "PASS",
    "slice": "S7m",
    "tests": 2
+  },
+  "A41": {
+   "status": "PASS",
+   "slice": "S7n",
+   "tests": 3
   }
  },
  "owner_pending": [
