@@ -22,7 +22,7 @@ describe('A39 engine update', () => {
       const b = new Board(g.startFen);
       for (const m of g.moves) expect(b.play(m.uci), `game ${i} ply ${m.ply}`).toBeTruthy();
       const meta = (i % 2 === 0 ? g.metadata.white : g.metadata.black) as Record<string, unknown>;
-      expect(meta.engine_search_ext).toBe('asp+rfp+fut+lmp+delta');
+      expect(meta.engine_search_ext).toMatch(/^asp\+rfp\+fut\+lmp\+delta(\+|$)/); // A40 adds seeq after these
       expect(String(meta.bot_description)).toContain('asp+rfp+fut+lmp+delta');
     }
   });

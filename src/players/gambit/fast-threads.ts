@@ -1,4 +1,4 @@
-// Copied unchanged (except this line and the import path) from gambit@b1b713d, gambit/engine/ts/fast-threads.ts.
+// Copied unchanged (except this line and the import path) from gambit@591d9c0, gambit/engine/ts/fast-threads.ts.
 // gambit engine, threads (docs/ENGINE.md, "Threads"): Lazy SMP for the E4 search. The main thread runs
 // its search with its node budget as usual; helper threads (fast-worker.ts) search the same position
 // at the same time and share one transposition table, so the main search finds more of its tree
