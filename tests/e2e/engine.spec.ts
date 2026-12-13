@@ -8,7 +8,7 @@ import { Board } from '../../src/game/rules';
 import { startServer, openApp, tapMove, fen, plies } from './ui';
 import type { Served } from '../../tools/harness';
 
-const PINNED = '3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206';
+const PINNED = '4e1f14f2083bef3bd240627a189d3c0654743b31816244f1986adf0dff3dfb27';
 let browser: Browser; let server: Served;
 test.beforeAll(async () => { server = await startServer(); browser = await chromium.launch(); });
 test.afterAll(async () => { await browser?.close(); await server?.close(); });
@@ -42,7 +42,7 @@ test('A34 engine: you play the engine; it answers with legal moves and shows its
 
 test('A34 engine: a damaged network file is refused with a clear message and no move', async () => {
   const context = await browser.newContext();
-  await context.route(/gambit-n4r2[^/]*\.bin$/, async (route) => {
+  await context.route(/gambit-g13-r1[^/]*\.bin$/, async (route) => {
     const res = await route.fetch();
     const body = Buffer.from(await res.body()); body[5000] ^= 0xff;
     await route.fulfill({ response: res, body });
@@ -67,7 +67,7 @@ test('A34 engine: after one visit that never used it, the engine plays with the 
     await page.goto(`${site.url}#/models`);
     // the service worker installs (the page reloads itself once, cross-origin isolated) and keeps every file of the build
     await expect.poll(() => page.evaluate(async () => {
-      for (const k of await caches.keys()) for (const r of await (await caches.open(k)).keys()) if (/gambit-n4r2[^/]*\.bin$/.test(r.url)) return true;
+      for (const k of await caches.keys()) for (const r of await (await caches.open(k)).keys()) if (/gambit-g13-r1[^/]*\.bin$/.test(r.url)) return true;
       return false;
     }).catch(() => false), { timeout: 30_000 }).toBe(true);
     await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller).catch(() => false), { timeout: 30_000 }).toBe(true);

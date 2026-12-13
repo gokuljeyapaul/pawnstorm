@@ -36,9 +36,9 @@
   },
   {
    "name": "gambit engine network",
-   "inside": "app (src/players/gambit/gambit-n4r2.bin)",
+   "inside": "app (src/players/gambit/gambit-g13-r1.bin)",
    "license": "MIT",
-   "source": "the owner's gambit project, models branch, engine/gambit-n4r2.bin (sha256 3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206)",
+   "source": "the owner's gambit project, models branch, engine/gambit-g13-r1.bin (sha256 4e1f14f2083bef3bd240627a189d3c0654743b31816244f1986adf0dff3dfb27)",
    "note": "weights only, trained on Lichess open data (CC0) with its Stockfish scores and on the engine's own games; no Stockfish code or network is in the file"
   }
  ],
@@ -102,7 +102,7 @@
    ]
   },
   {
-   "pattern": "assets/gambit-n4r2-*.bin",
+   "pattern": "assets/gambit-g13-r1-*.bin",
    "from": [
     "gambit engine network"
    ]

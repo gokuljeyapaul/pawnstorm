@@ -51,7 +51,7 @@ describe('A36 engine levels', () => {
   });
 
   it('A36 levels: a time budget stops the search on time, after at least one full depth', async () => {
-    const raw = readFileSync(path.join(ROOT, 'src/players/gambit/gambit-n4r2.bin'));
+    const raw = readFileSync(path.join(ROOT, 'src/players/gambit/gambit-g13-r1.bin'));
     const w = new Weights(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength));
     const wn = await WasmNet.create(w);
     const s = new Search4((b) => b.cp(), 1e12);

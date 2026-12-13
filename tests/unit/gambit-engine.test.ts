@@ -12,7 +12,7 @@ import type { GameRecord } from '../../src/game/types';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const tmp = mkdtempSync(path.join(tmpdir(), 'gambit-'));
-const PINNED = '3869c18c134cf05ee5be5b5e4ddfd89aff8a177258a92f6d90aa6dfa5f5aa206';
+const PINNED = '4e1f14f2083bef3bd240627a189d3c0654743b31816244f1986adf0dff3dfb27';
 
 function arena(args: string[], env: Record<string, string> = {}) {
   return spawnSync('npm', ['run', '-s', 'arena', '--', ...args], { cwd: ROOT, encoding: 'utf8', timeout: 900_000, env: { ...process.env, ...env } });
@@ -42,7 +42,7 @@ describe('A34 built-in engine', () => {
   });
 
   it('A34 engine: a damaged network file is refused with a clear message, and no game is played', () => {
-    const net = readFileSync(path.join(ROOT, 'src/players/gambit/gambit-n4r2.bin'));
+    const net = readFileSync(path.join(ROOT, 'src/players/gambit/gambit-g13-r1.bin'));
     const bad = Buffer.from(net); bad[5000] ^= 0xff;
     const badPath = path.join(tmp, 'bad.bin'); writeFileSync(badPath, bad);
     const r = arena(['--white', 'engine:gambit', '--black', 'ladder:L1', '--games', '1'], { PAWNSTORM_ENGINE_NET: badPath });
@@ -52,7 +52,7 @@ describe('A34 built-in engine', () => {
   });
 
   it('A34 engine: a cut-short network file is refused before any move', () => {
-    const net = readFileSync(path.join(ROOT, 'src/players/gambit/gambit-n4r2.bin'));
+    const net = readFileSync(path.join(ROOT, 'src/players/gambit/gambit-g13-r1.bin'));
     const shortPath = path.join(tmp, 'short.bin'); writeFileSync(shortPath, net.subarray(0, 4096));
     const r = arena(['--white', 'engine:gambit', '--black', 'ladder:L1', '--games', '1'], { PAWNSTORM_ENGINE_NET: shortPath });
     expect(r.status).not.toBe(0);

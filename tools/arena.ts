@@ -103,7 +103,7 @@ function checkSeat(s: string | undefined, label: string): string {
 const isBot = (s: string) => s.startsWith('ladder:') || ENGINE_SEAT.test(s);
 let engine: Promise<AskMove> | null = null;
 async function startEngine(): Promise<AskMove> {
-  const file = process.env.PAWNSTORM_ENGINE_NET ?? path.join(ROOT, 'src/players/gambit/gambit-n4r2.bin');
+  const file = process.env.PAWNSTORM_ENGINE_NET ?? path.join(ROOT, 'src/players/gambit/gambit-g13-r1.bin');
   const b = readFileSync(file);
   const buf = b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer;
   try { await checkNetwork(buf, copyJson.game.engine_damaged); } catch (e) { if (e instanceof EngineFileError) fail(e.message, 5); throw e; }
