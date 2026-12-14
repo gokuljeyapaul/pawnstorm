@@ -1,0 +1,13 @@
+{
+  "cell": "models-downloading-phone-dark",
+  "screen": "models",
+  "path": "/models",
+  "state": "downloading",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scheme": "dark",
+  "profile": "full",
+  "violations": []
+}
