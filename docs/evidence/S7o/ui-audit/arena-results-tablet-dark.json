@@ -1,0 +1,13 @@
+{
+  "cell": "arena-results-tablet-dark",
+  "screen": "arena",
+  "path": "/arena",
+  "state": "results",
+  "viewport": {
+    "width": 820,
+    "height": 1180
+  },
+  "scheme": "dark",
+  "profile": "full",
+  "violations": []
+}

@@ -1,0 +1,13 @@
+{
+  "cell": "game-forfeit-desktop-dark",
+  "screen": "game",
+  "path": "/play",
+  "state": "forfeit",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "scheme": "dark",
+  "profile": "full",
+  "violations": []
+}

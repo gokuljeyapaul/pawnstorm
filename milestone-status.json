@@ -2,7 +2,7 @@
  "schema_version": "1.0",
  "project": "pawnstorm",
  "phase": "BUILDING",
- "current_slice": "S7n",
+ "current_slice": "S7o",
  "owner_decisions": {
   "product_inference": "local CPU only: in-browser or loopback/LAN model server; open-weight presets pinned per project",
   "builder": "Claude in a Claude Code cloud session (build-time only; docs/runners/claude-cloud.md). Hermes via Ollama Cloud remains an alternative runner.",
@@ -607,9 +607,9 @@
    "feature": "Stronger engine network from gambit: gambit-g13-r1.bin (the N4 recipe on 70.3M Lichess positions, five times the data, then one round of its own self-play), +182 Elo (95% +149 to +217) over the previous network in 400 games at 200 ms per move in gambit; pinned by size and sha256, recorded in every game; the previous file is refused",
    "issue": "https://github.com/gokuljeyapaul/pawnstorm/issues/46",
    "branch": "feature/pawnstorm/S7n-engine-network",
-   "state": "READY_FOR_MERGE",
-   "pr": null,
-   "merge_sha": null,
+   "state": "MERGED",
+   "pr": "https://github.com/gokuljeyapaul/pawnstorm/pull/47",
+   "merge_sha": "b3387e1bc0d2aca325d5a1615278946af0973a31",
    "acceptance": [
     "A41"
    ],
@@ -618,6 +618,24 @@
    "limitations": [
     "The +182 Elo was measured in gambit on the building host (Node, 200 ms per move, one thread), not on a phone.",
     "Same size and format as the previous network, so speed and the levels' positions per move are unchanged."
+   ]
+  },
+  "S7o": {
+   "feature": "Engine network trained on twice the data: gambit-g15-xxl.bin (the same recipe on 189.1M Lichess positions, ten of the dataset's twenty files), +105 Elo (95% +76 to +135) over the previous network in 400 games at 200 ms per move in gambit, +97 (+68 to +127) in gambit's CI grade; pinned by size and sha256, recorded in every game; the previous file is refused",
+   "issue": "https://github.com/gokuljeyapaul/pawnstorm/issues/48",
+   "branch": "feature/pawnstorm/S7o-engine-g15",
+   "state": "READY_FOR_MERGE",
+   "pr": null,
+   "merge_sha": null,
+   "acceptance": [
+    "A41"
+   ],
+   "evidence": "docs/evidence/S7o/",
+   "owner_visual": {},
+   "limitations": [
+    "The +105 Elo was measured in gambit on the building host (Node, 200 ms per move, one thread), not on a phone.",
+    "Same size and format as the previous network, so speed and the levels' positions per move are unchanged.",
+    "G15's training resumed its last 3 of 8 epochs after container restarts (gambit docs/ENGINE.md)."
    ]
   }
  },
@@ -824,7 +842,7 @@
   },
   "A41": {
    "status": "PASS",
-   "slice": "S7n",
+   "slice": "S7o",
    "tests": 3
   }
  },
