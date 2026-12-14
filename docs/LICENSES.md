@@ -18,7 +18,7 @@ These end up in `dist/`, the only thing a visitor's browser loads from this site
 | `chess.js` | 1.4.0 | BSD-2-Clause |
 | llama.cpp / ggml (inside `@wllama/wllama`) | | MIT |
 | gambit engine (inside `app (src/players/gambit/*.ts)`) | | MIT |
-| gambit engine network (inside `app (src/players/gambit/gambit-g13-r1.bin)`) | | MIT |
+| gambit engine network (inside `app (src/players/gambit/gambit-g15-xxl.bin)`) | | MIT |
 
 Files in `dist/` (names carry a content hash) and where they come from:
 
@@ -33,7 +33,7 @@ Files in `dist/` (names carry a content hash) and where they come from:
 | `assets/browser-*.js` | app, gambit engine |
 | `assets/worker-*.js` | gambit engine |
 | `assets/fast-worker-*.js` | gambit engine |
-| `assets/gambit-g13-r1-*.bin` | gambit engine network |
+| `assets/gambit-g15-xxl-*.bin` | gambit engine network |
 | `assets/inter-latin-wght-normal-*.woff2` | @fontsource-variable/inter |
 | `assets/fraunces-latin-wght-normal-*.woff2` | @fontsource-variable/fraunces |
 
