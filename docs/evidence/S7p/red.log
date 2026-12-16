@@ -1,0 +1,63 @@
+# RED for S7p: `npx vitest run tests/unit/engine-network.test.ts` before the swap (the app still bundles G15). 2026-12-16T02:29:59Z
+
+ RUN  v5.1.2 /home/user/pawnstorm
+
+ ❯ |fast| tests/unit/engine-network.test.ts (3 tests | 3 failed) 2424ms
+   ❯ A41 stronger engine network (3)
+     × A41 engine: the bundled network is gambit-g18.bin, matching the pin by size and sha256 8ms
+     × A41 engine: plays legal moves with the new network and records its file and sha256 in every game 2413ms
+     × A41 negative: a file of the right size with other contents (the previous network's sha256) is refused with the visible message 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |fast| tests/unit/engine-network.test.ts > A41 stronger engine network > A41 engine: the bundled network is gambit-g18.bin, matching the pin by size and sha256
+AssertionError: expected 'gambit-g15-xxl.bin' to be 'gambit-g18.bin' // Object.is equality
+
+Expected: "gambit-g18.bin"
+Received: "gambit-g15-xxl.bin"
+
+ ❯ tests/unit/engine-network.test.ts:23:28
+     21| describe('A41 stronger engine network', () => {
+     22|   it('A41 engine: the bundled network is gambit-g18.bin, matching the …
+     23|     expect(GAMBIT.network).toBe(FILE);
+       |                            ^
+     24|     expect(GAMBIT.sha256).toBe(SHA);
+     25|     const raw = readFileSync(path.join(ROOT, 'src/players/gambit', FIL…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |fast| tests/unit/engine-network.test.ts > A41 stronger engine network > A41 engine: plays legal moves with the new network and records its file and sha256 in every game
+AssertionError: expected 'gambit-g15-xxl.bin' to be 'gambit-g18.bin' // Object.is equality
+
+Expected: "gambit-g18.bin"
+Received: "gambit-g15-xxl.bin"
+
+ ❯ tests/unit/engine-network.test.ts:39:31
+     37|       for (const m of g.moves) expect(b.play(m.uci), `game ${i} ply ${…
+     38|       const meta = (i % 2 === 0 ? g.metadata.white : g.metadata.black)…
+     39|       expect(meta.engine_net).toBe(FILE);
+       |                               ^
+     40|       expect(meta.engine_net_sha256).toBe(SHA);
+     41|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |fast| tests/unit/engine-network.test.ts > A41 stronger engine network > A41 negative: a file of the right size with other contents (the previous network's sha256) is refused with the visible message
+AssertionError: expected '2b118431772f9fae3e21a936a8291e7a6846d…' not to be '2b118431772f9fae3e21a936a8291e7a6846d…' // Object.is equality
+ ❯ tests/unit/engine-network.test.ts:45:31
+     43|
+     44|   it('A41 negative: a file of the right size with other contents (the …
+     45|     expect(GAMBIT.sha256).not.toBe(OLD_SHA);
+       |                               ^
+     46|     const fake = new Uint8Array(GAMBIT.size).fill(7).buffer;
+     47|     await expect(checkNetwork(fake, 'The engine file is damaged')).rej…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  02:29:52
+   Duration  2.66s (tests 96%, transform 3%, import 1%)
+
+exit code: 1
