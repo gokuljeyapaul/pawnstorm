@@ -1,0 +1,13 @@
+{
+  "cell": "coach-rejected_hint-desktop-light",
+  "screen": "coach",
+  "path": "/coach",
+  "state": "rejected_hint",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "scheme": "light",
+  "profile": "full",
+  "violations": []
+}
