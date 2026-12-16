@@ -1,0 +1,13 @@
+{
+  "cell": "home-first_run-phone-light",
+  "screen": "home",
+  "path": "/",
+  "state": "first_run",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scheme": "light",
+  "profile": "full",
+  "violations": []
+}

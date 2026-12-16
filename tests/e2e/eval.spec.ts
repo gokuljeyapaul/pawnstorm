@@ -86,7 +86,7 @@ test('A39 eval: the Settings switch hides the bar, and the choice stays after a 
 
 test('A39 eval: with a damaged engine network the bar hides and says so; no score is shown', async () => {
   const context = await browser.newContext();
-  await context.route(/gambit-g15-xxl[^/]*\.bin$/, async (route) => {
+  await context.route(/gambit-g18[^/]*\.bin$/, async (route) => {
     const res = await route.fetch();
     const body = Buffer.from(await res.body()); body[5000] ^= 0xff;
     await route.fulfill({ response: res, body });

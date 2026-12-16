@@ -2,7 +2,7 @@
  "schema_version": "1.0",
  "project": "pawnstorm",
  "phase": "BUILDING",
- "current_slice": "S7o",
+ "current_slice": "S7p",
  "owner_decisions": {
   "product_inference": "local CPU only: in-browser or loopback/LAN model server; open-weight presets pinned per project",
   "builder": "Claude in a Claude Code cloud session (build-time only; docs/runners/claude-cloud.md). Hermes via Ollama Cloud remains an alternative runner.",
@@ -624,9 +624,9 @@
    "feature": "Engine network trained on twice the data: gambit-g15-xxl.bin (the same recipe on 189.1M Lichess positions, ten of the dataset's twenty files), +105 Elo (95% +76 to +135) over the previous network in 400 games at 200 ms per move in gambit, +97 (+68 to +127) in gambit's CI grade; pinned by size and sha256, recorded in every game; the previous file is refused",
    "issue": "https://github.com/gokuljeyapaul/pawnstorm/issues/48",
    "branch": "feature/pawnstorm/S7o-engine-g15",
-   "state": "READY_FOR_MERGE",
-   "pr": null,
-   "merge_sha": null,
+   "state": "MERGED",
+   "pr": "https://github.com/gokuljeyapaul/pawnstorm/pull/49",
+   "merge_sha": "5925a8a2adc40afb4e4fedc651c69f9102da430a",
    "acceptance": [
     "A41"
    ],
@@ -636,6 +636,24 @@
     "The +105 Elo was measured in gambit on the building host (Node, 200 ms per move, one thread), not on a phone.",
     "Same size and format as the previous network, so speed and the levels' positions per move are unchanged.",
     "G15's training resumed its last 3 of 8 epochs after container restarts (gambit docs/ENGINE.md)."
+   ]
+  },
+  "S7p": {
+   "feature": "Wider engine network on all the data: gambit-g18.bin (512 hidden units instead of 256, trained on 412.4M Lichess positions, all twenty files of the dataset), +72 Elo (95% +44 to +101) over the previous network in 400 games at 200 ms per move in gambit, +77 (+49 to +105) in gambit's CI grade (RELEASE_WORTHY); pinned by size and sha256, recorded in every game; the previous file is refused",
+   "issue": "https://github.com/gokuljeyapaul/pawnstorm/issues/50",
+   "branch": "feature/pawnstorm/S7p-engine-g18",
+   "state": "READY_FOR_MERGE",
+   "pr": null,
+   "merge_sha": null,
+   "acceptance": [
+    "A41"
+   ],
+   "evidence": "docs/evidence/S7p/",
+   "owner_visual": {},
+   "limitations": [
+    "The +72/+77 Elo was measured in gambit on the building host (Node, 200 ms per move, one thread), not on a phone.",
+    "The network file is twice as large (1,710,740 bytes against 857,748), so the one-time download grows by about 0.85 MB and each evaluation costs about twice as much; the gain is measured at equal time, so it already includes the slower search.",
+    "The same recipe at 256 units on the twenty files (G17) graded BASELINE in CI (+22, -6 to +50) and is not shipped."
    ]
   }
  },
@@ -842,7 +860,7 @@
   },
   "A41": {
    "status": "PASS",
-   "slice": "S7o",
+   "slice": "S7p",
    "tests": 3
   }
  },

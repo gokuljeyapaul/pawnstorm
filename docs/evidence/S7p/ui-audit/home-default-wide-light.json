@@ -1,0 +1,13 @@
+{
+  "cell": "home-default-wide-light",
+  "screen": "home",
+  "path": "/",
+  "state": "default",
+  "viewport": {
+    "width": 1600,
+    "height": 1000
+  },
+  "scheme": "light",
+  "profile": "full",
+  "violations": []
+}

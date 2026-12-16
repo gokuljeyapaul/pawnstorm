@@ -1,0 +1,13 @@
+{
+  "cell": "game-model_thinking-desktop-dark",
+  "screen": "game",
+  "path": "/play",
+  "state": "model_thinking",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "scheme": "dark",
+  "profile": "full",
+  "violations": []
+}

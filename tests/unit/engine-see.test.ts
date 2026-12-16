@@ -30,11 +30,11 @@ describe('A40 engine speed-up and safer captures', () => {
     }
   });
 
-  // The fixture was re-recorded with the current search (S7m) and gambit-g15-xxl.bin on 2026-12-14; it checks that the S7m
-  // engine's play is unchanged with this network. Earlier recordings used gambit-g13-r1.bin (2026-12-13) and, before the
-  // G6 speed-up, gambit-n4r2.bin (docs/evidence/S7m).
+  // The fixture was re-recorded with the current search (S7m) and gambit-g18.bin on 2026-12-16; it checks that the S7m
+  // engine's play is unchanged with this network. Earlier recordings used gambit-g15-xxl.bin (2026-12-14), gambit-g13-r1.bin
+  // (2026-12-13) and, before the G6 speed-up, gambit-n4r2.bin (docs/evidence/S7m).
   it('A40 engine: the speed-up leaves play unchanged: same moves, depths, scores and positions searched as before it, with the earlier additions', { timeout: 120_000 }, async () => {
-    const raw = readFileSync(path.join(ROOT, 'src/players/gambit/gambit-g15-xxl.bin'));
+    const raw = readFileSync(path.join(ROOT, 'src/players/gambit/gambit-g18.bin'));
     const net = new Weights(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength));
     const wasm = await WasmNet.create(net);
     const fixture = JSON.parse(readFileSync(path.join(ROOT, 'tests/fixtures/engine-same-play.json'), 'utf8')) as { searches: { fen: string; uci: string; depth: number; score: number; nodes: number }[] };

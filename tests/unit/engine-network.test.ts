@@ -1,5 +1,5 @@
-// A41 — stronger engine network from gambit: the app ships gambit's G15 network (189.1M Lichess positions,
-// ten files of the CC0 dataset; S7n shipped G13 before it), pinned by size and sha256 (D17); every game records
+// A41 — stronger engine network from gambit: the app ships gambit's G18 network (512 hidden units, 412.4M
+// Lichess positions, all twenty files of the CC0 dataset; S7n shipped G13, S7o G15 before it), pinned by size and sha256 (D17); every game records
 // it (D10); the previous network's file is refused by the pin, so it can never be played under the new name.
 // Real network, real engine, through the arena CLI and the pin check.
 import { describe, it, expect } from 'vitest';
@@ -14,12 +14,12 @@ import { GAMBIT, checkNetwork, EngineFileError } from '../../src/players/gambit/
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const tmp = mkdtempSync(path.join(tmpdir(), 'net-'));
-const FILE = 'gambit-g15-xxl.bin';
-const SHA = '2b118431772f9fae3e21a936a8291e7a6846d4ac12480fd36504ae98b414df5f';
-const OLD_SHA = '4e1f14f2083bef3bd240627a189d3c0654743b31816244f1986adf0dff3dfb27';
+const FILE = 'gambit-g18.bin';
+const SHA = '159fe6d18cc7136dd63387f400ec80635f9ac6937f6ed13fed210b1a2c6459ba';
+const OLD_SHA = '2b118431772f9fae3e21a936a8291e7a6846d4ac12480fd36504ae98b414df5f';
 
 describe('A41 stronger engine network', () => {
-  it('A41 engine: the bundled network is gambit-g15-xxl.bin, matching the pin by size and sha256', () => {
+  it('A41 engine: the bundled network is gambit-g18.bin, matching the pin by size and sha256', () => {
     expect(GAMBIT.network).toBe(FILE);
     expect(GAMBIT.sha256).toBe(SHA);
     const raw = readFileSync(path.join(ROOT, 'src/players/gambit', FILE));
@@ -45,7 +45,7 @@ describe('A41 stronger engine network', () => {
     expect(GAMBIT.sha256).not.toBe(OLD_SHA);
     const fake = new Uint8Array(GAMBIT.size).fill(7).buffer;
     await expect(checkNetwork(fake, 'The engine file is damaged')).rejects.toThrow(EngineFileError);
-    await expect(checkNetwork(fake, 'The engine file is damaged')).rejects.toThrow(/The engine file is damaged \(sha256 [0-9a-f]{64}, expected 2b118431/);
-    expect(existsSync(path.join(ROOT, 'src/players/gambit/gambit-g13-r1.bin'))).toBe(false);
+    await expect(checkNetwork(fake, 'The engine file is damaged')).rejects.toThrow(/The engine file is damaged \(sha256 [0-9a-f]{64}, expected 159fe6d1/);
+    expect(existsSync(path.join(ROOT, 'src/players/gambit/gambit-g15-xxl.bin'))).toBe(false);
   });
 });

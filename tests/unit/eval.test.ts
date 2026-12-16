@@ -18,7 +18,7 @@ const BLACK_MATES = '3r2k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1';
 
 let core: EngineCore;
 beforeAll(async () => {
-  const buf = readFileSync(path.join(ROOT, 'src/players/gambit/gambit-g15-xxl.bin'));
+  const buf = readFileSync(path.join(ROOT, 'src/players/gambit/gambit-g18.bin'));
   core = await EngineCore.create(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength));
 });
 
