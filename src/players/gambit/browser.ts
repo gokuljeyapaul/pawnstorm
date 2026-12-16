@@ -1,6 +1,6 @@
 // Loads the built-in engine in the browser: the network is a file of the build (so the service worker
 // keeps it for offline use), checked against its pinned size and sha256, then handed to a worker.
-import netUrl from './gambit-g15-xxl.bin?url';
+import netUrl from './gambit-g18.bin?url';
 import { makeEnginePlayer, type AskMove, type EngineEval, type EngineMove } from './engine';
 import { checkNetwork, type Budget } from './pin';
 import type { Player } from '../types';

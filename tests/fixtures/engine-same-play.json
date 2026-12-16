@@ -1,39 +1,39 @@
 {
- "note": "searches of the built-in engine with gambit-g15-xxl.bin (S7m search: Search4), re-recorded 2026-12-14, 20,000 positions, additions asp+rfp+fut+lmp+delta, fresh search per position; earlier recordings: gambit-g13-r1.bin on 2026-12-13; the original recording, before the G6 speed-up (gambit@b1b713d, pawnstorm main 3a48945), used gambit-n4r2.bin",
+ "note": "searches of the built-in engine with gambit-g18.bin (S7m search: Search4), re-recorded 2026-12-16, 20,000 positions, additions asp+rfp+fut+lmp+delta, fresh search per position; earlier recordings: gambit-g15-xxl.bin on 2026-12-14, gambit-g13-r1.bin on 2026-12-13; the original recording, before the G6 speed-up (gambit@b1b713d, pawnstorm main 3a48945), used gambit-n4r2.bin",
  "searches": [
   {
    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
-   "uci": "d2d4",
+   "uci": "e2e4",
    "depth": 6,
-   "score": 16.654956340789795,
+   "score": 35.29582619667053,
    "nodes": 20001
   },
   {
    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
    "uci": "d2d3",
    "depth": 6,
-   "score": 20.376110076904297,
+   "score": 24.227994680404663,
    "nodes": 20001
   },
   {
    "fen": "r2q1rk1/pp2bppp/2n1pn2/3p4/2PP4/2N1PN2/PP3PPP/R1BQ1RK1 w - - 0 10",
    "uci": "c4d5",
-   "depth": 6,
-   "score": 96.30022048950195,
+   "depth": 7,
+   "score": 75.9797215461731,
    "nodes": 20001
   },
   {
    "fen": "8/5pk1/6p1/3R4/7P/6P1/r4PK1/8 b - - 0 40",
-   "uci": "a2a8",
-   "depth": 6,
-   "score": -16.27635359764099,
+   "uci": "g7h6",
+   "depth": 7,
+   "score": -19.545739889144897,
    "nodes": 20001
   },
   {
    "fen": "r1b2rk1/ppq1bppp/2n1pn2/2pp4/3P4/2PBPN2/PP1N1PPP/R2QK2R w KQ - 0 9",
-   "uci": "d1c2",
-   "depth": 5,
-   "score": -325.12047290802,
+   "uci": "a1c1",
+   "depth": 6,
+   "score": -368.72501373291016,
    "nodes": 20001
   },
   {
@@ -41,7 +41,7 @@
    "uci": "d1d8",
    "depth": 1,
    "score": 99999,
-   "nodes": 23
+   "nodes": 24
   }
  ]
 }
