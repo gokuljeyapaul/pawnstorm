@@ -4,7 +4,7 @@
  "tested_on": {
   "os": "Linux 6.18.44-fc-v2641",
   "node": "v22.23.5",
-  "chromium": "unknown",
+  "chromium": "158.0.8127.36",
   "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz x4",
   "ram_gb": 15.7,
   "runner": "claude-cloud"
