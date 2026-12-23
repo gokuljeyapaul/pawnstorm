@@ -2,14 +2,14 @@
 // Kept apart from the engine code so screens can name the engine without loading it.
 export const GAMBIT = {
   seat: 'engine:gambit',
-  network: 'gambit-g18.bin',
+  network: 'gambit-g20-r1.bin',
   size: 1_710_740,
-  sha256: '159fe6d18cc7136dd63387f400ec80635f9ac6937f6ed13fed210b1a2c6459ba',
-  /** positions searched per move in play: under half a second on the building host; not yet timed on a phone */
+  sha256: '4a8bb8ad76428f304925dbd0b3f4ae1d37a14c7f69b62843192acf5c568c4dd9',
+  /** positions searched per move in play: about a second on the building host (a median 1.06 s with G18, the same size); not yet timed on a phone */
   nodes: 300_000,
   search: 'S4',
   license: 'MIT',
-  source: 'github.com/gokuljeyapaul/gambit, models branch, engine/gambit-g18.bin',
+  source: 'github.com/gokuljeyapaul/gambit, models branch, engine/gambit-g20-r1.bin',
 } as const;
 
 /** The engine's levels (A36). easy, medium and strong search a fixed number of positions per move, so
