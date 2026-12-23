@@ -2,7 +2,7 @@
  "schema_version": "1.0",
  "project": "pawnstorm",
  "phase": "BUILDING",
- "current_slice": "S7p",
+ "current_slice": "S7q",
  "owner_decisions": {
   "product_inference": "local CPU only: in-browser or loopback/LAN model server; open-weight presets pinned per project",
   "builder": "Claude in a Claude Code cloud session (build-time only; docs/runners/claude-cloud.md). Hermes via Ollama Cloud remains an alternative runner.",
@@ -16,7 +16,9 @@
   "own_language_models": "gambit's own language-model track is closed; its runs stay as the record for the article (owner, 2026-12-11)",
   "pick_players": "2026-12-12: the user chooses every player (opponent, colour, coach; White and Black when watching); the engine is one of the players, not a separate home card",
   "engine_levels": "2026-12-12: a stronger and better engine: four levels (easy, medium, strong, max); max uses a time budget and threads",
-  "themes": "2026-12-12: colour themes, one for colour vision differences, named in neutral words; the themes are added to docs/personality.json at the owner's request"
+  "themes": "2026-12-12: colour themes, one for colour vision differences, named in neutral words; the themes are added to docs/personality.json at the owner's request",
+  "stockfish_teacher": "2026-12-22: Stockfish, run on the building host only, may score training positions for gambit's networks (G20 and later); the docs and model card of a network trained that way say so; no Stockfish code or network enters the product",
+  "g20_release": "2026-12-23: put gambit's G20 network into pawnstorm and on Hugging Face, with the related docs up to date"
  },
  "slices": {
   "S0": {
@@ -642,9 +644,9 @@
    "feature": "Wider engine network on all the data: gambit-g18.bin (512 hidden units instead of 256, trained on 412.4M Lichess positions, all twenty files of the dataset), +72 Elo (95% +44 to +101) over the previous network in 400 games at 200 ms per move in gambit, +77 (+49 to +105) in gambit's CI grade (RELEASE_WORTHY); pinned by size and sha256, recorded in every game; the previous file is refused",
    "issue": "https://github.com/gokuljeyapaul/pawnstorm/issues/50",
    "branch": "feature/pawnstorm/S7p-engine-g18",
-   "state": "READY_FOR_MERGE",
-   "pr": null,
-   "merge_sha": null,
+   "state": "MERGED",
+   "pr": "https://github.com/gokuljeyapaul/pawnstorm/pull/51",
+   "merge_sha": "b4b4962e7e1674386a62777eb30d766b27a87be5",
    "acceptance": [
     "A41"
    ],
@@ -654,6 +656,23 @@
     "The +72/+77 Elo was measured in gambit on the building host (Node, 200 ms per move, one thread), not on a phone.",
     "The network file is twice as large (1,710,740 bytes against 857,748), so the one-time download grows by about 0.85 MB and each evaluation costs about twice as much; the gain is measured at equal time, so it already includes the slower search.",
     "The same recipe at 256 units on the twenty files (G17) graded BASELINE in CI (+22, -6 to +50) and is not shipped."
+   ]
+  },
+  "S7q": {
+   "feature": "Engine network retrained on Stockfish-scored self-play: gambit-g20-r1.bin (gambit's G18 retrained for one round on 273,285 positions of its own self-play, scored by Stockfish 16 on the building host; no Stockfish code or network in the file), +60 Elo (95% +34 to +86) over the previous network in 400 games at 200 ms per move in gambit, +45 (+21 to +70) in gambit's CI grade (RELEASE_WORTHY); pinned by size and sha256, recorded in every game; the previous file is refused",
+   "issue": "https://github.com/gokuljeyapaul/pawnstorm/issues/52",
+   "branch": "feature/pawnstorm/S7q-engine-g20",
+   "state": "READY_FOR_MERGE",
+   "pr": null,
+   "merge_sha": null,
+   "acceptance": [
+    "A41"
+   ],
+   "evidence": "docs/evidence/S7q/",
+   "owner_visual": {},
+   "limitations": [
+    "The +60/+45 Elo was measured in gambit on the building host (Node, 200 ms per move, one thread), not on a phone.",
+    "One training trial with one seed; a second round on four times the positions (G21) tied with it (+14, -10 to +38) and is not shipped."
    ]
   }
  },

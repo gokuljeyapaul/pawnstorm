@@ -7,6 +7,8 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 S="${1:?slice id, e.g. S0}"
 E="docs/evidence/$S"
 mkdir -p "$E/junit"
+# rebuild both bundles first: the browser tests load dist-test/ and dist/, and a stale one tests the old app
+npx vite build --mode test --outDir dist-test --emptyOutDir --logLevel warn && npx vite build --outDir dist --emptyOutDir --logLevel warn || exit 1
 rm -f "$E"/junit/*.xml
 scrub() { sed -e "s#$HOME#~#g" -e "s#/tmp/[A-Za-z0-9._/-]*#<tmp>#g"; }
 stamp() { echo "# $1 — $(date -u +%FT%TZ) — $(git rev-parse --short HEAD) (+ working tree), source digest $(python3 scripts/verify_evidence.py --print-digest)"; }

@@ -4,7 +4,7 @@ Small language models play chess in your browser: watch two SLMs battle, play on
 
 Pick a bundled model, paste a Hugging Face GGUF link, load a local file or point it at a model server on your own machine. Every game records exactly which model played it, so tournaments, puzzles and a ratings ladder turn pawnstorm into a reproducible chess benchmark for small models. **Browser only:** a static site with no backend; the models run inside the tab on your CPU. No server, no cloud model, no accounts, no tracking. (Already run Ollama or LM Studio? You can plug that in too, but you never need to.)
 
-**Play it:** https://gokuljeyapaul.github.io/pawnstorm/ (live from the first playable slice, S1; published from `main` by GitHub Pages).
+**Play it:** https://gokuljeyapaul.github.io/pawnstorm/ (published from `main` by GitHub Pages).
 
 **Status:** `BUILDING` — see [`docs/status.md`](docs/status.md).
 
@@ -20,6 +20,7 @@ Pick a bundled model, paste a Hugging Face GGUF link, load a local file or point
 Open the live site, or run it locally with `npm run dev`.
 
 - **Play** a game against the default model by tapping or dragging pieces, or by typing a move (`e4`, `Nf3`, `e7e8q`). Undo, offer a draw, resign, or save the PGN.
+- **Play the built-in engine:** gambit, a small chess engine written for this project, at four strengths (easy, medium, strong, max). It is not a language model and is far stronger than every model here. Its 1.7 MB network ships with the app and is also [on Hugging Face](https://huggingface.co/jeygokul/gambit), free to reuse under MIT. It learned from positions scored by Stockfish; no Stockfish code or network is in the app.
 - **Watch** two models play, with pause, step once and speed controls. Each model move shows the model's reason.
 - **Get coached:** play with a coach beside you. Each press of **Get a hint** goes one level deeper on the same position: 1 where to look, 2 which piece, 3 the move and why (with **Play this move**). After each of your moves the coach flags a blunder, naming the piece left hanging or the mate you allowed.
   - Every hint is checked against the board before it is shown: the move must be legal, and every square, piece and claim it names must be true. A hint that fails is replaced by the rule-based hint for that position, and the screen says so.
@@ -134,7 +135,7 @@ python3 scripts/license_audit.py                             # license audit; --
 npm run build && npx tsx tools/record_demo.ts                # record the demo again from the production build
 ```
 
-Seats are `preset:<id>` (pinned models in `scripts/model_manifest.json`) or `ladder:L0`..`L3` (built-in bots, shown in the app as Starter, Beginner, Casual and Improver bot: random, greedy, minimax depth 2, alpha-beta depth 3). Each game prints its PGN (with the model, file sha256, runtime, threads, sampling, seed, move mode and prompt profile as headers), the result and every illegal reply. How the default opponent was chosen: [`docs/evidence/S1/model_selection.md`](docs/evidence/S1/model_selection.md) (earlier runs: [S0](docs/evidence/S0/model_selection.md), [S0b](docs/evidence/S0b/model_selection.md)).
+Seats are `preset:<id>` (pinned models in `scripts/model_manifest.json`), `ladder:L0`..`L3` (built-in bots, shown in the app as Starter, Beginner, Casual and Improver bot: random, greedy, minimax depth 2, alpha-beta depth 3) or `engine:gambit[:easy|medium|strong|max]` (the built-in engine). Each game prints its PGN (with the model, file sha256, runtime, threads, sampling, seed, move mode and prompt profile as headers), the result and every illegal reply. How the default opponent was chosen: [`docs/evidence/S1/model_selection.md`](docs/evidence/S1/model_selection.md) (earlier runs: [S0](docs/evidence/S0/model_selection.md), [S0b](docs/evidence/S0b/model_selection.md)).
 
 **Two kinds of small model.** General chat SLMs (Qwen, SmolLM2, Gemma) get the board as text and answer `Move: …` with a short reason; at ≤ 1B parameters they pick legal moves but barely better than at random ([prompt probe](docs/evidence/S0b/prompt_variants.md)). Chess-trained SLMs such as **LFM2.5-230M-Chess** read the position as chess tokens and choose one legal move token themselves (nothing in pawnstorm searches for them); they play real chess.
 

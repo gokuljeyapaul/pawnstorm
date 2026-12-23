@@ -36,10 +36,10 @@
   },
   {
    "name": "gambit engine network",
-   "inside": "app (src/players/gambit/gambit-g18.bin)",
+   "inside": "app (src/players/gambit/gambit-g20-r1.bin)",
    "license": "MIT",
-   "source": "the owner's gambit project, models branch, engine/gambit-g18.bin (sha256 159fe6d18cc7136dd63387f400ec80635f9ac6937f6ed13fed210b1a2c6459ba)",
-   "note": "weights only, trained on Lichess open data (CC0: all twenty files of the Lichess chess-position-evaluations dataset, 412.4M positions) with its Stockfish scores, and on no self-play games; no Stockfish code or network is in the file"
+   "source": "the owner's gambit project, models branch, engine/gambit-g20-r1.bin (sha256 4a8bb8ad76428f304925dbd0b3f4ae1d37a14c7f69b62843192acf5c568c4dd9)",
+   "note": "weights only, trained on Lichess open data (CC0: all twenty files of the Lichess chess-position-evaluations dataset, 412.4M positions) with its Stockfish scores, then for one round also on 273,285 positions from gambit's own self-play games, scored by Stockfish 16 run on the building host; no Stockfish code or network is in the file"
   }
  ],
  "dist_files": [
@@ -102,7 +102,7 @@
    ]
   },
   {
-   "pattern": "assets/gambit-g18-*.bin",
+   "pattern": "assets/gambit-g20-r1-*.bin",
    "from": [
     "gambit engine network"
    ]

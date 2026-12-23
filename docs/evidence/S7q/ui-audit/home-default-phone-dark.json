@@ -1,0 +1,13 @@
+{
+  "cell": "home-default-phone-dark",
+  "screen": "home",
+  "path": "/",
+  "state": "default",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scheme": "dark",
+  "profile": "full",
+  "violations": []
+}

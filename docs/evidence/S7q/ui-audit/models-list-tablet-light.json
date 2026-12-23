@@ -1,0 +1,13 @@
+{
+  "cell": "models-list-tablet-light",
+  "screen": "models",
+  "path": "/models",
+  "state": "list",
+  "viewport": {
+    "width": 820,
+    "height": 1180
+  },
+  "scheme": "light",
+  "profile": "full",
+  "violations": []
+}
