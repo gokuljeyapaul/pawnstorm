@@ -1,0 +1,13 @@
+{
+  "cell": "models-list-phone-light",
+  "screen": "models",
+  "path": "/models",
+  "state": "list",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scheme": "light",
+  "profile": "full",
+  "violations": []
+}

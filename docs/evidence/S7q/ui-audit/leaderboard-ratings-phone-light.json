@@ -1,0 +1,13 @@
+{
+  "cell": "leaderboard-ratings-phone-light",
+  "screen": "leaderboard",
+  "path": "/leaderboard",
+  "state": "ratings",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scheme": "light",
+  "profile": "full",
+  "violations": []
+}

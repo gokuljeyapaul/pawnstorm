@@ -1,0 +1,13 @@
+{
+  "cell": "game-out_of_memory-phone-dark",
+  "screen": "game",
+  "path": "/play",
+  "state": "out_of_memory",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "scheme": "dark",
+  "profile": "full",
+  "violations": []
+}
