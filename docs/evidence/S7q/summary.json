@@ -27,16 +27,18 @@
  },
  "acceptance": {
   "A34": {
-   "status": "PARTIAL",
+   "status": "PASS",
    "tests": [
     "junit:docs/evidence/S7q/junit/host.xml::A34 built-in engine > A34 engine: a cut-short network file is refused before any move",
     "junit:docs/evidence/S7q/junit/host.xml::A34 built-in engine > A34 engine: a damaged network file is refused with a clear message, and no game is played",
     "junit:docs/evidence/S7q/junit/host.xml::A34 built-in engine > A34 engine: plays only legal moves and scores at least 3 of 4 against ladder L3, recording its network and settings",
+    "junit:docs/evidence/S7q/junit/chromium.xml::A34 engine: a damaged network file is refused with a clear message and no move",
     "junit:docs/evidence/S7q/junit/chromium.xml::A34 engine: after one visit that never used it, the engine plays with the network blocked (production build)",
     "junit:docs/evidence/S7q/junit/chromium.xml::A34 engine: listed with every other player on the play screen; the default opponent is still a language model",
-    "junit:docs/evidence/S7q/junit/chromium.xml::A34 engine: takes a seat in the arena"
+    "junit:docs/evidence/S7q/junit/chromium.xml::A34 engine: takes a seat in the arena",
+    "junit:docs/evidence/S7q/junit/chromium.xml::A34 engine: you play the engine; it answers with legal moves and shows its network checksum"
    ],
-   "notes": "Re-run (in S7q). The built-in gambit engine (plan D17) now ships gambit's G20 network (gambit-g20-r1.bin, sha256 4a8bb8ad76428f304925dbd0b3f4ae1d37a14c7f69b62843192acf5c568c4dd9, 1,710,740 bytes: same format, size and width as G18, A41); host (arena CLI, real network) and browser tests re-run: legal moves from a Web Worker, at least 3 of 4 against ladder L3, the checksum shown, a damaged file refused, offline play on the production build, a seat in the arena. (6/8 matching testcases passed)"
+   "notes": "Re-run (in S7q). The built-in gambit engine (plan D17) now ships gambit's G20 network (gambit-g20-r1.bin, sha256 4a8bb8ad76428f304925dbd0b3f4ae1d37a14c7f69b62843192acf5c568c4dd9, 1,710,740 bytes: same format, size and width as G18, A41); host (arena CLI, real network) and browser tests re-run: legal moves from a Web Worker, at least 3 of 4 against ladder L3, the checksum shown, a damaged file refused, offline play on the production build, a seat in the arena."
   },
   "A05": {
    "status": "PASS",
@@ -1064,7 +1066,7 @@
    "notes": "Re-run (in S7q). A gear at the top right of the header opens Settings (theme, keep downloaded models, Clear all data) on every screen, phone and desktop, and closes with Escape; home no longer carries it. Text is set in the bundled Inter and headings in the bundled Fraunces, both loaded from the app itself. The ladder bots read Starter, Beginner, Casual and Improver bot; the opponent lists run weakest to strongest and show one line on the chosen player; presets show their names (LFM2.5 230M Chess, not lfm2.5-230m-chess). The arena groups its players the same way, now as chips (A39). Add model says what each way needs: a .gguf link with /resolve/, a file that never leaves the device, and for a server localhost, OLLAMA_ORIGINS set to the site's address, and https for another machine. ui-validate (profile full) passes at a tablet (820x1180, phone rules) and a large desktop (1600x1000), light and dark, on every screen's showcase state (24 cells)."
   },
   "A39": {
-   "status": "PARTIAL",
+   "status": "PASS",
    "tests": [
     "junit:docs/evidence/S7q/junit/host.xml::A39 arena --openings-file > A39 openings: a file that is not an opening list is refused",
     "junit:docs/evidence/S7q/junit/host.xml::A39 arena --openings-file > A39 openings: a file with an illegal move is refused, and no game is played",
@@ -1084,9 +1086,10 @@
     "junit:docs/evidence/S7q/junit/chromium.xml::A39 eval: a queen up shows as a clear lead for that side, in the bar and in words",
     "junit:docs/evidence/S7q/junit/chromium.xml::A39 eval: playing, the bar scores each new position, from White's side, and follows your moves",
     "junit:docs/evidence/S7q/junit/chromium.xml::A39 eval: the Settings switch hides the bar, and the choice stays after a reload",
-    "junit:docs/evidence/S7q/junit/chromium.xml::A39 eval: watching, the bar never shows an earlier position's score, and shows the result at the end"
+    "junit:docs/evidence/S7q/junit/chromium.xml::A39 eval: watching, the bar never shows an earlier position's score, and shows the result at the end",
+    "junit:docs/evidence/S7q/junit/chromium.xml::A39 eval: with a damaged engine network the bar hides and says so; no score is shown"
    ],
-   "notes": "Re-run (in S7q). Every A39 test re-runs; the engine's recorded additions now start with the five from A39 and add seeq (A40). Engine: the built-in engine searches with the five additions measured in gambit (aspiration windows, reverse futility, futility and late move pruning, delta pruning; gambit G3: all six +201 Elo, 95% interval +170 to +236, at 200 ms a move over 400 games, the history malus left out on its leave-one-out result), in play, in the arena and in its helper threads; every game records engine_search_ext. Who's ahead: a bar under the board with the engine's evaluation (a 40,000-position search in the engine's worker) from White's side, in words ('White is ahead by 1.2 pawns', 'Even game', 'Black can mate in 2'); it follows every move, a shown score always names the position on the board (checked while a game runs), it shows the result once the game ends, and a Settings switch hides it and stays after a reload. With a damaged network the bar hides its track, says the engine didn't start, and shows no score; the game goes on. Arena: each player is a chip sized to its name (one line on a desktop), its Experimental tag inside it, the note on experimental models under its group's heading, chips at least 44 px tall, and a live line ('3 players, 6 games'). Arena CLI: --openings-file plays another suite in order with colours swapped, and refuses a file with an illegal line or no opening list (exit 2, no game). (19/20 matching testcases passed)"
+   "notes": "Re-run (in S7q). Every A39 test re-runs; the engine's recorded additions now start with the five from A39 and add seeq (A40). Engine: the built-in engine searches with the five additions measured in gambit (aspiration windows, reverse futility, futility and late move pruning, delta pruning; gambit G3: all six +201 Elo, 95% interval +170 to +236, at 200 ms a move over 400 games, the history malus left out on its leave-one-out result), in play, in the arena and in its helper threads; every game records engine_search_ext. Who's ahead: a bar under the board with the engine's evaluation (a 40,000-position search in the engine's worker) from White's side, in words ('White is ahead by 1.2 pawns', 'Even game', 'Black can mate in 2'); it follows every move, a shown score always names the position on the board (checked while a game runs), it shows the result once the game ends, and a Settings switch hides it and stays after a reload. With a damaged network the bar hides its track, says the engine didn't start, and shows no score; the game goes on. Arena: each player is a chip sized to its name (one line on a desktop), its Experimental tag inside it, the note on experimental models under its group's heading, chips at least 44 px tall, and a live line ('3 players, 6 games'). Arena CLI: --openings-file plays another suite in order with colours swapped, and refuses a file with an illegal line or no opening list (exit 2, no game)."
   },
   "A40": {
    "status": "PASS",

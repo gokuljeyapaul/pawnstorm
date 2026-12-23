@@ -48,7 +48,7 @@
 - **Feature:** `src/players/gambit/gambit-g20-r1.bin` replaces `gambit-g18.bin` (same format, size and width, 1,710,740 bytes; sha256 4a8bb8ad…4dd9 pinned in `pin.ts`, licenses updated); the engine code is unchanged. The A40 identical-play fixture was re-recorded with the new network (1 of 6 moves changed).
 - **Docs:** the README now presents the built-in engine and names its seat; the known limits state how the network was trained and the measured time per move (strong takes about a second on the building host; the old text said under half a second); the plan's network size is corrected (under 2 MB).
 - **RED:** `tests/unit/engine-network.test.ts` failed against `main`'s network (`docs/evidence/S7q/red.log`, exit 1: the pin and the games named `gambit-g18.bin`).
-- **GREEN:** `bash scripts/evidence.sh S7q` in progress; not yet verified.
+- **GREEN:** `bash scripts/evidence.sh S7q` exit 0: Vitest 1187 + 8 passed, Playwright 222 passed (Chromium), negative tests and demo exit 0, the UI audit clean. A first run failed 3 browser tests because `dist-test/` still held the old network's build; `scripts/evidence.sh` now rebuilds both bundles first, and the whole run was repeated.
 - **Acceptance:** A41 (amended to name G20; 3 testcases); every other ID re-runs (`docs/evidence/S7q/summary.json`, 35 PASS).
 - **Limitations:** the gain was measured in gambit on the building host, not on a phone, from one training trial with one seed; size and speed are unchanged.
 

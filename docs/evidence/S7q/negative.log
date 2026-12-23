@@ -1,14 +1,14 @@
-# NEGATIVE: refusals, illegal input, fail-closed paths — 2026-12-23T01:34:24Z — fff38e1 (+ working tree), source digest 3e1fc98a888ce43f558168e957994fc34222c120fc12b93bb445195d07cdf150
+# NEGATIVE: refusals, illegal input, fail-closed paths — 2026-12-23T02:28:04Z — 2d25085 (+ working tree), source digest 3e1fc98a888ce43f558168e957994fc34222c120fc12b93bb445195d07cdf150
 $ npx vitest run --project fast -t "illegal|wrong_side|ambiguous|empty|no_move|instructions|two_moves|refuses|unknown seat|forfeit|cap|retries|fits=false|local-only|redirect|unreachable|not GGUF|cut short|larger than the limit|unsupported|fails|catches every|falls back|refused|refuses a|telemetry|test hooks|reference engine|server or API"
 
  RUN  v5.1.2 /home/user/pawnstorm
 
---------------------------------------------------------------·--·---------------------------------------------------------------------------------------------------------------------------------------------------------···------·-----·---·------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------·--·------·-------------------··--·-·-··------··-···--·-·--····-----------------------------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------··········--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------························---------------·------·------·············································------·-·-····--------------·--·-----------------------------------------------·-··········---·····----·················-·----·-·-------·········---------------------------------------------------------------------------------------------------------------------·---··--
+--------------------------------------------------------------·--·---------------------------------------------------------------------------------------------------------------------------------------------------------··---·---·------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------··------·------·-------------------··--·-·--·--··-------·-··-·--·-------------------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------···--------························---------------·------·------·---------····---····················································-----·-·-·-·--------------·--·-----------------------------------------------·-··············---·····----·················-·---------·-·--········---------------------------------------------------------------------------------------------------------------------·---··--
 
  Test Files  22 passed | 8 skipped (30)
       Tests  231 passed | 956 skipped (1187)
-   Start at  01:34:25
-   Duration  22.81s (tests 97%, import 2%, transform 1%)
+   Start at  02:28:04
+   Duration  20.32s (tests 97%, import 2%, transform 1%)
 
 exit_code=0
 
@@ -16,55 +16,23 @@ $ npx playwright test tests/e2e/negative.spec.ts tests/e2e/models.spec.ts tests/
 
 Running 8 tests using 1 worker
 
-  ✘  1 [chromium] › tests/e2e/engine.spec.ts:43:1 › A34 engine: a damaged network file is refused with a clear message and no move (1.0m)
-  ✓  2 [chromium] › tests/e2e/guided.spec.ts:91:1 › A17 negative: a coach model that does not load fails closed: a visible notice, and hints come from board rules (7.6s)
-  ✓  3 [chromium] › tests/e2e/models.spec.ts:106:1 › A12 refusals from a link: a public non-Hugging-Face URL, a page that is not GGUF, and a model over the size limit (refused before downloading it) (579ms)
-  ✓  4 [chromium] › tests/e2e/models.spec.ts:165:1 › A12 refusals from a local file: not a GGUF file, and a file cut short (515ms)
-  ✓  5 [chromium] › tests/e2e/models.spec.ts:185:3 › A14 local model server › A14 a local OpenAI-compatible server (real pinned GGUF) plays a game through the endpoint adapter; public addresses are refused before any request (30.8s)
-  ✓  6 [chromium] › tests/e2e/negative.spec.ts:15:1 › A08 negative: a tampered model download is refused with the checksum message and is not cached (4.5s)
-  ✓  7 [chromium] › tests/e2e/negative.spec.ts:38:1 › A08 negative: an unknown preset in the link fails closed with a message (213ms)
-  ✓  8 [chromium] › tests/e2e/offline.spec.ts:75:1 › A24 negative: offline, a model that was never downloaded fails closed with a visible message (421ms)
+  ✓  1 [chromium] › tests/e2e/engine.spec.ts:43:1 › A34 engine: a damaged network file is refused with a clear message and no move (393ms)
+  ✓  2 [chromium] › tests/e2e/guided.spec.ts:91:1 › A17 negative: a coach model that does not load fails closed: a visible notice, and hints come from board rules (7.0s)
+  ✓  3 [chromium] › tests/e2e/models.spec.ts:106:1 › A12 refusals from a link: a public non-Hugging-Face URL, a page that is not GGUF, and a model over the size limit (refused before downloading it) (636ms)
+  ✓  4 [chromium] › tests/e2e/models.spec.ts:165:1 › A12 refusals from a local file: not a GGUF file, and a file cut short (497ms)
+  ✓  5 [chromium] › tests/e2e/models.spec.ts:185:3 › A14 local model server › A14 a local OpenAI-compatible server (real pinned GGUF) plays a game through the endpoint adapter; public addresses are refused before any request (29.0s)
+  ✓  6 [chromium] › tests/e2e/negative.spec.ts:15:1 › A08 negative: a tampered model download is refused with the checksum message and is not cached (4.7s)
+  ✓  7 [chromium] › tests/e2e/negative.spec.ts:38:1 › A08 negative: an unknown preset in the link fails closed with a message (233ms)
+  ✓  8 [chromium] › tests/e2e/offline.spec.ts:75:1 › A24 negative: offline, a model that was never downloaded fails closed with a visible message (479ms)
 
-
-  1) [chromium] › tests/e2e/engine.spec.ts:43:1 › A34 engine: a damaged network file is refused with a clear message and no move 
-
-    Error: expect(locator).toContainText(expected) failed
-
-    Locator: getByTestId('notice')
-    Expected pattern: /engine's network file is damaged/i
-    Received string:  ""
-    Timeout: 60000ms
-
-    Call log:
-      - Expect "toContainText" getByTestId('notice') with timeout 60000ms
-      - waiting for getByTestId('notice')
-        122 × locator resolved to <p class="notice" data-testid="notice" aria-live="assertive"></p>
-            - unexpected value ""
-
-
-      50 |   const page = await context.newPage();
-      51 |   await page.goto(`${server.url}#/watch?white=engine:gambit&black=ladder:L1`);
-    > 52 |   await expect(page.getByTestId('notice')).toContainText(/engine's network file is damaged/i, { timeout: 60_000 });
-         |                                            ^
-      53 |   expect(await plies(page)).toBe(0);
-      54 |   await context.close();
-      55 | });
-        at /home/user/pawnstorm/tests/e2e/engine.spec.ts:52:44
-
-    Error Context: test-results/engine-A34-engine-a-damage-31142-a-clear-message-and-no-move-chromium/error-context.md
-
-    Error Context: test-results/engine-A34-engine-a-damage-31142-a-clear-message-and-no-move-chromium/error-context.md
-
-  1 failed
-    [chromium] › tests/e2e/engine.spec.ts:43:1 › A34 engine: a damaged network file is refused with a clear message and no move 
-  7 passed (1.8m)
-exit_code=1
+  8 passed (46.9s)
+exit_code=0
 
 $ npx playwright test tests/e2e/ui-audit.spec.ts -g calibration   # ui-validate catches each seeded design mistake (S6+)
 
 Running 1 test using 1 worker
 
-  ✓  1 [chromium] › tests/e2e/ui-audit.spec.ts:105:1 › A31 calibration self-test: a clean page passes and every seeded mistake is caught (526ms)
+  ✓  1 [chromium] › tests/e2e/ui-audit.spec.ts:105:1 › A31 calibration self-test: a clean page passes and every seeded mistake is caught (557ms)
 
   1 passed (1.3s)
 exit_code=0
@@ -86,5 +54,5 @@ tests/conformance/test_licenses.py::test_seeded_puzzle_source_with_an_unknown_li
 tests/conformance/test_licenses.py::test_seeded_missing_license_file_is_caught PASSED [ 90%]
 tests/conformance/test_licenses.py::test_seeded_license_file_that_disagrees_with_the_inventory_is_caught PASSED [100%]
 
-======================= 10 passed, 6 deselected in 0.60s =======================
+======================= 10 passed, 6 deselected in 0.57s =======================
 exit_code=0
