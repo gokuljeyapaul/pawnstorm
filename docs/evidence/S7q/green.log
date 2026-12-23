@@ -1,0 +1,119 @@
+# GREEN: bash scripts/test.sh (JUnit -> docs/evidence/S7q/junit) — 2026-12-23T00:51:00Z — 5fb749d (+ working tree), source digest 3e1fc98a888ce43f558168e957994fc34222c120fc12b93bb445195d07cdf150
+plan_lint self-test: 12 checks passed
+plan_lint OK: 12 use cases, 41 acceptance IDs, 8 slices, 7 owner-visual items
+verify_evidence self-test: 10 seeded violations caught
+........                                                                 [100%]
+8 passed in 0.03s
+.......................                                                  [100%]
+23 passed in 0.52s
+
+ RUN  v5.1.2 /home/user/pawnstorm
+
+ ✓ |fast| tests/unit/rules.test.ts (171 tests) 22333ms
+   ✓ A02 rules: perft (6)
+     ✓ perft-start 419ms
+   ✓ A02 PGN export/import round-trips (2)
+     ✓ round-trips 20 seeded random games with headers and result 20710ms
+ ✓ |fast| tests/unit/ladder.test.ts (44 tests) 39785ms
+   ✓ A06 L0 random mover (2)
+     ✓ only plays legal moves on every fixture position 1045ms
+     ✓ chooses uniformly (chi-square, 20 moves x 1000 draws, p > 0.001) 17661ms
+   ✓ A06 L1 greedy (1)
+     ✓ always takes the best immediate material (oracle set) on every fixture position 360ms
+   ✓ A06 L3 vs L1 over 40 games (20 openings, colours swapped) (1)
+     ✓ L3 scores at least 70% 20021ms
+ ✓ |fast| tests/unit/coach.test.ts (362 tests) 20683ms
+   ✓ A16 verifier: every seeded false claim is caught and the hint falls back (12)
+     ✓ catches every wrong_square hint and shows the deterministic hint instead 1753ms
+     ✓ catches every wrong_piece hint and shows the deterministic hint instead 1747ms
+     ✓ catches every imaginary_check hint and shows the deterministic hint instead 1800ms
+     ✓ catches every imaginary_capture hint and shows the deterministic hint instead 1753ms
+     ✓ catches every illegal_move hint and shows the deterministic hint instead 1790ms
+     ✓ catches every false_undefended hint and shows the deterministic hint instead 1796ms
+     ✓ catches every false_attacked hint and shows the deterministic hint instead 1871ms
+     ✓ catches every level_leak hint and shows the deterministic hint instead 1365ms
+     ✓ catches every false_mate hint and shows the deterministic hint instead 1284ms
+ ✓ |fast| tests/unit/tournament.test.ts (26 tests) 7270ms
+   ✓ A19 a tournament runs end to end (ladder bots, seeded) (2)
+     ✓ plays every scheduled game, reports standings, ratings and per-player stats, and is complete 1879ms
+     ✓ stopping early keeps the finished games and marks the result incomplete 436ms
+   ✓ A19 a stopped tournament can be resumed (2)
+     ✓ playing in chunks of 2 gives the same games, standings and fingerprint as one run 3306ms
+     ✓ refuses games that are out of schedule order 1630ms
+ ✓ |fast| tests/unit/gambit-engine.test.ts (3 tests) 16099ms
+   ✓ A34 built-in engine (3)
+     ✓ A34 engine: plays only legal moves and scores at least 3 of 4 against ladder L3, recording its network and settings 15093ms
+     ✓ A34 engine: a damaged network file is refused with a clear message, and no game is played 527ms
+     ✓ A34 engine: a cut-short network file is refused before any move 471ms
+ ✓ |fast| tests/unit/puzzles.test.ts (11 tests) 7730ms
+   ✓ A21 puzzle fixtures: a fixed, sourced Lichess subset (3)
+     ✓ every puzzle line is legal from its FEN and each puzzle has a rating and themes 2334ms
+   ✓ A21 scoring matches the gold answers (2)
+     ✓ all 238 gold cases (solution, wrong first, wrong second, first only, no answer, illegal, alternative mate) 1466ms
+     ✓ the solution scores full on every puzzle 2864ms
+   ✓ A21 accuracy per theme (3)
+     ✓ a stopped run resumes where it stopped and gives the same result and fingerprint 709ms
+ ✓ |fast| tests/unit/gambit-levels.test.ts (3 tests) 61334ms
+   ✓ A36 engine levels (3)
+     ✓ A36 levels: strong beats easy, and each game records its level and budget 53592ms
+     ✓ A36 levels: max thinks for its time budget on several threads and records both 7480ms
+ ✓ |fast| tests/unit/session.test.ts (10 tests) 7320ms
+   ✓ app session (10)
+     ✓ watch: pause holds the game, step plays exactly one move, play resumes 6633ms
+     ✓ A10 pacing: in a game against you, the computer reply waits at least minReplyMs, so you can see your own move land first 607ms
+ ✓ |fast| tests/unit/export.test.ts (5 tests) 6087ms
+   ✓ A22 exports match the stored result (4)
+     ✓ PGN: one game per stored game, same players, results and moves, with the D10 run headers 2592ms
+     ✓ JSON: parses back to exactly the stored result 1142ms
+     ✓ text: standings with points, every rating hidden below the minimum game count, illegal rates, fingerprint, never FIDE 1155ms
+   ✓ A22 result store (1)
+     ✓ saves, lists newest first, reads back and deletes results 1195ms
+ ✓ |fast| tests/unit/reproduce.test.ts (6 tests) 3712ms
+   ✓ A20 re-running a seeded 4-game benchmark reproduces it (ladder bots) (1)
+     ✓ identical PGNs, results and fingerprint; a different seed gives a different fingerprint 3699ms
+ ✓ |fast| tests/unit/engine-see.test.ts (2 tests) 2740ms
+   ✓ A40 engine speed-up and safer captures (2)
+     ✓ A40 engine: plays legal moves with static exchange evaluation in its capture search, and records the additions in full 2257ms
+     ✓ A40 engine: the speed-up leaves play unchanged: same moves, depths, scores and positions searched as before it, with the earlier additions 480ms
+ ✓ |fast| tests/unit/host.test.ts (8 tests) 5034ms
+   ✓ A01 arena CLI (3)
+     ✓ `npm run arena -- --help` prints usage offline (no proxy, no network) 301ms
+     ✓ rejects an unknown seat with a clear message and exit code 2 301ms
+     ✓ plays ladder-only games without a browser and prints PGN, result and illegal-move count 1058ms
+   ✓ A01 the app builds (2)
+     ✓ vite build produces index.html and assets 627ms
+     ✓ Pages build (base /pawnstorm/) serves under the subpath with no test hooks and passes the live smoke checks 2541ms
+ ✓ |fast| tests/unit/arena-openings.test.ts (3 tests) 3969ms
+   ✓ A39 arena --openings-file (3)
+     ✓ A39 openings: a tournament plays the openings of the given file, in order, both colours each 3356ms
+     ✓ A39 openings: a file with an illegal move is refused, and no game is played 301ms
+     ✓ A39 openings: a file that is not an opening list is refused 310ms
+ ✓ |fast| tests/unit/coach-selection.test.ts (10 tests) 1293ms
+   ✓ A16 verifier on recorded real coach replies (2)
+     ✓ re-verifying every recorded reply reproduces the bench verdict 1282ms
+ ✓ |fast| tests/unit/engine-ext.test.ts (1 test) 2293ms
+   ✓ A39 engine update (1)
+     ✓ A39 engine: plays legal moves with the recommended search additions, and records them 2291ms
+ ✓ |fast| tests/unit/engine-network.test.ts (3 tests) 2369ms
+   ✓ A41 stronger engine network (3)
+     ✓ A41 engine: plays legal moves with the new network and records its file and sha256 in every game 2349ms
+ ✓ |fast| tests/unit/eval.test.ts (7 tests) 579ms
+ ✓ |fast| tests/unit/parser.test.ts (316 tests) 860ms
+ ✓ |fast| tests/unit/turn.test.ts (7 tests) 102ms
+ ✓ |fast| tests/unit/chess-tokens.test.ts (5 tests) 62ms
+ ✓ |fast| tests/unit/model-player.test.ts (8 tests) 75ms
+ ✓ |fast| tests/unit/prompt.test.ts (77 tests) 39ms
+ ✓ |fast| tests/unit/endpoint.test.ts (41 tests) 81ms
+ ✓ |fast| tests/unit/audit.test.ts (8 tests) 22ms
+ ✓ |fast| tests/unit/tokens.test.ts (3 tests) 14ms
+ ✓ |fast| tests/unit/move-quality.test.ts (4 tests) 40ms
+ ✓ |fast| tests/unit/selection.test.ts (9 tests) 8ms
+ ✓ |fast| tests/unit/profile.test.ts (20 tests) 9ms
+ ✓ |fast| tests/unit/themes.test.ts (5 tests) 7ms
+ ✓ |fast| tests/unit/gguf.test.ts (9 tests) 1328ms
+   ✓ A12 GGUF metadata and refusals (9)
+     ✓ reads the real pinned qwen3-0.6b: metadata present and the tensors account for the whole file 345ms
+     ✓ reads the real pinned smollm2-360m: metadata present and the tensors account for the whole file 403ms
+     ✓ reads the real pinned lfm2.5-230m-chess: metadata present and the tensors account for the whole file 573ms
+
+ Test Files  30 p
