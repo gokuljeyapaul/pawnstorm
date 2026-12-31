@@ -2,14 +2,16 @@
 
 ## Current status
 
-- **Phase:** `BUILDING`. Builder: Claude in a Claude Code cloud session (`docs/runners/claude-cloud.md`); Hermes remains an alternative runner.
-- **Current slice:** S7q (gambit's G20 network, G18 retrained on self-play positions scored by Stockfish; owner approval of 2026-12-23, [#52](https://github.com/gokuljeyapaul/pawnstorm/issues/52)), `READY_FOR_MERGE` on `feature/pawnstorm/S7q-engine-g20`. Previous: S7p (wider engine network on all the data) merged as [#51](https://github.com/gokuljeyapaul/pawnstorm/pull/51) (`b4b4962`); `main` CI and the Pages deploy + live smoke are green after it. The plan's O01–O07 rows stay pending.
+- **Phase:** `COMPLETE` (2026-12-31): every slice is merged and the owner confirmed every owner-visual item, O01–O07. Builder: Claude in a Claude Code cloud session (`docs/runners/claude-cloud.md`); Hermes remains an alternative runner.
+- **Last slice:** S7q (gambit's G20 network, G18 retrained on self-play positions scored by Stockfish; owner approval of 2026-12-23, [#52](https://github.com/gokuljeyapaul/pawnstorm/issues/52)), merged as [#53](https://github.com/gokuljeyapaul/pawnstorm/pull/53) (`452334c`); `main` CI (run 51233988534) and the Pages deploy + live smoke (run 51233988646) are green after it. Previous: S7p (wider engine network on all the data) merged as [#51](https://github.com/gokuljeyapaul/pawnstorm/pull/51) (`b4b4962`); `main` CI and the Pages deploy + live smoke are green after it.
 - **Owner decision (2026-12-22):** Stockfish, run on the building host only, may score training positions for gambit's networks; the docs and the model card of a network trained that way say so. No Stockfish code or network enters the product.
 - **Owner requests (2026-12-12):** you choose every player (the opponent, your colour, the coach, White and Black when watching), and the engine is one of the players, not a separate card; a stronger engine; colour themes, one for colour vision differences, named in neutral words. Each lands as its own slice (S7h, then S7i and S7j). Then a polish pass before work moves to gambit: Settings behind a gear at the top right, bot names a player understands, clearer add-model help, Inter and Fraunces fonts, a cleaner layout (S7k). Then gambit improvements one by one, brought into the app with a "who's ahead" bar and a cleaner arena player picker (S7l).
 - **Owner decisions (2026-12-11):** the built-in gambit engine ships with its network committed and served with the app (D17; only engine networks under 2 MB that are the owner's own MIT work); anything published to Hugging Face must be reusable by others; gambit's own language-model track is closed.
 - **Owner decisions (2026-12-07):** the last-move shading stays green; the move history in the prompt becomes a per-model setting (D6 amended).
 - **Previous:** S7c (pawnstorm is MIT, the owner's choice on #11) merged as [#25](https://github.com/gokuljeyapaul/pawnstorm/pull/25) (`3248b9b`); `main` CI and the Pages deploy + live smoke are green.
-- **Next required action (owner):** confirm the owner-visual items O01–O07 in their issues (`O0n ok` / `O0n no: <why>`); the owner has put them on hold for now. The phase becomes `COMPLETE` once every O row is confirmed.
+- **Owner-visual items:** O01–O07 confirmed by the owner on 2026-12-31, in chat ("Yes fo all O01 to O07").
+- **Still not run:** A11 (P1, the owner's real phone: a bundled model loads or fails closed, and a game against a model server on the same Wi-Fi). It stays `NOT_RUN` until the owner runs it; the other 40 acceptance IDs have passing tests.
+- **Next required action:** none that blocks. New work starts as a new slice at the owner's request.
 
 ## Slice overview
 
@@ -39,7 +41,7 @@
 | S7n | The built-in engine plays with gambit's stronger network (five times the training data, then a round of its own self-play), +182 Elo over the previous one in gambit; pinned and recorded in every game | MERGED | [#47](https://github.com/gokuljeyapaul/pawnstorm/pull/47), `b3387e1` | `docs/evidence/S7n/` |
 | S7o | The built-in engine plays with gambit's G15 network (the same recipe on twice G12's data, 189.1M positions), +105 Elo over the previous one in gambit (+97 in its CI grade); pinned and recorded in every game | MERGED | [#49](https://github.com/gokuljeyapaul/pawnstorm/pull/49), `5925a8a` | `docs/evidence/S7o/` |
 | S7p | The built-in engine plays with gambit's G18 network (twice as wide, trained on all twenty data files, 412.4M positions), +72 Elo over the previous one in gambit at equal time (+77 in its CI grade); pinned and recorded in every game | MERGED | [#51](https://github.com/gokuljeyapaul/pawnstorm/pull/51), `b4b4962` | `docs/evidence/S7p/` |
-| S7q | The built-in engine plays with gambit's G20 network (G18 retrained for one round on its own self-play positions, scored by Stockfish on the building host), +60 Elo over the previous one in gambit at equal time (+45 in its CI grade); pinned and recorded in every game | READY_FOR_MERGE | (this PR) | `docs/evidence/S7q/` |
+| S7q | The built-in engine plays with gambit's G20 network (G18 retrained for one round on its own self-play positions, scored by Stockfish on the building host), +60 Elo over the previous one in gambit at equal time (+45 in its CI grade); pinned and recorded in every game | MERGED | [#53](https://github.com/gokuljeyapaul/pawnstorm/pull/53), `452334c` | `docs/evidence/S7q/` |
 
 ## S7q: engine network retrained on Stockfish-scored self-play
 
