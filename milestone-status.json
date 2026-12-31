@@ -1,7 +1,7 @@
 {
  "schema_version": "1.0",
  "project": "pawnstorm",
- "phase": "BUILDING",
+ "phase": "COMPLETE",
  "current_slice": "S7q",
  "owner_decisions": {
   "product_inference": "local CPU only: in-browser or loopback/LAN model server; open-weight presets pinned per project",
@@ -39,7 +39,7 @@
    ],
    "evidence": "docs/evidence/S0/",
    "owner_visual": {
-    "O01": "PENDING_OWNER"
+    "O01": "ok (owner, 2026-12-31, in chat)"
    },
    "limitations": [
     "No SLM within D1 met the ship rule (best: qwen3-0.6b, 0.5/40 vs L0); the default opponent is ladder:L1 and every SLM is labelled experimental.",
@@ -64,7 +64,7 @@
    ],
    "evidence": "docs/evidence/S0b/",
    "owner_visual": {
-    "O01": "PENDING_OWNER"
+    "O01": "ok (owner, 2026-12-31, in chat)"
    },
    "limitations": [
     "The default opponent is measured in constrained mode (legal-move tokens masked); the plan's ship rule names listed mode. Raised to the owner as needs-decision; reverting to ladder:L1 is one line in config/models.json.",
@@ -93,7 +93,7 @@
    ],
    "evidence": "docs/evidence/S1/",
    "owner_visual": {
-    "O02": "PENDING_OWNER"
+    "O02": "ok (owner, 2026-12-31, in chat)"
    },
    "limitations": [
     "Promotion by tap or drag always makes a queen; underpromotion works by typing the move (e7e8n).",
@@ -124,7 +124,7 @@
    ],
    "evidence": "docs/evidence/S2/",
    "owner_visual": {
-    "O03": "PENDING_OWNER"
+    "O03": "ok (owner, 2026-12-31, in chat)"
    },
    "limitations": [
     "Model server names other than localhost are refused: a browser cannot resolve DNS to prove a name is local, so the user enters the address as a number (fails closed).",
@@ -159,7 +159,7 @@
    ],
    "evidence": "docs/evidence/S3/",
    "owner_visual": {
-    "O04": "PENDING_OWNER"
+    "O04": "ok (owner, 2026-12-31, in chat)"
    },
    "limitations": [
     "No coach SLM meets the ship rule: the best chat SLM (SmolLM2-360M) has 92.0% of fixture hints verified (bar 95%), and every SLM coach's learner scores below the rules coach's (rules 9.5/40; SLMs 1-3/20). The rules coach is the default; SLM coaches are experimental.",
@@ -199,7 +199,7 @@
    ],
    "evidence": "docs/evidence/S4/",
    "owner_visual": {
-    "O05": "PENDING_OWNER"
+    "O05": "ok (owner, 2026-12-31, in chat)"
    },
    "limitations": [
     "Bench tournament (6 players, 8 games per pairing, 120 games): ladder:L2 and LFM2.5-230M-Chess both scored 36/40 and won every game against the other four, so the tournament cannot give them a finite ladder rating; the S1 ladder bench rates LFM at 601 (95% CI 426-776).",
@@ -287,7 +287,7 @@
    ],
    "evidence": "docs/evidence/S6/",
    "owner_visual": {
-    "O07": "docs/evidence/S6/owner/gallery.md (pending owner tick)"
+    "O07": "docs/evidence/S6/owner/gallery.md: ok (owner, 2026-12-31, in chat)"
    },
    "limitations": [
     "ui-validate is in-repo (tests/ui/validator.ts): the atina-skills ui-validate tool is not installed on this builder. It measures the personality.json rules and is calibrated by a self-test with one seeded mistake per check; elegance is the owner's call (O07).",
@@ -343,7 +343,7 @@
     "tools/record_demo.ts"
    ],
    "owner_visual": {
-    "O06": "docs/demo/pawnstorm-demo.mp4 and docs/HOSTING.md (pending owner tick)"
+    "O06": "docs/demo/pawnstorm-demo.mp4 and docs/HOSTING.md: ok (owner, 2026-12-31, in chat)"
    },
    "limitations": [
     "The demo video's model downloads were answered from the sha256-verified local cache (the same bytes as Hugging Face, checked again by the app); the live site downloads from Hugging Face (checked by the Pages smoke, A33).",
@@ -662,9 +662,9 @@
    "feature": "Engine network retrained on Stockfish-scored self-play: gambit-g20-r1.bin (gambit's G18 retrained for one round on 273,285 positions of its own self-play, scored by Stockfish 16 on the building host; no Stockfish code or network in the file), +60 Elo (95% +34 to +86) over the previous network in 400 games at 200 ms per move in gambit, +45 (+21 to +70) in gambit's CI grade (RELEASE_WORTHY); pinned by size and sha256, recorded in every game; the previous file is refused",
    "issue": "https://github.com/gokuljeyapaul/pawnstorm/issues/52",
    "branch": "feature/pawnstorm/S7q-engine-g20",
-   "state": "READY_FOR_MERGE",
-   "pr": null,
-   "merge_sha": null,
+   "state": "MERGED",
+   "pr": "https://github.com/gokuljeyapaul/pawnstorm/pull/53",
+   "merge_sha": "452334cd73c7f520bf73232685c44cc3e4172dd2",
    "acceptance": [
     "A41"
    ],
@@ -883,13 +883,5 @@
    "tests": 3
   }
  },
- "owner_pending": [
-  "O01",
-  "O02",
-  "O03",
-  "O04",
-  "O05",
-  "O06",
-  "O07"
- ]
+ "owner_pending": []
 }

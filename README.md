@@ -6,7 +6,7 @@ Pick a bundled model, paste a Hugging Face GGUF link, load a local file or point
 
 **Play it:** https://gokuljeyapaul.github.io/pawnstorm/ (published from `main` by GitHub Pages).
 
-**Status:** `BUILDING` — see [`docs/status.md`](docs/status.md).
+**Status:** `COMPLETE`: every planned slice is merged and the owner confirmed the visual checks. One check is still not run: the app on a real phone (A11). See [`docs/status.md`](docs/status.md).
 
 | What | Where |
 |---|---|
